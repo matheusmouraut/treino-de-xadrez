@@ -34,13 +34,18 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{html,js,css,woff2,svg,txt}'],
         // Os motores entram no cache "motores" na primeira partida. Ver src/motores/arquivos.ts.
-        globIgnores: ['**/stockfish*'],
+        globIgnores: ['**/stockfish*', '**/*.tsv'],
         navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => /\/assets\/(stockfish|maia3|ort-wasm)/.test(url.pathname),
             handler: 'CacheFirst',
             options: { cacheName: 'motores' },
+          },
+          {
+            urlPattern: ({ url }) => /\/assets\/\d+-[^/]+\.tsv$/.test(url.pathname),
+            handler: 'CacheFirst',
+            options: { cacheName: 'exercicios' },
           },
         ],
       },

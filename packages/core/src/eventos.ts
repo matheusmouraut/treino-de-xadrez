@@ -47,6 +47,17 @@ export type Evento =
       tentativas: number;
       dicas: number;
     }
+  | {
+      tipo: 'exercicio-feito';
+      exercicio: string;
+      /** Habilidades que o exercício pede. */
+      habilidades: Habilidade[];
+      modo: 'misto' | 'tema' | 'revisao' | 'abertura' | 'erros' | 'final';
+      acertou: boolean;
+      dicas: number;
+      ms: number;
+      rating: number | null;
+    }
   /** Gravado uma vez por partida, na primeira revisão. */
   | { tipo: 'partida-analisada'; partidaId: string; provas: Prova[] };
 

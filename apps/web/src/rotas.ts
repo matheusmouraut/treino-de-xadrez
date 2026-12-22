@@ -2,7 +2,13 @@ import { useSyncExternalStore } from 'react';
 
 // Rotas no hash: funcionam sem internet e sem regra no servidor.
 export type Rota =
+  | { tela: 'hoje' }
   | { tela: 'jogar' }
+  | { tela: 'treinar' }
+  | { tela: 'sessao'; id: string }
+  | { tela: 'estudar' }
+  | { tela: 'linha'; id: string }
+  | { tela: 'final'; id: string }
   | { tela: 'conversa' }
   | { tela: 'partida'; id: string }
   /** `lance` abre a revisão já naquela posição. */
@@ -17,10 +23,15 @@ function lerRota(hash: string): Rota {
   if (tela === 'revisao' && id) {
     return { tela, id, ...(/^\d+$/.test(lance ?? '') && { lance: Number(lance) }) };
   }
+  if (tela === 'treinar') return id ? { tela: 'sessao', id } : { tela };
+  if (tela === 'estudar') {
+    return (id === 'linha' || id === 'final') && lance ? { tela: id, id: lance } : { tela };
+  }
+  if (tela === 'jogar') return { tela };
   if (tela === 'conversa' || tela === 'perfil' || tela === 'aparencia' || tela === 'importar') {
     return { tela };
   }
-  return { tela: 'jogar' };
+  return { tela: 'hoje' };
 }
 
 const ouvir = (avisar: () => void) => {

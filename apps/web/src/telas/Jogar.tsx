@@ -31,7 +31,7 @@ const PADRAO: Escolha = {
   personagem: '',
   ritmo: '10+0',
   lado: 'sorteio',
-  modo: 'seria',
+  modo: 'professor',
 };
 
 function lembrada(): Escolha {

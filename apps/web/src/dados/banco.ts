@@ -6,6 +6,7 @@ import {
   type Cor,
   type Evento,
   type EventoGravado,
+  type Exercicio,
   type Fim,
   type Forca,
   forcaInicial,
@@ -17,6 +18,7 @@ import {
   type Ritmo,
   type Site,
 } from '@xadrez/core';
+import type { Memoria } from '@xadrez/srs';
 import { Dexie, type EntityTable } from 'dexie';
 
 /** Só a séria conta para a força. Nas outras dá para voltar lances. */
@@ -54,12 +56,23 @@ type ForcaGravada = Forca & { categoria: Categoria };
 /** O que o motor disse de cada posição. Classes e comentários são refeitos ao abrir. */
 export type AnaliseGravada = { partidaId: string; avaliacoes: Avaliacao[]; quando: number };
 
+/** Uma posição para decorar. Guarda o exercício inteiro: a revisão funciona sem internet. */
+export type Cartao = {
+  id: string;
+  tipo: 'tatica' | 'erro' | 'abertura';
+  exercicio: Exercicio;
+  memoria: Memoria;
+  criado: number;
+};
+
 export const banco = new Dexie('xadrez') as Dexie & {
   partidas: EntityTable<Registro, 'id'>;
   eventos: EntityTable<EventoGravado, 'id'>;
   forcas: EntityTable<ForcaGravada, 'categoria'>;
   perfil: EntityTable<Perfil, 'chave'>;
   analises: EntityTable<AnaliseGravada, 'partidaId'>;
+  cartoes: EntityTable<Cartao, 'id'>;
+  tatica: EntityTable<Forca & { id: 'eu' }, 'id'>;
 };
 banco.version(1).stores({
   partidas: 'id, atualizada',
@@ -69,6 +82,7 @@ banco.version(1).stores({
 });
 
 banco.version(2).stores({ analises: 'partidaId' });
+banco.version(3).stores({ cartoes: 'id, memoria.vence, tipo', tatica: 'id' });
 
 const DESVIO_DO_BOT = 60;
 

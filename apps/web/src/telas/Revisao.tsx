@@ -12,7 +12,7 @@ import {
 } from '@xadrez/core';
 import { PeaoProfessor } from '@xadrez/ui';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { type ReactNode, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { banco, gravarEvento, partidaDe, type Registro } from '../dados/banco.ts';
 import { nomeDoRival } from '../dados/exportar.ts';
 import { usePreferencias } from '../dados/preferencias.ts';
@@ -21,6 +21,7 @@ import { avaliar, avaliarPartida } from '../revisao/avaliar.ts';
 import { Grafico } from '../revisao/Grafico.tsx';
 import { CLASSES, EM_DESTAQUE, montarRevisao, type Revisao } from '../revisao/montar.ts';
 import { abrirLivro, provar } from '../revisao/provar.ts';
+import { Mesa } from '../tabuleiro/Mesa.tsx';
 import { Promocao } from '../tabuleiro/Promocao.tsx';
 import { Tabuleiro } from '../tabuleiro/Tabuleiro.tsx';
 import { textoDoFim } from '../textos.ts';
@@ -258,25 +259,6 @@ function Rever(props: {
 
 const SEM_CASAS: string[] = [];
 const SEM_LINHAS: Avaliacao = [];
-
-function Mesa(props: {
-  solta?: boolean;
-  titulo: string;
-  tabuleiro: ReactNode;
-  children: ReactNode;
-}) {
-  return (
-    <div className="mesa revisao">
-      <h1 className="oculto">{props.titulo}</h1>
-      <div className="tab-e-lados">
-        <div className="area-do-tabuleiro">{props.tabuleiro}</div>
-      </div>
-      <div className="painel" data-solta={props.solta}>
-        {props.children}
-      </div>
-    </div>
-  );
-}
 
 const porcento = (n: number | null) => (n === null ? 'sem lances' : `${Math.round(n)}%`);
 

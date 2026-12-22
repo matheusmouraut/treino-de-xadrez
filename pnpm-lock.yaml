@@ -63,6 +63,9 @@ importers:
       '@xadrez/motores':
         specifier: workspace:*
         version: link:../../packages/motores
+      '@xadrez/srs':
+        specifier: workspace:*
+        version: link:../../packages/srs
       '@xadrez/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -130,6 +133,12 @@ importers:
       stockfish:
         specifier: 19.0.2
         version: 19.0.2
+
+  packages/srs:
+    dependencies:
+      ts-fsrs:
+        specifier: 6.0.1
+        version: 6.0.1
 
   packages/ui:
     dependencies:
@@ -778,6 +787,10 @@ packages:
   '@lichess-org/chessground@10.5.0':
     resolution: {integrity: sha512-LmTNnzCQ67RQsryzouWY0jYoN24LlpubtPyYko1gmdpTj5HSfz0VgUGB4Gpo6oifg0MyeT9YeV2TdZEbOP6byA==}
     engines: {node: '>=24', pnpm: '>=12'}
+
+  '@open-spaced-repetition/srs-kit@1.0.1':
+    resolution: {integrity: sha512-3lByXcLQjnsfoovEQabKLrGQVmjEDjbJMF7f8/d8Zeak/kqCSLtPBKrmYdT8ZxDTqBIZ37lYBbKRcStse57a5Q==}
+    engines: {node: '>=20.0.0'}
 
   '@oxc-project/types@0.163.0':
     resolution: {integrity: sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==}
@@ -2526,6 +2539,10 @@ packages:
     peerDependencies:
       typescript: '>=4.8.4'
 
+  ts-fsrs@6.0.1:
+    resolution: {integrity: sha512-0p24HPUDf1THvanl/pyq2p0jfst111BKl9lB9p7NiByHhwkEPtNOkBUd6YV2jxiucI8cD/X9DnrQs1PbcrOFmQ==}
+    engines: {node: '>=24.0.0'}
+
   type-check@0.4.0:
     resolution: {integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==}
     engines: {node: '>= 0.8.0'}
@@ -3603,6 +3620,8 @@ snapshots:
   '@keyv/serialize@1.1.1': {}
 
   '@lichess-org/chessground@10.5.0': {}
+
+  '@open-spaced-repetition/srs-kit@1.0.1': {}
 
   '@oxc-project/types@0.163.0': {}
 
@@ -5365,6 +5384,10 @@ snapshots:
   ts-api-utils@2.5.0(typescript@6.0.3):
     dependencies:
       typescript: 6.0.3
+
+  ts-fsrs@6.0.1:
+    dependencies:
+      '@open-spaced-repetition/srs-kit': 1.0.1
 
   type-check@0.4.0:
     dependencies:

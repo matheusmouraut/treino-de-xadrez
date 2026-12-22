@@ -1,0 +1,134 @@
+import {
+  atualizarForca,
+  type Exercicio,
+  type EventoGravado,
+  type Forca,
+  forcaInicial,
+  habilidadesDe,
+  lancesDaPessoa,
+  lerExercicio,
+} from '@xadrez/core';
+import { memoriaNova, rever } from '@xadrez/srs';
+import { banco, type Cartao, gravarEvento, forcaEm } from '../dados/banco.ts';
+
+export type ModoDeTreino = Extract<EventoGravado, { tipo: 'exercicio-feito' }>['modo'];
+export type Resultado = { acertou: boolean; dicas: number; ms: number };
+
+export const POR_SESSAO = 10;
+/** Quantos cartões vencidos entram em uma sessão. O resto fica para depois, sem castigo. */
+export const REVISAO_MAXIMA = 20;
+
+const arquivos = import.meta.glob<string>('../../../../packages/content/exercicios/*.tsv', {
+  query: '?url',
+  import: 'default',
+});
+const lidos = new Map<number, Promise<Exercicio[]>>();
+
+function faixa(rating: number): Promise<Exercicio[]> {
+  const pronta = lidos.get(rating);
+  if (pronta) return pronta;
+  const abrir = arquivos[`../../../../packages/content/exercicios/${rating}.tsv`];
+  if (!abrir) return Promise.resolve([]);
+  const lendo = abrir()
+    .then((url) => fetch(url))
+    .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`Faixa ${rating}: ${r.status}`))))
+    .then((texto) => texto.split('\n').flatMap((l) => lerExercicio(l) ?? []));
+  // Falha de rede não fica guardada: a próxima tentativa busca de novo.
+  lendo.catch(() => lidos.delete(rating));
+  lidos.set(rating, lendo);
+  return lendo;
+}
+
+/** Força em tática, separada da força de jogo. Começa pelo palpite da conversa. */
+export async function forcaTatica(): Promise<Forca> {
+  const gravada = await banco.tatica.get('eu');
+  if (gravada) return gravada;
+  const jogo = await forcaEm('sem relógio');
+  return forcaInicial(Math.min(2000, Math.max(500, jogo.rating)), 300);
+}
+
+const embaralhar = <T>(lista: T[]): T[] => {
+  const copia = [...lista];
+  for (let i = copia.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copia[i], copia[j]] = [copia[j] as T, copia[i] as T];
+  }
+  return copia;
+};
+
+/** Exercícios perto da força da pessoa, sem repetir o que ela já fez. */
+export async function escolher(tema: string | null, quantos = POR_SESSAO): Promise<Exercicio[]> {
+  const { rating } = await forcaTatica();
+  const alvo = rating - (tema ? 0 : 50);
+  const base = Math.min(2700, Math.max(400, Math.floor(alvo / 100) * 100));
+  const feitos = new Set(
+    (await banco.eventos.where('tipo').equals('exercicio-feito').toArray()).map((e) =>
+      e.tipo === 'exercicio-feito' ? e.exercicio : '',
+    ),
+  );
+  const achados: Exercicio[] = [];
+  // Abre as faixas vizinhas só se a do meio não bastar.
+  for (const passo of [0, -100, 100, -200, 200, 300, -300]) {
+    const deles = await faixa(base + passo);
+    achados.push(
+      ...embaralhar(
+        deles.filter((e) => !feitos.has(e.id) && (!tema || e.temas.includes(tema))),
+      ).slice(0, quantos),
+    );
+    if (achados.length >= quantos) break;
+  }
+  return embaralhar(achados.slice(0, quantos));
+}
+
+export const vencidos = (agora: number) => banco.cartoes.where('memoria.vence').belowOrEqual(agora);
+
+/** Cria o cartão se ainda não existir. */
+export async function guardarCartao(
+  tipo: Cartao['tipo'],
+  exercicio: Exercicio,
+  vence = Date.now(),
+) {
+  if (await banco.cartoes.get(exercicio.id)) return;
+  await banco.cartoes.add({
+    id: exercicio.id,
+    tipo,
+    exercicio,
+    memoria: { ...memoriaNova(Date.now()), vence },
+    criado: Date.now(),
+  });
+}
+
+const DEZ_MINUTOS = 600_000;
+
+/** Grava o que aconteceu: evento para o mapa, força em tática e agenda da revisão. */
+export async function concluir(exercicio: Exercicio, resultado: Resultado, modo: ModoDeTreino) {
+  const agora = Date.now();
+  const { acertou, dicas, ms } = resultado;
+  await gravarEvento({
+    tipo: 'exercicio-feito',
+    exercicio: exercicio.id,
+    habilidades: habilidadesDe(exercicio.temas),
+    modo,
+    acertou,
+    dicas,
+    ms,
+    rating: exercicio.rating,
+  });
+  const cartao = await banco.cartoes.get(exercicio.id);
+  if (cartao) {
+    const lances = lancesDaPessoa(exercicio);
+    await banco.cartoes.put({
+      ...cartao,
+      memoria: rever(cartao.memoria, { acertou, dicas, ms, lances }, agora),
+    });
+  } else if (!acertou && exercicio.rating !== null) {
+    // Errou uma tática: ela volta na revisão.
+    await guardarCartao('tatica', exercicio, agora + DEZ_MINUTOS);
+  }
+  if (exercicio.rating !== null && (modo === 'misto' || modo === 'tema')) {
+    const forca = await forcaTatica();
+    const pontos = acertou ? (dicas ? 0.5 : 1) : 0;
+    const nova = atualizarForca(forca, [{ rating: exercicio.rating, desvio: 80, pontos }]);
+    await banco.tatica.put({ ...nova, id: 'eu' });
+  }
+}

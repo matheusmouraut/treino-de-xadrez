@@ -4,7 +4,9 @@ import {
   faltaParaFirme,
   type Habilidade,
   HABILIDADES,
+  type EventoGravado,
   montarMapa,
+  provasDosEventos,
   type Prova,
 } from '../src/index.ts';
 
@@ -108,4 +110,26 @@ test('uma área não muda o estado de outra', () => {
     if (habilidade !== 'garfo')
       expect([HABILIDADES[habilidade].nome, e]).toEqual([HABILIDADES[habilidade].nome, 'nao-sei']);
   }
+});
+
+test('um dia de treino é uma prova só, e precisa de três exercícios', () => {
+  const feito = (dia: number, acertou: boolean): EventoGravado => ({
+    tipo: 'exercicio-feito',
+    id: `${n++}`,
+    versao: 1,
+    quando: INICIO + dia * DIA,
+    exercicio: 'x',
+    habilidades: ['garfo'],
+    modo: 'misto',
+    acertou,
+    dicas: 0,
+    ms: 5000,
+    rating: 900,
+  });
+  expect(provasDosEventos([feito(0, true), feito(0, true)])).toEqual([]);
+  const muitos = Array.from({ length: 100 }, () => feito(0, true));
+  expect(provasDosEventos(muitos)).toHaveLength(1);
+  expect(estado(provasDosEventos(muitos))).toBe('nao-sei');
+  const [prova1] = provasDosEventos([feito(0, true), feito(0, false), feito(0, false)]);
+  expect(prova1).toMatchObject({ acertou: false, contexto: 'misto' });
 });

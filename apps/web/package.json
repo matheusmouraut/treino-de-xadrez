@@ -13,6 +13,7 @@
     "@xadrez/content": "workspace:*",
     "@xadrez/core": "workspace:*",
     "@xadrez/motores": "workspace:*",
+    "@xadrez/srs": "workspace:*",
     "@xadrez/ui": "workspace:*",
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",

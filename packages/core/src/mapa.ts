@@ -50,7 +50,7 @@ export type Prova = {
   /** Dica, professor ligado ou lance voltado. */
   comAjuda: boolean;
   /** `revisao`: posição que a pessoa acabou de ver. `misto`: exercício com temas misturados. */
-  contexto: 'partida' | 'revisao' | 'misto';
+  contexto: 'partida' | 'revisao' | 'misto' | 'tema';
   /** Tudo que veio da mesma partida ou sessão conta como uma fonte. */
   fonte: string;
   quando: number;
@@ -216,8 +216,46 @@ export function provasDaPartida(p: PartidaRevista): Prova[] {
   return provas;
 }
 
+/** Exercícios de uma habilidade para um dia de treino virar prova. */
+const POR_PROVA = 3;
+
+/**
+ * Um dia de treino é uma fonte só e dá no máximo uma prova por habilidade: cem garfos seguidos
+ * não valem mais que a memória daquela tarde.
+ */
+function provasDosTreinos(eventos: readonly EventoGravado[]): Prova[] {
+  const grupos = new Map<string, { h: Habilidade; feitos: EventoDeTreino[] }>();
+  for (const e of eventos) {
+    if (e.tipo !== 'exercicio-feito') continue;
+    for (const h of e.habilidades) {
+      const chave = `${new Date(e.quando).toDateString()} ${h}`;
+      const grupo = grupos.get(chave) ?? { h, feitos: [] };
+      grupo.feitos.push(e);
+      grupos.set(chave, grupo);
+    }
+  }
+  return [...grupos].flatMap(([chave, { h, feitos }]): Prova[] => {
+    const minimo = feitos.some((e) => e.modo === 'final') ? 1 : POR_PROVA;
+    if (feitos.length < minimo) return [];
+    const certos = feitos.filter((e) => e.acertou).length;
+    const misto = feitos.filter((e) => e.modo === 'misto' || e.modo === 'revisao').length;
+    return [
+      {
+        habilidade: h,
+        acertou: certos / feitos.length >= 0.7,
+        comAjuda: feitos.filter((e) => e.dicas > 0).length > feitos.length / 2,
+        contexto: misto > feitos.length / 2 ? 'misto' : 'tema',
+        fonte: `treino ${chave}`,
+        quando: Math.max(...feitos.map((e) => e.quando)),
+      },
+    ];
+  });
+}
+type EventoDeTreino = Extract<EventoGravado, { tipo: 'exercicio-feito' }>;
+
 /** Junta as provas dos eventos gravados. */
 export function provasDosEventos(eventos: readonly EventoGravado[]): Prova[] {
+  const deTreino = provasDosTreinos(eventos);
   return eventos
     .flatMap((e): Prova[] => {
       if (e.tipo === 'partida-analisada') return e.provas;
@@ -235,6 +273,7 @@ export function provasDosEventos(eventos: readonly EventoGravado[]): Prova[] {
         },
       ];
     })
+    .concat(deTreino)
     .sort((a, b) => a.quando - b.quando);
 }
 
@@ -265,7 +304,7 @@ function peso(p: Prova, repetiuErro: boolean): number {
   if (!p.acertou) return (repetiuErro ? 1.4 : 0.5) * (p.contexto === 'revisao' ? 0.4 : 1);
   if (p.contexto === 'revisao') return p.comAjuda ? 0.05 : 0.15;
   if (p.comAjuda) return 0.25;
-  return p.contexto === 'partida' ? 1.4 : 0.8;
+  return p.contexto === 'partida' ? 1.4 : p.contexto === 'misto' ? 0.8 : 0.4;
 }
 
 type Conta = { nivel: number; variancia: number };
@@ -301,6 +340,9 @@ export function faltaParaFirme(provas: readonly Prova[]): string[] {
     falta.push('um acerto em outro dia');
   } else if (!boas.some((p) => dias(primeira.quando, p.quando) >= 7)) {
     falta.push('um acerto depois de sete dias');
+  }
+  if (boas.length >= 3 && boas.every((p) => p.contexto === 'tema')) {
+    falta.push('um acerto em exercício misturado ou partida');
   }
   return falta;
 }

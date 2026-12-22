@@ -3,6 +3,7 @@ export * from './bot.ts';
 export * from './comentario.ts';
 export * from './estrutura.ts';
 export * from './eventos.ts';
+export * from './exercicio.ts';
 export * from './fatos.ts';
 export * from './forca.ts';
 export * from './maia.ts';

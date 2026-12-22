@@ -24,6 +24,7 @@
     "tipos:raiz": "tsc --noEmit -p .",
     "tipos:content": "tsc --noEmit -p packages/content",
     "tipos:motores": "tsc --noEmit -p packages/motores",
+    "tipos:srs": "tsc --noEmit -p packages/srs",
     "tipos:ui": "tsc --noEmit -p packages/ui"
   },
   "devDependencies": {

@@ -50,4 +50,6 @@
 | Repositório público e site no GitHub Pages | Pedido do dono. O Pages só funciona com repositório público no plano atual. O histórico foi refeito antes, sem e-mail pessoal e sem o protótipo | Hospedar em outro lugar |
 | Importação direto do navegador, sem passar por servidor | O site publicado não tem servidor, e o nome de usuário só vai para o site escolhido | Buscar pela API do app |
 | Planos e comentários por regras, sem modelo de linguagem | Funciona sem internet, custa zero e cada frase é conferida | Texto gerado por IA |
+| Exercícios em um arquivo por faixa de rating | Abre só o que a pessoa precisa, e o que já abriu fica sem internet | Banco no servidor, que o site publicado não tem |
+| Finais julgados pela tabela pública do Lichess, e pelo Stockfish sem internet | A tabela é exata. O motor às vezes vê vantagem pequena em final ganho | Só o motor |
 | Testes de tela contra a versão final | O modo sem internet só existe nela | Servidor de desenvolvimento |

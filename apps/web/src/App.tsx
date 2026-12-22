@@ -6,14 +6,25 @@ import { banco } from './dados/banco.ts';
 import { type Rota, useRota } from './rotas.ts';
 import { Aparencia } from './telas/Aparencia.tsx';
 import { Conversa } from './telas/Conversa.tsx';
+import { Estudar, EstudarLinha } from './telas/Estudar.tsx';
+import { Final } from './telas/Final.tsx';
+import { Hoje } from './telas/Hoje.tsx';
 import { Importar } from './telas/Importar.tsx';
 import { Jogar } from './telas/Jogar.tsx';
 import { TelaDaPartida } from './telas/Partida.tsx';
 import { TelaDaRevisao } from './telas/Revisao.tsx';
+import { Sessao } from './telas/Sessao.tsx';
+import { Treinar } from './telas/Treinar.tsx';
 import { Perfil } from './telas/Perfil.tsx';
 
 const TITULOS: Record<Rota['tela'], string> = {
+  hoje: 'Hoje',
   jogar: 'Jogar',
+  treinar: 'Treinar',
+  sessao: 'Treino',
+  estudar: 'Estudar',
+  linha: 'Abertura',
+  final: 'Final',
   conversa: 'Sobre você',
   partida: 'Partida',
   revisao: 'Revisão',
@@ -22,17 +33,22 @@ const TITULOS: Record<Rota['tela'], string> = {
   aparencia: 'Aparência',
 };
 
-// Só os destinos que já funcionam. A barra cresce a cada fase.
 const DESTINOS = [
+  { rota: 'hoje', nome: 'Hoje', peca: 'pawn', telas: ['hoje'] },
   { rota: 'jogar', nome: 'Jogar', peca: 'knight', telas: ['jogar', 'partida', 'revisao'] },
+  { rota: 'treinar', nome: 'Treinar', peca: 'rook', telas: ['treinar', 'sessao'] },
+  { rota: 'estudar', nome: 'Estudar', peca: 'bishop', telas: ['estudar', 'linha', 'final'] },
   { rota: 'perfil', nome: 'Perfil', peca: 'king', telas: ['perfil', 'aparencia', 'importar'] },
 ] as const;
+
+/** No celular a barra some: o tabuleiro e os botões ocupam a tela. */
+const COM_TABULEIRO = new Set<Rota['tela']>(['partida', 'revisao', 'sessao', 'linha', 'final']);
 
 export function App() {
   const rota = useRota();
   // Indefinido enquanto o banco abre; nulo quando a pessoa ainda não respondeu.
   const perfil = useLiveQuery(async () => (await banco.perfil.get('eu')) ?? null, []);
-  const primeiraVez = perfil === null && rota.tela === 'jogar';
+  const primeiraVez = perfil === null && (rota.tela === 'hoje' || rota.tela === 'jogar');
   const tela = primeiraVez ? 'conversa' : rota.tela;
 
   useEffect(() => {
@@ -48,7 +64,7 @@ export function App() {
     );
   }
   return (
-    <div className="moldura" data-tela={tela}>
+    <div className="moldura" data-tela={tela} data-foco={COM_TABULEIRO.has(tela)}>
       <nav className="destinos" aria-label="Principal">
         {DESTINOS.map(({ rota: destino, nome, peca, telas }) => (
           <a
@@ -72,6 +88,18 @@ export function App() {
           <Importar />
         ) : tela === 'aparencia' ? (
           <Aparencia />
+        ) : rota.tela === 'sessao' ? (
+          <Sessao key={rota.id} qual={rota.id} />
+        ) : rota.tela === 'linha' ? (
+          <EstudarLinha key={rota.id} id={rota.id} />
+        ) : rota.tela === 'final' ? (
+          <Final key={rota.id} id={rota.id} />
+        ) : tela === 'treinar' ? (
+          <Treinar />
+        ) : tela === 'estudar' ? (
+          <Estudar />
+        ) : tela === 'hoje' ? (
+          perfil && <Hoje />
         ) : (
           perfil && <Jogar />
         )}

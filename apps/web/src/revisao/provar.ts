@@ -1,6 +1,8 @@
 import type { LivroDeNomes } from '@xadrez/content';
-import { type Avaliacao, type Partida, provasDaPartida } from '@xadrez/core';
+import { type Avaliacao, linhaEmPortugues, type Partida, provasDaPartida } from '@xadrez/core';
 import { banco, guardarProvas, partidaDe, type Registro } from '../dados/banco.ts';
+import { nomeDoRival } from '../dados/exportar.ts';
+import { guardarCartao } from '../treino/dados.ts';
 import { avaliarPartida } from './avaliar.ts';
 import { montarRevisao, type Revisao } from './montar.ts';
 
@@ -28,6 +30,27 @@ export async function provar(
     quando: registro.atualizada,
   });
   await guardarProvas(registro.id, provas);
+  // Cada momento decisivo vira posição para treinar em "Seus erros".
+  for (const i of revisao.momentos) {
+    const melhor = avaliacoes[i]?.[0]?.lances[0];
+    const visto = revisao.lances[i];
+    if (!melhor || !visto) continue;
+    const jogado = linhaEmPortugues(partida.posicoes[i] as Partida['posicao'], [
+      visto.lance.uci,
+    ])[0];
+    await guardarCartao('erro', {
+      id: `erro-${registro.id}-${i}`,
+      fen: partida.fenEm(i),
+      lances: [melhor],
+      cor: registro.cor,
+      temas: [],
+      rating: null,
+      titulo: `Na partida contra ${nomeDoRival(registro)}, você jogou ${jogado}`,
+      ...(visto.comentario && { explicacao: visto.comentario.texto }),
+      origem: { partidaId: registro.id, lance: i },
+      aceitaOutro: true,
+    });
+  }
 }
 
 /** Terminadas e ainda sem análise completa, da mais nova à mais velha. */
