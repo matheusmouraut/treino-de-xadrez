@@ -1,0 +1,84 @@
+/** Conversa com o Stockfish pelo protocolo UCI. Não depende de como o motor é executado. */
+export type Canal = {
+  enviar: (linha: string) => void;
+  /** Registra quem recebe cada linha do motor. */
+  aoReceber: (receber: (linha: string) => void) => void;
+};
+
+export type Resposta = {
+  lance: string;
+  /** Pontos esperados por quem jogou, de 0 a 1, pela última avaliação. */
+  esperado: number;
+};
+
+export type Stockfish = {
+  escolher: (pedido: {
+    fenInicial: string;
+    lances: readonly string[];
+    elo: number;
+    profundidade: number;
+  }) => Promise<Resposta>;
+};
+
+const LIMITE_MS = 20_000;
+
+/** Chance de vitória pela fórmula pública do Lichess (https://lichess.org/page/accuracy). */
+const chance = (centesimos: number) => 1 / (1 + Math.exp(-0.00368208 * centesimos));
+
+export async function conectarStockfish(canal: Canal): Promise<Stockfish> {
+  let ouvir: (linha: string) => void = () => {};
+  canal.aoReceber((linha) => ouvir(linha));
+
+  const esperar = <T>(ler: (linha: string) => T | undefined): Promise<T> =>
+    new Promise((resolver, rejeitar) => {
+      const relogio = setTimeout(
+        () => rejeitar(new Error('O Stockfish não respondeu a tempo')),
+        LIMITE_MS,
+      );
+      ouvir = (linha) => {
+        const lido = ler(linha);
+        if (lido === undefined) return;
+        clearTimeout(relogio);
+        resolver(lido);
+      };
+    });
+
+  const pedir = <T>(linhas: string[], ler: (linha: string) => T | undefined) => {
+    const resposta = esperar(ler);
+    linhas.forEach(canal.enviar);
+    return resposta;
+  };
+
+  await pedir(['uci'], (l) => (l.startsWith('uciok') ? true : undefined));
+  await pedir(['setoption name UCI_LimitStrength value true', 'isready'], (l) =>
+    l.startsWith('readyok') ? true : undefined,
+  );
+
+  let fila: Promise<unknown> = Promise.resolve();
+  return {
+    escolher({ fenInicial, lances, elo, profundidade }) {
+      let esperado = 0.5;
+      const tarefa = () =>
+        pedir(
+          [
+            `setoption name UCI_Elo value ${elo}`,
+            `position fen ${fenInicial}${lances.length ? ` moves ${lances.join(' ')}` : ''}`,
+            `go depth ${profundidade}`,
+          ],
+          (linha): Resposta | undefined => {
+            const nota = / score (cp|mate) (-?\d+)/.exec(linha);
+            if (nota) {
+              const valor = Number(nota[2]);
+              esperado = nota[1] === 'mate' ? (valor > 0 ? 1 : 0) : chance(valor);
+            }
+            const lance = /^bestmove (\S+)/.exec(linha)?.[1];
+            return lance ? { lance, esperado } : undefined;
+          },
+        );
+      // O motor atende um pedido por vez.
+      const resposta = fila.then(tarefa, tarefa);
+      fila = resposta.catch(() => {});
+      return resposta;
+    },
+  };
+}

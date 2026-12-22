@@ -12,3 +12,4 @@ test-results/
 playwright-report/
 capturas/
 data/baixados/
+packages/motores/calibracao/*.json

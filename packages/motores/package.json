@@ -1,0 +1,21 @@
+{
+  "name": "@xadrez/motores",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "exports": {
+    ".": "./src/index.ts",
+    "./maia": "./src/maia.ts",
+    "./modelo.onnx": "./modelo/maia3-5m.onnx"
+  },
+  "scripts": {
+    "calibrar": "node calibracao/torneio.ts"
+  },
+  "dependencies": {
+    "@xadrez/content": "workspace:*",
+    "@xadrez/core": "workspace:*",
+    "onnxruntime-web": "1.31.1",
+    "stockfish": "19.0.2"
+  }
+}
