@@ -21,7 +21,10 @@
     "tipos:web": "tsc --noEmit -p apps/web",
     "tipos:api": "tsc --noEmit -p apps/api",
     "tipos:core": "tsc --noEmit -p packages/core",
-    "tipos:raiz": "tsc --noEmit -p ."
+    "tipos:raiz": "tsc --noEmit -p .",
+    "tipos:content": "tsc --noEmit -p packages/content",
+    "tipos:motores": "tsc --noEmit -p packages/motores",
+    "tipos:ui": "tsc --noEmit -p packages/ui"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

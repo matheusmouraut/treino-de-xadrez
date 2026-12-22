@@ -1,12 +1,24 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-cor="noite" data-tema="escuro" data-tab-cor="tema">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content="%APP_DESCRICAO%" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
+    <meta name="theme-color" content="#131b26" />
+    <link rel="icon" href="./icone.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icone-192.png" />
     <title>%APP_NOME%</title>
+    <script>
+      // Antes da primeira pintura, para o tema não piscar. Mesma chave de src/dados/preferencias.ts.
+      try {
+        const p = JSON.parse(localStorage.getItem('xadrez-preferencias') ?? '{}');
+        const d = document.documentElement.dataset;
+        const escuro = matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        if (p.cor) d.cor = p.cor;
+        if (p.modo) d.tema = p.modo === 'aparelho' ? escuro : p.modo;
+        if (p.tabuleiro) d.tabCor = p.tabuleiro;
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="raiz"></div>

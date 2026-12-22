@@ -1,0 +1,119 @@
+.tabuleiro {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.tabuleiro > .cg-wrap {
+  width: 100%;
+  height: 100%;
+}
+.tabuleiro cg-board {
+  background: conic-gradient(
+      var(--escura) 25%,
+      var(--clara) 0 50%,
+      var(--escura) 0 75%,
+      var(--clara) 0
+    )
+    0 0/25% 25%;
+}
+.tabuleiro square.last-move {
+  background: color-mix(in oklab, var(--ac) 62%, transparent);
+}
+.tabuleiro square.selected {
+  box-shadow: inset 0 0 0 4px var(--tn);
+}
+.tabuleiro square.check {
+  background: radial-gradient(circle, #e2303f 25%, transparent 78%);
+}
+.tabuleiro square.move-dest {
+  background: radial-gradient(circle, var(--tn) 19%, transparent 21%);
+}
+.tabuleiro square.oc.move-dest {
+  background: none;
+  box-shadow: inset 0 0 0 5px var(--tn);
+}
+.tabuleiro square.premove-dest {
+  background: radial-gradient(circle, var(--se) 19%, transparent 21%);
+}
+.tabuleiro square.current-premove {
+  background: color-mix(in oklab, var(--se) 75%, transparent);
+}
+.tabuleiro square.cursor {
+  outline: 4px solid var(--ac);
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 7px var(--tn);
+}
+/* A peça cresce sob o dedo. O chessground usa transform para a posição, então aqui vai scale. */
+.tabuleiro piece.dragging {
+  scale: 1.35;
+}
+@media (pointer: coarse) {
+  .tabuleiro piece.dragging {
+    scale: 1.8;
+    translate: 0 -30%;
+  }
+}
+
+/* Coordenadas dentro das casas */
+.tabuleiro .cg-wrap coords {
+  opacity: 1;
+  font:
+    600 10px/1 Figtree,
+    sans-serif;
+  color: #15181f;
+}
+.tabuleiro[data-coordenadas='false'] coords {
+  display: none;
+}
+.tabuleiro .cg-wrap coords.ranks,
+.tabuleiro .cg-wrap coords.ranks.left {
+  inset: 0 auto auto 2px;
+  width: 10px;
+  align-items: flex-start;
+}
+.tabuleiro .cg-wrap coords.ranks coord {
+  padding-top: 2px;
+  transform: none;
+}
+.tabuleiro .cg-wrap coords.files {
+  inset: auto 0 2px 0;
+  height: 10px;
+  text-transform: none;
+}
+.tabuleiro .cg-wrap coords.files coord {
+  padding-right: 2px;
+  text-align: right;
+}
+/* Casa escura pede letra clara: a1 e as alternadas a partir dela. */
+.tabuleiro .cg-wrap coords.ranks:not(.black) coord:nth-child(odd),
+.tabuleiro .cg-wrap coords.files:not(.black) coord:nth-child(odd),
+.tabuleiro .cg-wrap coords.ranks.black coord:nth-child(even),
+.tabuleiro .cg-wrap coords.files.black coord:nth-child(even) {
+  color: #fff;
+}
+
+.promocao {
+  position: absolute;
+  z-index: 20;
+  display: grid;
+  width: 12.5%;
+  border: 3px solid var(--tn);
+  background: var(--ac);
+}
+.promocao button {
+  aspect-ratio: 1;
+  min-height: 44px;
+  padding: 2px;
+  border: 0;
+  background: none;
+}
+.promocao button:is(:hover, :focus-visible) {
+  background: #fff;
+  outline-offset: -3px;
+  outline-color: var(--tn);
+}
+@media (max-width: 380px) {
+  .promocao {
+    min-width: 50px;
+  }
+}

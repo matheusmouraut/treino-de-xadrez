@@ -1,0 +1,667 @@
+/* Comportamento de app: sem elástico, sem seleção acidental, sem espera no toque. */
+body {
+  overscroll-behavior-y: none;
+}
+nav.destinos,
+.b,
+.opcao,
+.rival,
+.lado {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+main {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: calc(66px + env(safe-area-inset-bottom));
+}
+nav.destinos {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 30;
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--barra);
+  color: var(--barra-tinta);
+}
+nav.destinos a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+nav.destinos .peca {
+  width: 27px;
+  height: 27px;
+}
+nav.destinos a[aria-current] {
+  --barra: var(--ac);
+  background: var(--ac);
+  color: var(--ac-t);
+  font-weight: 700;
+}
+nav.destinos a:focus-visible {
+  outline-offset: -4px;
+}
+
+.pagina {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 16px 28px;
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+.pagina legend,
+.pagina section > h2 {
+  padding-bottom: 10px;
+}
+.apoio {
+  margin-top: 8px;
+  max-width: 52ch;
+}
+.erro {
+  color: var(--ruim);
+  font-weight: 600;
+}
+.ligacao {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.acoes {
+  display: flex;
+  gap: 8px;
+}
+.acoes .b {
+  flex: 1;
+  padding-inline: 8px;
+}
+
+/* Conversa inicial */
+.conversa .mural {
+  position: relative;
+  height: 132px;
+  border-bottom: 4px solid var(--tn);
+}
+.mural .peao {
+  position: absolute;
+  right: 18px;
+  bottom: -4px;
+  width: 104px;
+}
+.pergunta {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  max-width: 620px;
+}
+.pergunta h1 {
+  font-size: 2.125rem;
+  margin-bottom: 14px;
+  outline: none;
+}
+.pergunta .apoio {
+  margin: -6px 0 14px;
+}
+.opcoes.coluna {
+  flex-direction: column;
+}
+.pergunta .acoes {
+  margin-top: 6px;
+}
+.pergunta .ligacao {
+  justify-self: center;
+}
+.linha-de-campos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.linha-de-campos label {
+  display: grid;
+  gap: 4px;
+  flex: 1 1 140px;
+  font-weight: 600;
+}
+
+/* Escolha do adversário */
+.jogar form,
+.ajustes {
+  display: grid;
+  gap: 24px;
+}
+.nivel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.nivel .b {
+  width: 52px;
+  font-size: 1.375rem;
+}
+.nivel output {
+  display: grid;
+  min-width: 104px;
+  text-align: center;
+  font-size: 0.875rem;
+}
+.nivel output b {
+  font: 900 2.25rem/0.95 var(--titulo);
+}
+.rival {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  border-top: 2px solid var(--linha);
+  cursor: pointer;
+}
+.rival input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.rival .lad {
+  flex: none;
+  width: 60px;
+  height: 60px;
+}
+.rival > span:last-child {
+  display: grid;
+  align-content: center;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+.rival b {
+  font: 900 1.4375rem/1 var(--titulo);
+}
+.rival:has(:checked) {
+  background: var(--papel);
+  box-shadow: inset 6px 0 var(--ac);
+  padding-left: 18px;
+}
+.rival:has(:focus-visible),
+.cartao-tema:has(:focus-visible) {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+.grande {
+  min-height: 56px;
+  font-size: 1.125rem;
+}
+.jogar .grande {
+  position: sticky;
+  bottom: calc(66px + env(safe-area-inset-bottom));
+  z-index: 5;
+  /* Esconde o que rola por trás, até a barra. */
+  box-shadow: 0 0 0 10px var(--fundo);
+}
+
+/* Lista de partidas */
+.partidas li {
+  border-top: 2px solid var(--linha);
+}
+.partidas a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  text-decoration: none;
+}
+.partidas .tabuleiro {
+  flex: none;
+  width: 76px;
+}
+.partidas a > span {
+  display: grid;
+  line-height: 1.3;
+}
+.partidas b {
+  font: 900 1.375rem/1.05 var(--titulo);
+}
+
+/* Mesa */
+.lado {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 2px 12px;
+}
+.a-mais {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  font-size: 0.875rem;
+}
+.a-mais .peca {
+  width: 20px;
+  height: 20px;
+  margin-right: -6px;
+}
+.a-mais .peca.black {
+  --t: var(--suave);
+}
+.a-mais .suave {
+  margin-left: 10px;
+}
+.rel {
+  min-width: 78px;
+  padding: 1px 8px 5px;
+  font: 800 1.625rem/1 var(--titulo);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--suave);
+}
+.rel[data-vez='true'] {
+  background: var(--ac);
+  color: var(--ac-t);
+}
+.rel[data-aperto='true'][data-vez='true'] {
+  background: #b3202f;
+  color: #fff;
+}
+.area-do-tabuleiro {
+  position: relative;
+}
+.painel {
+  display: grid;
+  gap: 10px;
+  padding: 6px 12px 14px;
+}
+.situacao {
+  min-height: 52px;
+}
+.situacao[data-fim='true'] .titulo {
+  font-size: 1.75rem;
+}
+.lances {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  min-height: 44px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-block: 2px solid var(--linha);
+}
+.lances li {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.lances .num {
+  color: var(--suave);
+  font-size: 0.875rem;
+}
+.lances button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 7px;
+  border: 0;
+  background: none;
+}
+.lances button[aria-current] {
+  background: var(--ac);
+  color: var(--ac-t);
+  font-weight: 700;
+}
+.lances button:focus-visible {
+  outline-offset: -3px;
+}
+.digitar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 4px 10px;
+}
+.digitar .erro {
+  grid-column: 1/-1;
+  min-height: 1.45em;
+}
+.menu {
+  width: min(360px, calc(100vw - 32px));
+  padding: 18px;
+  border: 3px solid var(--tn);
+  border-radius: var(--raio);
+  background: var(--papel);
+  color: var(--tinta);
+}
+.menu::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+.menu form {
+  display: grid;
+  gap: 10px;
+}
+
+/* Perfil */
+.perfil header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.perfil .lateral {
+  display: grid;
+  gap: 28px;
+  align-content: start;
+}
+.perfil dl {
+  margin-bottom: 14px;
+}
+.perfil dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 9px 0;
+  border-top: 2px solid var(--linha);
+}
+.perfil dt {
+  flex: none;
+}
+.perfil dt::first-letter {
+  text-transform: uppercase;
+}
+.perfil dd {
+  text-align: right;
+}
+.perfil section > p {
+  margin-bottom: 10px;
+}
+
+/* Aparência */
+.temas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.cartao-tema {
+  position: relative;
+  border: 3px solid var(--linha);
+  border-radius: var(--raio);
+  overflow: hidden;
+  cursor: pointer;
+}
+.cartao-tema input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.cartao-tema .azulejo {
+  height: 74px;
+}
+.cartao-tema span {
+  display: block;
+  padding: 7px 10px 9px;
+  background: var(--papel);
+  color: var(--tinta);
+  font-weight: 700;
+}
+.cartao-tema:has(:checked) {
+  border-color: var(--tinta);
+}
+.cartao-tema:has(:checked) span::after {
+  content: ' ✓';
+}
+.previa {
+  max-width: 300px;
+  border: 3px solid var(--tn);
+}
+.casas-amostra {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--tn);
+  background: conic-gradient(
+    var(--escura) 25%,
+    var(--clara) 0 50%,
+    var(--escura) 0 75%,
+    var(--clara) 0
+  );
+}
+.peca-amostra {
+  width: 34px;
+  height: 34px;
+}
+
+@media (max-width: 699px) {
+  .pagina {
+    gap: 18px;
+    padding-top: 16px;
+  }
+  .pagina h1 {
+    font-size: 2.125rem;
+  }
+  /* Sem caixa própria, para o botão de jogar ficar preso ao rodapé desde o topo da tela. */
+  .jogar .ajustes {
+    display: contents;
+  }
+  .jogar form {
+    gap: 18px;
+  }
+  .nivel {
+    gap: 8px;
+  }
+  .nivel .b {
+    width: 44px;
+  }
+  .nivel output {
+    min-width: 84px;
+    font-size: 0.8125rem;
+  }
+  .nivel .opcao {
+    padding: 4px 8px;
+    margin-left: auto;
+  }
+  .rivais {
+    display: flex;
+    gap: 10px;
+    margin: 0 -16px;
+    padding: 4px 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 16px;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    position: relative;
+  }
+  .rival,
+  .rival:has(:checked) {
+    flex: none;
+    flex-direction: column;
+    gap: 8px;
+    width: 168px;
+    padding: 10px;
+    border: 3px solid var(--linha);
+    border-radius: var(--raio);
+    scroll-snap-align: start;
+  }
+  .rival:has(:checked) {
+    border-color: var(--ac);
+    box-shadow: none;
+  }
+  .rival .lad {
+    width: 100%;
+    height: 72px;
+    overflow: hidden;
+  }
+  .rival > span:last-child {
+    align-content: start;
+    gap: 3px;
+    font-size: 0.875rem;
+  }
+  /* Folha que sobe do rodapé, ao alcance do polegar. */
+  .menu {
+    width: 100%;
+    max-width: none;
+    margin: auto 0 0;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom));
+    border-width: 4px 0 0;
+    border-radius: 0;
+  }
+}
+@media (max-width: 699px) and (prefers-reduced-motion: no-preference) {
+  .menu[open] {
+    animation: subir 160ms ease-out;
+  }
+  @keyframes subir {
+    from {
+      transform: translateY(100%);
+    }
+  }
+}
+@media (max-width: 999px) {
+  /* Durante a partida o tabuleiro fica com a tela toda. */
+  .moldura[data-tela='partida'] nav.destinos {
+    display: none;
+  }
+  .moldura[data-tela='partida'] main {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+/* Tablet em pé: uma coluna, com o tabuleiro do tamanho que a altura permite. */
+@media (min-width: 600px) and (orientation: portrait) {
+  .mesa {
+    max-width: min(100%, calc(100dvh - 330px));
+    margin: 0 auto;
+  }
+}
+@media (min-width: 600px) and (orientation: landscape) {
+  .mesa {
+    display: grid;
+    grid-template-columns: minmax(0, min(60%, calc(100dvh - 124px))) minmax(280px, 1fr);
+    gap: 24px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    align-items: stretch;
+  }
+  .area-do-tabuleiro {
+    border: 3px solid var(--tn);
+  }
+  .lado {
+    padding: 2px 0;
+  }
+  .painel {
+    grid-template-rows: auto minmax(140px, 1fr) auto auto;
+    padding: 6px 0 46px;
+  }
+  .lances {
+    display: block;
+    height: 0;
+    min-height: 100%;
+    overflow: hidden auto;
+    scrollbar-width: thin;
+  }
+  .lances li {
+    display: grid;
+    grid-template-columns: 40px 1fr 1fr;
+  }
+  .lances button {
+    min-height: 36px;
+    text-align: left;
+  }
+}
+@media (min-width: 700px) {
+  .conversa {
+    display: grid;
+    grid-template-columns: minmax(240px, 2fr) 3fr;
+    min-height: 100dvh;
+  }
+  .conversa .mural {
+    height: auto;
+    border: 0;
+    border-right: 4px solid var(--tn);
+  }
+  .conversa .mural .azulejo {
+    position: absolute;
+    inset: 0;
+  }
+  .conversa .mural .peao {
+    left: 19%;
+    bottom: 0;
+    width: 62%;
+  }
+  .pergunta {
+    align-content: center;
+    padding: 32px 48px;
+  }
+  .pergunta h1 {
+    font-size: 3rem;
+  }
+  .jogar form {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .jogar .grande {
+    position: static;
+  }
+  .perfil {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+  }
+  .perfil header {
+    grid-column: 1/-1;
+  }
+  .aparencia {
+    grid-template-columns: 3fr 2fr;
+    column-gap: 40px;
+  }
+  .aparencia h1 {
+    grid-column: 1/-1;
+  }
+  .temas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .previa {
+    max-width: 320px;
+    align-self: center;
+  }
+}
+@media (min-width: 1000px) {
+  .moldura {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+  main {
+    padding-bottom: 0;
+  }
+  nav.destinos {
+    position: sticky;
+    inset: 0 auto auto;
+    height: 100dvh;
+    flex-direction: column;
+    gap: 2px;
+    padding: 16px 0;
+  }
+  nav.destinos a {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 50px;
+    padding: 0 18px;
+    font-size: 1.0625rem;
+  }
+  nav.destinos .peca {
+    width: 30px;
+    height: 30px;
+  }
+}

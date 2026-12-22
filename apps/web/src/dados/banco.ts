@@ -1,0 +1,124 @@
+import {
+  atualizarForca,
+  categoria,
+  type Categoria,
+  type Cor,
+  type Evento,
+  type EventoGravado,
+  type Fim,
+  type Forca,
+  forcaInicial,
+  palpiteInicial,
+  Partida,
+  pontos,
+  type Respostas,
+  type Ritmo,
+} from '@xadrez/core';
+import { Dexie, type EntityTable } from 'dexie';
+
+export type Modo = 'seria' | 'livre';
+
+/** Uma partida gravada. As posições não são guardadas: saem dos lances. */
+export type Registro = {
+  id: string;
+  personagem: string;
+  rating: number;
+  cor: Cor;
+  ritmo: Ritmo | null;
+  modo: Modo;
+  lances: string[];
+  /** Tempo que restava a quem jogou, depois de cada lance. Vazio sem relógio. */
+  relogios: number[];
+  /** Tempo gasto em cada lance, em ms. */
+  gastos: number[];
+  /** Tempo de cada lado na última gravação. */
+  restante: Record<Cor, number> | null;
+  voltados: number;
+  inicio: number;
+  atualizada: number;
+  fim: Fim | null;
+};
+
+type Perfil = { chave: 'eu'; respostas: Respostas; respondido: number };
+type ForcaGravada = Forca & { categoria: Categoria };
+
+export const banco = new Dexie('xadrez') as Dexie & {
+  partidas: EntityTable<Registro, 'id'>;
+  eventos: EntityTable<EventoGravado, 'id'>;
+  forcas: EntityTable<ForcaGravada, 'categoria'>;
+  perfil: EntityTable<Perfil, 'chave'>;
+};
+banco.version(1).stores({
+  partidas: 'id, atualizada',
+  eventos: 'id, quando, tipo',
+  forcas: 'categoria',
+  perfil: 'chave',
+});
+
+const DESVIO_DO_BOT = 60;
+
+function gravarEvento(evento: Evento) {
+  return banco.eventos.add({
+    ...evento,
+    id: crypto.randomUUID(),
+    versao: 1,
+    quando: Date.now(),
+  });
+}
+
+export const responder = (respostas: Respostas) =>
+  banco.transaction('rw', banco.perfil, banco.eventos, async () => {
+    await banco.perfil.put({ chave: 'eu', respostas, respondido: Date.now() });
+    await gravarEvento({ tipo: 'conversa-inicial', respostas });
+  });
+
+/** Força no ritmo pedido. Sem partidas nele, usa a de outro ritmo ou o palpite da conversa. */
+export async function forcaEm(tipo: Categoria): Promise<Forca> {
+  const propria = await banco.forcas.get(tipo);
+  if (propria) return propria;
+  const outras = await banco.forcas.toArray();
+  const maisJogada = outras.sort((a, b) => b.partidas - a.partidas)[0];
+  if (maisJogada) return forcaInicial(maisJogada.rating, 250);
+  const perfil = await banco.perfil.get('eu');
+  const { rating, desvio } = palpiteInicial(perfil?.respostas ?? {});
+  return forcaInicial(rating, desvio);
+}
+
+export const salvarPartida = (registro: Registro) => banco.partidas.put(registro);
+export const apagarPartida = (id: string) => banco.partidas.delete(id);
+
+/** Fecha a partida, grava o evento e, se for séria, atualiza a força. Tudo ou nada. */
+export const terminarPartida = (registro: Registro, fim: Fim) =>
+  banco.transaction('rw', [banco.partidas, banco.eventos, banco.forcas, banco.perfil], async () => {
+    const gravada = await banco.partidas.get(registro.id);
+    if (gravada?.fim) return;
+    await banco.partidas.put({ ...registro, fim, atualizada: Date.now() });
+    await gravarEvento({
+      tipo: 'partida-terminada',
+      partidaId: registro.id,
+      cor: registro.cor,
+      ritmo: registro.ritmo,
+      modo: registro.modo,
+      adversario: { personagem: registro.personagem, rating: registro.rating },
+      fim,
+      lances: registro.lances.length,
+      lancesVoltados: registro.voltados,
+    });
+    if (registro.modo !== 'seria') return;
+    const tipo = categoria(registro.ritmo);
+    const nova = atualizarForca(await forcaEm(tipo), [
+      {
+        rating: registro.rating,
+        desvio: DESVIO_DO_BOT,
+        pontos: pontos(fim.resultado, registro.cor),
+      },
+    ]);
+    await banco.forcas.put({ ...nova, categoria: tipo });
+  });
+
+export const partidaDe = (registro: Registro): Partida => Partida.deLances(registro.lances);
+
+export async function apagarTudo() {
+  await banco.delete();
+  await banco.open();
+}

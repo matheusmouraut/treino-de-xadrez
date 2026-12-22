@@ -1,65 +1,73 @@
-import { useCallback, useEffect, useState } from 'react';
+import { DesenhoDePeca } from '@xadrez/ui';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { useEffect } from 'react';
 import app from '../../../config/app.json';
-import { buscarSaude, type Saude } from './saude.ts';
+import { banco } from './dados/banco.ts';
+import { type Rota, useRota } from './rotas.ts';
+import { Aparencia } from './telas/Aparencia.tsx';
+import { Conversa } from './telas/Conversa.tsx';
+import { Jogar } from './telas/Jogar.tsx';
+import { TelaDaPartida } from './telas/Partida.tsx';
+import { Perfil } from './telas/Perfil.tsx';
 
-type Estado =
-  { fase: 'carregando' } | { fase: 'erro'; mensagem: string } | { fase: 'pronto'; saude: Saude };
+const TITULOS: Record<Rota['tela'], string> = {
+  jogar: 'Jogar',
+  conversa: 'Sobre você',
+  partida: 'Partida',
+  perfil: 'Perfil',
+  aparencia: 'Aparência',
+};
 
-const SERVICOS: [keyof Saude, string][] = [
-  ['api', 'API'],
-  ['banco', 'Banco de dados'],
-  ['maia', 'Serviço Maia'],
-];
+// Só os destinos que já funcionam. A barra cresce a cada fase.
+const DESTINOS = [
+  { rota: 'jogar', nome: 'Jogar', peca: 'knight', telas: ['jogar', 'partida'] },
+  { rota: 'perfil', nome: 'Perfil', peca: 'king', telas: ['perfil', 'aparencia'] },
+] as const;
 
 export function App() {
-  const [estado, setEstado] = useState<Estado>({ fase: 'carregando' });
-
-  const verificar = useCallback(async (sinal?: AbortSignal) => {
-    try {
-      const saude = await buscarSaude(sinal);
-      if (!sinal?.aborted) setEstado({ fase: 'pronto', saude });
-    } catch {
-      if (sinal?.aborted) return;
-      const mensagem = navigator.onLine
-        ? 'A API não respondeu. Rode "pnpm subir" ou "pnpm dev" e verifique de novo.'
-        : 'Você está sem internet. Conecte e verifique de novo.';
-      setEstado({ fase: 'erro', mensagem });
-    }
-  }, []);
+  const rota = useRota();
+  // Indefinido enquanto o banco abre; nulo quando a pessoa ainda não respondeu.
+  const perfil = useLiveQuery(async () => (await banco.perfil.get('eu')) ?? null, []);
+  const primeiraVez = perfil === null && rota.tela === 'jogar';
+  const tela = primeiraVez ? 'conversa' : rota.tela;
 
   useEffect(() => {
-    const controle = new AbortController();
-    void Promise.resolve().then(() => verificar(controle.signal));
-    return () => controle.abort();
-  }, [verificar]);
+    document.title = `${TITULOS[tela]}, ${app.nome}`;
+    scrollTo(0, 0);
+  }, [tela]);
 
+  if (tela === 'conversa') {
+    return (
+      <main>
+        <Conversa anteriores={perfil?.respostas ?? null} />
+      </main>
+    );
+  }
   return (
-    <main>
-      <h1>{app.nome}</h1>
-      <h2>Serviços</h2>
-      <div aria-live="polite">
-        {estado.fase === 'carregando' && <p>Verificando</p>}
-        {estado.fase === 'erro' && <p role="alert">{estado.mensagem}</p>}
-        {estado.fase === 'pronto' && (
-          <dl>
-            {SERVICOS.map(([chave, nome]) => (
-              <div key={chave}>
-                <dt>{nome}</dt>
-                <dd>{estado.saude[chave] === 'ok' ? '✓ No ar' : '✕ Fora do ar'}</dd>
-              </div>
-            ))}
-          </dl>
+    <div className="moldura" data-tela={tela}>
+      <nav className="destinos" aria-label="Principal">
+        {DESTINOS.map(({ rota: destino, nome, peca, telas }) => (
+          <a
+            key={destino}
+            href={`#/${destino}`}
+            aria-current={(telas as readonly string[]).includes(tela) ? 'page' : undefined}
+          >
+            <DesenhoDePeca peca={peca} cor="tema" />
+            {nome}
+          </a>
+        ))}
+      </nav>
+      <main>
+        {rota.tela === 'partida' ? (
+          <TelaDaPartida key={rota.id} id={rota.id} />
+        ) : tela === 'perfil' ? (
+          <Perfil />
+        ) : tela === 'aparencia' ? (
+          <Aparencia />
+        ) : (
+          perfil && <Jogar />
         )}
-      </div>
-      <button
-        type="button"
-        onClick={() => {
-          setEstado({ fase: 'carregando' });
-          void verificar();
-        }}
-      >
-        Verificar de novo
-      </button>
-    </main>
+      </main>
+    </div>
   );
 }

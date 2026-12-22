@@ -14,6 +14,11 @@ export default tseslint.config(
     ],
   },
   ...tseslint.configs.strict,
+  {
+    // Script de uso manual, com contas em matrizes de tamanho conhecido.
+    files: ['packages/motores/calibracao/*.ts'],
+    rules: { '@typescript-eslint/no-non-null-assertion': 'off' },
+  },
   { files: ['apps/web/**/*.tsx'], ...hooks.configs.flat.recommended },
   {
     // O núcleo não conhece React, rede nem navegador.

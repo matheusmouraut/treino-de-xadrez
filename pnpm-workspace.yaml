@@ -1,3 +1,6 @@
 packages:
   - apps/*
   - packages/*
+# O script de instalação do protobufjs só mostra avisos de versão.
+allowBuilds:
+  protobufjs: false
