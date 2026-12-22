@@ -9,3 +9,5 @@ prototipo
 docs
 capturas
 test-results
+packages/*/testes
+packages/motores/calibracao
