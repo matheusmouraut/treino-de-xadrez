@@ -19,6 +19,8 @@ O código deste projeto está sob **AGPL-3.0-or-later** (texto em `LICENSE`), co
 | Darker Grotesque, Atkinson Hyperlegible Next, Figtree | ver amostras abaixo | OFL-1.1 | `packages/ui/fontes` |
 | Peças, peão professor, azulejos, ícone e sons | deste projeto | AGPL-3.0-or-later | `packages/ui`, `apps/web` |
 | Nomes de aberturas, lichess-org/chess-openings | commit `48a8c0e` | CC0 | `packages/content`, traduzidos por `data/aberturas.ts` |
+| 50 mil exercícios do Lichess | base de dezembro de 2026 | CC0 | `packages/content/exercicios`, escolhidos por `data/exercicios.ts` |
+| ts-fsrs | 6.0.1 | MIT | `packages/srs`, agenda da revisão |
 | 447 exercícios do Lichess com temas | cópia do protótipo | CC0 | Só nos testes de `packages/core` |
 | fastify | 5.12.10 | MIT | `apps/api` |
 | pg | 8.23.1 | MIT | `apps/api` |
