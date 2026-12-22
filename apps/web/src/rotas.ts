@@ -6,6 +6,8 @@ export type Rota =
   | { tela: 'jogar' }
   | { tela: 'treinar' }
   | { tela: 'sessao'; id: string }
+  | { tela: 'mates' }
+  | { tela: 'corrida'; id: 'corrida' | 'sobrevivencia' }
   | { tela: 'estudar' }
   | { tela: 'linha'; id: string }
   | { tela: 'final'; id: string }
@@ -22,6 +24,10 @@ function lerRota(hash: string): Rota {
   if (tela === 'partida' && id) return { tela, id };
   if (tela === 'revisao' && id) {
     return { tela, id, ...(/^\d+$/.test(lance ?? '') && { lance: Number(lance) }) };
+  }
+  if (tela === 'treinar' && id === 'mates') return { tela: 'mates' };
+  if (tela === 'treinar' && (id === 'corrida' || id === 'sobrevivencia')) {
+    return { tela: 'corrida', id };
   }
   if (tela === 'treinar') return id ? { tela: 'sessao', id } : { tela };
   if (tela === 'estudar') {

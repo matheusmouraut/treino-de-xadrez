@@ -52,16 +52,22 @@ export type Evento =
       exercicio: string;
       /** Habilidades que o exercício pede. */
       habilidades: Habilidade[];
-      modo: 'misto' | 'tema' | 'revisao' | 'abertura' | 'erros' | 'final';
+      modo: 'misto' | 'tema' | 'revisao' | 'abertura' | 'erros' | 'final' | 'corrida';
       acertou: boolean;
       dicas: number;
       ms: number;
       rating: number | null;
     }
+  | {
+      tipo: 'corrida-terminada';
+      modo: 'corrida' | 'sobrevivencia';
+      certos: number;
+      erros: number;
+    }
   /** Gravado uma vez por partida, na primeira revisão. */
   | { tipo: 'partida-analisada'; partidaId: string; provas: Prova[] };
 
-export type EventoGravado = Evento & { id: string; versao: 1; quando: number };
+export type EventoGravado = Evento & { id: string; versao: 1 | 2; quando: number };
 
 /**
  * Ponto de partida para escolher o primeiro adversário. É palpite, por isso o desvio é o maior

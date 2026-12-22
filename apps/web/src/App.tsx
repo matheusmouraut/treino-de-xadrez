@@ -6,6 +6,8 @@ import { banco } from './dados/banco.ts';
 import { type Rota, useRota } from './rotas.ts';
 import { Aparencia } from './telas/Aparencia.tsx';
 import { Conversa } from './telas/Conversa.tsx';
+import { Corrida } from './telas/Corrida.tsx';
+import { Mates } from './telas/Mates.tsx';
 import { Estudar, EstudarLinha } from './telas/Estudar.tsx';
 import { Final } from './telas/Final.tsx';
 import { Hoje } from './telas/Hoje.tsx';
@@ -22,6 +24,8 @@ const TITULOS: Record<Rota['tela'], string> = {
   jogar: 'Jogar',
   treinar: 'Treinar',
   sessao: 'Treino',
+  mates: 'Padrões de mate',
+  corrida: 'Corrida',
   estudar: 'Estudar',
   linha: 'Abertura',
   final: 'Final',
@@ -36,13 +40,25 @@ const TITULOS: Record<Rota['tela'], string> = {
 const DESTINOS = [
   { rota: 'hoje', nome: 'Hoje', peca: 'pawn', telas: ['hoje'] },
   { rota: 'jogar', nome: 'Jogar', peca: 'knight', telas: ['jogar', 'partida', 'revisao'] },
-  { rota: 'treinar', nome: 'Treinar', peca: 'rook', telas: ['treinar', 'sessao'] },
+  {
+    rota: 'treinar',
+    nome: 'Treinar',
+    peca: 'rook',
+    telas: ['treinar', 'sessao', 'mates', 'corrida'],
+  },
   { rota: 'estudar', nome: 'Estudar', peca: 'bishop', telas: ['estudar', 'linha', 'final'] },
   { rota: 'perfil', nome: 'Perfil', peca: 'king', telas: ['perfil', 'aparencia', 'importar'] },
 ] as const;
 
 /** No celular a barra some: o tabuleiro e os botões ocupam a tela. */
-const COM_TABULEIRO = new Set<Rota['tela']>(['partida', 'revisao', 'sessao', 'linha', 'final']);
+const COM_TABULEIRO = new Set<Rota['tela']>([
+  'partida',
+  'revisao',
+  'sessao',
+  'corrida',
+  'linha',
+  'final',
+]);
 
 export function App() {
   const rota = useRota();
@@ -90,6 +106,10 @@ export function App() {
           <Aparencia />
         ) : rota.tela === 'sessao' ? (
           <Sessao key={rota.id} qual={rota.id} />
+        ) : rota.tela === 'mates' ? (
+          <Mates />
+        ) : rota.tela === 'corrida' ? (
+          <Corrida key={rota.id} modo={rota.id} />
         ) : rota.tela === 'linha' ? (
           <EstudarLinha key={rota.id} id={rota.id} />
         ) : rota.tela === 'final' ? (

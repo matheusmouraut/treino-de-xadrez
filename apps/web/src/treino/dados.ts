@@ -9,12 +9,14 @@ import {
   lerExercicio,
 } from '@xadrez/core';
 import { memoriaNova, rever } from '@xadrez/srs';
-import { banco, type Cartao, gravarEvento, forcaEm } from '../dados/banco.ts';
+import { banco, type Cartao, forcaEm, gravarEvento } from '../dados/banco.ts';
+import { calmas } from './extras.ts';
 
 export type ModoDeTreino = Extract<EventoGravado, { tipo: 'exercicio-feito' }>['modo'];
 export type Resultado = { acertou: boolean; dicas: number; ms: number };
 
 export const POR_SESSAO = 10;
+const CALMAS_NO_MISTO = 2;
 /** Quantos cartões vencidos entram em uma sessão. O resto fica para depois, sem castigo. */
 export const REVISAO_MAXIMA = 20;
 
@@ -66,6 +68,10 @@ export async function escolher(tema: string | null, quantos = POR_SESSAO): Promi
       e.tipo === 'exercicio-feito' ? e.exercicio : '',
     ),
   );
+  if (tema === 'posicao-calma') return escolherCalmas(rating, feitos, quantos);
+  // Sem saber se há golpe, a pessoa precisa olhar de verdade.
+  const semNada = tema ? [] : await escolherCalmas(rating, feitos, CALMAS_NO_MISTO);
+  const taticas = quantos - semNada.length;
   const achados: Exercicio[] = [];
   // Abre as faixas vizinhas só se a do meio não bastar.
   for (const passo of [0, -100, 100, -200, 200, 300, -300]) {
@@ -73,11 +79,27 @@ export async function escolher(tema: string | null, quantos = POR_SESSAO): Promi
     achados.push(
       ...embaralhar(
         deles.filter((e) => !feitos.has(e.id) && (!tema || e.temas.includes(tema))),
-      ).slice(0, quantos),
+      ).slice(0, taticas),
     );
-    if (achados.length >= quantos) break;
+    if (achados.length >= taticas) break;
   }
-  return embaralhar(achados.slice(0, quantos));
+  return embaralhar([...achados.slice(0, taticas), ...semNada]);
+}
+
+/** Doze por faixa, do fácil ao difícil, começando abaixo da força da pessoa. */
+export async function escolherSubindo(): Promise<Exercicio[]> {
+  const { rating } = await forcaTatica();
+  const comeco = Math.min(2100, Math.max(400, Math.floor(rating / 100) * 100 - 300));
+  const faixas = await Promise.all([0, 200, 300, 400, 500, 600].map((p) => faixa(comeco + p)));
+  return faixas.flatMap((f) => embaralhar(f).slice(0, 12));
+}
+
+/** Posições sem nada para ganhar, as mais próximas da força da pessoa entre as que ela não fez. */
+async function escolherCalmas(rating: number, feitos: Set<string>, quantas: number) {
+  const perto = (await calmas())
+    .filter((e) => !feitos.has(e.id))
+    .sort((a, b) => Math.abs(a.nivel - rating) - Math.abs(b.nivel - rating));
+  return embaralhar(perto.slice(0, quantas * 3)).slice(0, quantas);
 }
 
 export const vencidos = (agora: number) => banco.cartoes.where('memoria.vence').belowOrEqual(agora);
@@ -121,7 +143,7 @@ export async function concluir(exercicio: Exercicio, resultado: Resultado, modo:
       ...cartao,
       memoria: rever(cartao.memoria, { acertou, dicas, ms, lances }, agora),
     });
-  } else if (!acertou && exercicio.rating !== null) {
+  } else if (!acertou && (modo === 'misto' || modo === 'tema' || modo === 'corrida')) {
     // Errou uma tática: ela volta na revisão.
     await guardarCartao('tatica', exercicio, agora + DEZ_MINUTOS);
   }

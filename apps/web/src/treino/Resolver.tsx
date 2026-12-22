@@ -28,13 +28,15 @@ export function Resolver(props: {
   titulo: string;
   pergunta: string;
   guiado?: boolean;
+  /** Corrida: sem dica, e o primeiro erro encerra. Quem chamou passa para o próximo. */
+  rapido?: boolean;
   cabecalho?: ReactNode;
   seguir: string;
   aoTerminar: (resultado: Resultado) => void;
   aoSeguir: () => void;
   aoSair: () => void;
 }) {
-  const { exercicio, guiado = false } = props;
+  const { exercicio, guiado = false, rapido = false } = props;
   const { cor, lances, fen } = exercicio;
   const { coordenadas, destinos: mostrarDestinos } = usePreferencias();
   const completa = useMemo(() => Partida.deLances(lances, fen), [lances, fen]);
@@ -53,7 +55,8 @@ export function Resolver(props: {
   const avisou = useRef(false);
 
   const partida = useMemo(() => outroFim ?? completa.ate(feitos), [outroFim, completa, feitos]);
-  const terminou = !!outroFim || feitos === lances.length;
+  const perdeu = rapido && erros > 0;
+  const terminou = perdeu || !!outroFim || feitos === lances.length;
   const minhaVez = !terminou && partida.vez === cor;
   const esperado = lances[feitos];
   const acertou = erros === 0 && !mostrou;
@@ -167,7 +170,11 @@ export function Resolver(props: {
                 {guiado ? 'Agora sem a seta' : acertou ? 'Certo' : 'Este volta na revisão'}
               </p>
               {exercicio.explicacao && <p>{exercicio.explicacao}</p>}
-              {!guiado && <p className="suave">{resposta}</p>}
+              {!guiado && (
+                <p className="suave">
+                  {exercicio.aceitaOutro ? `O motor prefere ${resposta}.` : resposta}
+                </p>
+              )}
             </>
           ) : (
             <>
@@ -182,7 +189,7 @@ export function Resolver(props: {
           )}
         </div>
       </div>
-      {terminou ? (
+      {terminou && !rapido ? (
         <button type="button" className="b forte" onClick={props.aoSeguir}>
           {props.seguir}
         </button>
@@ -191,7 +198,7 @@ export function Resolver(props: {
           <button type="button" className="b" onClick={props.aoSair}>
             Sair
           </button>
-          {!guiado && (
+          {!guiado && !rapido && (
             <button
               type="button"
               className="b"

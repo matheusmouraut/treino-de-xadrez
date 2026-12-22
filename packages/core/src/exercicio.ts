@@ -34,6 +34,7 @@ export const TEMAS: Record<string, string> = {
   'mate-abafado': 'Mate abafado',
   'ataque-f7': 'Ataque a f7 e f2',
   defesa: 'Defesa',
+  'posicao-calma': 'Nada para ganhar',
   promocao: 'Promoção',
   'final-de-peoes': 'Finais de peões',
   'final-com-pecas': 'Finais com peças',

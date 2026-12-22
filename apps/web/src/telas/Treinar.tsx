@@ -1,10 +1,13 @@
 import { TEMAS } from '@xadrez/core';
 import { decorado } from '@xadrez/srs';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { useEffect } from 'react';
 import { banco } from '../dados/banco.ts';
+import { completarErros } from '../revisao/provar.ts';
 import { forcaTatica } from '../treino/dados.ts';
 
 export function Treinar() {
+  useEffect(() => void completarErros(), []);
   const dados = useLiveQuery(async () => {
     const [cartoes, forca, eventos] = await Promise.all([
       banco.cartoes.toArray(),
@@ -16,6 +19,7 @@ export function Treinar() {
     const porTema = new Map<string, { feitos: number; certos: number }>();
     for (const e of eventos) {
       if (e.tipo !== 'exercicio-feito' || e.modo === 'final' || e.modo === 'abertura') continue;
+      if (e.modo === 'corrida') continue;
       for (const h of e.habilidades) {
         const t = porTema.get(h) ?? { feitos: 0, certos: 0 };
         porTema.set(h, { feitos: t.feitos + 1, certos: t.certos + (e.acertou ? 1 : 0) });
@@ -39,8 +43,8 @@ export function Treinar() {
         <a className="porta forte" href="#/treinar/misto">
           <b>Tática misturada</b>
           <span>
-            10 posições sem dizer o tema, perto de {Math.round(forca.rating / 50) * 50}. É o treino
-            que mais conta no mapa.
+            10 posições perto de {Math.round(forca.rating / 50) * 50}. Em algumas não há nada para
+            ganhar.
           </span>
         </a>
         <a className="porta" href="#/treinar/revisao">
@@ -58,11 +62,28 @@ export function Treinar() {
           <b>Seus erros</b>
           <span>
             {erros
-              ? `${erros} posições das suas partidas para acertar desta vez.`
+              ? `${erros} ${erros === 1 ? 'posição' : 'posições'} das suas partidas para acertar desta vez.`
               : 'Posições das suas partidas analisadas.'}
           </span>
         </a>
       </div>
+      <section aria-labelledby="ritmo">
+        <h2 id="ritmo">Outros treinos</h2>
+        <div className="portas">
+          <a className="porta" href="#/treinar/mates">
+            <b>Padrões de mate</b>
+            <span>16 desenhos para reconhecer na hora.</span>
+          </a>
+          <a className="porta" href="#/treinar/corrida">
+            <b>Corrida</b>
+            <span>Três minutos, cada vez mais difícil. Não conta no mapa.</span>
+          </a>
+          <a className="porta" href="#/treinar/sobrevivencia">
+            <b>Sobrevivência</b>
+            <span>Sem relógio, até o terceiro erro. Não conta no mapa.</span>
+          </a>
+        </div>
+      </section>
       <section aria-labelledby="temas">
         <h2 id="temas">Por tema</h2>
         <ul className="temas-de-treino">

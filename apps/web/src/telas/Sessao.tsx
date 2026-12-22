@@ -1,3 +1,4 @@
+import { PADROES_DE_MATE } from '@xadrez/content';
 import { type Exercicio, TEMAS } from '@xadrez/core';
 import { useCallback, useEffect, useState } from 'react';
 import { irPara } from '../rotas.ts';
@@ -9,6 +10,7 @@ import {
   REVISAO_MAXIMA,
   vencidos,
 } from '../treino/dados.ts';
+import { matesDoPadrao } from '../treino/extras.ts';
 import { Resolver } from '../treino/Resolver.tsx';
 
 /** `misto`, `revisao`, `erros` ou o nome de um tema. */
@@ -17,6 +19,9 @@ async function preparar(qual: string): Promise<{ modo: ModoDeTreino; fila: Exerc
     const cartoes = await vencidos(Date.now()).sortBy('memoria.vence');
     const meus = qual === 'erros' ? cartoes.filter((c) => c.tipo === 'erro') : cartoes;
     return { modo: qual, fila: meus.slice(0, REVISAO_MAXIMA).map((c) => c.exercicio) };
+  }
+  if (qual.startsWith('padrao-')) {
+    return { modo: 'tema', fila: await matesDoPadrao(qual.slice('padrao-'.length)) };
   }
   if (qual === 'misto') return { modo: 'misto', fila: await escolher(null) };
   return { modo: 'tema', fila: await escolher(qual) };
@@ -33,7 +38,8 @@ export function Sessao({ qual }: { qual: string }) {
   const [falhou, setFalhou] = useState(false);
   const [notas, setNotas] = useState<boolean[]>([]);
   const [atual, setAtual] = useState(0);
-  const nome = NOMES[qual] ?? TEMAS[qual] ?? 'Treino';
+  const padrao = PADROES_DE_MATE.find((p) => `padrao-${p.id}` === qual);
+  const nome = (padrao && `Mate: ${padrao.nome}`) ?? NOMES[qual] ?? TEMAS[qual] ?? 'Treino';
 
   useEffect(() => {
     let vale = true;
@@ -56,7 +62,7 @@ export function Sessao({ qual }: { qual: string }) {
     },
     [exercicio, modo],
   );
-  const sair = () => irPara('treinar');
+  const sair = () => irPara(padrao ? 'treinar/mates' : 'treinar');
   const recomecar = () => {
     setDados(null);
     setFalhou(false);
@@ -96,11 +102,11 @@ export function Sessao({ qual }: { qual: string }) {
         )}
         {(falhou || (acabou && modo !== 'revisao' && modo !== 'erros')) && (
           <button type="button" className="b forte" onClick={recomecar}>
-            {falhou ? 'Tentar de novo' : 'Mais 10'}
+            {falhou ? 'Tentar de novo' : padrao ? 'Repetir' : 'Mais 10'}
           </button>
         )}
-        <a className="b" href="#/hoje">
-          Voltar para Hoje
+        <a className="b" href={padrao ? '#/treinar/mates' : '#/hoje'}>
+          {padrao ? 'Voltar para os padrões' : 'Voltar para Hoje'}
         </a>
       </div>
     );
@@ -111,6 +117,7 @@ export function Sessao({ qual }: { qual: string }) {
       exercicio={exercicio}
       titulo={`${nome}, ${atual + 1} de ${dados.fila.length}`}
       pergunta={
+        padrao?.ideia ??
         exercicio.titulo ??
         (exercicio.cor === 'white'
           ? 'Ache o melhor lance das brancas'

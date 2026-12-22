@@ -1,6 +1,6 @@
 import type { LivroDeNomes } from '@xadrez/content';
 import { type Avaliacao, linhaEmPortugues, type Partida, provasDaPartida } from '@xadrez/core';
-import { banco, guardarProvas, partidaDe, type Registro } from '../dados/banco.ts';
+import { banco, COM_ERROS, guardarProvas, partidaDe, type Registro } from '../dados/banco.ts';
 import { nomeDoRival } from '../dados/exportar.ts';
 import { guardarCartao } from '../treino/dados.ts';
 import { avaliarPartida } from './avaliar.ts';
@@ -29,28 +29,30 @@ export async function provar(
     comAjuda: registro.modo === 'professor' || registro.voltados > 0,
     quando: registro.atualizada,
   });
-  await guardarProvas(registro.id, provas);
-  // Cada momento decisivo vira posição para treinar em "Seus erros".
-  for (const i of revisao.momentos) {
-    const melhor = avaliacoes[i]?.[0]?.lances[0];
-    const visto = revisao.lances[i];
-    if (!melhor || !visto) continue;
-    const jogado = linhaEmPortugues(partida.posicoes[i] as Partida['posicao'], [
-      visto.lance.uci,
-    ])[0];
-    await guardarCartao('erro', {
-      id: `erro-${registro.id}-${i}`,
-      fen: partida.fenEm(i),
-      lances: [melhor],
-      cor: registro.cor,
-      temas: [],
-      rating: null,
-      titulo: `Na partida contra ${nomeDoRival(registro)}, você jogou ${jogado}`,
-      ...(visto.comentario && { explicacao: visto.comentario.texto }),
-      origem: { partidaId: registro.id, lance: i },
-      aceitaOutro: true,
-    });
-  }
+  // Juntos ou nada: partida marcada como analisada sempre tem seus erros para treinar.
+  await banco.transaction('rw', banco.eventos, banco.cartoes, async () => {
+    for (const i of revisao.momentos) {
+      const melhor = avaliacoes[i]?.[0]?.lances[0];
+      const visto = revisao.lances[i];
+      if (!melhor || !visto) continue;
+      const jogado = linhaEmPortugues(partida.posicoes[i] as Partida['posicao'], [
+        visto.lance.uci,
+      ])[0];
+      await guardarCartao('erro', {
+        id: `erro-${registro.id}-${i}`,
+        fen: partida.fenEm(i),
+        lances: [melhor],
+        cor: registro.cor,
+        temas: [],
+        rating: null,
+        titulo: `Na partida contra ${nomeDoRival(registro)}, você jogou ${jogado}`,
+        ...(visto.comentario && { explicacao: visto.comentario.texto }),
+        origem: { partidaId: registro.id, lance: i },
+        aceitaOutro: true,
+      });
+    }
+    await guardarProvas(registro.id, provas);
+  });
 }
 
 /** Terminadas e ainda sem análise completa, da mais nova à mais velha. */
@@ -61,6 +63,25 @@ export async function partidasPorAnalisar(): Promise<Registro[]> {
   ]);
   const feitas = new Set(analisadas.map((e) => e.id));
   return partidas.filter((p) => p.fim && p.lances.length >= 4 && !feitas.has(`analise-${p.id}`));
+}
+
+/** Partidas analisadas antes de os erros virarem exercícios. As avaliações já estão gravadas. */
+export async function completarErros() {
+  const antigas = await banco.eventos
+    .where('tipo')
+    .equals('partida-analisada')
+    .filter((e) => e.versao < COM_ERROS)
+    .toArray();
+  if (!antigas.length) return;
+  const ids = antigas.flatMap((e) => (e.tipo === 'partida-analisada' ? [e.partidaId] : []));
+  const [partidas, analises] = await Promise.all([
+    banco.partidas.bulkGet(ids),
+    banco.analises.bulkGet(ids),
+  ]);
+  const prontas = partidas.filter(
+    (p, i): p is Registro => !!p && analises[i]?.avaliacoes.length === p.lances.length + 1,
+  );
+  await analisarFila(prontas, () => undefined, new AbortController().signal);
 }
 
 /** Analisa em fila. Parar no meio não perde o que já foi feito. */

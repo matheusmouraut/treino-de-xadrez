@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
-import { abrirPartida, auditar, entrar } from './apoio.ts';
+import { abrirPartida, auditar, entrar, tocar } from './apoio.ts';
 
 /** Pede as três dicas e a resposta até o exercício acabar. */
 async function verResposta(page: Page) {
@@ -84,6 +84,94 @@ test('erro de partida analisada vira exercício', async ({ page }) => {
   await expect(page.getByRole('button', { name: /^Tentar de novo/ })).toBeVisible({
     timeout: 45_000,
   });
+  await page.goto('/#/treinar');
+  await expect(page.getByText('1 posição das suas partidas')).toBeVisible();
+  // Partida analisada por uma versão antiga, que não gravava os erros: eles aparecem ao abrir.
+  await page.evaluate(
+    () =>
+      new Promise<void>((pronto) => {
+        indexedDB.open('xadrez').onsuccess = (e) => {
+          const banco = (e.target as IDBOpenDBRequest).result;
+          const t = banco.transaction(['cartoes', 'eventos'], 'readwrite');
+          t.objectStore('cartoes').clear();
+          const eventos = t.objectStore('eventos');
+          eventos.getAll().onsuccess = (r) => {
+            for (const x of (r.target as IDBRequest).result)
+              if (x.tipo === 'partida-analisada') eventos.put({ ...x, versao: 1 });
+          };
+          t.oncomplete = () => {
+            banco.close();
+            pronto();
+          };
+        };
+      }),
+  );
+  await page.reload();
+  await expect(page.getByText('1 posição das suas partidas')).toBeVisible();
   await page.goto('/#/treinar/erros');
   await expect(page.getByText(/Na partida contra Nair 800, você jogou Cxe5/)).toBeVisible();
+});
+
+test('padrões de mate: galeria, dez exercícios e ideia no topo', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await entrar(page);
+  await page.goto('/#/treinar/mates');
+  await expect(page.locator('.mates li')).toHaveCount(16);
+  await expect(page.locator('.mates cg-board').first()).toBeVisible();
+  await page.screenshot({ path: 'capturas/mates-360.png' });
+  await auditar(page, 'mates');
+  await page.getByRole('link', { name: /Abafado/ }).click();
+  await expect(page.locator('.fala').getByText('O cavalo dá o mate.')).toBeVisible();
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: 'capturas/mate-360.png' });
+  await (await verResposta(page)).click();
+  await expect(page.getByRole('img', { name: '1 de 10 feitos, 0 de primeira' })).toBeVisible();
+});
+
+test('nada para ganhar: lance seguro passa, e o erro da partida não', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await entrar(page);
+  await page.goto('/#/treinar/posicao-calma');
+  await expect(page.getByText(/Ache o melhor lance das/)).toBeVisible();
+  await verResposta(page);
+  await expect(page.getByText(/Aqui não há nada para ganhar. Na partida, jogaram/)).toBeVisible();
+  await expect(page.getByText(/O motor prefere/)).toBeVisible();
+  await page.screenshot({ path: 'capturas/calma-360.png' });
+});
+
+test.describe('corrida', () => {
+  // Sem o service worker, a rota abaixo troca os arquivos de exercícios.
+  test.use({ serviceWorkers: 'block' });
+  for (const modo of ['corrida', 'sobrevivencia']) {
+    test(`${modo}: conta acertos, acaba no terceiro erro e guarda a marca`, async ({ page }) => {
+      await page.setViewportSize({ width: 360, height: 740 });
+      let n = 0;
+      // Torre em d8 é mate. Qualquer outro lance é erro.
+      const linha = () =>
+        `fixo${n++}\t6k1/1r3ppp/8/8/8/8/5PPP/3R2K1 b - - 0 1\tb7b2 d1d8\t800\tmate-em-1`;
+      await page.route(/\/assets\/\d+-[^/]+\.tsv$/, (rota) =>
+        rota.fulfill({ body: Array.from({ length: 12 }, linha).join('\n') }),
+      );
+      await entrar(page);
+      await page.goto(`/#/treinar/${modo}`);
+      const vez = page.getByText('Brancas jogam');
+      const certos = page.locator('.placar dd').first();
+      for (let i = 0; i < 4; i++) {
+        await expect(certos).toHaveText(i ? '1' : '0');
+        if (i) await expect(page.getByText(`${i - 1} de 3`)).toBeVisible();
+        await expect(vez).toBeVisible();
+        // O adversário joga primeiro.
+        await page.waitForTimeout(800);
+        if (!i) {
+          await page.screenshot({ path: `capturas/${modo}-360.png` });
+          await auditar(page, modo);
+        }
+        await tocar(page, i ? 'g1' : 'd1', i ? 'f1' : 'd8');
+        if (i < 3) await page.waitForTimeout(900);
+      }
+      await expect(page.getByText('Sua melhor marca é 1.')).toBeVisible();
+      await page.goto('/#/treinar');
+      await expect(page.getByText('0 de 3 já decorados.')).toBeVisible();
+    });
+  }
 });

@@ -13,7 +13,9 @@ export async function avaliar(partida: Partida, tetoMs = 500): Promise<Avaliacao
     fenInicial: partida.fenInicial,
     lances: partida.lances.map((l) => l.uci),
     linhas: 2,
-    tetoMs,
+    tetoMs: Math.max(tetoMs, 2500),
+    nos: tetoMs * 600,
+    profundidade: 24,
   });
 }
 

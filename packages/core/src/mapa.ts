@@ -226,7 +226,8 @@ const POR_PROVA = 3;
 function provasDosTreinos(eventos: readonly EventoGravado[]): Prova[] {
   const grupos = new Map<string, { h: Habilidade; feitos: EventoDeTreino[] }>();
   for (const e of eventos) {
-    if (e.tipo !== 'exercicio-feito') continue;
+    // Corrida mede pressa junto com o tema: fica fora do mapa.
+    if (e.tipo !== 'exercicio-feito' || e.modo === 'corrida') continue;
     for (const h of e.habilidades) {
       const chave = `${new Date(e.quando).toDateString()} ${h}`;
       const grupo = grupos.get(chave) ?? { h, feitos: [] };

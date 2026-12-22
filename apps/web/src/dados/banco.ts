@@ -96,13 +96,16 @@ export function gravarEvento(evento: Evento) {
 }
 
 /** Uma vez por partida: abrir a revisão de novo não soma provas. */
+/** Versão do evento de análise que também grava os erros como exercícios. */
+export const COM_ERROS = 2;
+
 export function guardarProvas(partidaId: string, provas: Prova[]) {
   const evento: EventoGravado = {
     tipo: 'partida-analisada',
     partidaId,
     provas,
     id: `analise-${partidaId}`,
-    versao: 1,
+    versao: COM_ERROS,
     quando: Date.now(),
   };
   return banco.eventos.put(evento);

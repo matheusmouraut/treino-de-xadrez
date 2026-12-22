@@ -18,9 +18,10 @@ Começou em 22/12/2026. O dono achou o app cru: só havia Jogar e Perfil. Por is
 | 10 aberturas, com linhas, ideia e plano: primeiro com seta, depois de memória | Primeira versão |
 | 11 finais contra o Stockfish, com aviso quando o resultado escapa | Primeira versão |
 | Hoje: plano do dia pelo que vence, pelo mapa e pelo que falta estudar | Primeira versão |
-| Ciclos, corrida contra o relógio, sequência e sobrevivência | A fazer |
-| Galeria de padrões de mate | A fazer |
-| Defesa e posições sem nada para ganhar | A fazer |
+| Galeria com 16 padrões de mate, 10 exercícios cada | Pronta |
+| Defesa por tema, e 239 posições sem nada para ganhar, duas em cada tática misturada | Pronta |
+| Corrida de 3 minutos e sobrevivência, fora do mapa | Pronta |
+| Ciclos: repetir o mesmo conjunto cada vez mais rápido | A fazer |
 
 ## Regras que o código garante
 
