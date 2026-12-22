@@ -1,0 +1,54 @@
+import type { Color } from 'chessops/types';
+import type { Fim } from './partida.ts';
+import type { Ritmo } from './relogio.ts';
+
+export type Objetivo = 'base' | 'evoluir' | 'competir' | 'diversao';
+export type Experiencia = 'comecando' | 'as-vezes' | 'online' | 'clube';
+export type Incomodo =
+  'entrego-pecas' | 'nao-vejo-taticas' | 'sem-plano' | 'aberturas' | 'finais' | 'tempo' | 'nao-sei';
+
+/** Tudo é opcional: a pessoa pode pular qualquer pergunta. */
+export type Respostas = {
+  objetivo?: Objetivo;
+  minutosPorDia?: 15 | 30 | 60;
+  experiencia?: Experiencia;
+  incomodos?: Incomodo[];
+  ratingDeFora?: { onde: 'chess.com' | 'lichess' | 'fide'; valor: number };
+};
+
+/**
+ * Registro só de acréscimo. A Fase 2 lê estes eventos como prova do que a pessoa sabe. Nenhum
+ * deles, sozinho, muda o mapa de habilidades.
+ */
+export type Evento =
+  | { tipo: 'conversa-inicial'; respostas: Respostas }
+  | {
+      tipo: 'partida-terminada';
+      partidaId: string;
+      cor: Color;
+      ritmo: Ritmo | null;
+      modo: 'seria' | 'livre';
+      adversario: { personagem: string; rating: number };
+      fim: Fim;
+      lances: number;
+      lancesVoltados: number;
+    };
+
+export type EventoGravado = Evento & { id: string; versao: 1; quando: number };
+
+/**
+ * Ponto de partida para escolher o primeiro adversário. É palpite, por isso o desvio é o maior
+ * possível, ou quase, quando a pessoa informa um rating de fora.
+ */
+export function palpiteInicial(respostas: Respostas): { rating: number; desvio: number } {
+  if (respostas.ratingDeFora) {
+    return { rating: Math.min(2800, Math.max(400, respostas.ratingDeFora.valor)), desvio: 250 };
+  }
+  const porExperiencia: Record<Experiencia, number> = {
+    comecando: 500,
+    'as-vezes': 800,
+    online: 1100,
+    clube: 1500,
+  };
+  return { rating: porExperiencia[respostas.experiencia ?? 'as-vezes'], desvio: 350 };
+}

@@ -1,2 +1,9 @@
-export { contarPosicoes, FEN_INICIAL, FenInvalido, posicaoDeFen } from './regras.ts';
-export { paraPortugues } from './notacao.ts';
+export * from './bot.ts';
+export * from './eventos.ts';
+export * from './forca.ts';
+export * from './maia.ts';
+export * from './notacao.ts';
+export * from './partida.ts';
+export * from './pgn.ts';
+export * from './regras.ts';
+export * from './relogio.ts';
