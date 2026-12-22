@@ -479,6 +479,87 @@ progress {
   outline-offset: 2px;
 }
 
+/* Professor na partida */
+.fala.professor {
+  /* Situação em uma linha e a fala em duas. */
+  min-height: 66px;
+}
+.fala.professor .situacao {
+  min-height: 0;
+}
+.fala.professor .titulo {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.fala.professor .suave:empty {
+  display: none;
+}
+.fala.professor p {
+  line-height: 1.3;
+}
+.plano {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  /* Nome em uma linha e passo em até duas. */
+  min-height: 74px;
+  padding: 2px 12px 4px;
+  border: 2px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--papel);
+  text-align: left;
+}
+.plano > span:first-child {
+  display: grid;
+  line-height: 1.25;
+}
+.plano b,
+.ideia b {
+  font: 900 1.25rem/1.1 var(--titulo);
+}
+.marcha {
+  display: flex;
+  flex: none;
+  gap: 3px;
+}
+.marcha i {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--suave);
+}
+.marcha i[data-estado='feito'] {
+  background: var(--suave);
+}
+.marcha i[data-estado='agora'] {
+  border-color: var(--ac);
+  background: var(--ac);
+}
+.planos {
+  max-height: 88dvh;
+  overflow-y: auto;
+}
+.ideia {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px 12px;
+  border: 2px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--fundo);
+  text-align: left;
+  line-height: 1.3;
+}
+.ideia[aria-current] {
+  border-color: var(--ac);
+}
+.rotina {
+  display: grid;
+  gap: 6px;
+  padding-left: 22px;
+  list-style: decimal;
+}
+
 /* Perfil */
 .perfil header {
   display: flex;
@@ -804,5 +885,8 @@ progress {
   .mesa.revisao .painel[data-solta] {
     grid-template-rows: none;
     align-content: start;
+  }
+  .painel[data-professor='true'] {
+    grid-template-rows: auto auto minmax(110px, 1fr) auto auto;
   }
 }

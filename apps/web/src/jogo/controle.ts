@@ -144,7 +144,7 @@ export class ControleDaPartida {
   voltar(): void {
     const { partida, fim } = this.#estado;
     const { cor, modo } = this.#registro;
-    if (modo !== 'livre' || fim) return;
+    if (modo === 'seria' || fim) return;
     const quantos = partida.vez === cor ? 2 : 1;
     if (partida.lances.length < quantos) return;
     this.#rodada++;
@@ -173,7 +173,7 @@ export class ControleDaPartida {
   get podeVoltar(): boolean {
     const { partida, fim } = this.#estado;
     const minimo = partida.vez === this.#registro.cor ? 2 : 1;
-    return this.#registro.modo === 'livre' && !fim && partida.lances.length >= minimo;
+    return this.#registro.modo !== 'seria' && !fim && partida.lances.length >= minimo;
   }
 
   /** Antes de os dois jogarem, sair não conta como derrota: a partida some. */
@@ -184,6 +184,12 @@ export class ControleDaPartida {
   async cancelar(): Promise<void> {
     this.#encerrarRelogio();
     await this.#apoio.apagar(this.#registro.id);
+  }
+
+  /** Guarda o que o professor fez, para a revisão. */
+  anotar(mudanca: Pick<Registro, 'dicas' | 'planos'>): void {
+    this.#registro = { ...this.#registro, ...mudanca };
+    if (!this.#estado.fim) this.#salvar();
   }
 
   desistir(): void {

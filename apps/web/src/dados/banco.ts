@@ -17,7 +17,8 @@ import {
 } from '@xadrez/core';
 import { Dexie, type EntityTable } from 'dexie';
 
-export type Modo = 'seria' | 'livre';
+/** Só a séria conta para a força. Nas outras dá para voltar lances. */
+export type Modo = 'seria' | 'livre' | 'professor';
 
 /** Uma partida gravada. As posições não são guardadas: saem dos lances. */
 export type Registro = {
@@ -35,6 +36,9 @@ export type Registro = {
   /** Tempo de cada lado na última gravação. */
   restante: Record<Cor, number> | null;
   voltados: number;
+  /** Só no modo com professor. */
+  dicas?: number;
+  planos?: { lance: number; plano: string }[];
   inicio: number;
   atualizada: number;
   fim: Fim | null;
@@ -113,6 +117,7 @@ export const terminarPartida = (registro: Registro, fim: Fim) =>
       fim,
       lances: registro.lances.length,
       lancesVoltados: registro.voltados,
+      dicas: registro.dicas ?? 0,
     });
     if (registro.modo !== 'seria') return;
     const tipo = categoria(registro.ritmo);

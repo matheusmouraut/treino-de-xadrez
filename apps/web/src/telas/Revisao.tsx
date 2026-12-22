@@ -7,6 +7,7 @@ import {
   HABITOS,
   linhaEmPortugues,
   type Partida,
+  planoPorId,
 } from '@xadrez/core';
 import { PeaoProfessor } from '@xadrez/ui';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -277,6 +278,10 @@ const porcento = (n: number | null) => (n === null ? 'sem lances' : `${Math.roun
 
 function Resumo({ registro, revisao }: { registro: Registro; revisao: Revisao }) {
   const { abertura, licao, precisoes } = revisao;
+  const planos = (registro.planos ?? []).flatMap(({ lance, plano }) => {
+    const nome = planoPorId(plano)?.nome;
+    return nome ? [`${nome}, no lance ${Math.floor(lance / 2) + 1}`] : [];
+  });
   const rival: Cor = registro.cor === 'white' ? 'black' : 'white';
   return (
     <div className="resumo">
@@ -304,6 +309,12 @@ function Resumo({ registro, revisao }: { registro: Registro; revisao: Revisao })
             <dd>
               {abertura.nome}, até o lance {Math.ceil(abertura.naTeoria / 2)}
             </dd>
+          </div>
+        )}
+        {planos.length > 0 && (
+          <div>
+            <dt>Planos</dt>
+            <dd>{planos.join('. ')}</dd>
           </div>
         )}
       </dl>

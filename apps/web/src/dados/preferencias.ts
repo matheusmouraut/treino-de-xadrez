@@ -8,6 +8,8 @@ export type Preferencias = Aparencia & {
   figuras: boolean;
   sons: boolean;
   vibrar: boolean;
+  /** Calado, o professor só responde quando pedem dica ou plano. */
+  calado: boolean;
 };
 
 // O index.html lê a mesma chave antes de a página aparecer, para o tema não piscar.
@@ -20,6 +22,7 @@ const PADRAO: Preferencias = {
   figuras: false,
   sons: true,
   vibrar: true,
+  calado: false,
 };
 
 function ler(): Preferencias {

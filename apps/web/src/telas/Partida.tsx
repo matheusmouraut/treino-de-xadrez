@@ -19,11 +19,13 @@ import {
   terminarPartida,
 } from '../dados/banco.ts';
 import { baixar, nomeDoRival, pgnDe } from '../dados/exportar.ts';
-import { usePreferencias } from '../dados/preferencias.ts';
+import { preferir, usePreferencias } from '../dados/preferencias.ts';
 import { ControleDaPartida, novoRegistro, outraCor } from '../jogo/controle.ts';
 import { escreverLance, Lances } from '../jogo/Lances.tsx';
 import { Lado } from '../jogo/Lado.tsx';
 import { motores } from '../motores/index.ts';
+import { CartaoDoPlano, EscolhaDoPlano, Fala } from '../professor/Professor.tsx';
+import { useProfessor } from '../professor/useProfessor.ts';
 import { irPara } from '../rotas.ts';
 import { tocar } from '../sons.ts';
 import { Promocao } from '../tabuleiro/Promocao.tsx';
@@ -93,6 +95,32 @@ function Mesa({ registro }: { registro: Registro }) {
       controle.suspender();
     };
   }, [controle]);
+
+  const comProfessor = registro.modo === 'professor' && !fim;
+  const [planoId, setPlanoId] = useState(() => registro.planos?.at(-1)?.plano ?? 'desenvolver');
+  const { conselho, falhou } = useProfessor({
+    ativo: comProfessor && situacao === 'sua-vez',
+    partida,
+    cor,
+    planoId: planoId || null,
+  });
+  const [dadas, setDadas] = useState({ em: -1, quantas: 0 });
+  const quantasDicas = dadas.em === total ? dadas.quantas : 0;
+  const planos = useRef<HTMLDialogElement>(null);
+  const pedirDica = () => {
+    setDadas({ em: total, quantas: quantasDicas + 1 });
+    controle.anotar({ dicas: (controle.registro.dicas ?? 0) + 1 });
+  };
+  const seguirPlano = (id: string) => {
+    setPlanoId(id);
+    controle.anotar({
+      planos: [...(controle.registro.planos ?? []), { lance: total, plano: id }],
+    });
+  };
+  const marcas =
+    conselho?.aviso?.tipo === 'ameaca' && !preferencias.calado && !quantasDicas && noFim
+      ? conselho.aviso.casas
+      : undefined;
 
   const ultimoLance = partida.lances.at(-1);
   const tocados = useRef(total);
@@ -191,6 +219,24 @@ function Mesa({ registro }: { registro: Registro }) {
   };
   const doRival = ultimoLance && ultimoLance.cor !== cor ? ultimoLance : null;
 
+  const situacaoNaTela = (
+    <div className="situacao" data-fim={!!fim}>
+      <p className="titulo" role="status">
+        {estado[situacao]}
+      </p>
+      <p className="suave">
+        {recado === 'empate-recusado'
+          ? `${nome} recusou o empate.`
+          : !noFim
+            ? `Vendo o lance ${Math.ceil(vendo / 2)}. O jogo está adiante.`
+            : (aviso ?? '')}
+      </p>
+      <p className="oculto" aria-live="assertive">
+        {doRival && `${nome}: ${lancePorExtenso(doRival.san)}`}
+      </p>
+    </div>
+  );
+
   return (
     <div className="mesa" onKeyDown={teclas}>
       <h1 className="oculto">Partida contra {rival}</h1>
@@ -215,6 +261,7 @@ function Mesa({ registro }: { registro: Registro }) {
             coordenadas={preferencias.coordenadas}
             mostrarDestinos={preferencias.destinos}
             versao={versao}
+            {...(marcas && { marcas })}
           />
           {promocao && (
             <Promocao
@@ -234,22 +281,22 @@ function Mesa({ registro }: { registro: Registro }) {
         />
       </div>
 
-      <div className="painel">
-        <div className="situacao" data-fim={!!fim}>
-          <p className="titulo" role="status">
-            {estado[situacao]}
-          </p>
-          <p className="suave">
-            {recado === 'empate-recusado'
-              ? `${nome} recusou o empate.`
-              : !noFim
-                ? `Vendo o lance ${Math.ceil(vendo / 2)}. O jogo está adiante.`
-                : (aviso ?? '')}
-          </p>
-          <p className="oculto" aria-live="assertive">
-            {doRival && `${nome}: ${lancePorExtenso(doRival.san)}`}
-          </p>
-        </div>
+      <div className="painel" data-professor={comProfessor}>
+        {!comProfessor && situacaoNaTela}
+        {comProfessor && (
+          <>
+            <Fala
+              conselho={conselho}
+              pensando={situacao === 'sua-vez'}
+              falhou={falhou}
+              dadas={quantasDicas}
+              calado={preferencias.calado}
+            >
+              {situacaoNaTela}
+            </Fala>
+            <CartaoDoPlano conselho={conselho} aoEscolher={() => planos.current?.showModal()} />
+          </>
+        )}
 
         <Lances lances={partida.lances} vendo={vendo} aoVer={ver} />
 
@@ -319,7 +366,7 @@ function Mesa({ registro }: { registro: Registro }) {
           </>
         ) : (
           <div className="acoes">
-            {registro.modo === 'livre' && (
+            {registro.modo !== 'seria' && (
               <button
                 type="button"
                 className="b"
@@ -330,7 +377,17 @@ function Mesa({ registro }: { registro: Registro }) {
                   controle.voltar();
                 }}
               >
-                Voltar lance
+                {comProfessor ? 'Voltar' : 'Voltar lance'}
+              </button>
+            )}
+            {comProfessor && (
+              <button
+                type="button"
+                className="b"
+                disabled={!conselho?.dicas || quantasDicas >= 4}
+                onClick={pedirDica}
+              >
+                Dica
               </button>
             )}
             <button
@@ -375,6 +432,16 @@ function Mesa({ registro }: { registro: Registro }) {
         )}
       </div>
 
+      {comProfessor && (
+        <EscolhaDoPlano
+          caixa={planos}
+          conselho={conselho}
+          partida={partida}
+          cor={cor}
+          atual={planoId || null}
+          aoEscolher={(plano) => seguirPlano(plano?.id ?? '')}
+        />
+      )}
       <dialog
         ref={menu}
         className="menu"
@@ -385,6 +452,11 @@ function Mesa({ registro }: { registro: Registro }) {
           <button className="b" onClick={() => setGirado(!girado)}>
             Girar tabuleiro
           </button>
+          {comProfessor && (
+            <button className="b" onClick={() => preferir({ calado: !preferencias.calado })}>
+              {preferencias.calado ? 'Ouvir o professor' : 'Calar o professor'}
+            </button>
+          )}
           <button
             className="b"
             disabled={situacao !== 'sua-vez'}

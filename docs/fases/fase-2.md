@@ -15,7 +15,7 @@ Começou em 22/12/2026, a pedido do dono, logo depois da Fase 1.
 | Entrega | Situação |
 |---|---|
 | **1. Revisão da partida:** classe de cada lance, precisão, abertura, comentário, uma lição e até cinco momentos para tentar de novo, com dicas | Pronta |
-| **2. Professor na partida:** aviso de ameaça, dicas em quatro passos, objetivo e plano conferido pelo motor | A fazer |
+| **2. Professor na partida:** aviso de ameaça, dicas em quatro passos, objetivo e plano conferido pelo motor | Pronta |
 | **3. Mapa de habilidades,** primeira versão | A fazer |
 | **4. Importar** do Chess.com, do Lichess e de PGN | A fazer |
 
@@ -30,6 +30,10 @@ Começou em 22/12/2026, a pedido do dono, logo depois da Fase 1.
 
 - **Fatos:** 475 dos 489 temas marcados pelo Lichess em 447 exercícios (97%). Mate, peça solta e última fileira: todos. Os mais fracos são cravada (30 de 34) e ataque descoberto (47 de 53). Os casos perdidos continuam no teste, sem serem retirados.
 - **Erros explicados:** em partidas de bots de 900 a 1300, cerca de 6 em cada 10 lances que perdem mais de 10 pontos recebem explicação. Os outros mostram só a classe.
+
+- **Texto do professor:** mais de 2.000 comentários, ameaças e dicas conferidos por um verificador à parte, que lê só o tabuleiro e os lances legais. Nenhum citou peça, casa ou lance inexistente.
+- **Planos:** 60 posições, cinco para cada um dos 12 planos, escritas antes de rodar o código. A ideia esperada e a condição de parada batem em todas.
+- **Custo dos planos:** cada plano oferecido nessas 60 posições é conferido de novo com o dobro ou mais do tempo, e nenhum perde mais de 5 pontos. Na primeira medida, um perdia 5,2. A partida passou a oferecer só o que perde até 3 na conferência rápida.
 
 ## Fora desta fase
 

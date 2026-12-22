@@ -19,6 +19,12 @@ type Escolha = {
   modo: Modo;
 };
 
+const MODOS: Record<Modo, string> = {
+  professor: 'Avisa ameaças, dá dicas e sugere planos. Dá para voltar lances.',
+  seria: 'Sem ajuda e sem voltar lances. Ajusta o próximo adversário.',
+  livre: 'Sem ajuda, mas dá para voltar lances.',
+};
+
 const CHAVE = 'xadrez-ultima-escolha';
 const PADRAO: Escolha = {
   nivel: 'auto',
@@ -223,6 +229,7 @@ export function Jogar() {
             <div className="opcoes">
               {(
                 [
+                  ['professor', 'Com professor'],
                   ['seria', 'Séria'],
                   ['livre', 'Livre'],
                 ] as const
@@ -238,11 +245,7 @@ export function Jogar() {
                 </label>
               ))}
             </div>
-            <p className="suave apoio">
-              {escolha.modo === 'seria'
-                ? 'Sem voltar lances. Ajusta o próximo adversário.'
-                : 'Dá para voltar lances. Não ajusta o adversário.'}
-            </p>
+            <p className="suave apoio">{MODOS[escolha.modo]}</p>
           </fieldset>
           {erro && (
             <p role="alert" className="erro">
