@@ -15,3 +15,4 @@ export * from './pgn.ts';
 export * from './planos.ts';
 export * from './regras.ts';
 export * from './relogio.ts';
+export * from './narrar.ts';

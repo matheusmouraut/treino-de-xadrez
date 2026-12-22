@@ -39,8 +39,8 @@ export const nomeDaPeca = (peca: Role) => NOME[peca][0];
 export const chamar = (p: PecaEm) => `${artigo(p)} ${NOME[p.peca][0]} de ${p.casa}`;
 const em = (p: PecaEm) => `n${chamar(p)}`;
 const por = (p: PecaEm) => `d${chamar(p)}`;
-const inicial = (texto: string) => texto.charAt(0).toUpperCase() + texto.slice(1);
-const lista = (itens: string[]) =>
+export const inicial = (texto: string) => texto.charAt(0).toUpperCase() + texto.slice(1);
+export const lista = (itens: string[]) =>
   itens.length < 2 ? (itens[0] ?? '') : `${itens.slice(0, -1).join(', ')} e ${itens.at(-1)}`;
 
 /** Frase curta sobre um fato, sem dizer o lance. Serve para os dois lados. */
@@ -68,7 +68,7 @@ export function descrever(fato: Fato): string {
 }
 
 /** O mesmo fato, dito como o que o lance consegue. */
-function descreverFeito(fato: Fato): string {
+export function descreverFeito(fato: Fato): string {
   switch (fato.tipo) {
     case 'mate':
       return fato.em === 1 ? 'xeque-mate' : `começa um mate em ${fato.em}`;

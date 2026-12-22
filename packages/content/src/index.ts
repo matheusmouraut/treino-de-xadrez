@@ -3,3 +3,8 @@ export * from './estudo.ts';
 export * from './nomes.ts';
 export * from './personagens.ts';
 export * from './mates.ts';
+export * from './creditos.ts';
+export * from './demonstracoes.ts';
+export * from './mestres.ts';
+export { notaDoLance } from './notas.ts';
+export * from './temas.ts';

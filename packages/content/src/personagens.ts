@@ -1,5 +1,6 @@
 import type { Estilo, Fase } from '@xadrez/core';
 import type { Abertura } from './aberturas.ts';
+import { MESTRES } from './mestres.ts';
 
 export type Personagem = {
   id: string;
@@ -7,7 +8,11 @@ export type Personagem = {
   /** Ratings em que o personagem pode ser escolhido. */
   faixa: readonly [min: number, max: number];
   jeito: string;
-  pontoFraco: string;
+  pontoFraco?: string;
+  /** Só nos mestres: quem foi, em uma frase. */
+  quem?: string;
+  /** Só nos mestres: arquivo em `retratos/`. */
+  retrato?: string;
   estilo: Estilo;
   /** Ajuste de força por fase, em pontos de rating. Só vale até o teto do Maia. */
   fases?: Partial<Record<Fase, number>>;
@@ -302,7 +307,7 @@ export const PERSONAGENS: readonly Personagem[] = [
 ];
 
 export const personagensPara = (rating: number): Personagem[] =>
-  PERSONAGENS.filter(({ faixa: [min, max] }) => rating >= min && rating <= max);
+  [...MESTRES, ...PERSONAGENS].filter(({ faixa: [min, max] }) => rating >= min && rating <= max);
 
 export const personagemPorId = (id: string): Personagem | undefined =>
-  PERSONAGENS.find((p) => p.id === id);
+  [...MESTRES, ...PERSONAGENS].find((p) => p.id === id);
