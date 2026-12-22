@@ -1,6 +1,6 @@
 import { type Cor, material, type Partida, type Relogio, restante } from '@xadrez/core';
 import { DesenhoDePeca } from '@xadrez/ui';
-import { useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { relogioLegivel } from '../textos.ts';
 
 function Tempo({ relogio, cor }: { relogio: Relogio; cor: Cor }) {
@@ -21,12 +21,19 @@ function Tempo({ relogio, cor }: { relogio: Relogio; cor: Cor }) {
 }
 
 /** Nome, peças a mais e relógio de um dos lados. */
-export function Lado(props: { nome: string; cor: Cor; partida: Partida; relogio: Relogio | null }) {
+export function Lado(props: {
+  nome: string;
+  rosto?: ReactNode;
+  cor: Cor;
+  partida: Partida;
+  relogio: Relogio | null;
+}) {
   const { nome, cor, partida, relogio } = props;
   const { aMais, vantagem } = material(partida.posicao);
   const pontos = cor === 'white' ? vantagem : -vantagem;
   return (
     <div className="lado">
+      {props.rosto}
       <b>{nome}</b>
       <span className="a-mais">
         {aMais[cor].map((peca, i) => (

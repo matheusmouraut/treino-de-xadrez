@@ -222,14 +222,21 @@ function Praticar({ final, aoRepetir }: { final: FinalDeEstudo; aoRepetir: () =>
               Voltar o lance
             </button>
           ) : (
-            <button
-              type="button"
-              className="b"
-              disabled={meus === 0 || dicas >= final.ideia.length}
-              onClick={() => setDicas(dicas + 1)}
-            >
-              Lembrar a ideia
-            </button>
+            <>
+              <a className="b" href={`#/licao/final/${final.id}`}>
+                Ver exemplo
+              </a>
+              {meus > 0 && (
+                <button
+                  type="button"
+                  className="b"
+                  disabled={dicas >= final.ideia.length}
+                  onClick={() => setDicas(dicas + 1)}
+                >
+                  Lembrar a ideia
+                </button>
+              )}
+            </>
           )}
         </div>
       )}

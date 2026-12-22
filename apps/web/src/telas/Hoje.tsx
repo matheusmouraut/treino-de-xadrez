@@ -1,9 +1,19 @@
 import { aberturasDeEstudo, FINAIS } from '@xadrez/content';
-import { HABILIDADES, montarMapa, provasDosEventos, TEMAS } from '@xadrez/core';
+import {
+  type Cor,
+  FEN_INICIAL,
+  HABILIDADES,
+  montarMapa,
+  Partida,
+  provasDosEventos,
+  TEMAS,
+} from '@xadrez/core';
 import { Azulejo, PeaoProfessor } from '@xadrez/ui';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { banco } from '../dados/banco.ts';
+import { banco, partidaDe } from '../dados/banco.ts';
 import { nomeDoRival } from '../dados/exportar.ts';
+import { Miniatura } from '../tabuleiro/Tabuleiro.tsx';
+import { exemplosDeTema } from '../treino/extras.ts';
 import { POR_SESSAO, REVISAO_MAXIMA } from '../treino/dados.ts';
 
 type Passo = {
@@ -13,6 +23,9 @@ type Passo = {
   minutos: number;
   href: string;
   feito: boolean;
+  /** Posição que aparece no destaque do dia. */
+  fen: string;
+  cor: Cor;
 };
 
 /** Monta o plano com o que está gravado: o que vence, o que o mapa pede e o que falta estudar. */
@@ -30,7 +43,8 @@ async function planoDeHoje(): Promise<Passo[]> {
   const treinos = hoje.flatMap((e) => (e.tipo === 'exercicio-feito' ? [e] : []));
   const passos: Passo[] = [];
 
-  const vencem = cartoes.filter((c) => c.memoria.vence <= agora).length;
+  const vencidos = cartoes.filter((c) => c.memoria.vence <= agora);
+  const vencem = vencidos.length;
   const reviu = treinos.some((e) => e.modo === 'revisao' || e.modo === 'erros');
   if (vencem || reviu) {
     const n = Math.min(vencem, REVISAO_MAXIMA);
@@ -41,12 +55,15 @@ async function planoDeHoje(): Promise<Passo[]> {
       minutos: Math.max(1, Math.round(n / 2)),
       href: '#/treinar/revisao',
       feito: !vencem,
+      fen: vencidos[0]?.exercicio.fen ?? FEN_INICIAL,
+      cor: vencidos[0]?.exercicio.cor ?? 'white',
     });
   }
 
   const fraca = montarMapa(provasDosEventos(eventos), agora).find(
     (x) => x.estado === 'treinar' && x.habilidade in TEMAS,
   );
+  const [amostra] = await exemplosDeTema(fraca?.habilidade ?? 'garfo');
   const taticas = treinos.filter((e) => e.modo === 'misto' || e.modo === 'tema').length;
   passos.push({
     id: 'tatica',
@@ -59,6 +76,8 @@ async function planoDeHoje(): Promise<Passo[]> {
     minutos: 8,
     href: `#/treinar/${fraca ? fraca.habilidade : 'misto'}`,
     feito: taticas >= POR_SESSAO,
+    fen: amostra?.fen ?? FEN_INICIAL,
+    cor: amostra?.cor ?? 'white',
   });
 
   const estudou = treinos.some((e) => e.modo === 'abertura' || e.modo === 'final');
@@ -80,19 +99,23 @@ async function planoDeHoje(): Promise<Passo[]> {
     passos.push({
       id: 'estudo',
       nome: `Final: ${final.nome.toLowerCase()}`,
-      porque: 'Uma ideia curta e a prática contra o Stockfish.',
+      porque: 'Veja como se faz e depois jogue contra o Stockfish.',
       minutos: 6,
-      href: `#/estudar/final/${final.id}`,
+      href: `#/licao/final/${final.id}`,
       feito: estudou,
+      fen: final.fen,
+      cor: final.cor,
     });
   } else if (linha) {
     passos.push({
       id: 'estudo',
       nome: `${linha.a.nome}: ${linha.l.nome}`,
-      porque: 'Siga a seta uma vez e depois repita de memória.',
+      porque: 'Entenda cada lance e depois repita de memória.',
       minutos: 4,
       href: `#/estudar/linha/${linha.l.id}`,
       feito: estudou,
+      fen: Partida.deLances(linha.l.lances).fen,
+      cor: linha.a.cor,
     });
   }
 
@@ -106,6 +129,8 @@ async function planoDeHoje(): Promise<Passo[]> {
       minutos: 15,
       href: aberta ? `#/partida/${aberta.id}` : '#/jogar',
       feito: jogou && !aberta,
+      fen: aberta ? partidaDe(aberta).fen : FEN_INICIAL,
+      cor: aberta?.cor ?? 'white',
     });
   }
   return passos;
@@ -132,24 +157,25 @@ export function Hoje() {
           </p>
         </header>
         <ol className="passos">
-          {passos.map((p) => (
-            <li key={p.id} data-estado={p.feito ? 'feito' : p === proximo ? 'agora' : 'falta'}>
-              <a href={p.href}>
-                <i aria-hidden="true" />
-                <span>
-                  <b>{p.nome}</b>
-                  <span className="suave">{p.porque}</span>
-                </span>
-                <span className="tempo">{p.feito ? 'Feito' : `${p.minutos} min`}</span>
-              </a>
-            </li>
-          ))}
+          {passos.map((p) => {
+            const agora = p === proximo;
+            return (
+              <li key={p.id} data-estado={p.feito ? 'feito' : agora ? 'agora' : 'falta'}>
+                <a href={p.href}>
+                  {agora ? <Miniatura fen={p.fen} orientacao={p.cor} /> : <i aria-hidden="true" />}
+                  <span>
+                    <b>{p.nome}</b>
+                    <span>{p.porque}</span>
+                    {agora && <span className="b forte">Começar, {p.minutos} min</span>}
+                  </span>
+                  {!agora && (
+                    <span className="tempo">{p.feito ? 'Feito' : `${p.minutos} min`}</span>
+                  )}
+                </a>
+              </li>
+            );
+          })}
         </ol>
-        {proximo && (
-          <a className="b forte" href={proximo.href}>
-            Começar
-          </a>
-        )}
       </div>
     </div>
   );

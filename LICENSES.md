@@ -55,6 +55,12 @@ Antes de publicar o app para outras pessoas, falta uma tela com estes avisos e o
 
 As dependências indiretas do npm usam MIT, Apache-2.0, ISC, BSD, MPL-2.0, BlueOak-1.0.0 e CC-BY-4.0. Para listar: `pnpm licenses list`.
 
+## Fotos dos mestres (`packages/content/retratos`)
+
+São 16 fotos reais do Wikimedia Commons, cortadas em quadrado e sem outra alteração. Autor, licença e página de cada uma estão em `packages/content/src/creditos.ts` e aparecem no app em "Sobre os mestres". As que têm licença CC BY-SA continuam com ela depois do corte.
+
+A licença da foto não cobre o direito de imagem da pessoa. Quatro delas estão vivas: Kasparov, Karpov, Polgár e Mecking. Antes de cobrar pelo app ou usar as fotos em divulgação, pedir autorização ou trocar esses quatro.
+
 ## Amostras visuais (`docs/direcoes`)
 
 | Item | Licença | Origem |

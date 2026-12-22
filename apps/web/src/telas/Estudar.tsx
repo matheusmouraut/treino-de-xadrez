@@ -1,20 +1,41 @@
 import {
   aberturasDeEstudo,
   type AberturaDeEstudo,
+  EXEMPLOS_DE_PLANO,
   type FinalDeEstudo,
   FINAIS,
   type LinhaDeEstudo,
 } from '@xadrez/content';
-import { type Exercicio, FEN_INICIAL } from '@xadrez/core';
+import { type Cor, type Exercicio, FEN_INICIAL, Partida, PLANOS } from '@xadrez/core';
 import { decorado } from '@xadrez/srs';
+import { Azulejo, type TipoDeAzulejo } from '@xadrez/ui';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useCallback, useMemo, useState } from 'react';
+import { type ReactNode, useCallback, useMemo, useState } from 'react';
 import { banco } from '../dados/banco.ts';
+import { notasDaLinha } from '../licao/montar.ts';
 import { irPara } from '../rotas.ts';
 import { Miniatura } from '../tabuleiro/Tabuleiro.tsx';
 import { concluir, guardarCartao, type Resultado } from '../treino/dados.ts';
 import { Resolver } from '../treino/Resolver.tsx';
 
+export type Aba = 'aberturas' | 'meio-jogo' | 'finais';
+const ABAS: Record<Aba, { nome: string; azulejo: TipoDeAzulejo; frase: string }> = {
+  aberturas: {
+    nome: 'Aberturas',
+    azulejo: 'peao',
+    frase: 'Veja o motivo de cada lance e depois repita de memória.',
+  },
+  'meio-jogo': {
+    nome: 'Meio-jogo',
+    azulejo: 'bispo',
+    frase: 'O que fazer quando a abertura acaba e não há golpe à vista.',
+  },
+  finais: {
+    nome: 'Finais',
+    azulejo: 'rei',
+    frase: 'Veja como se faz e depois jogue contra o Stockfish.',
+  },
+};
 const GRUPOS: FinalDeEstudo['grupo'][] = [
   'Mates básicos',
   'Rei e peão',
@@ -22,106 +43,171 @@ const GRUPOS: FinalDeEstudo['grupo'][] = [
   'Outros finais',
 ];
 
-export function Estudar() {
-  const dados = useLiveQuery(async () => {
-    const [cartoes, eventos] = await Promise.all([
-      banco.cartoes.where('tipo').equals('abertura').toArray(),
-      banco.eventos.where('tipo').equals('exercicio-feito').toArray(),
-    ]);
-    return {
-      linhas: new Map(cartoes.map((c) => [c.id, decorado(c.memoria) ? 'firme' : 'indo-bem'])),
-      finais: new Set(
-        eventos.flatMap((e) =>
-          e.tipo === 'exercicio-feito' && e.modo === 'final' && e.acertou ? [e.exercicio] : [],
-        ),
-      ),
-    };
-  }, []);
-  if (!dados) return <p className="pagina">Abrindo</p>;
-  const lado = (cor: 'white' | 'black') => aberturasDeEstudo().filter((a) => a.cor === cor);
+export function Estudar({ aba }: { aba: Aba }) {
+  const { azulejo, frase } = ABAS[aba];
   return (
-    <div className="pagina estudar">
-      <h1>Estudar</h1>
-      {(['white', 'black'] as const).map((cor) => (
-        <section key={cor} aria-labelledby={`ab-${cor}`}>
-          <h2 id={`ab-${cor}`}>
-            {cor === 'white' ? 'Aberturas de brancas' : 'Aberturas de pretas'}
-          </h2>
-          <div className="areas">
-            {lado(cor).map((a) => (
-              <Abertura key={a.id} abertura={a} estados={dados.linhas} />
-            ))}
-          </div>
-        </section>
-      ))}
-      <section aria-labelledby="finais">
-        <h2 id="finais">Finais</h2>
-        {GRUPOS.map((grupo) => (
-          <div key={grupo} className="grupo">
-            <h3>{grupo}</h3>
-            <ul className="cartoes">
-              {FINAIS.filter((f) => f.grupo === grupo).map((f) => (
-                <li key={f.id}>
-                  <a href={`#/estudar/final/${f.id}`}>
-                    <Miniatura fen={f.fen} orientacao={f.cor} />
-                    <span>
-                      <b>{f.nome}</b>
-                      <span className="suave">
-                        {dados.finais.has(`final-${f.id}`)
-                          ? 'Feito sem escorregar'
-                          : f.meta === 'vencer'
-                            ? 'Ganhe'
-                            : 'Segure o empate'}
-                      </span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </section>
+    <div className="com-faixa">
+      <div className="faixa baixa" aria-hidden="true">
+        <Azulejo tipo={azulejo} colunas={18} linhas={2} />
+      </div>
+      <div className="pagina estudar">
+        <header>
+          <h1>Estudar</h1>
+          <p>{frase}</p>
+        </header>
+        <nav className="abas" aria-label="Assuntos">
+          {(Object.keys(ABAS) as Aba[]).map((a) => (
+            <a key={a} href={`#/estudar/${a}`} aria-current={a === aba ? 'page' : undefined}>
+              {ABAS[a].nome}
+            </a>
+          ))}
+        </nav>
+        {aba === 'aberturas' ? <Aberturas /> : aba === 'finais' ? <Finais /> : <MeioJogo />}
+      </div>
     </div>
   );
 }
 
-function Abertura(props: { abertura: AberturaDeEstudo; estados: Map<string, string> }) {
-  const { abertura, estados } = props;
-  const sabidas = abertura.linhas.filter((l) => estados.has(idDaLinha(l))).length;
+/** Uma linha da lista: tabuleiro pequeno, nome e uma frase. */
+function Item(props: {
+  href: string;
+  fen: string;
+  cor: Cor;
+  nome: string;
+  frase: string;
+  children?: ReactNode;
+}) {
   return (
-    <details>
-      <summary>
+    <li>
+      <a href={props.href}>
+        <Miniatura fen={props.fen} orientacao={props.cor} />
         <span>
-          <b>{abertura.nome}</b>
-          <span className="suave">
-            {sabidas ? `${sabidas} de ${abertura.linhas.length} linhas` : abertura.contra}
-          </span>
+          <b>{props.nome}</b>
+          <span className="suave">{props.frase}</span>
+          {props.children}
         </span>
-        <span className="ladrilhos" aria-hidden="true">
-          {abertura.linhas.map((l) => (
-            <i key={l.id} data-estado={estados.get(idDaLinha(l)) ?? 'nao-sei'} />
-          ))}
-        </span>
-      </summary>
-      <p className="ideia-da-abertura">{abertura.ideia}</p>
-      <ul>
-        {abertura.linhas.map((l) => (
-          <li key={l.id} className="linha">
-            <a href={`#/estudar/linha/${l.id}`}>
-              <b>{l.nome}</b>
-              <span className="suave">
-                {estados.has(idDaLinha(l)) ? 'Praticar de novo' : 'Aprender'}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </details>
+      </a>
+    </li>
   );
 }
 
+function Aberturas() {
+  const estados = useLiveQuery(async () => {
+    const cartoes = await banco.cartoes.where('tipo').equals('abertura').toArray();
+    return new Map(cartoes.map((c) => [c.id, decorado(c.memoria) ? 'firme' : 'indo-bem']));
+  }, []);
+  return (['white', 'black'] as const).map((cor) => (
+    <section key={cor} aria-labelledby={`ab-${cor}`}>
+      <h2 id={`ab-${cor}`}>{cor === 'white' ? 'Com as brancas' : 'Com as pretas'}</h2>
+      <ul className="lista">
+        {aberturasDeEstudo()
+          .filter((a) => a.cor === cor)
+          .map((a) => (
+            <Item
+              key={a.id}
+              href={`#/licao/abertura/${a.id}`}
+              fen={Partida.deLances(a.linhas[0]?.lances ?? []).fen}
+              cor={a.cor}
+              nome={a.nome}
+              frase={`${a.contra}. ${a.ideia}`}
+            >
+              <Progresso abertura={a} estados={estados} />
+            </Item>
+          ))}
+      </ul>
+    </section>
+  ));
+}
+
+function Progresso(props: {
+  abertura: AberturaDeEstudo;
+  estados: Map<string, string> | undefined;
+}) {
+  const { linhas } = props.abertura;
+  const sabidas = linhas.filter((l) => props.estados?.has(idDaLinha(l))).length;
+  return (
+    <span className="progresso">
+      <span className="fita" aria-hidden="true">
+        {linhas.map((l) => (
+          <i key={l.id} data-estado={props.estados?.get(idDaLinha(l)) ?? 'nao-sei'} />
+        ))}
+      </span>
+      {sabidas > 0 && `${sabidas} de `}
+      {linhas.length} {linhas.length === 1 ? 'linha' : 'linhas'}
+    </span>
+  );
+}
+
+function MeioJogo() {
+  const itens = useMemo(
+    () =>
+      PLANOS.flatMap((plano) => {
+        const e = EXEMPLOS_DE_PLANO[plano.id];
+        if (!e) return [];
+        const fen = e.inicio.startsWith('FEN ')
+          ? e.inicio.slice(4)
+          : e.inicio.split(' ').reduce((p, san) => p.jogarSan(san), Partida.nova()).fen;
+        return [{ plano, fen, cor: e.cor }];
+      }),
+    [],
+  );
+  return (
+    <section aria-labelledby="planos">
+      <h2 id="planos">Planos</h2>
+      <ul className="lista">
+        {itens.map(({ plano, fen, cor }) => (
+          <Item
+            key={plano.id}
+            href={`#/licao/plano/${plano.id}`}
+            fen={fen}
+            cor={cor}
+            nome={plano.nome}
+            frase={plano.ideia}
+          />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Finais() {
+  const feitos = useLiveQuery(async () => {
+    const eventos = await banco.eventos.where('tipo').equals('exercicio-feito').toArray();
+    return new Set(
+      eventos.flatMap((e) =>
+        e.tipo === 'exercicio-feito' && e.modo === 'final' && e.acertou ? [e.exercicio] : [],
+      ),
+    );
+  }, []);
+  return GRUPOS.map((grupo, i) => (
+    <section key={grupo} aria-labelledby={`grupo-${i}`}>
+      <h2 id={`grupo-${i}`}>{grupo}</h2>
+      <ul className="lista">
+        {FINAIS.filter((f) => f.grupo === grupo).map((f) => (
+          <Item
+            key={f.id}
+            href={`#/licao/final/${f.id}`}
+            fen={f.fen}
+            cor={f.cor}
+            nome={f.nome}
+            frase={f.ideia[0] ?? ''}
+          >
+            <span className="progresso">
+              {feitos?.has(`final-${f.id}`)
+                ? 'Feito sem escorregar ✓'
+                : f.meta === 'vencer'
+                  ? 'Meta: ganhar'
+                  : 'Meta: empatar'}
+            </span>
+          </Item>
+        ))}
+      </ul>
+    </section>
+  ));
+}
+
 const idDaLinha = (l: LinhaDeEstudo) => `abertura-${l.id}`;
-export const comoExercicio = (a: AberturaDeEstudo, l: LinhaDeEstudo): Exercicio => ({
+const comoExercicio = (a: AberturaDeEstudo, l: LinhaDeEstudo): Exercicio => ({
   id: idDaLinha(l),
   fen: FEN_INICIAL,
   lances: l.lances,
@@ -132,12 +218,19 @@ export const comoExercicio = (a: AberturaDeEstudo, l: LinhaDeEstudo): Exercicio 
   explicacao: l.plano,
 });
 
-/** Primeiro com a seta, depois de memória. Aí a linha entra na revisão. */
+/** Primeiro com a seta e o motivo de cada lance, depois de memória. Aí entra na revisão. */
 export function EstudarLinha({ id }: { id: string }) {
   const achada = useMemo(() => {
     for (const a of aberturasDeEstudo()) {
       const l = a.linhas.find((x) => x.id === id);
-      if (l) return { abertura: a, linha: l, exercicio: comoExercicio(a, l) };
+      if (l) {
+        return {
+          abertura: a,
+          linha: l,
+          exercicio: comoExercicio(a, l),
+          notas: notasDaLinha(l.lances),
+        };
+      }
     }
     return null;
   }, [id]);
@@ -161,7 +254,7 @@ export function EstudarLinha({ id }: { id: string }) {
       </div>
     );
   }
-  const { abertura, linha } = achada;
+  const { abertura, linha, notas } = achada;
   return (
     <Resolver
       key={vez}
@@ -169,6 +262,7 @@ export function EstudarLinha({ id }: { id: string }) {
       titulo={`${abertura.nome}, ${linha.nome}`}
       pergunta={guiado ? 'Siga a seta' : 'Agora de memória'}
       guiado={guiado}
+      notas={notas}
       cabecalho={
         <p className="suave">
           {abertura.nome}: {linha.nome}

@@ -53,3 +53,7 @@
 | Exercícios em um arquivo por faixa de rating | Abre só o que a pessoa precisa, e o que já abriu fica sem internet | Banco no servidor, que o site publicado não tem |
 | Finais julgados pela tabela pública do Lichess, e pelo Stockfish sem internet | A tabela é exata. O motor às vezes vê vantagem pequena em final ganho | Só o motor |
 | Testes de tela contra a versão final | O modo sem internet só existe nela | Servidor de desenvolvimento |
+| Uma só tela de aula para tema, mate, abertura, final e plano | Aprende-se a usar uma vez. O texto de cada lance sai dos fatos detectados ou de nota escrita e testada | Uma tela para cada assunto |
+| Exemplos de plano conferidos pelo Stockfish em teste | Dois dos doze primeiros ensinavam lance que perdia 12 e 22 pontos de chance | Confiar no exemplo escrito à mão |
+| Listas com tabuleiro pequeno e filete, no lugar de cartões | A posição identifica a abertura mais rápido que o texto. A grade de cartões iguais contrariava o `DESIGN.md` | Ícone em cada cartão |
+| Mestres com foto real, crédito e aviso | Pedido do dono, sem imagem gerada. O bot imita aberturas e estilo e não fala pela pessoa: nenhuma frase é atribuída a ela | Retrato desenhado ou gerado |

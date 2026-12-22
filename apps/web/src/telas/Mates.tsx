@@ -31,20 +31,20 @@ export function Mates() {
   return (
     <div className="pagina">
       <h1>Padrões de mate</h1>
-      <p>Olhe a posição final, guarde a ideia e resolva dez mates com ela.</p>
-      <ul className="cartoes mates">
+      <p>Guarde o desenho: onde está o rei, quem dá o xeque e o que tira as casas.</p>
+      <ul className="lista mates">
         {PADROES_DE_MATE.map(({ id, nome, ideia }) => {
           const exemplo = exemplos.get(id);
           return (
             <li key={id}>
-              <a href={`#/treinar/padrao-${id}`}>
+              <a href={`#/licao/padrao/${id}`}>
                 {exemplo && <Miniatura fen={exemplo.fen} orientacao={exemplo.cor} />}
                 <span>
                   <b>{nome}</b>
-                  <span>{ideia}</span>
-                  <span className="suave">
-                    {feitos.get(id) ? `${feitos.get(id)} de 10 de primeira` : ''}
-                  </span>
+                  <span className="suave">{ideia}</span>
+                  {!!feitos.get(id) && (
+                    <span className="progresso">{feitos.get(id)} de 10 de primeira</span>
+                  )}
                 </span>
               </a>
             </li>

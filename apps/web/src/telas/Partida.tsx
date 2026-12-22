@@ -29,6 +29,7 @@ import { useProfessor } from '../professor/useProfessor.ts';
 import { irPara } from '../rotas.ts';
 import { tocar } from '../sons.ts';
 import { Promocao } from '../tabuleiro/Promocao.tsx';
+import { Retrato } from '../tabuleiro/Retrato.tsx';
 import { Tabuleiro } from '../tabuleiro/Tabuleiro.tsx';
 import { textoDoFim } from '../textos.ts';
 
@@ -203,7 +204,9 @@ function Mesa({ registro }: { registro: Registro }) {
     }
   };
 
-  const nome = personagemPorId(registro.personagem)?.nome ?? 'Bot';
+  const personagem = personagemPorId(registro.personagem);
+  const nome = personagem?.nome ?? 'Bot';
+  const rosto = personagem && !registro.fora ? <Retrato de={personagem} /> : null;
   const estado: Record<typeof situacao, ReactNode> = {
     preparando: 'Preparando o adversário',
     'sua-vez': pendente
@@ -243,6 +246,7 @@ function Mesa({ registro }: { registro: Registro }) {
       <div className="tab-e-lados">
         <Lado
           nome={orientacao === cor ? rival : 'Você'}
+          rosto={orientacao === cor && rosto}
           cor={outraCor(orientacao)}
           partida={partida}
           relogio={relogio}
@@ -275,6 +279,7 @@ function Mesa({ registro }: { registro: Registro }) {
         </div>
         <Lado
           nome={orientacao === cor ? 'Você' : rival}
+          rosto={orientacao !== cor && rosto}
           cor={orientacao}
           partida={partida}
           relogio={relogio}

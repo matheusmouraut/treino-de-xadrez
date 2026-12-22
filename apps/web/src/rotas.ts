@@ -1,6 +1,10 @@
+import type { TipoDeLicao } from './licao/montar.ts';
+import type { Aba } from './telas/Estudar.tsx';
 import { useSyncExternalStore } from 'react';
 
 // Rotas no hash: funcionam sem internet e sem regra no servidor.
+const LICOES = new Set(['tema', 'padrao', 'abertura', 'final', 'plano']);
+
 export type Rota =
   | { tela: 'hoje' }
   | { tela: 'jogar' }
@@ -8,7 +12,9 @@ export type Rota =
   | { tela: 'sessao'; id: string }
   | { tela: 'mates' }
   | { tela: 'corrida'; id: 'corrida' | 'sobrevivencia' }
-  | { tela: 'estudar' }
+  | { tela: 'estudar'; aba: Aba }
+  | { tela: 'licao'; tipo: TipoDeLicao; id: string }
+  | { tela: 'creditos' }
   | { tela: 'linha'; id: string }
   | { tela: 'final'; id: string }
   | { tela: 'conversa' }
@@ -30,8 +36,13 @@ function lerRota(hash: string): Rota {
     return { tela: 'corrida', id };
   }
   if (tela === 'treinar') return id ? { tela: 'sessao', id } : { tela };
+  if (tela === 'creditos') return { tela };
+  if (tela === 'licao' && lance && LICOES.has(id ?? '')) {
+    return { tela, tipo: id as TipoDeLicao, id: lance };
+  }
   if (tela === 'estudar') {
-    return (id === 'linha' || id === 'final') && lance ? { tela: id, id: lance } : { tela };
+    if ((id === 'linha' || id === 'final') && lance) return { tela: id, id: lance };
+    return { tela, aba: id === 'finais' || id === 'meio-jogo' ? id : 'aberturas' };
   }
   if (tela === 'jogar') return { tela };
   if (tela === 'conversa' || tela === 'perfil' || tela === 'aparencia' || tela === 'importar') {

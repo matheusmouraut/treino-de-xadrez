@@ -21,6 +21,9 @@ Começou em 22/12/2026. O dono achou o app cru: só havia Jogar e Perfil. Por is
 | Galeria com 16 padrões de mate, 10 exercícios cada | Pronta |
 | Defesa por tema, e 239 posições sem nada para ganhar, duas em cada tática misturada | Pronta |
 | Corrida de 3 minutos e sobrevivência, fora do mapa | Pronta |
+| Aulas com exemplo lance a lance: 15 temas, 16 mates, aberturas, 11 finais e 12 planos | Pronto |
+| Explicação da solução depois de cada exercício, com as casas do mate marcadas | Pronto |
+| Mestres com foto real como adversários | Pronto |
 | Ciclos: repetir o mesmo conjunto cada vez mais rápido | A fazer |
 
 ## Regras que o código garante

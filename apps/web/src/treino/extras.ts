@@ -25,7 +25,9 @@ export async function exemplosDeMate(): Promise<
 }
 
 /** Posições equilibradas em que alguém errou de verdade. Vale qualquer lance seguro. */
-export async function calmas(): Promise<(Exercicio & { nivel: number })[]> {
+export async function calmas(): Promise<
+  (Exercicio & { nivel: number; erro: string; golpe: string })[]
+> {
   const { default: texto } = await import('../../../../packages/content/calmas.tsv?raw');
   return texto
     .trim()
@@ -50,6 +52,17 @@ export async function calmas(): Promise<(Exercicio & { nivel: number })[]> {
         explicacao: `Aqui não há nada para ganhar. Na partida, jogaram ${jogado}, que permite ${resposta}.`,
         aceitaOutro: true,
         nivel: Number(nivel),
+        erro,
+        golpe,
       };
     });
+}
+
+/** Três exemplos por tema, do mais fácil ao mais difícil, em que o golpe tem o nome do tema. */
+export async function exemplosDeTema(tema: string): Promise<Exercicio[]> {
+  const { default: texto } = await import('../../../../packages/content/exemplos.tsv?raw');
+  return texto.split('\n').flatMap((linha) => {
+    if (!linha.startsWith(`${tema}\t`)) return [];
+    return lerExercicio(linha.slice(tema.length + 1)) ?? [];
+  });
 }

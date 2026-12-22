@@ -32,7 +32,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{html,js,css,woff2,svg,txt}'],
+        globPatterns: ['**/*.{html,js,css,woff2,svg,txt,webp}'],
         // Os motores entram no cache "motores" na primeira partida. Ver src/motores/arquivos.ts.
         globIgnores: ['**/stockfish*', '**/*.tsv'],
         navigateFallbackDenylist: [/^\/api\//],

@@ -11,6 +11,8 @@ async function lance(page: Page, de: string, para: string) {
   await tocar(page, de, para);
   await page.waitForTimeout(700);
 }
+/** Na primeira passada, a resposta demora mais, para dar tempo de ler o motivo. */
+const LEITURA = 1300;
 
 for (const [largura, altura] of DUAS_LARGURAS) {
   test(`Hoje e Estudar em ${largura}`, async ({ page }) => {
@@ -21,7 +23,7 @@ for (const [largura, altura] of DUAS_LARGURAS) {
     await page.screenshot({ path: `capturas/hoje-${largura}.png` });
     await auditar(page, `hoje em ${largura}`);
     await page.getByRole('link', { name: 'Estudar' }).click();
-    await page.getByText('Italiana', { exact: true }).click();
+    await expect(page.locator('.lista cg-board').first()).toBeVisible();
     await page.screenshot({ path: `capturas/estudar-${largura}.png` });
     await auditar(page, `estudar em ${largura}`);
     await page.getByRole('link', { name: 'Treinar' }).click();
@@ -43,7 +45,10 @@ test('aprende uma linha com a seta, repete de memória e ela entra na revisão',
   // Outro lance não passa.
   await lance(page, 'a2', 'a3');
   await expect(page.getByText('Jogue o lance da seta.')).toBeVisible();
-  for (const u of linha) await lance(page, u.slice(0, 2), u.slice(2));
+  for (const u of linha) {
+    await lance(page, u.slice(0, 2), u.slice(2));
+    await page.waitForTimeout(LEITURA);
+  }
   await page.getByRole('button', { name: 'Fazer de memória' }).click();
   await expect(page.getByText('Agora de memória')).toBeVisible();
   for (const u of linha) await lance(page, u.slice(0, 2), u.slice(2));

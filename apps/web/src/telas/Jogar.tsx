@@ -1,12 +1,12 @@
 import { personagensPara } from '@xadrez/content';
 import { categoria, type Cor, RATING_MAX, RATING_MIN } from '@xadrez/core';
-import { Azulejo } from '@xadrez/ui';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useRef, useState } from 'react';
 import { banco, forcaEm, type Modo, partidaDe, salvarPartida } from '../dados/banco.ts';
 import { nomeDoRival } from '../dados/exportar.ts';
 import { novoRegistro } from '../jogo/controle.ts';
 import { irPara } from '../rotas.ts';
+import { Retrato } from '../tabuleiro/Retrato.tsx';
 import { Miniatura } from '../tabuleiro/Tabuleiro.tsx';
 import { lancesCheios, RITMO_PADRAO, RITMOS } from '../textos.ts';
 
@@ -172,17 +172,24 @@ export function Jogar() {
                   checked={p.id === personagem?.id}
                   onChange={() => mudar({ personagem: p.id })}
                 />
-                <span className="lad">
-                  <Azulejo tipo={p.azulejo} colunas={2} linhas={2} />
-                </span>
+                <Retrato de={p} />
                 <span>
                   <b>{p.nome}</b>
-                  <span>{p.jeito}</span>
-                  <span className="suave">Ponto fraco: {minuscula(p.pontoFraco)}</span>
+                  {p.quem && <span>{p.quem}</span>}
+                  <span className={p.quem && 'suave'}>{p.jeito}</span>
+                  {p.pontoFraco && (
+                    <span className="suave">Ponto fraco: {minuscula(p.pontoFraco)}</span>
+                  )}
                 </span>
               </label>
             ))}
           </div>
+          {personagem?.retrato && (
+            <p className="suave apoio">
+              Imita as aberturas e o estilo, na força escolhida. Não é a pessoa da foto.{' '}
+              <a href="#/creditos">Saiba mais e veja os créditos</a>
+            </p>
+          )}
         </fieldset>
 
         <div className="ajustes">

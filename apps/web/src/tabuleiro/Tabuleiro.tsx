@@ -3,7 +3,7 @@ import type { Api } from '@lichess-org/chessground/api';
 import { Chessground } from '@lichess-org/chessground/chessground';
 import type { DrawShape } from '@lichess-org/chessground/draw';
 import type { Key } from '@lichess-org/chessground/types';
-import type { Cor, Peca } from '@xadrez/core';
+import type { Cor, Marca, Peca } from '@xadrez/core';
 import { type KeyboardEvent, useEffect, useEffectEvent, useRef, useState } from 'react';
 
 const NOMES: Record<Peca, [nome: string, feminino: boolean]> = {
@@ -20,6 +20,8 @@ const SETAS: Record<string, [coluna: number, fileira: number]> = {
   ArrowLeft: [-1, 0],
   ArrowRight: [1, 0],
 };
+
+const PINCEL = { foco: 'blue', bloqueada: 'yellow', coberta: 'red' } as const;
 
 export type PropsDoTabuleiro = {
   fen: string;
@@ -38,7 +40,7 @@ export type PropsDoTabuleiro = {
   versao?: number;
   nome?: string;
   /** Casas para destacar. */
-  marcas?: readonly string[];
+  marcas?: readonly (string | Marca)[];
   /** Setas de origem e destino, em UCI. */
   setas?: readonly string[];
 };
@@ -146,7 +148,11 @@ export function Tabuleiro(props: PropsDoTabuleiro) {
   useEffect(() => {
     if (anotando) return;
     api.current?.setAutoShapes([
-      ...(marcas ?? []).map((casa) => ({ orig: casa as Key, brush: 'blue' })),
+      ...(marcas ?? []).map((m) =>
+        typeof m === 'string'
+          ? { orig: m as Key, brush: 'blue' }
+          : { orig: m.casa as Key, brush: PINCEL[m.tom] },
+      ),
       ...(setas ?? []).map((uci) => ({
         orig: uci.slice(0, 2) as Key,
         dest: uci.slice(2, 4) as Key,

@@ -121,6 +121,7 @@ test('padrões de mate: galeria, dez exercícios e ideia no topo', async ({ page
   await page.screenshot({ path: 'capturas/mates-360.png' });
   await auditar(page, 'mates');
   await page.getByRole('link', { name: /Abafado/ }).click();
+  await page.getByRole('link', { name: /treinar 10/ }).click();
   await expect(page.locator('.fala').getByText('O cavalo dá o mate.')).toBeVisible();
   await page.waitForTimeout(600);
   await page.screenshot({ path: 'capturas/mate-360.png' });

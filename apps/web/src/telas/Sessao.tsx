@@ -1,6 +1,7 @@
 import { PADROES_DE_MATE } from '@xadrez/content';
 import { type Exercicio, TEMAS } from '@xadrez/core';
 import { useCallback, useEffect, useState } from 'react';
+import { Licao } from '../licao/Licao.tsx';
 import { irPara } from '../rotas.ts';
 import {
   concluir,
@@ -38,6 +39,7 @@ export function Sessao({ qual }: { qual: string }) {
   const [falhou, setFalhou] = useState(false);
   const [notas, setNotas] = useState<boolean[]>([]);
   const [atual, setAtual] = useState(0);
+  const [vendo, setVendo] = useState(false);
   const padrao = PADROES_DE_MATE.find((p) => `padrao-${p.id}` === qual);
   const nome = (padrao && `Mate: ${padrao.nome}`) ?? NOMES[qual] ?? TEMAS[qual] ?? 'Treino';
 
@@ -111,24 +113,41 @@ export function Sessao({ qual }: { qual: string }) {
       </div>
     );
   }
+  const exemplo = padrao
+    ? ({ tipo: 'padrao', id: padrao.id } as const)
+    : qual in TEMAS && ({ tipo: 'tema', id: qual } as const);
   return (
-    <Resolver
-      key={`${rodada}-${atual}`}
-      exercicio={exercicio}
-      titulo={`${nome}, ${atual + 1} de ${dados.fila.length}`}
-      pergunta={
-        padrao?.ideia ??
-        exercicio.titulo ??
-        (exercicio.cor === 'white'
-          ? 'Ache o melhor lance das brancas'
-          : 'Ache o melhor lance das pretas')
-      }
-      cabecalho={<Azulejos total={dados.fila.length} notas={notas} atual={atual} />}
-      seguir={atual + 1 < dados.fila.length ? 'Próximo' : 'Ver o resultado'}
-      aoTerminar={aoTerminar}
-      aoSeguir={() => setAtual(atual + 1)}
-      aoSair={sair}
-    />
+    <>
+      {vendo && exemplo && <Licao {...exemplo} aoFechar={() => setVendo(false)} />}
+      <div hidden={vendo}>
+        <Resolver
+          key={`${rodada}-${atual}`}
+          exercicio={exercicio}
+          titulo={`${nome}, ${atual + 1} de ${dados.fila.length}`}
+          pergunta={
+            padrao?.ideia ??
+            exercicio.titulo ??
+            (exercicio.cor === 'white'
+              ? 'Ache o melhor lance das brancas'
+              : 'Ache o melhor lance das pretas')
+          }
+          cabecalho={
+            <div className="topo-da-aula">
+              <Azulejos total={dados.fila.length} notas={notas} atual={atual} />
+              {exemplo && (
+                <button type="button" className="ligacao" onClick={() => setVendo(true)}>
+                  Ver exemplo
+                </button>
+              )}
+            </div>
+          }
+          seguir={atual + 1 < dados.fila.length ? 'Próximo' : 'Ver o resultado'}
+          aoTerminar={aoTerminar}
+          aoSeguir={() => setAtual(atual + 1)}
+          aoSair={sair}
+        />
+      </div>
+    </>
   );
 }
 

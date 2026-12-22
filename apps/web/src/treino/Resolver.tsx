@@ -3,12 +3,14 @@ import {
   dicas as dicasDe,
   type Exercicio,
   linhaEmPortugues,
+  narrar,
   Partida,
   serve,
 } from '@xadrez/core';
 import { PeaoProfessor } from '@xadrez/ui';
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { usePreferencias } from '../dados/preferencias.ts';
+import { Passeio } from '../licao/Passeio.tsx';
 import { avaliar } from '../revisao/avaliar.ts';
 import { tocar } from '../sons.ts';
 import { Mesa } from '../tabuleiro/Mesa.tsx';
@@ -18,6 +20,9 @@ import type { Resultado } from './dados.ts';
 
 const TOLERANCIA = 5;
 const ESPERA = 450;
+/** Na primeira passada, tempo para ler o motivo do lance do adversário. */
+const ESPERA_GUIADA = 1600;
+const SEM_MARCAS: readonly string[] = [];
 
 /**
  * Resolve uma sequência no tabuleiro. A pessoa joga um lado e o app responde pelo outro. Com
@@ -30,6 +35,8 @@ export function Resolver(props: {
   guiado?: boolean;
   /** Corrida: sem dica, e o primeiro erro encerra. Quem chamou passa para o próximo. */
   rapido?: boolean;
+  /** Motivo de cada lance da sequência, para quem está aprendendo a linha. */
+  notas?: readonly (string | undefined)[];
   cabecalho?: ReactNode;
   seguir: string;
   aoTerminar: (resultado: Resultado) => void;
@@ -66,12 +73,15 @@ export function Resolver(props: {
       comecou.current ||= Date.now();
       return;
     }
-    const resposta = setTimeout(() => {
-      setFeitos((n) => n + 1);
-      tocar('lance');
-    }, ESPERA);
+    const resposta = setTimeout(
+      () => {
+        setFeitos((n) => n + 1);
+        tocar('lance');
+      },
+      guiado && feitos ? ESPERA_GUIADA : ESPERA,
+    );
     return () => clearTimeout(resposta);
-  }, [terminou, minhaVez, feitos]);
+  }, [terminou, minhaVez, feitos, guiado]);
 
   const { aoTerminar } = props;
   useEffect(() => {
@@ -120,7 +130,20 @@ export function Resolver(props: {
     }
   };
 
-  const resposta = linhaEmPortugues(completa.posicoes[0] as never, lances).join(' ');
+  const resposta = linhaEmPortugues(completa.posicoes[0] as never, lances)[0] ?? '';
+  const { notas } = props;
+  // Depois de resolver, a mesma sequência vira explicação, lance a lance.
+  const quadros = useMemo(
+    () =>
+      terminou && !rapido
+        ? narrar({ ...exercicio, abertura: 'A posição no começo.', ...(notas && { notas }) })
+        : null,
+    [terminou, rapido, exercicio, notas],
+  );
+  const [parada, setParada] = useState<number | null>(null);
+  const onde = parada ?? (quadros ? quadros.length - 1 : 0);
+  // Quem achou outro lance bom vê o próprio lance até começar a passear.
+  const quadro = parada === null && outroFim ? null : quadros?.[onde];
   return (
     <Mesa
       solta
@@ -128,11 +151,12 @@ export function Resolver(props: {
       tabuleiro={
         <>
           <Tabuleiro
-            fen={partida.fen}
+            fen={quadro?.fen ?? partida.fen}
             orientacao={cor}
-            vez={partida.vez}
-            xeque={partida.posicao.isCheck()}
-            ultimo={partida.lances.at(-1)?.uci}
+            vez={quadro?.vez ?? partida.vez}
+            xeque={quadro?.xeque ?? partida.posicao.isCheck()}
+            ultimo={quadro ? quadro.uci : partida.lances.at(-1)?.uci}
+            marcas={quadro?.marcas ?? SEM_MARCAS}
             minhaCor={minhaVez && !conferindo && !promocao ? cor : undefined}
             destinos={destinos}
             aoJogar={(de, para) =>
@@ -169,17 +193,21 @@ export function Resolver(props: {
               <p className="titulo">
                 {guiado ? 'Agora sem a seta' : acertou ? 'Certo' : 'Este volta na revisão'}
               </p>
-              {exercicio.explicacao && <p>{exercicio.explicacao}</p>}
-              {!guiado && (
-                <p className="suave">
-                  {exercicio.aceitaOutro ? `O motor prefere ${resposta}.` : resposta}
+              {quadro && !(exercicio.explicacao && parada === null) && (
+                <p>
+                  {quadro.san && <b>{quadro.san}</b>} {quadro.texto}
                 </p>
+              )}
+              {exercicio.explicacao && parada === null && <p>{exercicio.explicacao}</p>}
+              {exercicio.aceitaOutro && parada === null && (
+                <p className="suave">O motor prefere {resposta}.</p>
               )}
             </>
           ) : (
             <>
               <p className="titulo">{props.pergunta}</p>
               <p>{conferindo ? 'Conferindo' : recado}</p>
+              {guiado && !recado && <p>{notas?.[minhaVez ? feitos : feitos - 1]}</p>}
               <ol className="dicas">
                 {passos?.slice(0, quantas).map((d) => (
                   <li key={d}>{d}</li>
@@ -189,6 +217,7 @@ export function Resolver(props: {
           )}
         </div>
       </div>
+      {quadros && !guiado && <Passeio setas quadros={quadros} onde={onde} aoIr={setParada} />}
       {terminou && !rapido ? (
         <button type="button" className="b forte" onClick={props.aoSeguir}>
           {props.seguir}

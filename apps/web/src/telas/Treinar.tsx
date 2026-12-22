@@ -1,13 +1,39 @@
-import { TEMAS } from '@xadrez/core';
+import { AULAS } from '@xadrez/content';
+import { Partida, TEMAS } from '@xadrez/core';
 import { decorado } from '@xadrez/srs';
+import { Azulejo } from '@xadrez/ui';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { banco } from '../dados/banco.ts';
 import { completarErros } from '../revisao/provar.ts';
+import { Miniatura } from '../tabuleiro/Tabuleiro.tsx';
 import { forcaTatica } from '../treino/dados.ts';
+import { calmas, exemplosDeTema } from '../treino/extras.ts';
+
+/** A posição do primeiro exemplo de cada tema, já na vez de quem resolve. */
+async function posicoes() {
+  const pares = await Promise.all(
+    Object.keys(TEMAS).map(async (id) => {
+      const calma = id === 'posicao-calma';
+      const e = calma ? (await calmas())[0] : (await exemplosDeTema(id))[0];
+      if (!e) return null;
+      const fen = calma ? e.fen : Partida.deLances(e.lances.slice(0, 1), e.fen).fen;
+      return [id, { fen, cor: e.cor }] as const;
+    }),
+  );
+  return new Map(pares.filter((p) => p !== null));
+}
 
 export function Treinar() {
   useEffect(() => void completarErros(), []);
+  const [fens, setFens] = useState<Awaited<ReturnType<typeof posicoes>>>();
+  useEffect(() => {
+    let vale = true;
+    void posicoes().then((p) => vale && setFens(p));
+    return () => {
+      vale = false;
+    };
+  }, []);
   const dados = useLiveQuery(async () => {
     const [cartoes, forca, eventos] = await Promise.all([
       banco.cartoes.toArray(),
@@ -18,8 +44,8 @@ export function Treinar() {
     const vencem = cartoes.filter((c) => c.memoria.vence <= agora);
     const porTema = new Map<string, { feitos: number; certos: number }>();
     for (const e of eventos) {
-      if (e.tipo !== 'exercicio-feito' || e.modo === 'final' || e.modo === 'abertura') continue;
-      if (e.modo === 'corrida') continue;
+      if (e.tipo !== 'exercicio-feito') continue;
+      if (e.modo === 'final' || e.modo === 'abertura' || e.modo === 'corrida') continue;
       for (const h of e.habilidades) {
         const t = porTema.get(h) ?? { feitos: 0, certos: 0 };
         porTema.set(h, { feitos: t.feitos + 1, certos: t.certos + (e.acertou ? 1 : 0) });
@@ -34,72 +60,121 @@ export function Treinar() {
       porTema,
     };
   }, []);
-  if (!dados) return <p className="pagina">Abrindo</p>;
+  if (!dados || !fens) return <p className="pagina">Abrindo</p>;
   const { vencem, erros, total, decorados, forca, porTema } = dados;
   return (
-    <div className="pagina treinar">
-      <h1>Treinar</h1>
-      <div className="portas">
-        <a className="porta forte" href="#/treinar/misto">
-          <b>Tática misturada</b>
-          <span>
-            10 posições perto de {Math.round(forca.rating / 50) * 50}. Em algumas não há nada para
-            ganhar.
-          </span>
-        </a>
-        <a className="porta" href="#/treinar/revisao">
-          <b>Revisão</b>
-          <span>
-            {vencem
-              ? `${vencem} para rever agora.`
-              : total
-                ? 'Nada vence agora.'
-                : 'O que você errar ou estudar volta aqui na hora certa.'}
-            {total > 0 && ` ${decorados} de ${total} já decorados.`}
-          </span>
-        </a>
-        <a className="porta" href="#/treinar/erros">
-          <b>Seus erros</b>
-          <span>
-            {erros
-              ? `${erros} ${erros === 1 ? 'posição' : 'posições'} das suas partidas para acertar desta vez.`
-              : 'Posições das suas partidas analisadas.'}
-          </span>
-        </a>
+    <div className="com-faixa">
+      <div className="faixa baixa" aria-hidden="true">
+        <Azulejo tipo="cavalo" colunas={18} linhas={2} />
       </div>
-      <section aria-labelledby="ritmo">
-        <h2 id="ritmo">Outros treinos</h2>
-        <div className="portas">
-          <a className="porta" href="#/treinar/mates">
-            <b>Padrões de mate</b>
-            <span>16 desenhos para reconhecer na hora.</span>
-          </a>
-          <a className="porta" href="#/treinar/corrida">
-            <b>Corrida</b>
-            <span>Três minutos, cada vez mais difícil. Não conta no mapa.</span>
-          </a>
-          <a className="porta" href="#/treinar/sobrevivencia">
-            <b>Sobrevivência</b>
-            <span>Sem relógio, até o terceiro erro. Não conta no mapa.</span>
-          </a>
-        </div>
-      </section>
-      <section aria-labelledby="temas">
-        <h2 id="temas">Por tema</h2>
-        <ul className="temas-de-treino">
-          {Object.entries(TEMAS).map(([id, nome]) => {
-            const t = porTema.get(id);
-            return (
-              <li key={id}>
-                <a href={`#/treinar/${id}`}>
-                  <b>{nome}</b>
-                  <span className="suave">{t ? `${t.certos} de ${t.feitos} de primeira` : ''}</span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+      <div className="pagina treinar">
+        <header>
+          <h1>Treinar</h1>
+          <p>Resolva, erre, entenda o motivo. O que você errar volta na hora certa.</p>
+        </header>
+        <a className="porta" href="#/treinar/misto">
+          <span>
+            <b>Tática misturada</b>
+            <span>
+              10 posições perto de {Math.round(forca.rating / 50) * 50}. Em algumas não há nada para
+              ganhar.
+            </span>
+          </span>
+          <span className="b forte">Começar</span>
+        </a>
+        <section aria-labelledby="memoria">
+          <h2 id="memoria">Memória</h2>
+          <ul className="lista curta">
+            <li>
+              <a href="#/treinar/revisao">
+                <span>
+                  <b>Revisão</b>
+                  <span className="suave">
+                    {vencem
+                      ? 'Está na hora de rever.'
+                      : total
+                        ? 'Nada vence agora.'
+                        : 'O que você errar ou estudar volta aqui.'}
+                    {total > 0 && ` ${decorados} de ${total} já decorados.`}
+                  </span>
+                </span>
+                <span className="conta">{vencem}</span>
+              </a>
+            </li>
+            <li>
+              <a href="#/treinar/erros">
+                <span>
+                  <b>Seus erros</b>
+                  <span className="suave">
+                    {erros
+                      ? `${erros} ${erros === 1 ? 'posição' : 'posições'} das suas partidas para acertar desta vez.`
+                      : 'Posições das suas partidas analisadas.'}
+                  </span>
+                </span>
+                <span className="conta">{erros}</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+        <section aria-labelledby="ritmo">
+          <h2 id="ritmo">Outros jeitos</h2>
+          <ul className="lista curta">
+            <li>
+              <a href="#/treinar/mates">
+                <span>
+                  <b>Padrões de mate</b>
+                  <span className="suave">16 desenhos para reconhecer na hora, com exemplos.</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#/treinar/corrida">
+                <span>
+                  <b>Corrida</b>
+                  <span className="suave">
+                    Três minutos, cada vez mais difícil. Não conta no mapa.
+                  </span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#/treinar/sobrevivencia">
+                <span>
+                  <b>Sobrevivência</b>
+                  <span className="suave">
+                    Sem relógio, até o terceiro erro. Não conta no mapa.
+                  </span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </section>
+        <section aria-labelledby="temas">
+          <h2 id="temas">Aprender um tema</h2>
+          <ul className="lista">
+            {Object.entries(TEMAS).map(([id, nome]) => {
+              const t = porTema.get(id);
+              const p = fens.get(id);
+              return (
+                <li key={id}>
+                  <a href={`#/licao/tema/${id}`}>
+                    {p && <Miniatura fen={p.fen} orientacao={p.cor} />}
+                    <span>
+                      <b>{nome}</b>
+                      <span className="suave">{AULAS[id]?.oque}</span>
+                      {t && (
+                        <span className="progresso">
+                          {t.certos} de {t.feitos} de primeira
+                        </span>
+                      )}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      </div>
     </div>
   );
 }
