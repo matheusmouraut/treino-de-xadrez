@@ -2,3 +2,4 @@ pnpm-lock.yaml
 prototipo/
 docs/
 *.md
+packages/content/src/nomes-de-aberturas.json

@@ -77,6 +77,11 @@ export class Partida {
     return new Partida(fen, [], [posicaoDeFen(fen)]);
   }
 
+  /** Uma partida que começa em uma posição já pronta. */
+  static daPosicao(posicao: Chess): Partida {
+    return new Partida(makeFen(posicao.toSetup()), [], [posicao]);
+  }
+
   static deLances(ucis: readonly string[], fen?: string): Partida {
     return ucis.reduce((partida, uci) => partida.jogar(uci), Partida.nova(fen));
   }
@@ -121,6 +126,13 @@ export class Partida {
     return new Partida(this.fenInicial, [...this.lances, feito], [...this.posicoes, proxima]);
   }
 
+  /** Joga um lance em notação internacional, como nos arquivos PGN. */
+  jogarSan(san: string): Partida {
+    const lance = parseSan(this.posicao, san);
+    if (!lance || !isNormal(lance)) throw new LanceIlegal(`Lance ilegal: ${san} em ${this.fen}`);
+    return this.jogar(makeUci(lance));
+  }
+
   voltar(quantos = 1): Partida {
     const ficam = Math.max(0, this.lances.length - quantos);
     return new Partida(
@@ -128,6 +140,11 @@ export class Partida {
       this.lances.slice(0, ficam),
       this.posicoes.slice(0, ficam + 1),
     );
+  }
+
+  /** A partida até antes do meio-lance `indice`. */
+  ate(indice: number): Partida {
+    return this.voltar(this.lances.length - indice);
   }
 
   /** Destinos por casa, no formato do tabuleiro. */

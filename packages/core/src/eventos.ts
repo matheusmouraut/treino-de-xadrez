@@ -1,4 +1,5 @@
 import type { Color } from 'chessops/types';
+import type { Habito } from './comentario.ts';
 import type { Fim } from './partida.ts';
 import type { Ritmo } from './relogio.ts';
 
@@ -32,6 +33,16 @@ export type Evento =
       fim: Fim;
       lances: number;
       lancesVoltados: number;
+    }
+  | {
+      tipo: 'momento-revisto';
+      partidaId: string;
+      /** Meio-lance da partida. */
+      lance: number;
+      habito: Habito | null;
+      acertou: boolean;
+      tentativas: number;
+      dicas: number;
     };
 
 export type EventoGravado = Evento & { id: string; versao: 1; quando: number };

@@ -1,3 +1,5 @@
+import type { Avaliacao, LinhaDoMotor } from '@xadrez/core';
+
 /** Conversa com o Stockfish pelo protocolo UCI. Não depende de como o motor é executado. */
 export type Canal = {
   enviar: (linha: string) => void;
@@ -18,6 +20,14 @@ export type Stockfish = {
     elo: number;
     profundidade: number;
   }) => Promise<Resposta>;
+  /** Avalia com força total. Devolve até `linhas` variantes, da melhor para a pior. */
+  analisar: (pedido: {
+    fenInicial: string;
+    lances: readonly string[];
+    linhas: number;
+    tetoMs: number;
+    profundidade?: number;
+  }) => Promise<Avaliacao>;
 };
 
 const LIMITE_MS = 20_000;
@@ -55,19 +65,27 @@ export async function conectarStockfish(canal: Canal): Promise<Stockfish> {
   };
 
   await pedir(['uci'], (l) => (l.startsWith('uciok') ? true : undefined));
-  await pedir(['setoption name UCI_LimitStrength value true', 'isready'], (l) =>
-    l.startsWith('readyok') ? true : undefined,
-  );
+  await pedir(['isready'], (l) => (l.startsWith('readyok') ? true : undefined));
 
   let fila: Promise<unknown> = Promise.resolve();
+  // O motor atende um pedido por vez.
+  const naFila = <T>(tarefa: () => Promise<T>): Promise<T> => {
+    const resposta = fila.then(tarefa, tarefa);
+    fila = resposta.catch(() => {});
+    return resposta;
+  };
+  const posicao = (fen: string, lances: readonly string[]) =>
+    `position fen ${fen}${lances.length ? ` moves ${lances.join(' ')}` : ''}`;
   return {
     escolher({ fenInicial, lances, elo, profundidade }) {
       let esperado = 0.5;
       const tarefa = () =>
         pedir(
           [
+            'setoption name MultiPV value 1',
+            'setoption name UCI_LimitStrength value true',
             `setoption name UCI_Elo value ${elo}`,
-            `position fen ${fenInicial}${lances.length ? ` moves ${lances.join(' ')}` : ''}`,
+            posicao(fenInicial, lances),
             `go depth ${profundidade} movetime ${TETO_DE_BUSCA_MS}`,
           ],
           (linha): Resposta | undefined => {
@@ -80,10 +98,31 @@ export async function conectarStockfish(canal: Canal): Promise<Stockfish> {
             return lance ? { lance, esperado } : undefined;
           },
         );
-      // O motor atende um pedido por vez.
-      const resposta = fila.then(tarefa, tarefa);
-      fila = resposta.catch(() => {});
-      return resposta;
+      return naFila(tarefa);
+    },
+    analisar({ fenInicial, lances, linhas, tetoMs, profundidade = 18 }) {
+      const achadas: LinhaDoMotor[] = [];
+      return naFila(() =>
+        pedir(
+          [
+            'setoption name UCI_LimitStrength value false',
+            `setoption name MultiPV value ${linhas}`,
+            posicao(fenInicial, lances),
+            `go depth ${profundidade} movetime ${tetoMs}`,
+          ],
+          (linha): Avaliacao | undefined => {
+            const lida = / multipv (\d+) score (cp|mate) (-?\d+)(?! \w+bound) .* pv (.+)$/.exec(
+              linha,
+            );
+            if (lida) {
+              const [, qual, tipo, valor, variante] = lida;
+              const nota = tipo === 'mate' ? { mate: Number(valor) } : { cp: Number(valor) };
+              achadas[Number(qual) - 1] = { nota, lances: (variante as string).split(' ') };
+            }
+            return linha.startsWith('bestmove') ? achadas.filter(Boolean) : undefined;
+          },
+        ),
+      );
     },
   };
 }
