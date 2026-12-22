@@ -1,0 +1,160 @@
+ultima-fileira	00JET	3r2k1/5ppp/3Rp3/8/8/8/1P3PPP/2R3K1 b - - 0 34	d8d6 c1c8 d6d8 c8d8	399	mate-em-varios
+ultima-fileira	008Nz	6k1/2p2ppp/pnp5/B7/2P3PP/1P1bPPR1/r6r/3R2K1 b - - 1 29	d3e2 d1d8	470	mate-em-1
+ultima-fileira	0857A	1r1b4/R5pk/1Bp1pp1p/2Pp4/3P4/4PN2/5PPP/6K1 w - - 6 26	b6d8 b8b1 f3e1 b1e1	550	mate-em-varios
+ultima-fileira	060kO	4r1k1/1b3ppp/8/4R3/3R4/P5PP/1PP2P2/5K2 b - - 0 30	e8e5 d4d8 e5e8 d8e8	599	mate-em-varios
+ultima-fileira	05bAj	Q4bk1/5ppp/2p2n2/p1Pp4/8/1r2PN2/1B3PPP/q5K1 w - - 0 26	b2a1 b3b1 f3e1 b1e1	698	mate-em-varios
+ultima-fileira	06q6Y	7Q/p2P4/5rk1/5q1p/8/2P5/P4PPP/3R2K1 w - - 2 34	d7d8q f5f2 g1h1 f2f1 d1f1 f6f1	827	mate-em-varios
+ultima-fileira	02gXq	3r2k1/5ppp/p3p3/1qb1P3/8/2P1BQPP/8/5R1K b - - 3 26	c5e3 f3f7 g8h8 f7f8 d8f8 f1f8	938	mate-em-varios
+ultima-fileira	07fGJ	r1b2r2/4k1p1/ppp1pq2/4N1pQ/2PP4/8/PP3PPP/R2R2K1 w - - 6 24	d1d3 f6f2 g1h1 f2f1 a1f1 f8f1	1079	mate-em-varios
+ultima-fileira	01Xgf	5r1k/p1p3p1/7p/4p1r1/2P1Nq2/1P5Q/P5PP/3R2K1 w - - 6 32	e4g5 f4f2 g1h1 f2f1 d1f1 f8f1	1199	mate-em-varios
+ultima-fileira	05Ryc	k2rrn2/p1Q5/1p6/3q4/8/2N3B1/PPP2P1P/1K2R3 w - - 0 27	e1e8 d5h1 e8e1 h1e1 c3d1 d8d1	1916	mate-em-varios
+abafado	1BhEH	r1b2Q2/p4p1k/1p2pPpp/8/2B1P1n1/2NP4/PPP3PP/R4RqK w - - 3 20	f1g1 g4f2	498	mate-em-1
+abafado	0Gyak	r5rk/1p4pp/2qNQ3/p1n1P3/8/1P4RP/P4PPK/4R3 b - - 0 28	c5e6 d6f7	776	mate-em-1
+abafado	0eQCA	4r1k1/pp4p1/6Qp/3p4/5B2/3B3n/PPP3PP/R5qK w - - 4 25	a1g1 h3f2	830	mate-em-1
+abafado	0XRWL	1r5k/p3Rb1p/2Q4P/2p3p1/8/n1N5/PP4P1/Kq6 w - - 6 42	c3b1 a3c2	880	mate-em-1
+abafado	14abT	r4rk1/p4ppp/Qp6/4P3/8/2P2N2/P4PPP/R1nq2KR w - - 1 18	a6f1 c1e2	924	mate-em-1
+abafado	07ZwS	1nkr3r/1ppn1pp1/p2p3p/3N4/P3PP1b/3BB1PP/1PP5/2KR3R b - - 0 18	h4g3 d5e7	967	mate-em-1
+abafado	0ZAey	r3r3/p1q3pp/1p2Nk2/2B5/1n4Q1/8/PP4PP/2Rn3K w - - 3 24	e6c7 e8e1 c5g1 d1f2	1097	mate-em-varios
+abafado	0V8Fr	rnbqkb1r/1p1pnpp1/p1p1p2p/4P1B1/2PPN3/5N2/PP3PPP/R2QKB1R b KQkq - 1 8	h6g5 e4d6	1268	mate-em-1
+abafado	1AMw7	r2qkbnr/1p1bpppp/p1n5/1Bp5/4N3/5N2/PPPP1PPP/R1BQR1K1 b kq - 1 8	a6b5 e4d6	1389	mate-em-1
+abafado	01oma	r4q1k/1p4pp/1n2Q1pN/p3P3/Pbp1P3/3p4/1P2B1PP/5RK1 b - - 5 25	d3e2 f1f8 a8f8 e6g8 f8g8 h6f7	1939	mate-em-varios
+setima	2ypQX	6k1/p1p5/4N1pp/4p3/2P5/6PP/Pr2r3/2KR3R w - - 0 28	h1f1 e2c2	913	mate-em-1
+setima	1xl1c	8/1pk5/3Rb3/2p3Bp/4P2P/1P6/Pr3r2/1K1R4 w - - 1 38	b1c1 f2c2	947	mate-em-1
+setima	2ITZA	6k1/R7/2P1p1pp/4P3/P5P1/8/1r4rP/4R1K1 w - - 1 41	g1f1 b2f2	1034	mate-em-1
+setima	2AEBg	4r1k1/R5R1/1p1r2p1/7p/P7/2P2K2/7P/8 b - - 8 48	g8f8 a7f7	1083	mate-em-1
+setima	15v0R	5R2/pk6/1p5P/5p2/P7/1P6/1r4r1/1K1R4 w - - 1 46	b1c1 g2c2	1104	mate-em-1
+setima	31qvM	r3r1k1/1pR3Rp/5pp1/p7/8/PP5P/4p1P1/6K1 b - - 1 34	g8f8 c7f7	1131	mate-em-1
+setima	0X753	6k1/6p1/4R3/8/1P6/P7/2r3rp/4RKB1 w - - 0 43	g1h2 c2f2	1164	mate-em-1
+setima	2W2o6	4r1k1/R5Rp/p3r1p1/1p2P3/8/7P/bP4P1/7K b - - 5 36	g8f8 a7f7	1183	mate-em-1
+setima	0evYV	6k1/6pp/8/1pR5/p7/P5P1/1PPr1r1P/4K2R w - - 5 30	h1f1 f2e2	1413	mate-em-1
+setima	0BRxV	8/P6R/1kp1p3/1p3P2/1P1P4/R1P5/4r1rp/5K2 w - - 2 50	a7a8q g2f2	1777	mate-em-1
+opera	0IVqx	r2q1rk1/3b1p2/p3p1p1/1pppB2p/5PQ1/1P1PP2R/P1PN3P/R5K1 b - - 0 18	h5g4 h3h8	399	mate-em-1
+opera	0F71R	8/5R2/p3B1kp/6p1/4R3/3pNPb1/P5PP/1r3K2 w - - 6 36	e3d1 b1d1 e4e1 d1e1	524	mate-em-varios
+opera	0gcb9	4k3/2p1rpp1/1pB3np/4p3/8/P2RP1P1/r4P1P/6K1 b - - 7 33	e8f8 d3d8 e7e8 d8e8	663	mate-em-varios
+opera	084Ej	r3r1k1/pbp2p1Q/1pnq1Bp1/4p3/3P1R2/2PB4/PP4PP/R5K1 b - - 0 18	g8h7 f4h4 h7g8 h4h8	771	mate-em-varios
+opera	0gCzo	2kr4/pppqb2n/8/4Q3/6b1/2NB4/PPP2PPP/R1B1K2R w KQ - 3 15	d3h7 d7d1 c3d1 d8d1	922	mate-em-varios
+opera	07M4U	8/1p3p1k/1R6/3b2Pp/1P1Bp3/7P/2r3PK/8 b - - 4 40	e4e3 b6h6 h7g8 h6h8	1074	mate-em-varios
+opera	0Exrq	2r4k/pp4pp/4Q3/3p4/7b/B1P5/P2q2PP/5R1K b - - 0 27	c8g8 e6g8 h8g8 f1f8	1219	mate-em-varios
+opera	0Isdi	5rkQ/p1p1qp2/5R2/2p2b2/1P6/7P/PBP3PK/3q4 b - - 1 26	g8h8 f6h6 h8g8 h6h8	1484	mate-em-varios
+opera	0DMB1	5k1r/3Rbpp1/8/1Bp4p/8/5K1P/rP6/4R3 b - - 1 31	a2b2 d7d8 e7d8 e1e8	1628	mate-em-varios
+opera	02pAU	2r3k1/1p3p1p/pq3Bp1/3bPp2/3P3Q/6R1/Pr4PP/6RK b - - 3 27	b6b4 h4h7 g8h7 g3h3 h7g8 h3h8	1986	mate-em-varios
+arabe	0NgEL	1r3b1k/5p1p/4pN2/p3PnR1/P1B1KP2/8/2P5/8 b - - 3 38	b8b4 g5g8	492	mate-em-1
+arabe	1xmKZ	3r3k/1pR4R/5Np1/p7/7r/1P6/1n3PP1/6K1 b - - 4 34	h4h7 c7h7	680	mate-em-1
+arabe	2h91T	r3rb1k/1p4p1/p1qp1N1Q/5P2/P1p1P3/1P3n1P/1BP2P2/R5RK b - - 0 25	g7h6 g1g8	846	mate-em-1
+arabe	1UMRo	1r4k1/1p2R1bp/6p1/p5P1/3pN3/4r3/PP5P/2R3K1 b - - 1 26	g7f8 e4f6 g8h8 e7h7	918	mate-em-varios
+arabe	0OcOR	3r2k1/R4ppp/8/1p6/2p2Q1P/2P2n2/1P1r2q1/6RK w - - 0 35	g1g2 d2d1 g2g1 d1g1	981	mate-em-varios
+arabe	0CcKi	4r2k/3b1p1n/pr3N1P/1pp1P1R1/3p3n/2PP1Q1P/PPB2P2/6RK b - - 0 31	h4f3 g5g8 e8g8 g1g8	1069	mate-em-varios
+arabe	0hAUJ	r1bb1r1k/1q5p/p2p1N2/1pp1nP2/3NP2B/P7/1PP3QP/6RK b - - 0 28	c5d4 g2g8 f8g8 g1g8	1155	mate-em-varios
+arabe	0sdSq	2k3r1/1p3p2/2p2P2/8/4r2n/PP2B1NP/4RP1K/4b3 w - - 0 38	g3e4 h4f3 h2h1 g8g1	1320	mate-em-varios
+arabe	1jgyn	r4b1k/1p3ppq/2p1bN1p/4B3/3P1Q2/p1P3RP/5PPK/8 b - - 3 31	h7f5 f4h6 g7h6 g3g8	1554	mate-em-varios
+arabe	3D868	5rk1/pq3pb1/1p1Q4/2p2PR1/6Nr/2P1B3/PP3K2/8 b - - 2 35	h4h3 g4f6 g8h8 d6f8 g7f8 g5g8	2000	mate-em-varios
+canto	1tpz9	6k1/pp2R1pp/3R4/2p5/6r1/7n/PP4BP/5r1K w - - 3 26	g2f1 h3f2	399	mate-em-1
+canto	36sLc	8/5p2/kp2pPr1/p2pP3/P1pN1B1p/3n3P/8/3R3K w - - 4 46	f4h2 d3f2	712	mate-em-1
+canto	08Qzg	7R/1pk2Np1/1pp4p/2b4n/4P1P1/1PP5/1r6/4R1K1 w - - 1 30	g1h1 h5g3	801	mate-em-1
+canto	0pPfN	4r2k/pp5p/8/6N1/6R1/2r5/P1P1p2K/8 b - - 3 39	e2e1q g5f7	894	mate-em-1
+canto	2tEaY	1r1r3k/R2b4/3N2Qb/7p/3q3P/7B/5PK1/8 b - - 0 37	d8g8 d6f7	987	mate-em-1
+canto	1Esp2	r5k1/ppp1b1pp/4p3/4p2n/4P3/2NP1P1P/PPP2q2/R1BQ3K w - - 1 15	d1e2 h5g3	1080	mate-em-1
+canto	3VZpg	3r1r1k/3b3p/4p2P/np1pNN2/p1pP2Q1/P1P1R1K1/1Pq5/8 b - - 2 31	f8g8 e5f7	1164	mate-em-1
+canto	2e9KW	r3kb2/2p2pp1/ppp3r1/4P3/4Pq1p/1N2QP1n/PPP2P1P/R1B1R2K w q - 1 18	e3f4 h3f2	1347	mate-em-1
+canto	26zoV	2r2rk1/7p/4p1R1/4N3/p2Pp3/qbP1Q3/4K3/6R1 b - - 0 32	g8h8 g6g8 f8g8 e5f7	1602	mate-em-varios
+canto	2ARzP	1r1qr3/pbpn2pk/1p2p1Qb/4N3/3P4/2P4R/PP3PPP/5RK1 b - - 3 19	h7g8 g6f7 g8h8 h3h6 g7h6 e5g6	1966	mate-em-varios
+anastasia	1QPdO	r5k1/1R3pp1/7p/5P2/3N3P/KP1n4/8/8 w - - 11 42	b7a7 a8a7	419	mate-em-1
+anastasia	0Gybi	6k1/R7/1p6/2p2rN1/8/8/P3n1PK/8 w - - 1 34	g5e6 f5h5	654	mate-em-1
+anastasia	1iFOc	2kr4/p1p2pp1/1p2b1p1/3pN3/8/1BPPB3/PP2n1Pr/RN5K w - - 0 19	h1h2 d8h8 e3h6 h8h6	815	mate-em-varios
+anastasia	1oHSx	6k1/8/p1p1p3/2PpN3/3P1r2/1Pn5/P5P1/3R2K1 w - - 3 32	d1a1 c3e2 g1h2 f4h4	931	mate-em-varios
+anastasia	0xXpj	5rk1/p4pp1/3p4/5N1b/1p2PPR1/1B6/P4Q1K/q7 b - - 1 39	h5g4 f5e7 g8h7 f2h4 g4h5 h4h5	1022	mate-em-varios
+anastasia	0QVw8	8/3b1p1p/p3k1p1/2Q5/P2BB3/5P2/4n1P1/4qNK1 w - - 2 40	g1h2 e1h4	1265	mate-em-1
+anastasia	1peyZ	2kr3r/pp4p1/2pB1p2/6p1/P1Nn4/3P4/1P3PPP/2R2RK1 w - - 3 22	d6c5 d4e2 g1h1 h8h2 h1h2 d8h8	1361	mate-em-varios
+anastasia	0SJyX	2r3k1/1p2N1pp/pq2p3/3b3Q/P7/3R4/5bPP/7K b - - 1 33	g8h8 h5h7 h8h7 d3h3 f2h4 h3h4	1445	mate-em-varios
+anastasia	1LK3D	5rk1/pB3pp1/7p/4q3/2Qr4/8/P3nPPP/1R3R1K w - - 1 22	c4b5 e5h2 h1h2 d4h4	1496	mate-em-varios
+anastasia	2TuIy	r2q1rk1/5pp1/p2p3p/2p1pN2/PpP1P1Q1/1P1PR3/5P2/nN4K1 b - - 1 21	d8g5 g4g5 h6g5 f5e7 g8h7 e3h3	1901	mate-em-varios
+gancho	1EP5O	r7/pb1r4/1b3BNk/5P1R/5R2/8/P5PP/7K b - - 0 32	h6h5 f4h4	447	mate-em-1
+gancho	2luBj	8/p1pR1pk1/1p6/6r1/2P1p3/1P2Pn1r/P4P2/5K1R w - - 0 32	h1h3 g5g1 f1e2 g1e1	847	mate-em-varios
+gancho	2eDiK	2k5/qp5r/2pQ2p1/8/2N1p3/6P1/PPP2P1n/R4RK1 w - - 2 27	a1d1 h2f3 g1g2 h7h2	959	mate-em-varios
+gancho	0KYxG	r4b1r/ppp1kp2/4nNBp/4P3/8/4P3/PPP3PP/2KR3R b - - 0 15	f7g6 d1d7	1020	mate-em-1
+gancho	1tl5R	7r/8/1R1pR3/pPpP2k1/2P2pp1/P5n1/6P1/6K1 w - - 1 44	b6d6 h8h1 g1f2 h1f1	1118	mate-em-varios
+gancho	288vv	2R1R3/1r1n1k1p/1p3r1p/1p2bN2/1P4P1/5K1P/8/8 b - - 5 36	b7a7 e8e7 f7g6 e7g7	1185	mate-em-varios
+gancho	0SJpI	6k1/1b2r1pQ/3q1p2/2p1pP2/1p1p3N/1P1P3R/r1P2KPP/4R3 b - - 0 27	g8h7 h4g6 h7g8 h3h8 g8f7 h8f8	1289	mate-em-varios
+gancho	0e6iY	2r5/1p6/1p2R1k1/6N1/7P/6PK/r7/8 b - - 4 39	g6f5 g3g4 f5f4 e6e4	1409	mate-em-varios
+gancho	2PqVY	R4N2/6pk/3n3p/5P2/6r1/2n5/8/4K3 b - - 4 55	h7g8 f8g6 d6e8 a8e8 g8f7 e8f8	1590	mate-em-varios
+gancho	2kPny	2r1kQ2/pR1bqp1N/4p1p1/3pP3/8/2R5/6PP/7K b - - 0 26	e7f8 h7f6 e8e7 b7d7	1996	mate-em-varios
+pillsbury	04tL4	r3Q2k/pb4p1/1pp4p/5B2/3q1b2/7P/PP2RPP1/4R1K1 b - - 2 25	a8e8 e2e8	399	mate-em-1
+pillsbury	01fya	1rbR1rk1/5pp1/p3p2p/1p6/4B3/8/PPP2PPP/2KR4 b - - 1 18	f8d8 d1d8	510	mate-em-1
+pillsbury	0IJeP	6k1/1bR2p2/p4P2/5Bp1/p5P1/4b1K1/PP1r4/8 b - - 5 38	b7d5 c7c8	587	mate-em-1
+pillsbury	01Jrn	5rk1/3q1r1p/1p1bQ1p1/8/1P4R1/7P/3N2P1/5R1K w - - 5 34	e6d7 f7f1 d2f1 f8f1	690	mate-em-varios
+pillsbury	09lRd	4rn2/8/ppp1pB1k/5P2/2PPR3/8/P2K4/8 b - - 0 33	f8h7 e4h4	845	mate-em-1
+pillsbury	0Khlr	2R5/P6R/3kn3/6b1/8/5P1B/P4PKP/4r3 w - - 1 37	a7a8q e6f4 g2g3 e1g1 h3g2 g1g2	985	mate-em-varios
+pillsbury	0IMmC	7r/5R2/p1k1p3/n1N3p1/4b2b/P7/1PP1B1PK/3R4 w - - 3 30	c5e4 h4f2 f7h7 h8h7 e2h5 h7h5	1174	mate-em-varios
+pillsbury	0IROt	r2q1b2/2p2Brk/p1np3R/4p1p1/4P3/2PPBPP1/P2Q1PK1/R7 b - - 0 22	h7h6 a1h1	1349	mate-em-1
+pillsbury	0CRlU	5k2/p7/4b3/4p3/4Br2/2N1b3/PPP3RK/8 w - - 11 40	e4d5 f4h4 h2g3 h4h3	1676	mate-em-varios
+pillsbury	01iF8	5r1k/1p4pp/p5r1/3P4/3Bb2b/2Q5/PP4PP/R4B1K w - - 11 27	a1e1 f8f1 e1f1 e4g2 h1g1 g2f3	1984	mate-em-varios
+morphy	1JIW5	rn3r1k/pp2bp1p/2pp4/3q4/8/2B5/P5RP/6RK b - - 4 25	e7f6 c3f6	592	mate-em-1
+morphy	3P6M2	8/1P5R/3pk3/B3p3/2P2p2/8/r4bbP/2R1K3 w - - 3 38	e1d1 g2f3	864	mate-em-1
+morphy	0N40a	2k1r1nB/ppp2p1p/8/2P5/8/Pb4P1/3P1PBP/4K1R1 w - - 1 21	e1f1 b3c4 d2d3 c4d3	947	mate-em-varios
+morphy	39en4	4kb1r/1b1n1p1p/p3pp2/Bp6/8/4Pq2/PP1Q1PPP/1B3RK1 w k - 0 20	g2f3 h8g8 b1g6 g8g6 g1h1 b7f3	1025	mate-em-varios
+morphy	2F4ro	1rr3k1/K1p2ppp/8/2P5/3N1P2/2PbP1P1/3N2BP/2B4R w - - 1 25	d4c6 b8a8 a7b7 d3a6	1140	mate-em-varios
+morphy	2wH8y	2r2rk1/1q3ppp/4pQ2/p7/P2B4/1PR5/5PPP/3R2K1 b - - 0 25	g7f6 c3g3 g8h8 d4f6	1207	mate-em-varios
+morphy	3UJmm	8/4B2p/1p4p1/1k4P1/5PBP/3b3K/7R/6r1 w - - 4 67	g4f3 d3f5 f3g4 f5g4	1370	mate-em-varios
+morphy	2NI32	5b1r/pp2k1p1/2p1p2p/4Pp1Q/2P2P2/PPB5/5qPP/3R3K b - - 4 28	f2f4 c3b4 c6c5 b4c5	1531	mate-em-varios
+morphy	0aMGf	3N4/pp4kp/1n1Bp1p1/5b2/8/1B6/Pr3b1P/2R1K2R w - - 1 30	e1f1 f5h3	1686	mate-em-1
+morphy	1K3BM	8/1pp5/1b5R/4k1p1/7P/1B1K2P1/Pr3P2/8 b - - 2 31	g5h4 f2f4 e5f5 b3e6	1999	mate-em-varios
+boden	0KWcq	r3k2r/pQ1nbppp/4p3/q7/3P1Bb1/4P3/PP3PPP/R3KBNR w KQkq - 1 11	b7b4 e7b4	400	mate-em-1
+boden	1WI3y	2kr1b1r/pp1npbp1/2Q1p2p/3p4/6PP/1N1B2B1/PPP2P2/R3K2R b KQ - 0 18	b7c6 d3a6	668	mate-em-1
+boden	1sswv	2kr3r/1p1nbppb/p1N1p2p/2Pp4/1P1P1B2/4P2P/1P3PP1/R3KB1R b KQ - 0 16	b7c6 f1a6	764	mate-em-1
+boden	2o6QB	r4rk1/pp3p1p/2nb2p1/3p4/2pP4/P1PbqN1P/1P1N1PP1/R2QK1R1 w Q - 0 18	f2e3 d6g3	818	mate-em-1
+boden	1PoEG	2nr1b1r/pkp2pp1/2p4p/1p2Pb2/2PP3P/4BN2/PP1N1P2/2KR2R1 w - - 4 17	b2b3 f8a3	899	mate-em-1
+boden	3Qgf1	2kr1r2/pp1n1p2/1q3npp/2p5/2Bp4/1Pb2QB1/P1P2P1P/1K1R2R1 b - - 1 23	b6c6 f3c6 b7c6 c4a6	948	mate-em-varios
+boden	39Q5F	2kr3r/pp1n2pp/2p1p3/3n1p2/2RPP3/P2B1PB1/1P1K2PP/1R6 b - - 0 16	d5b6 c4c6 b7c6 d3a6	994	mate-em-varios
+boden	2I25Y	r3k3/p2bbp2/1p2p3/3p3r/5B2/P2BP3/1P2KP2/R5R1 b q - 3 23	e8c8 d3a6	1113	mate-em-1
+boden	06yrm	2kr3r/pp1n1pp1/2p1pn1p/2b2q2/2B2B2/2N2Q1P/PPP4P/R4R1K b - - 6 17	g7g5 f3c6 b7c6 c4a6	1319	mate-em-varios
+boden	05Kk4	1k1r3r/pp1nbpp1/2p1pn1p/q4b2/3P4/1BP1BN1P/PP2QPP1/1NKR3R w - - 1 16	b1d2 a5c3 b2c3 e7a3	1914	mate-em-varios
+dois-bispos	1aBZ5	k4b1r/pp3Ppp/2R2n2/1B3b2/5B2/8/PP3PPP/5RK1 b - - 0 16	b7c6 b5c6	446	mate-em-1
+dois-bispos	14G5p	r2qk2r/p1p2p2/2pb4/1p4p1/4P1p1/3P2B1/bPPQNPPP/2KR3R w kq - 0 14	b2b3 d6a3	646	mate-em-1
+dois-bispos	162iU	7k/pb5p/1p3qp1/3pP3/1P6/P2Bb1P1/1BP4P/7K w - - 0 28	e5f6 d5d4 d3e4 b7e4	724	mate-em-varios
+dois-bispos	308sW	6k1/pp1b3p/4p1p1/2p5/2B3P1/3P4/PPP2b1P/R6K w - - 0 25	a1f1 d7c6 c4d5 c6d5	776	mate-em-varios
+dois-bispos	1P7pY	4k3/4b2Q/4p1p1/p7/8/1P1b4/P7/K6R w - - 6 46	h1e1 e7f6 e1e5 f6e5	809	mate-em-varios
+dois-bispos	3ITKX	1r5k/pp2R2p/5bp1/2P2p2/2B1p3/4P3/P4PPP/4BK2 b - - 6 23	f6e7 e1c3 e7f6 c3f6	840	mate-em-varios
+dois-bispos	1KmtN	7r/p1Q2p2/1p2b1k1/2b2p2/5P2/3B3q/PPP3PB/3R3K w - - 0 28	g2h3 e6d5 d3e4 d5e4	875	mate-em-varios
+dois-bispos	1SuDn	7r/2RB3p/pp3qp1/k1p5/5B2/6K1/8/8 b - - 5 39	h8f8 f4d2 f6c3 d2c3	941	mate-em-varios
+dois-bispos	1QemR	rk1RbB1q/pp6/2n1BNn1/4p3/4P3/1P3N2/P1P2PPP/R5K1 b - - 4 24	c6d8 f8d6	1143	mate-em-1
+dois-bispos	1pZe2	r2r3k/3bBBbp/p1p2pp1/4P3/5P2/1P6/P1PQNqPP/3R3K b - - 5 25	d7h3 d2d8 a8d8 d1d8 g7f8 e7f6	1986	mate-em-varios
+dragonas	2eWm4	5r2/p2rk3/3ppq2/7p/2P1Q1p1/1P6/P3KP1P/4R1R1 w - - 0 27	e2f1 f6f2	460	mate-em-1
+dragonas	2ix4n	6k1/4Rp1p/8/8/1p4p1/6P1/4RPKP/1r1rN3 w - - 0 36	e1c2 d1g1	797	mate-em-1
+dragonas	09KHF	1R6/3R2p1/4p1kp/1P3p2/4n2P/4PKP1/r4P2/8 w - - 0 40	b8b7 a2f2	922	mate-em-1
+dragonas	24Jac	1R6/r2k4/1Rp1r1p1/3p1p1p/3P1P2/4PKPP/8/8 b - - 10 44	a7a3 b6b7 d7d6 b8d8	1000	mate-em-varios
+dragonas	3Qlm3	2k5/1p5p/1bbR4/1P4p1/5nP1/5PKP/4r3/3Q1R2 w - - 0 31	b5c6 e2g2	1112	mate-em-1
+dragonas	3Dvta	3r4/P4k1p/1N2p1p1/8/4p3/5nPB/5P1P/R2r1K2 w - - 1 33	a1d1 d8d1 f1g2 d1g1	1180	mate-em-varios
+dragonas	0FSvO	2Q5/P1P3N1/6kp/5p2/2qB4/4P1PP/4K3/8 w - - 11 62	e2f3 c4f1	1324	mate-em-1
+dragonas	3KOhZ	7k/5p1p/p3pNPB/2p1P3/7r/8/PPP2q2/2KR4 b - - 0 30	h4h6 d1d8 h8g7 d8g8	1460	mate-em-varios
+dragonas	1DnHx	5Q2/pp6/2p2k2/2Pp1p2/P7/4P2P/6PK/2q5 b - - 12 43	f6e5 f8e7	1622	mate-em-1
+dragonas	2sUn1	R3R3/3r2k1/3B1p1p/p2r2p1/4p1P1/4P3/5PP1/6K1 b - - 0 37	d7d6 e8e7 g7g6 a8g8	1992	mate-em-varios
+andorinha	3VwP6	r2q1b1r/pp3kpp/1np1bn2/6N1/8/8/PPPPQPPP/R1B1K2R b KQ - 1 10	f7e7 e2e6	399	mate-em-1
+andorinha	2O4v4	rnb1k2r/pppn1pp1/7p/2bNP3/4P2q/3P3P/PPP3P1/R1BQKBNR w KQkq - 1 8	e1e2 h4f2	789	mate-em-1
+andorinha	39m77	1R2r1k1/2n4p/p2pq1pB/2p2p2/2P2P2/5P1P/PQ4K1/8 b - - 7 37	g8f7 b2g7	910	mate-em-1
+andorinha	0bYhO	rn1qk2r/ppp5/3p3p/4p2Q/2B2P2/2b5/P1bN1P2/1R2K1NR b Kkq - 1 16	e8e7 h5f7	982	mate-em-1
+andorinha	1TnOr	1r5k/pp1b1Bpq/3p4/1N6/2P1pPpb/BP2P1R1/P4Q1K/4R3 w - - 1 30	f2g1 h4g3 h2g3 h7h3 g3f2 h3f3	1071	mate-em-varios
+andorinha	3QIrO	3Q4/1p6/p1k1b3/1P1pPp1q/3P1P2/P4PR1/2r5/5K2 b - - 0 41	a6b5 d8d6	1162	mate-em-1
+andorinha	0yhsx	r3r1k1/pp2p2p/5P1B/2qB2p1/2P5/1P6/P3n2P/Q6K b - - 1 27	e7e6 f6f7 g8f7 a1g7	1306	mate-em-varios
+andorinha	35BAA	1k4r1/p1p5/1p1p3p/b3p1q1/P3P3/1Q1P1P2/2P2K2/1R3R2 w - - 4 31	f2e2 g5d2	1462	mate-em-1
+andorinha	1IUpe	r6r/p4p1p/7Q/4b1p1/6k1/p7/P1P2PKP/8 b - - 1 26	a8e8 h6h3 g4f4 h3f3	1709	mate-em-varios
+andorinha	2pf9r	8/1Q2kn2/p2p1p1p/8/5P2/3P3P/q5P1/6K1 b - - 1 28	e7e6 f4f5 e6f5 b7e4 f5g5 e4g4	1992	mate-em-varios
+pombo	0iyo0	r2q1b1r/pppkp1p1/5n1p/3pnQ2/5NPP/5P2/PPP5/RNB1K2R b KQ - 1 13	e7e6 f5e6	647	mate-em-1
+pombo	0Letg	2rk1r2/pp4p1/8/3QP2p/q2P3P/5N2/2P1RPP1/3K4 b - - 0 25	d8c7 d5d6	911	mate-em-1
+pombo	0wIII	Q5k1/p6p/1p1Bq1p1/4p3/3p4/3n2P1/7P/6K1 b - - 1 42	g8g7 a8f8	973	mate-em-1
+pombo	2Cgd8	r7/5k1Q/2pP2p1/3p1b2/4p1q1/pPP5/P5B1/2K4R b - - 7 35	f7f6 h7e7	1041	mate-em-1
+pombo	0EuoS	3r2k1/1p3ppp/p7/8/1P2nP2/Pq2PK2/2R1Q1PP/2B5 w - - 7 30	f3e4 b3d5	1159	mate-em-1
+pombo	1Ss2d	3k2r1/p3n2p/1ppqPp2/3p1P2/3P4/2PN3r/PP2QKP1/5R2 w - - 0 28	g2h3 d6g3	1249	mate-em-1
+pombo	3TT3h	3rr3/pp4pk/7p/2p5/3np1Q1/2P5/PPK3PP/R1B2qNR w - - 0 26	c3d4 f1d3	1345	mate-em-1
+pombo	1DTs4	2k3r1/ppp5/4b2Q/4p3/1P1N3p/P2P3q/4P3/R4RK1 w - - 4 30	g1f2 h3g3	1438	mate-em-1
+pombo	14HlK	3r4/1q2kp2/2p1RNpQ/1p1p3p/3P4/6P1/1PP2P1P/6K1 b - - 0 30	e7e6 h6e3 e6f6 e3e5	1618	mate-em-varios
+pombo	2Bc7E	3r1k2/1p3ppQ/4p3/B3q3/3b4/P5RP/1P3PPK/1Br5 b - - 2 31	d4f2 h7h8 f8e7 h8d8	1987	mate-em-varios
+caixa	070BV	2rkRr2/2p3pp/2Qp1p2/3P2b1/3B2q1/8/PPP2PP1/1K2R3 b - - 7 26	f8e8 e1e8	501	mate-em-1
+caixa	2Rw7e	2k1r3/p1p3Qp/4r3/8/7B/2N2bPq/PPP4P/3R1RK1 w - - 0 23	f1f3 e6e1 d1e1 e8e1 f3f1 e1f1	759	mate-em-varios
+caixa	0Kqgt	2b2rk1/p4B1p/2pR2pQ/7n/Nr6/8/PPP3qP/2K2R2 b - - 0 18	f8f7 d6d8 f7f8 d8f8	940	mate-em-varios
+caixa	1St05	r1bR3r/q4pk1/p3n1p1/1p2P1QN/8/8/PPP2PPP/1K2R3 b - - 0 23	h8h5 g5f6 g7h7 d8h8	1089	mate-em-varios
+caixa	034yb	3r1r1k/p1p2p1P/4p1p1/4P3/2n4Q/P3BK2/q5P1/nR6 b - - 2 26	c4e3 h4f6 h8h7 b1h1 h7g8 h1h8	1185	mate-em-varios
+caixa	2rqEO	r7/ppp2kR1/3p1P1B/7P/2q5/2P5/3QrP2/2K5 b - - 2 31	f7f6 d2g5 f6e6 g7e7	1393	mate-em-varios
+caixa	1J5kg	4rr2/1bpq2p1/p4pnk/1p1Pp1N1/4P2P/P1N2QP1/1P3P2/2K3RR b - - 1 21	f6g5 h4g5 h6g5 h1h5	1568	mate-em-varios
+caixa	2itt9	5rk1/1bq5/p1p2PpQ/1p6/8/PP4b1/1B6/1K1R4 b - - 1 30	c7h7 f6f7 f8f7 d1d8 f7f8 d8f8	1673	mate-em-varios
+caixa	182u6	1r5k/4R1p1/7p/1q6/5P2/2P3P1/3K4/4Q1R1 w - - 8 47	d2d1 b5d3 d1c1 b8b1	1801	mate-em-varios
+caixa	02sI2	3R4/ppp3rk/5Q2/8/2q5/5P2/1P1R2Pr/5K2 w - - 6 34	f1f2 g7g2 f2e3 g2e2 d2e2 h2e2	1985	mate-em-varios

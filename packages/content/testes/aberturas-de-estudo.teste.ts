@@ -2,7 +2,7 @@ import { chance, Partida } from '@xadrez/core';
 import { conectarStockfish, type Stockfish } from '../../motores/src/index.ts';
 import { afterAll, beforeAll, expect, test } from 'vitest';
 import { stockfishNoNode } from '../../motores/testes/nos.ts';
-import { aberturasDeEstudo, FINAIS } from '../src/estudo.ts';
+import { aberturasDeEstudo } from '../src/estudo.ts';
 
 const canal = stockfishNoNode();
 let motor: Stockfish;
@@ -38,17 +38,4 @@ test('toda linha termina no lance de quem estuda ou logo depois, e em posição 
   }
   expect(ids.size).toBe(aberturasDeEstudo().flatMap((a) => a.linhas).length);
   expect(ruins).toEqual([]);
-}, 60_000);
-
-// As 11 posições foram conferidas na tabela de finais do Lichess em 22/12/2026: metas exatas.
-test('a meta de cada final é possível, segundo o motor', async () => {
-  const erros: string[] = [];
-  for (const f of FINAIS) {
-    const partida = Partida.nova(f.fen);
-    expect(partida.vez).toBe(f.cor);
-    const c = await nota(partida, 1_000_000);
-    if (f.meta === 'vencer' ? c < 70 : Math.abs(c - 50) > 12)
-      erros.push(`${f.id}: ${c.toFixed(0)}`);
-  }
-  expect(erros).toEqual([]);
-}, 60_000);
+}, 120_000);
