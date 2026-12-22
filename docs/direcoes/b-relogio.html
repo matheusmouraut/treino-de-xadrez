@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Direção B: Relógio</title><link rel="icon" href="data:,"><link rel="stylesheet" href="comum.css">
+<style>
+@font-face{font-family:Jost;font-weight:100 900;src:url(fontes/jost.woff2)}
+:root{--letra:Jost,sans-serif;--raio:10px;--fundo:#dfe6e4;--papel:#fff;--tinta:#12292e;--suave:#4a6066;--linha:#8fa5a8;--caixa:#0d4a58;--caixa-tinta:#f2f8f6;--band:#c9252b;
+--a1:#0d4a58;--a2:#4f94a0;--a3:#e0a92e;--clara:#e9eeea;--escura:#6fa0a8;--ultimo-c:#f0cf7c;--ultimo-e:#d2a63f;--sel:#c9252b;--coord-c:#12292e;--coord-e:#0a2126;--foco:#c9252b;--forte:#0d4a58;--forte-tinta:#fff;--boa:#13704f;--ruim:#c9252b;--marca:#c9252b;--marca-tinta:#fff;--barra:#0d4a58;--barra-tinta:#e9f3f1}
+[data-tema=escuro]{--fundo:#0c343f;--papel:#15495a;--tinta:#eef5ea;--suave:#b5cdcb;--linha:#5b8a95;--caixa:#072630;--caixa-tinta:#eef5ea;--a1:#d9ecd0;--a2:#7fbac2;--a3:#efbf4d;--clara:#c3d3d0;--escura:#4c828e;--coord-e:#fff;--foco:#ffd667;--forte:#d9ecd0;--forte-tinta:#0c343f;--boa:#9be3b8;--ruim:#ffb0a8;--marca:#ffb0a8;--marca-tinta:#0c343f;--barra:#072630}
+.branca{--p:#fff;--t:#12292e;--d:#12292e}.preta{--p:#12292e;--t:#12292e;--d:#fff}[data-tema=escuro] .preta{--p:#0a1f26;--t:#0a1f26}
+nav.destinos a[aria-current]{font-weight:700;background:var(--papel);color:var(--tinta)}
+.hoje{max-width:900px;margin:0 auto;padding:14px 12px;display:grid;gap:14px}
+.mostrador{position:relative;width:min(100%,340px);margin:0 auto;aspect-ratio:1}
+.mostrador svg{display:block;width:100%}
+.mostrador text{font:600 9px Jost,sans-serif;fill:var(--tinta);text-anchor:middle;dominant-baseline:central}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:10px}.topo h1{font-size:28px;line-height:1.1;font-weight:600}
+.etapas li{display:grid;grid-template-columns:18px 1fr auto;gap:12px;align-items:center;min-height:52px;border-bottom:1px solid var(--linha)}
+.etapas i{width:18px;height:18px;border-radius:50%}.etapas b{font-size:18px;font-weight:600;display:block;line-height:1.2}.etapas small{font-size:14px;color:var(--suave)}.etapas span{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
+.atalhos a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;text-decoration:none}.atalhos h2{font-size:18px;font-weight:600;line-height:1.2}.atalhos p{color:var(--suave);font-size:15px}
+.atalhos a:first-child{background:var(--caixa);color:var(--caixa-tinta);border-radius:14px;padding:10px 14px}.atalhos a:first-child p{color:inherit}.atalhos a:last-child{padding:6px 14px}.mini-tab{width:72px;flex:none;border-radius:4px;overflow:hidden}
+.lado{background:var(--caixa);color:var(--caixa-tinta);min-height:58px}.lado b{font-size:18px;font-weight:600}.dig{font-size:22px;font-weight:500;min-width:58px;text-align:right}.rel svg{width:48px;height:48px}.rel:not(.ativo) .dig{opacity:.8}
+.rel .preta,.cap .preta{--t:#cfe3e2}
+.lances{font-size:17px}.lan.atual{font-weight:700;box-shadow:0 3px var(--band)}.de b{font-weight:600}.comentario{font-size:17px}
+.resumo h1{font-size:25px;line-height:1.15;font-weight:600}.resumo p{color:var(--suave);font-size:15px}
+.grafico path{stroke:var(--tinta);stroke-width:2;vector-effect:non-scaling-stroke}.grafico path.meio{stroke:var(--linha);stroke-width:1}.marca span{border-radius:50%}
+.licao{border-top:1px solid var(--linha);margin:0 12px;padding:12px 0}
+@media(min-width:700px){.hoje{grid-template-columns:1fr 1fr;gap:20px 36px;padding:28px 20px;align-items:center}.hoje .topo{grid-column:1/-1}.mostrador{width:100%;max-width:400px;grid-row:2/4}.adv{border-radius:14px 14px 0 0}.eu{border-radius:0 0 14px 14px}[data-tela=revisao] .tab{border-radius:10px;overflow:hidden}}
+</style></head><body>
+<nav class="destinos" aria-label="Principal"></nav>
+<main>
+<section data-tela="hoje"><div class="hoje">
+ <div class="topo"><h1>Treino de hoje</h1><div class="tempo" role="group" aria-label="Minutos disponíveis"><button data-tempo="15">15</button><button data-tempo="30">30</button><button data-tempo="60">60</button></div></div>
+ <div class="mostrador" data-mostrador></div>
+ <ol class="etapas"><li><i style="background:var(--a1)"></i><div><b>Revisão</b><small>Cartões que vencem hoje</small></div><span data-min="0"></span></li><li><i style="background:var(--a2)"></i><div><b>Tática</b><small>Peça mal defendida</small></div><span data-min="1"></span></li><li><i style="background:var(--a3)"></i><div><b>Tema da semana</b><small>Capturas perto do rei</small></div><span data-min="2"></span></li></ol>
+ <div class="atalhos"><a href="#jogar"><div><h2>Continuar a partida</h2><p>Bot 1200, lance 16. Sua vez.</p></div><div class="tab mini-tab" data-mini="30"></div></a><a href="#revisao"><div><h2>Rever a última partida</h2><p>Três momentos para tentar de novo.</p></div></a></div>
+</div></section>
+<section data-tela="jogar" hidden></section><section data-tela="revisao" hidden></section>
+</main>
+<script>
+(()=>{const pol=(g,r)=>{const a=(g-90)*Math.PI/180;return[(50+r*Math.cos(a)).toFixed(2),(50+r*Math.sin(a)).toFixed(2)]};
+const ticks=(n,r1,r2,forte)=>Array.from({length:n},(_,i)=>{const f=i%5==0;return`<path d="M${pol(i*360/n,f?forte:r1)}L${pol(i*360/n,r2)}" stroke="var(--tinta)" stroke-width="${f?1.1:.4}"/>`}).join('');
+const arco=(de,ate,r,l,cor)=>ate-de>=360?`<circle cx="50" cy="50" r="${r}" fill="none" stroke="${cor}" stroke-width="${l}"/>`:`<path d="M${pol(de,r)}A${r} ${r} 0 ${ate-de>180?1:0} 1 ${pol(ate,r)}" fill="none" stroke="${cor}" stroke-width="${l}"/>`;
+window.DIRECAO={letra:'B',pecas:'geometrica',
+ // Relógio de partida: ponteiro dos minutos e bandeirinha que sobe perto do doze
+ relogio:(s)=>{const g=(60-s/60)*6%360,h=330+(60-s/60)*.5;return`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/>${Array.from({length:12},(_,i)=>`<path d="M${pol(i*30,38)}L${pol(i*30,45)}" stroke="#12292e" stroke-width="4"/>`).join('')}<path d="M${pol(352,44)}L${pol(352,26)}L${pol(338,34)}Z" fill="#c9252b"/><path d="M50 50L${pol(h,22)}" stroke="#12292e" stroke-width="7" stroke-linecap="round"/><path d="M50 50L${pol(g,36)}" stroke="#12292e" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="#12292e"/></svg>`},
+ plano:(p,t)=>{let d=0;const arcos=p.map((m,i)=>{const a=arco(d*6+.8,(d+m)*6-.8,29,13,`var(--a${i+1})`);d+=m;return a}).join('');
+  document.querySelector('[data-mostrador]').innerHTML=`<svg viewBox="0 0 100 100" role="img" aria-label="${t} minutos: ${p.join(', ')}"><circle cx="50" cy="50" r="49.5" fill="var(--caixa)"/><circle cx="50" cy="50" r="46" fill="var(--papel)"/>${ticks(60,43,44.8,42)}${Array.from({length:12},(_,i)=>{const[x,y]=pol(i*30,38.5);return`<text x="${x}" y="${y}" style="font-size:5.200px">${i*5||60}</text>`}).join('')}${arcos}<path d="M50 50L${pol(t*6,34)}" stroke="var(--band)" stroke-width="1.6" stroke-linecap="round"/><circle cx="50" cy="50" r="15" fill="var(--papel)"/><text x="50" y="48" style="font-size:14px">${t}</text><text x="50" y="58" style="font-size:5px;font-weight:500">minutos</text></svg>`},
+ grafico:p=>`<path class="meio" d="M0 50H100"/><path d="${p.map(([x,y])=>`M${x.toFixed(2)} 50V${(y*.96+2).toFixed(1)}`).join('')}"/>`}})()
+</script>
+<script src="chess.js"></script><script src="dados.js"></script><script src="pecas.js"></script><script src="comum.js"></script></body></html>

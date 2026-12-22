@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Direção A: Planilha</title><link rel="icon" href="data:,"><link rel="stylesheet" href="comum.css">
+<style>
+@font-face{font-family:Barlow;font-weight:400;src:url(fontes/barlow-400.woff2)}@font-face{font-family:Barlow;font-weight:600;src:url(fontes/barlow-600.woff2)}
+@font-face{font-family:"Barlow Semi";font-weight:600;src:url(fontes/barlow-semi-600.woff2)}@font-face{font-family:Caneta;src:url(fontes/kalam-400.woff2)}
+:root{--letra:Barlow,sans-serif;--fundo:#c3d2ce;--papel:#fbfdfb;--tinta:#17302b;--suave:#4c665f;--linha:#7fa196;--caneta:#1d3a96;--amarela:#f8e78e;--rosa:#f6c9d2;--carbono:#17302b;
+--clara:#fbfdfb;--escura:#a9c4bb;--ultimo-c:#f8e78e;--ultimo-e:#dcc95e;--sel:#1d3a96;--coord-c:#3f5f56;--coord-e:#17302b;--foco:#1d3a96;--forte:#1d3a96;--forte-tinta:#fff;--boa:#1c6b4a;--ruim:#b3173a;--marca:#b3173a;--marca-tinta:#fff;--barra:#fbfdfb;--barra-tinta:#17302b}
+[data-tema=escuro]{--fundo:#101733;--papel:#1c2549;--tinta:#e6ebfb;--suave:#a9b4dc;--linha:#56649c;--caneta:#a9c0ff;--amarela:#57501f;--rosa:#5b2a40;--clara:#a7b3d8;--escura:#5f6fa8;--ultimo-c:#d8cb7a;--ultimo-e:#aa9c45;--sel:#101733;--coord-c:#101733;--coord-e:#fff;--foco:#ffe27a;--forte:#a9c0ff;--forte-tinta:#101733;--boa:#86dcb0;--ruim:#ff9fb2;--marca:#ff9fb2;--marca-tinta:#101733;--barra:#1c2549;--barra-tinta:#e6ebfb}
+.branca{--p:#fff;--t:#17302b;--d:#17302b}.preta{--p:#1b2430;--t:#1b2430;--d:#fff}
+[data-tema=escuro] .cap .preta{--t:#a9c0ff}
+.casa.escura:not(.ultimo){background:repeating-linear-gradient(135deg,transparent 0 3px,#0000000f 3px 4px),var(--escura)}
+nav.destinos{border-top:1px solid var(--linha)}nav.destinos a{font-weight:600;border-top:4px solid transparent}nav.destinos a[aria-current]{border-color:var(--caneta);color:var(--caneta)}
+/* Hoje: três vias da mesma planilha */
+.folhas{max-width:760px;margin:0 auto;padding:12px}
+.via{position:relative;border:1px solid var(--linha);padding:14px}
+.via.branca-v{background:var(--papel);z-index:2}
+.via.amarela-v{background:var(--amarela);margin:-1px 0 0 10px;z-index:1}.via.rosa-v{background:var(--rosa);margin:-1px 0 0 20px}
+.topo{display:flex;justify-content:space-between;align-items:end;gap:12px;padding-bottom:12px}
+.topo h1{white-space:nowrap;font:600 25px/1.2 "Barlow Semi",sans-serif}
+.pl{width:100%;border-collapse:collapse}.pl th{font-weight:400;text-align:left;color:var(--suave);font-size:14px}.pl :is(th,td){border:1px solid var(--linha);padding:0 10px;height:30px}
+.pl td{height:62px}.pl .n{width:36px;text-align:center;font-weight:600;padding:0}.pl .m{width:84px;font:20px Caneta,cursive;color:var(--caneta);white-space:nowrap}
+.pl b{font:600 19px/1.2 "Barlow Semi",sans-serif;display:block}.pl small{font-size:14px;color:var(--suave)}
+.pe{display:flex;gap:10px;align-items:center;padding-top:12px}.pe .b{flex:1;text-align:center;text-decoration:none;display:grid;place-items:center}
+.via a.linha{display:flex;gap:14px;align-items:center;text-decoration:none;min-height:44px}.via h2{font:600 19px/1.2 "Barlow Semi",sans-serif}.mini-tab{width:92px;flex:none;border:1px solid var(--tinta)}
+/* Jogar e Revisão */
+.lado{background:var(--papel);border-bottom:1px solid var(--linha)}.lado b{font:600 19px "Barlow Semi",sans-serif}.dig{font:600 24px "Barlow Semi",sans-serif}.rel:not(.ativo){color:var(--suave)}.rel.ativo .dig{box-shadow:0 3px var(--caneta)}
+.painel,.momento{background:var(--papel)}.comentario{background:var(--amarela);margin:-10px -12px 0;padding:10px 12px;border-bottom:1px solid var(--linha)}
+.lan.meu{font:18px/1 Caneta,cursive;color:var(--caneta)}.lan.atual{box-shadow:0 2px currentColor}
+.resumo{background:var(--papel);border-bottom:0}.resumo h1,.licao h2{font:600 23px/1.15 "Barlow Semi",sans-serif}.resumo p{color:var(--suave);font-size:15px}
+.grafico{margin:0;padding:0;background:repeating-linear-gradient(var(--linha) 0 1px,transparent 1px 25%),var(--papel);border-bottom:1px solid var(--linha)}.grafico path{fill:none;stroke:var(--caneta);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.momento{background:var(--rosa)}.licao{background:var(--papel);border-top:1px solid var(--linha)}.b{--botao:var(--papel)}
+@media(min-width:700px){.painel,.resumo,.momento,.licao,.grafico{border:1px solid var(--linha);border-top-width:0}.painel,.resumo{border-top-width:1px}.comentario{border-top:0}.lances{margin:0 -12px;border-bottom:1px solid var(--linha)}.lances li{background:linear-gradient(var(--linha),var(--linha)) 0 100%/100% 1px no-repeat;min-height:34px}.lances li>*{padding:0 10px}.lances .num{text-align:center;padding:0}.lado{border:1px solid var(--linha)}.folhas{padding-top:28px}.via{padding:20px}}
+@media(min-width:1000px){nav.destinos{border:0;border-right:1px solid var(--linha)}nav.destinos a{border:0;border-left:4px solid transparent}}
+</style></head><body>
+<nav class="destinos" aria-label="Principal"></nav>
+<main>
+<section data-tela="hoje"><div class="folhas">
+ <div class="via branca-v"><div class="topo"><h1>Treino de hoje</h1><div class="tempo" role="group" aria-label="Minutos disponíveis"><button data-tempo="15">15</button><button data-tempo="30">30</button><button data-tempo="60">60</button></div></div>
+ <table class="pl"><thead><tr><th class="n" scope="col">Nº</th><th scope="col">Atividade</th><th scope="col">Tempo</th></tr></thead><tbody>
+ <tr><td class="n">1</td><td><b>Revisão</b><small>Cartões que vencem hoje</small></td><td class="m" data-min="0"></td></tr>
+ <tr><td class="n">2</td><td><b>Tática</b><small>Peça mal defendida</small></td><td class="m" data-min="1"></td></tr>
+ <tr><td class="n">3</td><td><b>Tema da semana</b><small>Capturas perto do rei</small></td><td class="m" data-min="2"></td></tr></tbody></table></div>
+ <div class="via amarela-v"><a class="linha" href="#jogar"><div class="tab mini-tab" data-mini="30"></div><div><h2>Continuar a partida</h2><p>Bot 1200, lance 16. Sua vez.</p></div></a></div>
+ <div class="via rosa-v"><a class="linha" href="#revisao"><div><h2>Rever a última partida</h2><p>Três momentos para tentar de novo.</p></div></a></div>
+</div></section>
+<section data-tela="jogar" hidden></section><section data-tela="revisao" hidden></section>
+</main>
+<script>window.DIRECAO={letra:'A',pecas:'torneada',semIcones:true,grafico:p=>`<path d="M${p.map(([x,y])=>x.toFixed(2)+' '+(y*.92+4).toFixed(1)).join('L')}"/>`}</script>
+<script src="chess.js"></script><script src="dados.js"></script><script src="pecas.js"></script><script src="comum.js"></script></body></html>
