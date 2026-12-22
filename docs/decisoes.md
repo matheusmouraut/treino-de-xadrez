@@ -37,7 +37,7 @@
 | Maia-3 roda no navegador, em ONNX | Joga sem internet e sem custo de servidor. Cerca de 40 ms por lance neste computador | Serviço em Python para cada lance |
 | Modelo convertido fica no repositório (10 MB) | `pnpm subir` funciona sem instalar o PyTorch. `services/maia/converter.py` gera o mesmo arquivo byte a byte | Baixar e converter na instalação |
 | O Maia recebe as 8 últimas posições reais | É assim que ele foi treinado | Só a posição atual |
-| Stockfish limitado acima de 2200 | O Maia mede menos do que o rótulo nessa faixa. Ver `docs/calibracao.md` | Maia em toda a escala |
+| Stockfish limitado acima de 2000 | O Maia mede menos do que o rótulo nessa faixa. Ver `docs/calibracao.md` | Maia em toda a escala |
 | Rating do bot corrigido pelo torneio | O rating pedido ao Maia não corresponde à força medida | Mostrar o número de entrada do modelo |
 | Bot não desiste | Quem está aprendendo precisa praticar a conversão da vantagem | Desistir em posição perdida |
 | Empate automático em 3 repetições e 50 lances | Evita partida sem fim contra o bot | Exigir pedido, como em torneio |

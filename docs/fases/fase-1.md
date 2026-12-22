@@ -24,3 +24,19 @@ Começou em 22/12/2026, depois da aprovação do visual.
 - Partida com professor, com vantagem, às cegas e Chess960.
 - Hoje, Treinar e Estudar: a barra só mostra Jogar e Perfil.
 - Mapa de habilidades: a Fase 1 só guarda partidas, tempo por lance e respostas, que a Fase 2 usa como prova.
+
+## Resultado, em 22/12/2026
+
+| Critério | Resultado |
+|---|---|
+| 50 partidas sem lance ilegal | Mais de 3 mil partidas entre bots, nenhuma com lance ilegal |
+| Relatório de calibração | `docs/calibracao.md` |
+| Toque em até 50 ms | Até 37 ms com o processador seis vezes mais lento. **O primeiro toque da sessão passa disso**, de 34 a 101 ms |
+
+No ar em https://matheusmouraut.github.io/treino-de-xadrez/ e, com `pnpm subir`, em http://localhost:5180.
+
+## Pendente
+
+- Medir o toque e o tempo do bot em um celular de verdade.
+- A conversa inicial ainda não pergunta quais aberturas a pessoa joga. Entra com o repertório, na Fase 4.
+- O site publicado não tem API nem banco no servidor. Nada na Fase 1 precisa deles.
