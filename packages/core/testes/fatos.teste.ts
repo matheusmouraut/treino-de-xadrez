@@ -1,5 +1,15 @@
 import { expect, test } from 'vitest';
-import { type Fato, fatosDaLinha, ganhoEm, Partida, posicaoDeFen } from '../src/index.ts';
+import {
+  comentarLance,
+  dicas,
+  type Fato,
+  fatosDaLinha,
+  ganhoEm,
+  lerAmeaca,
+  Partida,
+  posicaoDeFen,
+  paraPortugues,
+} from '../src/index.ts';
 import exercicios from './exercicios-lichess.json' with { type: 'json' };
 
 // Temas marcados pelo Lichess (CC0), sem relação com este código. O mínimo é a taxa medida ao
@@ -51,4 +61,73 @@ test('conta trocas até o fim, com cravada e peça que chega por trás', () => {
 test('linha com roque não confunde o detector', () => {
   const inicio = Partida.deLances('e2e4 e7e5 g1f3 b8c6 f1c4 f8c5'.split(' ')).posicao;
   expect(fatosDaLinha(inicio, ['e1g1', 'g8f6', 'd2d3'])).toEqual([]);
+});
+
+// Confere o texto sem usar o validador do código: lê só o tabuleiro e os lances legais.
+const PECAS: Record<string, string> = {
+  peão: 'pawn',
+  cavalo: 'knight',
+  bispo: 'bishop',
+  torre: 'rook',
+  dama: 'queen',
+  rei: 'king',
+};
+function inventados(texto: string, passos: Partida[]): string[] {
+  const legais = new Set(
+    passos.flatMap((p) =>
+      [...p.destinos()].flatMap(([de, para]) =>
+        (para as string[]).flatMap((c) =>
+          (p.ehPromocao(de, c) ? ['q', 'r', 'b', 'n'] : ['']).map((x) =>
+            paraPortugues(p.jogar(de + c + x).lances.at(-1)?.san ?? ''),
+          ),
+        ),
+      ),
+    ),
+  );
+  const erros: string[] = [];
+  const resto = texto.replace(
+    /(peão|cavalo|bispo|torre|dama|rei) (?:de|em) ([a-h][1-8])/g,
+    (trecho, peca: string, casa: string) => {
+      const coluna = casa.charCodeAt(0) - 97;
+      const n = (Number(casa[1]) - 1) * 8 + coluna;
+      if (!passos.some((p) => p.posicao.board.getRole(n) === PECAS[peca])) erros.push(trecho);
+      return '';
+    },
+  );
+  for (const [san] of resto.matchAll(
+    /O-O(?:-O)?[+#]?|[RDTBC]?[a-h]?[1-8]?x?[a-h][1-8](?:=[DTBC])?[+#]?/g,
+  )) {
+    if (!legais.has(san)) erros.push(san);
+  }
+  return erros;
+}
+
+test('nenhum comentário, ameaça ou dica cita peça, casa ou lance que não existe', () => {
+  const erros: string[] = [];
+  let textos = 0;
+  for (const { id, fen, lances } of exercicios) {
+    const inicio = Partida.nova(fen);
+    const [anterior = '', ...linha] = lances.split(' ');
+    const passos = [inicio];
+    for (const uci of [anterior, ...linha]) passos.push((passos.at(-1) as Partida).jogar(uci));
+    const depois = passos[1] as Partida;
+    const comentario = comentarLance({
+      antes: inicio.posicao,
+      lance: { uci: anterior, cor: inicio.vez, classe: 'grave', perda: 40, antes: 60, depois: 20 },
+      melhor: [],
+      resposta: linha,
+    });
+    const falas = [
+      comentario?.texto,
+      lerAmeaca(depois.posicao, linha)?.texto,
+      ...dicas(depois.posicao, linha),
+    ];
+    for (const fala of falas) {
+      if (!fala) continue;
+      textos++;
+      erros.push(...inventados(fala, passos).map((e) => `${id}: "${e}" em "${fala}"`));
+    }
+  }
+  expect(textos).toBeGreaterThan(2000);
+  expect(erros).toEqual([]);
 });

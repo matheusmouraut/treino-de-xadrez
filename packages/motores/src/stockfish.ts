@@ -27,6 +27,8 @@ export type Stockfish = {
     linhas: number;
     tetoMs: number;
     profundidade?: number;
+    /** Só considera estes lances. */
+    soEstes?: readonly string[];
   }) => Promise<Avaliacao>;
 };
 
@@ -100,7 +102,7 @@ export async function conectarStockfish(canal: Canal): Promise<Stockfish> {
         );
       return naFila(tarefa);
     },
-    analisar({ fenInicial, lances, linhas, tetoMs, profundidade = 18 }) {
+    analisar({ fenInicial, lances, linhas, tetoMs, profundidade = 18, soEstes }) {
       const achadas: LinhaDoMotor[] = [];
       return naFila(() =>
         pedir(
@@ -108,7 +110,7 @@ export async function conectarStockfish(canal: Canal): Promise<Stockfish> {
             'setoption name UCI_LimitStrength value false',
             `setoption name MultiPV value ${linhas}`,
             posicao(fenInicial, lances),
-            `go depth ${profundidade} movetime ${tetoMs}`,
+            `go depth ${profundidade} movetime ${tetoMs}${soEstes ? ` searchmoves ${soEstes.join(' ')}` : ''}`,
           ],
           (linha): Avaliacao | undefined => {
             const lida = / multipv (\d+) score (cp|mate) (-?\d+)(?! \w+bound) .* pv (.+)$/.exec(

@@ -325,6 +325,26 @@ export function licaoPrincipal(
   return [...soma.values()].sort((a, b) => b.custo - a.custo)[0] ?? null;
 }
 
+/** O que o adversário faria se a vez fosse dele. Nulo quando não há nada concreto. */
+export function lerAmeaca(
+  posicaoDele: Chess,
+  linhaDele: readonly string[],
+): { texto: string; fato: Fato; casas: string[] } | null {
+  const achado = fatoPrincipal(posicaoDele, linhaDele);
+  if (!achado) return null;
+  const { fato } = achado;
+  const texto =
+    fato.tipo === 'peca-solta'
+      ? `${inicial(chamar(fato.alvo))} está em perigo.`
+      : fato.tipo === 'mate'
+        ? `O adversário ameaça ${descrever(fato)}.`
+        : fato.tipo === 'material'
+          ? 'O adversário ameaça ganhar material.'
+          : `O adversário ameaça ${descrever(fato)}.`;
+  const validas = [posicaoDele, ...posicoesDaLinha(posicaoDele, linhaDele)];
+  return comentarioValido(texto, validas, []) ? { texto, fato, casas: casasDoFato(fato) } : null;
+}
+
 const TEMA: Record<Fato['tipo'], string> = {
   mate: 'Há um mate.',
   garfo: 'Uma peça sua pode atacar duas coisas ao mesmo tempo.',

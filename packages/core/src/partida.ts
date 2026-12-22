@@ -77,6 +77,11 @@ export class Partida {
     return new Partida(fen, [], [posicaoDeFen(fen)]);
   }
 
+  /** UCI de todos os lances, como o motor espera. */
+  get ucis(): string[] {
+    return this.lances.map((l) => l.uci);
+  }
+
   /** Uma partida que começa em uma posição já pronta. */
   static daPosicao(posicao: Chess): Partida {
     return new Partida(makeFen(posicao.toSetup()), [], [posicao]);

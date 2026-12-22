@@ -1,0 +1,422 @@
+[
+  {
+    "plano": "desenvolver",
+    "cor": "white",
+    "lances": "e4 e5",
+    "ate": "Nf3 Nc6 Bc4 Bc5 Nc3 Nf6 O-O",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "desenvolver",
+    "cor": "black",
+    "lances": "d4 Nf6 c4 e6 Nc3",
+    "ate": "Bb4 e3 O-O Bd3 d5 Nf3 Nc6",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "desenvolver",
+    "cor": "white",
+    "lances": "d4 d5 c4 e6 Nc3 Nf6",
+    "ate": "Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 Be2 Bb7 O-O",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "desenvolver",
+    "cor": "black",
+    "lances": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3",
+    "ate": "g6 Be3 Bg7 f3 O-O Qd2 Nc6",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "desenvolver",
+    "cor": "white",
+    "lances": "e4 e6 d4 d5",
+    "ate": "Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 O-O Nf3 c5 Bd3 f5 O-O",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "carlsbad-minoria",
+    "cor": "white",
+    "lances": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Be7 Bd3 O-O Qc2 Nbd7 Nge2 Re8 O-O Nf8",
+    "ate": "Rab1 a5 a3 g6 b4 axb4 axb4 Ne6 Bh4 Ng7 b5 Nf5 bxc6 bxc6",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "carlsbad-minoria",
+    "cor": "black",
+    "lances": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7 Nd2 e6 Ngf3 Bxf3 Nxf3 Bd6 Bxd6 Qxd6 O-O O-O Rae1",
+    "ate": "Rab8 Re3 b5 a3 a5 Rfe1 b4 axb4 axb4 Qc2 bxc3 bxc3",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "carlsbad-minoria",
+    "cor": "white",
+    "lances": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Nf3 Re8 O-O c6 Qc2 Nf8",
+    "ate": "Rab1 Ng6 b4 a6 a4 Bd6 b5 axb5 axb5 h6 bxc6 bxc6",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "carlsbad-minoria",
+    "cor": "white",
+    "lances": "c4 e6 Nc3 d5 d4 Be7 cxd5 exd5 Bf4 Nf6 e3 O-O Bd3 c6 Nf3 Nbd7 O-O Re8 h3 Nf8",
+    "ate": "Rb1 c5 dxc5 Bxc5",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "carlsbad-minoria",
+    "cor": "black",
+    "lances": "e4 c6 d4 d5 exd5 cxd5 c3 Nc6 Bf4 Nf6 Bd3 Bg4 Qb3 Qc8 Nd2 e6 Ngf3 Be7 O-O Bh5 Rfe1 O-O h3",
+    "ate": "Bg6 Bxg6 hxg6 c4",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "carlsbad-centro",
+    "cor": "white",
+    "lances": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 c6 Bd3 Nbd7 Nge2 O-O O-O Re8 Qc2 h6 Bh4 Nf8",
+    "ate": "f3 Ng6 Bf2 Bd6 Rae1 Be6 e4",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "carlsbad-centro",
+    "cor": "white",
+    "lances": "d4 Nf6 c4 e6 Nc3 d5 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Nge2 Re8 O-O Nbd7 Ng3 Nf8",
+    "ate": "f3 h6 Bxf6 Bxf6 e4",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "carlsbad-centro",
+    "cor": "black",
+    "lances": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Nf3 Bg4 O-O e6 Re1 Bd6 Nbd2 O-O h3 Bh5 Nf1",
+    "ate": "Re8 Ng3 Bg6 Bxg6 hxg6 Qc2 e5",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "carlsbad-centro",
+    "cor": "white",
+    "lances": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Nbd7 e3 Be7 Bd3 O-O Nf3 c6 O-O Re8 Qc2 a5",
+    "ate": "Rfe1 c5 dxc5",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "carlsbad-centro",
+    "cor": "white",
+    "lances": "d4 d5 c4 e6 Nf3 Nf6 cxd5 exd5 Nc3 c6 Bg5 Be7 e3 Bf5 Bd3 Bxd3 Qxd3 Nbd7 O-O O-O",
+    "ate": "Nd2 Re8 f3 h6 Bh4 Nf8 e4",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "carlsbad-cavalo",
+    "cor": "black",
+    "lances": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Be7 Bd3 O-O Nf3 Nbd7 O-O",
+    "ate": "Re8 Qc2 Ne4",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "carlsbad-cavalo",
+    "cor": "black",
+    "lances": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2 Nbd7 Nge2",
+    "ate": "Re8 O-O Ne4",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "carlsbad-cavalo",
+    "cor": "white",
+    "lances": "e4 c6 d4 d5 exd5 cxd5 c3 Nc6 Nf3 Nf6 Bd3 Bg4 O-O e6",
+    "ate": "Re1 Bd6 Nbd2 O-O Ne5",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "carlsbad-cavalo",
+    "cor": "white",
+    "lances": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 g6 Nf3 Bg7 O-O O-O",
+    "ate": "Re1 Bg4 Nbd2 Re8 Ne5",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "carlsbad-cavalo",
+    "cor": "black",
+    "lances": "d4 d5 c4 e6 Nc3 c6 cxd5 exd5 Bf4 Nf6 e3 Be7 Bd3 O-O Nf3 Nbd7 h3",
+    "ate": "Re8 O-O c5",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "isolado-meu",
+    "cor": "white",
+    "lances": "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6 Bb3 cxd4 exd4 Nc6 Nc3 Be7",
+    "ate": "Re1 O-O Bf4 Na5 d5",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "isolado-meu",
+    "cor": "white",
+    "lances": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 O-O O-O Nc6",
+    "ate": "Re1 Nxc3 bxc3",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "isolado-meu",
+    "cor": "black",
+    "lances": "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O dxc5 Bxc5 Bg5",
+    "ate": "d4",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "isolado-meu",
+    "cor": "white",
+    "lances": "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Bd3 Nc6 O-O cxd4 cxd4 Be7 Nc3 Qd8",
+    "ate": "Re1 O-O d5",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "isolado-meu",
+    "cor": "black",
+    "lances": "e4 e6 d4 d5 Nd2 c5 exd5 exd5 Ngf3 Nc6 Bb5 Bd6 dxc5 Bxc5 O-O Nge7 Nb3 Bd6 Re1 O-O Bg5",
+    "ate": "h6 Bh4 d4",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "isolado-dele",
+    "cor": "black",
+    "lances": "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6 Bb3 cxd4 exd4 Nc6 Nc3",
+    "ate": "Be7 d5 exd5",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "isolado-dele",
+    "cor": "black",
+    "lances": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O Re1",
+    "ate": "Nxc3 bxc3",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "isolado-dele",
+    "cor": "white",
+    "lances": "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O dxc5 Bxc5",
+    "ate": "Bg5 d4",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "isolado-dele",
+    "cor": "white",
+    "lances": "e4 e6 d4 d5 Nd2 c5 exd5 exd5 Ngf3 Nc6 Bb5 Bd6 dxc5 Bxc5 O-O Nge7 Nb3 Bd6",
+    "ate": "Re1 O-O Bg5 d4",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "isolado-dele",
+    "cor": "white",
+    "fen": "3r2k1/pp3ppp/2n5/3p4/8/4PN2/PP3PPP/3R2K1 w - - 0 1",
+    "ate": "Nd4 Kf8",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "simplificar",
+    "cor": "white",
+    "fen": "3r2k1/pp3pp1/7p/8/8/2N5/PPP2PPP/3R2K1 w - - 0 1",
+    "ate": "Rxd8+ Kh7",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "simplificar",
+    "cor": "black",
+    "fen": "r3r1k1/pp3ppp/8/8/8/7P/PP3PP1/4R1K1 b - - 0 1",
+    "ate": "Rxe1+ Kh2",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "simplificar",
+    "cor": "white",
+    "fen": "3q2k1/pp2rppp/8/8/8/3Q4/PP2RPPP/3R2K1 w - - 0 1",
+    "ate": "Qxh7+ Kxh7",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "simplificar",
+    "cor": "black",
+    "fen": "3r1rk1/pp3ppp/2n1b3/8/8/2N5/PP3PPP/3R1RK1 b - - 0 1",
+    "ate": "Bxa2 Rxd8 Nxd8 Nxa2",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "simplificar",
+    "cor": "white",
+    "fen": "r2qr1k1/ppp2ppp/5n2/8/8/2NQ4/PPPB1PPP/R3R1K1 w - - 0 1",
+    "ate": "Rxe8+ Nxe8 Qxh7+ Kxh7",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "peao-passado",
+    "cor": "white",
+    "fen": "8/5pk1/8/8/1P6/8/5PK1/8 w - - 0 1",
+    "ate": "b5 Kf6 b6 Ke7 b7 Kd7 b8=Q",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "peao-passado",
+    "cor": "black",
+    "fen": "8/5pk1/8/8/1p6/8/5PK1/8 b - - 0 1",
+    "ate": "b3 Kf3 b2 Ke2 b1=Q",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "peao-passado",
+    "cor": "white",
+    "fen": "8/5pk1/8/P7/8/r7/5PK1/R7 w - - 0 1",
+    "ate": "Rb1 Rxa5",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "peao-passado",
+    "cor": "black",
+    "fen": "3r2k1/5ppp/8/3p4/8/8/5PPP/3R2K1 b - - 0 1",
+    "ate": "d4 Rxd4",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "peao-passado",
+    "cor": "white",
+    "fen": "8/8/3k4/8/3PK3/8/8/8 w - - 0 1",
+    "ate": "d5 Kd7 Kd4 Kd6 Kc4 Kd7 d6 Kxd6",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "rei-ativo",
+    "cor": "white",
+    "fen": "6k1/5ppp/8/8/8/8/5PPP/6K1 w - - 0 1",
+    "ate": "Kf1 Kf8 Ke2 Ke7 Kd3",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "rei-ativo",
+    "cor": "black",
+    "fen": "6k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+    "ate": "Kf8 Kf1 Ke7 Ke2 Kd6",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "rei-ativo",
+    "cor": "white",
+    "fen": "r5k1/pp3pp1/7p/8/8/7P/PP3PP1/R5K1 w - - 0 1",
+    "ate": "Kf1 Kf8 Ke2 Ke7 Kd3",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "rei-ativo",
+    "cor": "black",
+    "fen": "6k1/pp3ppp/2n5/8/8/3B4/PP3PPP/6K1 b - - 0 1",
+    "ate": "Kf8 Kf1 Ke7 Ke2 Kd6",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "rei-ativo",
+    "cor": "white",
+    "fen": "6k1/pp3ppp/2n5/8/8/2N5/PP3PPP/6K1 w - - 0 1",
+    "ate": "Kf1 Kf8 Ke2 Ke7 Kd3",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "coluna-aberta",
+    "cor": "white",
+    "fen": "r4rk1/pp2bppp/2n5/8/8/2N5/PP2BPPP/R4RK1 w - - 0 1",
+    "ate": "Rad1 Rab8 Rd7",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "coluna-aberta",
+    "cor": "black",
+    "fen": "r4rk1/pp2bppp/2n5/8/8/2N5/PP2BPPP/R4RK1 b - - 0 1",
+    "ate": "Rad8 Rab1 Rd2",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "coluna-aberta",
+    "cor": "white",
+    "fen": "r4rk1/ppp2ppp/3p1n2/8/8/2NP4/PPP2PPP/R4RK1 w - - 0 1",
+    "ate": "Rfe1 h6 Re7",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "coluna-aberta",
+    "cor": "black",
+    "fen": "r4rk1/ppp2ppp/2np4/8/8/3P1N2/PPP2PPP/R4RK1 b - - 0 1",
+    "ate": "Rfe8 h3 Re2",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "coluna-aberta",
+    "cor": "white",
+    "fen": "r5k1/pp2bppp/8/8/8/8/PP2BPPP/R5K1 w - - 0 1",
+    "ate": "Rd1 Rd8 Rxd8+ Bxd8",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "rei-no-centro",
+    "cor": "white",
+    "lances": "e4 e5 Nf3 Nc6 Bc4 Nf6 O-O d6 c3 a6 Re1 h6 h3 g6",
+    "ate": "d4 Bg7 Bb3 O-O",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "rei-no-centro",
+    "cor": "white",
+    "lances": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e6 O-O Qc7",
+    "ate": "f4 Be7 Be3 O-O",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "rei-no-centro",
+    "cor": "black",
+    "lances": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 h3 O-O Nbd2 a6 Bb3",
+    "ate": "d5 Qe2 Re8 O-O",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "rei-no-centro",
+    "cor": "white",
+    "lances": "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6 O-O fxe5",
+    "ate": "dxe5 Be7 Nf3 O-O",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "rei-no-centro",
+    "cor": "black",
+    "lances": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2",
+    "ate": "f5 O-O-O",
+    "motivo": "mudou"
+  },
+  {
+    "plano": "pior-peca",
+    "cor": "white",
+    "fen": "6k1/5ppp/3p4/2pPp3/2P1P3/8/5PPP/N5K1 w - - 0 1",
+    "ate": "Nb3 Kf8",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "pior-peca",
+    "cor": "black",
+    "fen": "n5k1/5ppp/8/2p1p3/2PpP3/3P4/5PPP/6K1 b - - 0 1",
+    "ate": "Nb6 Kf1",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "pior-peca",
+    "cor": "white",
+    "fen": "6k1/5ppp/8/3p4/3P4/2P1P3/PB3PPP/6K1 w - - 0 1",
+    "ate": "Ba3 Kh8",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "pior-peca",
+    "cor": "black",
+    "fen": "6k1/pb3ppp/2p1p3/3p4/3P4/8/5PPP/6K1 b - - 0 1",
+    "ate": "Ba6 h3",
+    "motivo": "concluido"
+  },
+  {
+    "plano": "pior-peca",
+    "cor": "white",
+    "fen": "6k1/pp3ppp/3p4/3P4/8/7N/PP3PPP/6K1 w - - 0 1",
+    "ate": "Nf4 Kf8",
+    "motivo": "concluido"
+  }
+]

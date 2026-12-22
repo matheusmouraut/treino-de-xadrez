@@ -28,11 +28,12 @@ export type Evento =
       partidaId: string;
       cor: Color;
       ritmo: Ritmo | null;
-      modo: 'seria' | 'livre';
+      modo: 'seria' | 'livre' | 'professor';
       adversario: { personagem: string; rating: number };
       fim: Fim;
       lances: number;
       lancesVoltados: number;
+      dicas?: number;
     }
   | {
       tipo: 'momento-revisto';

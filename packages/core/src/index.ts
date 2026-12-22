@@ -1,6 +1,7 @@
 export * from './analise.ts';
 export * from './bot.ts';
 export * from './comentario.ts';
+export * from './estrutura.ts';
 export * from './eventos.ts';
 export * from './fatos.ts';
 export * from './forca.ts';
@@ -8,5 +9,6 @@ export * from './maia.ts';
 export * from './notacao.ts';
 export * from './partida.ts';
 export * from './pgn.ts';
+export * from './planos.ts';
 export * from './regras.ts';
 export * from './relogio.ts';
