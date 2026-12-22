@@ -48,7 +48,9 @@ export type Conselho = {
 
 export type Analista = Pick<Stockfish, 'analisar'>;
 
-const TETO = { posicao: 500, ameaca: 200, lance: 250, plano: 200 };
+const TETO = { posicao: 1500, ameaca: 200, lance: 250, plano: 3000 };
+/** Planos são conferidos por quantidade de cálculo. O teto de tempo só segura aparelho muito lento. */
+export const NOS = { posicao: 300_000, plano: 200_000 };
 
 /** Planos em que algum lance do próximo passo perde até cinco pontos. No máximo três. */
 export async function conferirPlanos(
@@ -58,17 +60,26 @@ export async function conferirPlanos(
   topo: number,
   candidatos = planosPossiveis(partida.posicao, cor),
 ): Promise<Plano[]> {
-  const bons: Plano[] = [];
-  for (const { plano, lances } of candidatos) {
-    if (bons.length === 3) break;
-    const [melhor] = await motor.analisar({
+  if (!candidatos.length) return [];
+  const medir = async (soEstes?: string[]) => {
+    const [linha] = await motor.analisar({
       fenInicial: partida.fenInicial,
       lances: partida.ucis,
       linhas: 1,
       tetoMs: TETO.plano,
-      soEstes: lances,
+      nos: NOS.plano,
+      profundidade: 24,
+      ...(soEstes && { soEstes }),
     });
-    if (melhor && topo - chance(melhor.nota) <= PERDA_MAXIMA - FOLGA) bons.push(plano);
+    return linha ? chance(linha.nota) : null;
+  };
+  // O melhor lance é medido com o mesmo cálculo dos planos. Senão a comparação favorece um lado.
+  const melhor = Math.max(topo, (await medir()) ?? 0);
+  const bons: Plano[] = [];
+  for (const { plano, lances } of candidatos) {
+    if (bons.length === 3) break;
+    const nota = await medir(lances);
+    if (nota !== null && melhor - nota <= PERDA_MAXIMA - FOLGA) bons.push(plano);
   }
   return bons;
 }
@@ -90,7 +101,14 @@ export async function pensar(
   const ver = (lances: string[], linhas: number, tetoMs: number, fen = fenInicial) =>
     livre.analisar({ fenInicial: fen, lances, linhas, tetoMs });
 
-  const avaliacao = await ver(ucis, 2, TETO.posicao);
+  const avaliacao = await livre.analisar({
+    fenInicial,
+    lances: ucis,
+    linhas: 2,
+    tetoMs: TETO.posicao,
+    nos: NOS.posicao,
+    profundidade: 24,
+  });
   const melhor = avaliacao[0];
   const topo = melhor ? chance(melhor.nota) : 50;
 

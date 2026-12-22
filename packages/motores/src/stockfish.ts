@@ -27,6 +27,8 @@ export type Stockfish = {
     linhas: number;
     tetoMs: number;
     profundidade?: number;
+    /** Para ao calcular tantas posições: o resultado não depende da velocidade do aparelho. */
+    nos?: number;
     /** Só considera estes lances. */
     soEstes?: readonly string[];
   }) => Promise<Avaliacao>;
@@ -102,7 +104,7 @@ export async function conectarStockfish(canal: Canal): Promise<Stockfish> {
         );
       return naFila(tarefa);
     },
-    analisar({ fenInicial, lances, linhas, tetoMs, profundidade = 18, soEstes }) {
+    analisar({ fenInicial, lances, linhas, tetoMs, profundidade = 18, nos, soEstes }) {
       const achadas: LinhaDoMotor[] = [];
       return naFila(() =>
         pedir(
@@ -110,7 +112,7 @@ export async function conectarStockfish(canal: Canal): Promise<Stockfish> {
             'setoption name UCI_LimitStrength value false',
             `setoption name MultiPV value ${linhas}`,
             posicao(fenInicial, lances),
-            `go depth ${profundidade} movetime ${tetoMs}${soEstes ? ` searchmoves ${soEstes.join(' ')}` : ''}`,
+            `go depth ${profundidade} movetime ${tetoMs}${nos ? ` nodes ${nos}` : ''}${soEstes ? ` searchmoves ${soEstes.join(' ')}` : ''}`,
           ],
           (linha): Avaliacao | undefined => {
             const lida = / multipv (\d+) score (cp|mate) (-?\d+)(?! \w+bound) .* pv (.+)$/.exec(
