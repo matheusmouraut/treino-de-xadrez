@@ -1,6 +1,6 @@
 # Design
 
-Proposta em avaliação. Referência viva: `docs/direcoes/app.html`. Os tokens passam para `packages/ui` na Fase 1.
+Direção aprovada em 22/12/2026. Os valores estão em `packages/ui/src/temas.css`. `docs/direcoes/app.html` mostra também as telas das próximas fases.
 
 ## 1. Atmosfera
 

@@ -1,6 +1,6 @@
 # Treino de Xadrez
 
-App de xadrez em português. Em construção, na Fase 0.
+App de xadrez em português. Na Fase 1 dá para jogar contra bots, inclusive sem internet.
 
 Requisitos: Node 24, pnpm 11 e Docker.
 

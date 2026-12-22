@@ -36,7 +36,5 @@ A partida das amostras é de exemplo: abertura fixa e o resto jogado por Stockfi
 
 ## Pendente
 
-- Aprovação da direção visual.
 - Nas amostras, o mapa de habilidades tem dados inventados para mostrar a tela, e o rótulo "Dados de exemplo" fica visível.
 - A integração contínua está escrita e só roda depois que o repositório for para o GitHub.
-- Tokens em `packages/ui`, depois da aprovação.

@@ -2,13 +2,10 @@
 
 Fontes consultadas em 22/12/2026.
 
-## Preciso da sua resposta
-
-**Direção visual.** A D foi aceita como base, com pedido de mais identidade e de temas. A nova versão está em `docs/direcoes/app.html` e espera aprovação.
-
 ## Respondidas em 22/12/2026
 
 - **Licença:** AGPL-3.0 confirmada.
+- **Direção visual:** `docs/direcoes/app.html` aprovada, com identidade própria e seis temas.
 - **Rating:** o app não parte de um rating. Ele pergunta, analisa partidas anteriores se houver e continua avaliando por habilidade. Ver seções 7.1 a 7.3 da especificação.
 
 ## Contradições, com a saída que recomendo

@@ -29,3 +29,22 @@
 | Estrutura familiar, sem cores, peças, textos nem nomes do Chess.com | A especificação proíbe copiar a identidade | Reproduzir a tela deles |
 | Identidade com peão professor, marcha, oito casas e azulejos | A D parecia genérica. Cada elemento novo tem função e vem do próprio xadrez | Só trocar cores e fonte |
 | Temas definidos por poucos valores, com o resto calculado | Permite criar tema sem mexer em componente e testar contraste em todos | Uma folha de estilo por tema |
+
+## 22/12/2026, Fase 1
+
+| Decisão | Motivo | Alternativa descartada |
+|---|---|---|
+| Maia-3 roda no navegador, em ONNX | Joga sem internet e sem custo de servidor. Cerca de 40 ms por lance neste computador | Serviço em Python para cada lance |
+| Modelo convertido fica no repositório (10 MB) | `pnpm subir` funciona sem instalar o PyTorch. `services/maia/converter.py` gera o mesmo arquivo byte a byte | Baixar e converter na instalação |
+| O Maia recebe as 8 últimas posições reais | É assim que ele foi treinado | Só a posição atual |
+| Stockfish limitado acima de 2200 | O Maia mede menos do que o rótulo nessa faixa. Ver `docs/calibracao.md` | Maia em toda a escala |
+| Rating do bot corrigido pelo torneio | O rating pedido ao Maia não corresponde à força medida | Mostrar o número de entrada do modelo |
+| Bot não desiste | Quem está aprendendo precisa praticar a conversão da vantagem | Desistir em posição perdida |
+| Empate automático em 3 repetições e 50 lances | Evita partida sem fim contra o bot | Exigir pedido, como em torneio |
+| Cancelar antes do segundo meio-lance não conta | Tocar errado na escolha não é derrota | Contar sempre |
+| Força em Glicko-2 por ritmo, só para escolher adversário | O centro é o mapa de habilidades. O Perfil mostra um intervalo, não um número | Rating em destaque |
+| Partida livre não muda a força | Voltar lances invalida o resultado como medida | Contar com desconto |
+| Rotas pelo `#` do endereço e estado em módulo próprio | São cinco telas. Dispensa duas bibliotecas | React Router e zustand |
+| Motores em cache próprio, baixados na primeira partida | São cerca de 27 MB. A primeira tela carrega com 630 KB | Baixar tudo ao instalar |
+| Sons sintetizados | Nenhum arquivo nem licença a conferir | Pacote de sons |
+| Testes de tela contra a versão final | O modo sem internet só existe nela | Servidor de desenvolvimento |

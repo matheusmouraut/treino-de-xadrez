@@ -10,6 +10,14 @@ O código deste projeto está sob **AGPL-3.0-or-later** (texto em `LICENSE`), co
 | react, react-dom | 19.3.1 | MIT | `apps/web` |
 | vite | 8.4.5 | MIT | `apps/web` |
 | @vitejs/plugin-react | 6.3.1 | MIT | `apps/web` |
+| @lichess-org/chessground | 10.5.0 | GPL-3.0-or-later | `apps/web` |
+| stockfish (compilação lite, um núcleo) | 19.0.2 | GPL-3.0 | `packages/motores`, roda no navegador |
+| Maia-3, código e pesos de 5M | commit `1e13597` de 25/05/2026 | AGPL-3.0 no repositório. O cartão dos pesos remete a ela, ver `docs/duvidas.md` | `packages/motores/modelo`, convertido por `services/maia/converter.py` |
+| onnxruntime-web | 1.31.1 | MIT | `packages/motores` |
+| dexie | 4.4.7 | Apache-2.0 | `apps/web` |
+| dexie-react-hooks | 4.4.0 | Apache-2.0 | `apps/web` |
+| Darker Grotesque, Atkinson Hyperlegible Next, Figtree | ver amostras abaixo | OFL-1.1 | `packages/ui/fontes` |
+| Peças, peão professor, azulejos, ícone e sons | deste projeto | AGPL-3.0-or-later | `packages/ui`, `apps/web` |
 | fastify | 5.12.10 | MIT | `apps/api` |
 | pg | 8.23.1 | MIT | `apps/api` |
 | fastapi | 0.168.4 | MIT | `services/maia` |
@@ -22,6 +30,8 @@ O código deste projeto está sob **AGPL-3.0-or-later** (texto em `LICENSE`), co
 | Item | Versão | Licença |
 |---|---|---|
 | typescript | 6.0.3 | Apache-2.0 |
+| vite-plugin-pwa | 2.0.0 | MIT |
+| fake-indexeddb | 6.2.9 | Apache-2.0 |
 | vitest | 5.1.2 | MIT |
 | @playwright/test | 1.66.1 | Apache-2.0 |
 | @axe-core/playwright | 4.14.1 | MPL-2.0 |
@@ -33,6 +43,10 @@ O código deste projeto está sob **AGPL-3.0-or-later** (texto em `LICENSE`), co
 | pytest | 9.2.0 | MIT |
 | httpx | 0.29.0 | BSD-3-Clause |
 | ruff | 0.17.8 | MIT |
+
+A conversão do Maia usa `torch` e `onnx` fora do projeto. Não são dependências do app.
+
+Antes de publicar o app para outras pessoas, falta uma tela com estes avisos e o endereço do código-fonte, como a AGPL e a GPL pedem.
 
 As dependências indiretas do npm usam MIT, Apache-2.0, ISC, BSD, MPL-2.0, BlueOak-1.0.0 e CC-BY-4.0. Para listar: `pnpm licenses list`.
 
@@ -65,9 +79,4 @@ As dependências indiretas do npm usam MIT, Apache-2.0, ISC, BSD, MPL-2.0, BlueO
 
 | Item | Versão conferida | Licença | Fase |
 |---|---|---|---|
-| @lichess-org/chessground | 10.5.0 | GPL-3.0-or-later | 1 |
-| stockfish | 19.0.2 | GPL-3.0 | 1 |
-| Maia-3 (código) | main de 25/05/2026 | AGPL-3.0 | 1 |
-| Maia-3 (pesos) | 5M | O cartão do modelo remete à licença do repositório. Ver `docs/duvidas.md` | 1 |
-| dexie | 4.4.7 | Apache-2.0 | 1 |
 | ts-fsrs | 6.0.1 | MIT | 3 |

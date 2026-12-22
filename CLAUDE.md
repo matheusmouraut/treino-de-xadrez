@@ -2,7 +2,7 @@
 
 App de xadrez em português para quem quer evoluir, com qualquer nível: jogar, entender cada lance, memorizar e estudar. O centro é o mapa do que cada pessoa sabe, não o rating. O nome é provisório e fica só em `config/app.json`.
 
-**Fase atual:** 0 (base), aguardando a aprovação da direção visual em `docs/direcoes/app.html`. Licença AGPL-3.0 confirmada. Não adiantar fases.
+**Fase atual:** 1 (tabuleiro e bots), pronta e aguardando revisão. A Fase 2 só começa quando for pedida.
 
 ## Comandos
 
@@ -13,7 +13,8 @@ App de xadrez em português para quem quer evoluir, com qualquer nível: jogar, 
 | `pnpm descer` | Para os contêineres. Os dados do banco ficam |
 | `pnpm dev` | Web e API com recarga automática, sem Docker |
 | `pnpm verificar` | Lint, tipos e testes em paralelo |
-| `pnpm test:tela` | Playwright. As capturas vão para `capturas/` |
+| `pnpm test:tela` | Playwright contra a versão final, com os motores de verdade. As capturas vão para `capturas/` |
+| `pnpm --filter motores calibrar` | Torneio entre os bots. Leva cerca de 20 minutos |
 
 `pnpm subir` e `pnpm dev` usam a mesma porta. Para rodar os dois, defina `PORTA_WEB` no `.env`.
 
@@ -27,9 +28,10 @@ apps/web            interface (React, Vite)
 apps/api            Fastify
 services/maia       FastAPI, previsão de lances humanos
 packages/core       regras, rating, classificação, detectores. Sem React, rede ou navegador
+packages/motores    Maia e Stockfish no navegador, modelo convertido e calibração
 packages/srs        cartões e agendamento (Fase 3)
-packages/content    aberturas, finais, táticas, currículo (Fase 1 em diante)
-packages/ui         tokens e componentes, depois da escolha da direção
+packages/content    personagens e aberturas. Finais, táticas e currículo depois
+packages/ui         temas, peças, peão professor, azulejos, fontes
 data/               scripts de importação, nunca os arquivos baixados
 docs/direcoes       amostras das direções visuais, sem relação com o código do app
 prototipo/          versão antiga, só para consulta
@@ -57,6 +59,8 @@ prototipo/          versão antiga, só para consulta
 - [Pesquisa](docs/pesquisa.md)
 - [Dúvidas e recomendações](docs/duvidas.md)
 - [Decisões](docs/decisoes.md)
+- [Calibração dos bots](docs/calibracao.md)
 - [Fase 0](docs/fases/fase-0.md)
+- [Fase 1](docs/fases/fase-1.md)
 - [Boas práticas](BOAS-PRATICAS.md)
 - [Licenças](LICENSES.md)
