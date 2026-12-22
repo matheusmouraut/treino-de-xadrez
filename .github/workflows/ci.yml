@@ -1,0 +1,64 @@
+name: Integração contínua
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  codigo:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        tarefa: [lint, tipos, test, build]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with: { version: 11.20.0 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run ${{ matrix.tarefa }}
+
+  tela:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with: { version: 11.20.0 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:tela
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with: { name: resultados-de-tela, path: test-results }
+
+  maia:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: services/maia } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.13' }
+      - run: pip install --upgrade pip && pip install fastapi==0.168.4 uvicorn==0.58.0 --group dev
+      - run: ruff check . && ruff format --check .
+      - run: pytest
+
+  conteineres:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up --build --detach --wait --wait-timeout 180
+      - run: curl --fail --silent http://localhost:5180/api/saude | grep '"banco":"ok","maia":"ok"'
+      - if: failure()
+        run: docker compose logs

@@ -1,0 +1,54 @@
+name: xadrez
+
+services:
+  web:
+    build: { context: ., target: web }
+    ports: ['127.0.0.1:${PORTA_WEB:-5180}:80']
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1/']
+      interval: 3s
+      retries: 20
+
+  api:
+    build: { context: ., target: api }
+    environment:
+      ENDERECO: 0.0.0.0
+      BANCO_URL: postgres://xadrez:${SENHA_BANCO:-desenvolvimento}@banco:5432/xadrez
+      MAIA_URL: http://maia:8180
+    depends_on:
+      banco: { condition: service_healthy }
+      maia: { condition: service_healthy }
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:3180/api/saude']
+      interval: 3s
+      retries: 20
+
+  maia:
+    build: services/maia
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'python',
+          '-c',
+          "import urllib.request as r; r.urlopen('http://127.0.0.1:8180/saude')",
+        ]
+      interval: 3s
+      retries: 20
+
+  banco:
+    image: pgvector/pgvector:1.0.0-pg18
+    environment:
+      POSTGRES_USER: xadrez
+      POSTGRES_DB: xadrez
+      POSTGRES_PASSWORD: ${SENHA_BANCO:-desenvolvimento}
+    volumes: ['banco:/var/lib/postgresql']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U xadrez -d xadrez']
+      interval: 3s
+      retries: 20
+
+volumes:
+  banco:
