@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR" data-v="e"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Direção E: Moderna</title><link rel="icon" href="data:,"><link rel="stylesheet" href="comum.css"><link rel="stylesheet" href="nova.css">
+<style>
+:root{--letra:Figtree,sans-serif;--titulo:Bricolage,sans-serif;--raio:18px;--fundo:#f6f5f8;--papel:#fff;--tinta:#241a2b;--suave:#655a6e;--linha:#d8d2de;--botao:#fff;--forte:#3b2147;--forte-tinta:#fff;--boa:#12734f;--ruim:#c4283c;--prof:#ff7d5c;--prof-tinta:#241a2b;--trilho:#e8e4ec;--graf:#b79cc0;--seta:#ff6a45;--obj:#3b2147;--obj-tinta:#fff;--coral:#ff7d5c;
+--clara:#f3edf4;--escura:#a486ae;--ultimo-c:#ffd2c3;--ultimo-e:#f09a80;--sel:#3b2147;--coord-c:#6d4c79;--coord-e:#241a2b;--foco:#c43f1b;--marca:#3b2147;--marca-tinta:#fff;--barra:#fff;--barra-tinta:#5b4f64}
+[data-tema=escuro]{--fundo:#1f1626;--papel:#2d2136;--tinta:#f7f1fa;--suave:#c2b3cb;--linha:#544360;--botao:#3b2d46;--forte:#ff7d5c;--forte-tinta:#241a2b;--boa:#79dbae;--ruim:#ff96a0;--trilho:#443550;--graf:#b79cc0;--obj:#4a2c59;--clara:#d9cbdd;--escura:#8b6c97;--coord-e:#fff;--foco:#ff9d83;--marca:#ff7d5c;--marca-tinta:#241a2b;--barra:#2d2136;--barra-tinta:#d9cde0}
+.branca{--p:#fff;--t:#3b2147;--d:#3b2147}.preta{--p:#3b2147;--t:#241a2b;--d:#fff}
+h1,h2{font-family:var(--titulo);font-weight:700;letter-spacing:-.02em}.agora h1{font-size:36px}.mapa h1{font-size:32px}.resumo h1{font-size:27px}
+.b{border-radius:14px}.peca{stroke-width:1.500}
+nav.destinos{margin:0 10px 10px;border-radius:22px;border:1px solid var(--linha);overflow:hidden}nav.destinos a[aria-current]{color:var(--tinta);font-weight:700}nav.destinos a[aria-current] svg{background:var(--coral);color:#241a2b;border-radius:9px;padding:3px;width:28px;height:28px}
+main{padding-bottom:84px}
+.agora{background:var(--obj);color:var(--obj-tinta);border-radius:26px;padding:18px}.agora .sobre{color:inherit}.agora .tab{max-width:210px;margin:0 0 14px;border-radius:16px;overflow:hidden}.agora .b{border-color:#a98bb7;background:none}.agora .b.forte{background:var(--coral);color:#241a2b;border-color:var(--coral)}
+.fila{padding:0 6px}.fila li:first-child{border:0}.cont{padding:4px 6px}.cont .tab{border-radius:12px;overflow:hidden;width:76px}
+/* O objetivo manda na tela: fica acima do tabuleiro */
+.plano{background:var(--obj);color:var(--obj-tinta);padding:10px 14px;--suave:#e0d0e6;--tinta:#fff;--linha:#7d6189;--forte:#ff7d5c;--boa:#8fe3bd;--botao:transparent}.plano h2{font-size:22px}.plano summary{min-height:28px;font-size:15px}.fase{font-size:14px}
+.lado{min-height:38px}.rel{font-weight:600;font-size:18px;color:var(--suave)}.rel.meu{color:var(--tinta)}.avatar{border-radius:14px}
+[data-tela=jogar] .fala{min-height:96px}.opcoes .b{padding:6px 12px}.licao{margin:0 12px;border-top:1px solid var(--linha)}
+@media(max-width:699px){.plano h2{font-size:21px;white-space:nowrap}.mesa{display:grid;grid-template-areas:"tab tab" "bot eu"}.mesa .tab{grid-area:tab}}
+@media(min-width:700px){.agora{padding:30px;gap:32px}.agora .tab{max-width:none;margin:0;width:100%}.agora h1{font-size:46px}.hoje{grid-template-columns:1fr 1fr;gap:22px}.agora{grid-column:1/-1}.fila{grid-row:span 2}
+ [data-tela=jogar]{grid-template-areas:"plano plano" "mesa painel";gap:14px 24px}.mesa{grid-area:mesa}.plano{grid-area:plano;border-radius:22px;padding:18px}.painel{grid-area:painel;padding:0}.mesa .tab,[data-tela=revisao] .tab{border-radius:8px;overflow:hidden}}
+@media(min-width:1000px){body{display:block}main{padding:0}
+ nav.destinos,[data-atual=jogar] nav.destinos{position:static;display:flex;flex-direction:row;justify-content:center;gap:6px;margin:14px auto 0;padding:4px;width:max-content}nav.destinos a{border-radius:16px;min-height:44px;padding:0 14px}
+ [data-tela=jogar]{max-width:1280px;grid-template-columns:270px minmax(0,min(600px,calc(100dvh - 210px))) minmax(260px,1fr);grid-template-areas:"plano mesa painel"}.plano{align-self:start}.plano h2{font-size:26px}}
+</style></head><body><nav class="destinos" aria-label="Principal"></nav><main></main>
+<script src="chess.js"></script><script src="dados.js"></script><script src="planos.js"></script><script src="pecas.js"></script><script src="nova.js"></script></body></html>

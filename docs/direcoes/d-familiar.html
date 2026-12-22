@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR" data-v="d"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Direção D: Familiar</title><link rel="icon" href="data:,"><link rel="stylesheet" href="comum.css"><link rel="stylesheet" href="nova.css">
+<style>
+:root{--letra:Figtree,sans-serif;--raio:10px;--fundo:#e9edf2;--papel:#fff;--tinta:#1c232e;--suave:#556173;--linha:#c9d1dc;--botao:#fff;--forte:#ffb224;--forte-tinta:#261a00;--boa:#137a52;--ruim:#c92a3a;--prof:#1c232e;--prof-tinta:#ffb224;--trilho:#dde3eb;--graf:#8197b5;--seta:#e07b00;
+--clara:#e6ebf1;--escura:#7089ab;--ultimo-c:#ffdf94;--ultimo-e:#e9b44a;--sel:#1c232e;--coord-c:#48597a;--coord-e:#fff;--foco:#b35c00;--marca:#1c232e;--marca-tinta:#fff;--barra:#1c232e;--barra-tinta:#dfe5ee}
+[data-tema=escuro]{--fundo:#1b212b;--papel:#262e3b;--tinta:#f1f4f8;--suave:#aab5c5;--linha:#434f61;--botao:#36414f;--boa:#5fd3a0;--ruim:#ff8b94;--prof:#ffb224;--prof-tinta:#1b212b;--trilho:#3a4556;--graf:#c4cedb;--foco:#ffb224;--clara:#dbe2ea;--escura:#647d9f;--marca:#ffb224;--marca-tinta:#261a00;--barra:#12171f}
+[data-tema=escuro] .grafico{background:#111620}
+.branca{--p:#fff;--t:#2a3444;--d:#2a3444}.preta{--p:#2a3140;--t:#12171f;--d:#dbe2ea}
+h1,h2{font-weight:800;letter-spacing:-.01em}.agora h1{font-size:29px}.mapa h1,.resumo h1{font-size:25px}
+/* Botão com borda inferior sólida, que afunda ao toque */
+.b{border:0;border-radius:9px;font-weight:700;box-shadow:inset 0 -4px 0 #00000026,0 0 0 1px var(--linha)}.b:active:not(:disabled){box-shadow:inset 0 3px 0 #00000026,0 0 0 1px var(--linha);translate:0 1px}.b.forte{box-shadow:inset 0 -4px 0 #a5690059}
+nav.destinos a[aria-current]{color:#ffb224;font-weight:700}
+.agora,.fila,.cont{background:var(--papel);border-radius:12px;padding:14px}.agora .tab{max-width:240px;margin:0 auto 12px;border-radius:6px;overflow:hidden}.cont .tab{border-radius:4px;overflow:hidden}.fila li:first-child{border:0}
+.lado{min-height:42px}.rel{font-weight:700;font-size:19px;padding:3px 10px;border-radius:6px;background:var(--papel);color:var(--suave)}.rel.meu{background:var(--forte);color:var(--forte-tinta)}
+.plano{order:2;padding:8px 12px;background:var(--papel)}.plano h2{font-size:17px}.fase{display:none}.plano summary{min-height:26px;font-size:15px}
+.painel{order:3}.prof .fala{background:var(--papel);border-radius:4px 12px 12px 12px;padding:9px 12px}[data-tela=jogar] .prof .fala{background:#fff;color:#1c232e;--boa:#137a52;--ruim:#c92a3a;--botao:#e9edf2;--linha:#c9d1dc}
+.licao{background:var(--papel);margin:4px 12px 14px;border-radius:12px}
+@media(min-width:700px){.agora{padding:22px}.agora .tab{max-width:none;margin:0;width:100%}.fila{display:flex;gap:28px}.fila li{border:0;flex:1}.hoje{grid-template-columns:1fr 1fr}.agora,.fila{grid-column:1/-1}
+ [data-tela=jogar]{grid-template-areas:"mesa plano" "mesa painel";grid-template-rows:auto 1fr;gap:12px 20px}.mesa{grid-area:mesa}.plano{grid-area:plano;border-radius:12px;padding:14px}.plano h2{font-size:20px}.fase{display:block}.painel{grid-area:painel;padding:0}.mesa .tab,[data-tela=revisao] .tab{border-radius:6px;overflow:hidden}.momento,.resumo{padding-left:0;padding-right:0}.grafico,.licao{margin-left:0;margin-right:0}}
+</style></head><body><nav class="destinos" aria-label="Principal"></nav><main></main>
+<script src="chess.js"></script><script src="dados.js"></script><script src="planos.js"></script><script src="pecas.js"></script><script src="nova.js"></script></body></html>
