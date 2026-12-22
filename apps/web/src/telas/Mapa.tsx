@@ -147,6 +147,9 @@ function Analisar({ fila }: { fila: Registro[] }) {
       <button type="button" className="b forte" onClick={comecar}>
         Analisar {contar(fila.length, 'partida', 'partidas')}
       </button>
+      {fila.length > 3 && (
+        <p className="suave">Leva alguns minutos. Dá para parar e continuar depois.</p>
+      )}
     </div>
   );
 }

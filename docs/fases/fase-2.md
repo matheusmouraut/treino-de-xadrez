@@ -1,6 +1,6 @@
 # Fase 2: professor e revisão
 
-Começou em 22/12/2026, a pedido do dono, logo depois da Fase 1.
+Começou e terminou em 22/12/2026, a pedido do dono, logo depois da Fase 1.
 
 ## Pronto quando
 
@@ -9,6 +9,14 @@ Começou em 22/12/2026, a pedido do dono, logo depois da Fase 1.
 3. Nenhum plano oferecido perde mais de 5 pontos de chance.
 4. O mapa não muda de estado com uma única prova.
 5. Nenhum comentário cita casa ou lance inexistente.
+
+| Critério | Resultado |
+|---|---|
+| 1 | Cumprido: 447 posições, 475 de 489 temas achados (97%) |
+| 2 | Cumprido: 60 de 60 |
+| 3 | Cumprido nas 60 posições. Fora delas, vale a conferência rápida com folga de 2 pontos |
+| 4 | Cumprido: 1.500 histórias sorteadas |
+| 5 | Cumprido: mais de 2.000 textos |
 
 ## Entregas, publicadas uma a uma
 
@@ -51,6 +59,15 @@ São 17 habilidades em 7 áreas: só as que uma partida revisada consegue provar
 - Quando o arquivo não diz como a partida acabou, o app mostra só o resultado.
 - Partida importada não altera a força usada para escolher bots.
 - O Chess.com e o Lichess barram navegador automático. Os testes usam respostas simuladas no formato real, e a busca de verdade foi conferida à mão em um navegador comum.
+
+## Conferido no site publicado
+
+Com 20 partidas públicas do Lichess e 20 do Chess.com, em um navegador comum. As duas análises rodaram ao mesmo tempo no mesmo computador e levaram cerca de 14 segundos por partida. Em 4 minutos, 17 e 16 das 20 tinham terminado. Falta medir em um celular.
+
+## Em aberto
+
+- **Rigor do mapa.** "Firme" quer dizer que a pessoa acerta em mais da metade das partidas em que a habilidade aparece. Pode ser generoso demais. Só dá para ajustar com partidas de quem usa o app.
+- **"Já sei isso"** e os exercícios de confirmação dependem dos treinos da Fase 3.
 
 ## Fora desta fase
 
