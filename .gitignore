@@ -13,3 +13,5 @@ playwright-report/
 capturas/
 data/baixados/
 packages/motores/calibracao/*.json
+# Versão antiga, só neste computador: a origem das peças não está registrada.
+prototipo/

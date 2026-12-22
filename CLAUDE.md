@@ -34,7 +34,7 @@ packages/content    personagens e aberturas. Finais, táticas e currículo depoi
 packages/ui         temas, peças, peão professor, azulejos, fontes
 data/               scripts de importação, nunca os arquivos baixados
 docs/direcoes       amostras das direções visuais, sem relação com o código do app
-prototipo/          versão antiga, só para consulta
+prototipo/          versão antiga, só para consulta e fora do git
 ```
 
 ## Regras que mais importam

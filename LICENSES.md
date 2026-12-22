@@ -67,7 +67,7 @@ As dependências indiretas do npm usam MIT, Apache-2.0, ISC, BSD, MPL-2.0, BlueO
 | chess.js | BSD-2-Clause | Cópia do protótipo |
 | Partida e avaliações de exemplo | Sem dado de terceiros | Geradas com Stockfish 19 lite. O motor não é distribuído aqui |
 
-## Protótipo (`prototipo/`)
+## Protótipo (`prototipo/`, fora do repositório)
 
 | Item | Licença |
 |---|---|
