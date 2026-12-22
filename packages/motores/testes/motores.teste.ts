@@ -1,5 +1,5 @@
 import { FEN_INICIAL, lancesLegais, Partida } from '@xadrez/core';
-import { expect, test } from 'vitest';
+import { afterAll, expect, test } from 'vitest';
 import { conectarStockfish } from '../src/index.ts';
 import referencia from './maia-referencia.json' with { type: 'json' };
 import { maiaNoNode, stockfishNoNode } from './nos.ts';
@@ -19,9 +19,13 @@ test('o Maia convertido responde como o original', async () => {
   }
 });
 
+// O pacote só abre um motor por processo no Node.
+const canal = stockfishNoNode();
+const motor = conectarStockfish(canal);
+afterAll(() => canal.encerrar());
+
 test('o Stockfish limitado devolve lance legal e atende pedidos em fila', async () => {
-  const canal = stockfishNoNode();
-  const stockfish = await conectarStockfish(canal);
+  const stockfish = await motor;
   const lances = ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'f8c5'];
   const pedidos = [2400, 2800].map((elo) =>
     stockfish.escolher({ fenInicial: FEN_INICIAL, lances, elo, profundidade: 8 }),
@@ -32,5 +36,13 @@ test('o Stockfish limitado devolve lance legal e atende pedidos em fila', async 
     expect(resposta.esperado).toBeGreaterThan(0.3);
     expect(resposta.esperado).toBeLessThan(0.8);
   }
-  canal.encerrar();
+});
+
+test('posição difícil no nível mais alto não passa do teto de busca', async () => {
+  const stockfish = await motor;
+  // Sem o teto, esta levou 4,8 s na profundidade 14.
+  const fenInicial = 'r1b1k2r/pppnq1pp/3p1n2/4pPN1/P1P3PP/5P2/P4K2/R1BQ1B1R w kq - 1 16';
+  const inicio = performance.now();
+  await stockfish.escolher({ fenInicial, lances: [], elo: 2952, profundidade: 40 });
+  expect(performance.now() - inicio).toBeLessThan(3000);
 });

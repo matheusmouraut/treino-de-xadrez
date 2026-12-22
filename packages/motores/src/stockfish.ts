@@ -21,6 +21,11 @@ export type Stockfish = {
 };
 
 const LIMITE_MS = 20_000;
+/**
+ * Teto de busca por lance. Nos níveis altos, algumas posições levam vários segundos até a
+ * profundidade pedida, e muito mais em um celular. Ao parar, o motor joga o melhor que achou.
+ */
+const TETO_DE_BUSCA_MS = 1500;
 
 /** Chance de vitória pela fórmula pública do Lichess (https://lichess.org/page/accuracy). */
 const chance = (centesimos: number) => 1 / (1 + Math.exp(-0.00368208 * centesimos));
@@ -63,7 +68,7 @@ export async function conectarStockfish(canal: Canal): Promise<Stockfish> {
           [
             `setoption name UCI_Elo value ${elo}`,
             `position fen ${fenInicial}${lances.length ? ` moves ${lances.join(' ')}` : ''}`,
-            `go depth ${profundidade}`,
+            `go depth ${profundidade} movetime ${TETO_DE_BUSCA_MS}`,
           ],
           (linha): Resposta | undefined => {
             const nota = / score (cp|mate) (-?\d+)/.exec(linha);
