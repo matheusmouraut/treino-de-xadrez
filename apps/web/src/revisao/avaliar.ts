@@ -2,7 +2,9 @@ import type { Avaliacao, Partida } from '@xadrez/core';
 import { banco } from '../dados/banco.ts';
 import { motores } from '../motores/index.ts';
 
-const TETO_MS = 250;
+/** A medida é em nós: aparelho lento demora mais, mas acha os mesmos erros. */
+const NOS = 100_000;
+const TETO_MS = 1200;
 const PROFUNDIDADE = 14;
 
 /** Avalia uma posição solta, para conferir a tentativa de quem está revendo. */
@@ -44,6 +46,7 @@ export async function avaliarPartida(
             lances: ucis.slice(0, i),
             linhas: 2,
             tetoMs: TETO_MS,
+            nos: NOS,
             profundidade: PROFUNDIDADE,
           }),
     );
