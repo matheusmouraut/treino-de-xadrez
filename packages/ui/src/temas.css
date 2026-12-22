@@ -1,0 +1,118 @@
+/* Um tema é só um conjunto de valores. O claro e o escuro saem da mesma fórmula. */
+[data-cor='noite'] {
+  --h: 258;
+  --c: 0.028;
+  --ac: #ffb224;
+  --ac-t: #231800;
+  --se: #4d8fe0;
+  --clara: #dde4ec;
+  --escura: #6480a4;
+}
+[data-cor='azulejo'] {
+  --h: 264;
+  --c: 0.075;
+  --ac: #ffd23f;
+  --ac-t: #1c1a00;
+  --se: #3d6bea;
+  --clara: #eef3ff;
+  --escura: #4b73d1;
+}
+[data-cor='barro'] {
+  --h: 38;
+  --c: 0.045;
+  --ac: #ff8552;
+  --ac-t: #2a0e00;
+  --se: #b9472a;
+  --clara: #f6e0cb;
+  --escura: #b96d4c;
+}
+[data-cor='ipe'] {
+  --h: 172;
+  --c: 0.04;
+  --ac: #ff94ba;
+  --ac-t: #33071a;
+  --se: #2f9a82;
+  --clara: #f6e6ea;
+  --escura: #4c8a80;
+}
+[data-cor='jabuticaba'] {
+  --h: 318;
+  --c: 0.06;
+  --ac: #dfe668;
+  --ac-t: #1e2000;
+  --se: #a34fb5;
+  --clara: #efe4f1;
+  --escura: #8d6b9f;
+}
+[data-cor='contraste'] {
+  --h: 0;
+  --c: 0;
+  --ac: #ffe600;
+  --ac-t: #000;
+  --se: #757575;
+  --clara: #fff;
+  --escura: #8c8c8c;
+}
+[data-cor] {
+  --letra: Atkinson, Figtree, system-ui, sans-serif;
+  --titulo: Darker, Figtree, system-ui, sans-serif;
+  --raio: 3px;
+  --forte: var(--ac);
+  --forte-tinta: var(--ac-t);
+  --foco: var(--tinta);
+  --sel: var(--tn);
+  --seta: var(--ac);
+  --tn: #15181f;
+  --ultimo-c: color-mix(in oklab, var(--ac) 58%, #fff);
+  --ultimo-e: color-mix(in oklab, var(--ac) 82%, var(--escura));
+  --coord-c: #2b2f38;
+  --coord-e: #fff;
+  --coord-u: #15181f;
+  --marca: var(--ac);
+  --marca-tinta: var(--ac-t);
+  --trilho: var(--linha);
+}
+[data-cor][data-tema='escuro'] {
+  --fundo: oklch(0.225 var(--c) var(--h));
+  --papel: oklch(0.285 var(--c) var(--h));
+  --tinta: #f7f7f5;
+  --suave: oklch(0.82 calc(var(--c) * 0.6) var(--h));
+  --linha: oklch(0.45 var(--c) var(--h));
+  --botao: oklch(0.36 var(--c) var(--h));
+  --aresta: oklch(0.15 var(--c) var(--h));
+  --barra: oklch(0.17 var(--c) var(--h));
+  --barra-tinta: #eee;
+  --boa: #74dca9;
+  --ruim: #ff9b9f;
+}
+[data-cor][data-tema='claro'] {
+  --fundo: oklch(0.95 calc(var(--c) * 0.35) var(--h));
+  --papel: #fff;
+  --tinta: oklch(0.22 var(--c) var(--h));
+  --suave: oklch(0.43 var(--c) var(--h));
+  --linha: oklch(0.78 calc(var(--c) * 0.7) var(--h));
+  --botao: #fff;
+  --aresta: oklch(0.3 var(--c) var(--h));
+  --barra: oklch(0.24 var(--c) var(--h));
+  --barra-tinta: #eee;
+  --boa: #0c6b47;
+  --ruim: #b3202f;
+}
+[data-cor='contraste'][data-tema='escuro'] {
+  --fundo: #000;
+  --papel: #141414;
+  --linha: #8a8a8a;
+  --barra: #000;
+}
+[data-tab-cor='pedra'] {
+  --clara: #e2e1dc;
+  --escura: #86888a;
+}
+[data-tab-cor='madeira'] {
+  --clara: #ecd3a6;
+  --escura: #ad7747;
+}
+[data-tab-cor='mar'] {
+  --clara: #e0eeee;
+  --escura: #4d8c99;
+}

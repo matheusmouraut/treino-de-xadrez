@@ -1,0 +1,286 @@
+@import './temas.css';
+
+@font-face {
+  font-family: Darker;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url(../fontes/darker.woff2);
+}
+@font-face {
+  font-family: Figtree;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url(../fontes/figtree.woff2);
+}
+/* Os algarismos vêm da Figtree: o zero cortado da Atkinson confunde em ratings e no roque. */
+@font-face {
+  font-family: Atkinson;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(../fontes/atkinson.woff2);
+  unicode-range: U+20-2F, U+3A-24F, U+2000-206F;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--fundo);
+}
+html[data-tema='claro'] {
+  color-scheme: light;
+}
+html[data-tema='escuro'] {
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  font: 1rem/1.45 var(--letra);
+}
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+ol,
+ul {
+  list-style: none;
+}
+h1,
+h2,
+.titulo {
+  font-family: var(--titulo);
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  line-height: 0.98;
+}
+h1 {
+  font-size: 2.625rem;
+}
+h2,
+.titulo {
+  font-size: 1.5625rem;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.suave {
+  color: var(--suave);
+}
+
+/* Botão: peça que assenta na mesa */
+.b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 5px 14px;
+  border: 2px solid var(--aresta);
+  border-bottom-width: 6px;
+  border-radius: var(--raio);
+  background: var(--botao);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+}
+.b:active:not(:disabled),
+.b[aria-pressed='true'] {
+  min-height: 44px;
+  margin-top: 4px;
+  border-bottom-width: 2px;
+}
+.b[aria-pressed='true'] {
+  background: var(--tinta);
+  color: var(--fundo);
+}
+.b:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.b.forte {
+  background: var(--forte);
+  color: var(--forte-tinta);
+  border-color: color-mix(in oklab, var(--ac) 62%, #000);
+}
+
+/* Opção: escolha entre poucas, com rádio ou caixa nativos por baixo */
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.opcao {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 4px 12px;
+  border: 2px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--papel);
+  font-weight: 600;
+  cursor: pointer;
+}
+.opcao input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.opcao:has(:checked) {
+  border-color: var(--ac);
+  background: var(--ac);
+  color: var(--ac-t);
+}
+.opcao:has(:checked)::after {
+  content: '✓';
+}
+.opcao:has(:focus-visible) {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.campo {
+  min-height: 48px;
+  padding: 4px 12px;
+  border: 2px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--papel);
+}
+
+.peca {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--p);
+  stroke: var(--t);
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.peca.white {
+  --p: #fff;
+  --t: #20242d;
+  --d: #20242d;
+}
+.peca.black {
+  --p: #262a34;
+  --t: #0d0f14;
+  --d: #fff;
+}
+.peca.tema {
+  --p: currentColor;
+  --t: none;
+  --d: var(--barra);
+}
+.peca .d {
+  fill: none;
+  stroke: var(--d);
+}
+.peca .o {
+  fill: var(--d);
+  stroke: none;
+}
+
+.azulejo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.z1 {
+  fill: oklch(0.33 var(--c) var(--h));
+}
+[data-cor='contraste'] .z1 {
+  fill: #000;
+}
+.z2 {
+  fill: var(--ac);
+}
+.z3 {
+  fill: var(--se);
+}
+.z4 {
+  fill: var(--clara);
+}
+
+.peao :is(.co, .go) {
+  stroke: #15181f;
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+.peao .co {
+  fill: var(--ac);
+}
+.peao .go {
+  fill: var(--se);
+}
+.peao .lu {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+.peao .tr {
+  fill: none;
+  stroke: #15181f;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+@media (min-width: 700px) {
+  h1 {
+    font-size: 3.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
