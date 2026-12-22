@@ -4,7 +4,7 @@ Fontes consultadas em 22/12/2026.
 
 ## Preciso da sua resposta
 
-**Direção visual.** A, B e C foram descartadas. Escolher entre D, Familiar, e E, Moderna, em `docs/direcoes/index.html`.
+**Direção visual.** A D foi aceita como base, com pedido de mais identidade e de temas. A nova versão está em `docs/direcoes/app.html` e espera aprovação.
 
 ## Respondidas em 22/12/2026
 

@@ -2,7 +2,7 @@
 
 App de xadrez em português para quem quer evoluir, com qualquer nível: jogar, entender cada lance, memorizar e estudar. O centro é o mapa do que cada pessoa sabe, não o rating. O nome é provisório e fica só em `config/app.json`.
 
-**Fase atual:** 0 (base), aguardando a escolha da direção visual. Licença AGPL-3.0 confirmada. Não adiantar fases.
+**Fase atual:** 0 (base), aguardando a aprovação da direção visual em `docs/direcoes/app.html`. Licença AGPL-3.0 confirmada. Não adiantar fases.
 
 ## Comandos
 
@@ -43,6 +43,7 @@ prototipo/          versão antiga, só para consulta
 - O texto do professor só cita casa, peça e lance que existem nos fatos detectados.
 - Uma partida ou leitura nunca muda sozinha o mapa de habilidades. "Ainda não sei" é estado válido.
 - Plano oferecido na partida é conferido pelo motor e espera quando há ameaça.
+- Componente não usa cor fixa: tudo vem dos valores do tema.
 - Dica não entrega o lance: pergunta, tema, peça e só então o lance.
 - Em partida contra pessoas, a ajuda é bloqueada no servidor.
 - Conferir versão e licença antes de instalar e atualizar `LICENSES.md`.
@@ -52,6 +53,7 @@ prototipo/          versão antiga, só para consulta
 ## Documentos
 
 - [Especificação](docs/especificacao.md)
+- [Design](DESIGN.md)
 - [Pesquisa](docs/pesquisa.md)
 - [Dúvidas e recomendações](docs/duvidas.md)
 - [Decisões](docs/decisoes.md)

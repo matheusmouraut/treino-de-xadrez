@@ -27,3 +27,5 @@
 | `docs/especificacao.md` passa a ser o documento vivo | O prompt original fica como registro | Editar o prompt |
 | Direções D e E no lugar de A, B e C | As três primeiras foram recusadas. O pedido é algo próximo do Chess.com, melhor e diferenciado | Ajustar as antigas |
 | Estrutura familiar, sem cores, peças, textos nem nomes do Chess.com | A especificação proíbe copiar a identidade | Reproduzir a tela deles |
+| Identidade com peão professor, marcha, oito casas e azulejos | A D parecia genérica. Cada elemento novo tem função e vem do próprio xadrez | Só trocar cores e fonte |
+| Temas definidos por poucos valores, com o resto calculado | Permite criar tema sem mexer em componente e testar contraste em todos | Uma folha de estilo por tema |

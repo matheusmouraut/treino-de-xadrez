@@ -1,6 +1,6 @@
 # Especificação
 
-Documento vivo. Começou como cópia de `PROMPT-SUPER-APP-XADREZ.md` e, quando os dois divergem, vale este. Mudanças em 22/12/2026: seções 5.6 e 7.1 a 7.3 novas; ajustes em 1, 4.2, 4.4, 10, 11 e 12. Base em `docs/pesquisa.md`.
+Documento vivo. Começou como cópia de `PROMPT-SUPER-APP-XADREZ.md` e, quando os dois divergem, vale este. Mudanças em 22/12/2026: seções 5.6 e 7.1 a 7.3 novas, aparência e temas na 10; ajustes em 1, 4.2, 4.4, 11 e 12. Base em `docs/pesquisa.md`.
 
 ## 1. Seu papel e o objetivo
 
@@ -487,6 +487,17 @@ Cinco destinos no celular, em barra inferior: **Hoje**, **Jogar**, **Treinar**, 
 - Classe do lance com símbolo e palavra, nunca só por cor.
 - Movimento só onde explica algo: a peça que anda, a linha que se abre. Respeite a preferência por menos movimento.
 
+**Direção em avaliação** desde 22/12/2026: base familiar da D, com identidade própria. As regras estão em `DESIGN.md`.
+
+### Aparência e temas
+
+- O usuário escolhe tema de cores, claro, escuro ou igual ao aparelho, cores do tabuleiro e jogo de peças, cada um em separado e com prévia na hora.
+- Seis temas de partida: Noite, Azulejo, Barro, Ipê, Jabuticaba e Contraste. Todos liberados, sem trancar atrás de conquista ou pagamento.
+- O tema muda também azulejos, professor, marcha e destaques. Não troca só o fundo.
+- A escolha funciona offline, sincroniza com a conta e não pisca ao abrir o app.
+- Tema novo é um arquivo de valores. O teste de contraste roda em cada tema, claro e escuro, e barra o que não passar.
+- Depois, na Fase 9: tema próprio, em que o usuário escolhe a cor e o app ajusta o texto para manter a leitura.
+
 ### O que não fazer
 
 Selos com fundo da mesma cor do texto, gradiente roxo, ícones genéricos de biblioteca, cartões iguais em grade, travessão em texto de interface, frases que explicam a própria tela, elogio automático, "Vamos lá!", confete a cada acerto, ofensiva diária que culpa quem faltou, notificação insistente, janela de assinatura no meio do treino.
@@ -518,7 +529,7 @@ Vazio, carregando, sem internet, erro, muito conteúdo e tela de 360 px.
 | Fase | Entrega | Pronto quando |
 |---|---|---|
 | **0. Base** | Monorepo, `CLAUDE.md`, `BOAS-PRATICAS.md`, `LICENSES.md`, `docs/decisoes.md`, testes, integração contínua, três direções visuais | Um comando sobe o projeto; o usuário escolheu a direção |
-| **1. Tabuleiro e bots** | Tabuleiro completo, Stockfish, Maia, bots calibrados, relógio, partidas salvas, conversa inicial curta, registro de eventos para o mapa | 50 partidas automáticas sem lance ilegal; relatório de calibração; toque em até 50 ms |
+| **1. Tabuleiro e bots** | Tabuleiro completo, Stockfish, Maia, bots calibrados, relógio, partidas salvas, conversa inicial curta, registro de eventos para o mapa, tokens, peças e os seis temas | 50 partidas automáticas sem lance ilegal; relatório de calibração; toque em até 50 ms |
 | **2. Professor e revisão** | Fatos, comentários, classificação, momentos decisivos, importação do Chess.com e do Lichess, objetivos e planos (5.6) com desenvolvimento, Carlsbad, peão isolado e planos gerais, primeira versão do mapa | 200 posições de referência com fato esperado; 60 posições de plano com ideia esperada e condição de parada; nenhum plano oferecido perde mais de 5 pontos; o mapa não muda de estado com uma única prova; nenhum comentário cita casa ou lance inexistente |
 | **3. Memória** | FSRS, táticas, padrões de mate, ciclos, meus erros | 50 mil exercícios importados; revisão funciona offline |
 | **4. Aberturas e finais** | Explorador, repertório, linhas comentadas, restante do catálogo de planos, currículo de finais com tabelas | Todas as linhas validadas por código; finais julgados pela tabela |
