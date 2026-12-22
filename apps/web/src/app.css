@@ -349,6 +349,136 @@ nav.destinos a:focus-visible {
   gap: 10px;
 }
 
+/* Revisão */
+.esperando {
+  justify-items: center;
+  text-align: center;
+}
+.esperando .peao {
+  width: 120px;
+}
+.esperando label {
+  display: grid;
+  gap: 10px;
+  width: min(320px, 100%);
+}
+progress {
+  width: 100%;
+  height: 14px;
+  accent-color: var(--ac);
+}
+.fala {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 12px;
+  align-items: start;
+  /* Espaço reservado: nada pula quando o texto muda. */
+  min-height: 104px;
+}
+.fala.alta {
+  min-height: 168px;
+}
+.fala .titulo {
+  margin-bottom: 4px;
+}
+.fala summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.classe {
+  font-weight: 700;
+}
+.classe[data-tom='ruim'],
+.sinal[data-tom='ruim'] {
+  color: var(--ruim);
+}
+.classe[data-tom='bom'],
+.sinal[data-tom='bom'] {
+  color: var(--bom);
+}
+.sinal {
+  margin-left: 2px;
+  font-weight: 700;
+}
+.lances button[aria-current] .sinal {
+  color: inherit;
+}
+.revisao .painel > .b.forte {
+  position: sticky;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  box-shadow: 0 0 0 10px var(--fundo);
+}
+.dicas li {
+  padding: 5px 0;
+  border-top: 2px solid var(--linha);
+}
+.licao {
+  padding: 10px 14px 12px;
+  margin: 10px 0 4px;
+  background: var(--papel);
+  box-shadow: inset 6px 0 var(--ac);
+}
+.licao p:first-child {
+  margin-bottom: 4px;
+}
+.resumo dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+}
+.resumo dd {
+  text-align: right;
+}
+.grafico {
+  position: relative;
+  display: block;
+  height: 52px;
+}
+.grafico svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.grafico .fundo {
+  fill: #23272f;
+}
+.grafico .area {
+  fill: #e9ecf1;
+}
+.grafico .meio,
+.grafico .agora,
+.grafico .momento {
+  fill: none;
+  stroke: #7d8796;
+  vector-effect: non-scaling-stroke;
+}
+.grafico .momento {
+  stroke: #d1394a;
+  stroke-width: 2;
+}
+.grafico .agora {
+  stroke: var(--ac);
+  stroke-width: 4;
+}
+.grafico input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.grafico:has(:focus-visible) {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
 /* Perfil */
 .perfil header {
   display: flex;
@@ -527,10 +657,10 @@ nav.destinos a:focus-visible {
 }
 @media (max-width: 999px) {
   /* Durante a partida o tabuleiro fica com a tela toda. */
-  .moldura[data-tela='partida'] nav.destinos {
+  .moldura:is([data-tela='partida'], [data-tela='revisao']) nav.destinos {
     display: none;
   }
-  .moldura[data-tela='partida'] main {
+  .moldura:is([data-tela='partida'], [data-tela='revisao']) main {
     padding-bottom: env(safe-area-inset-bottom);
   }
 }
@@ -663,5 +793,16 @@ nav.destinos a:focus-visible {
   nav.destinos .peca {
     width: 30px;
     height: 30px;
+  }
+}
+
+@media (min-width: 600px) and (orientation: landscape) {
+  .mesa.revisao .painel {
+    grid-template-rows: auto auto minmax(120px, 1fr) auto auto;
+    padding-bottom: 0;
+  }
+  .mesa.revisao .painel[data-solta] {
+    grid-template-rows: none;
+    align-content: start;
   }
 }

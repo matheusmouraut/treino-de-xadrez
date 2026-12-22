@@ -5,12 +5,13 @@ export type Rota =
   | { tela: 'jogar' }
   | { tela: 'conversa' }
   | { tela: 'partida'; id: string }
+  | { tela: 'revisao'; id: string }
   | { tela: 'perfil' }
   | { tela: 'aparencia' };
 
 function lerRota(hash: string): Rota {
   const [tela, id] = hash.replace(/^#\/?/, '').split('/');
-  if (tela === 'partida' && id) return { tela, id };
+  if ((tela === 'partida' || tela === 'revisao') && id) return { tela, id };
   if (tela === 'conversa' || tela === 'perfil' || tela === 'aparencia') return { tela };
   return { tela: 'jogar' };
 }

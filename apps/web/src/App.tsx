@@ -8,19 +8,21 @@ import { Aparencia } from './telas/Aparencia.tsx';
 import { Conversa } from './telas/Conversa.tsx';
 import { Jogar } from './telas/Jogar.tsx';
 import { TelaDaPartida } from './telas/Partida.tsx';
+import { TelaDaRevisao } from './telas/Revisao.tsx';
 import { Perfil } from './telas/Perfil.tsx';
 
 const TITULOS: Record<Rota['tela'], string> = {
   jogar: 'Jogar',
   conversa: 'Sobre você',
   partida: 'Partida',
+  revisao: 'Revisão',
   perfil: 'Perfil',
   aparencia: 'Aparência',
 };
 
 // Só os destinos que já funcionam. A barra cresce a cada fase.
 const DESTINOS = [
-  { rota: 'jogar', nome: 'Jogar', peca: 'knight', telas: ['jogar', 'partida'] },
+  { rota: 'jogar', nome: 'Jogar', peca: 'knight', telas: ['jogar', 'partida', 'revisao'] },
   { rota: 'perfil', nome: 'Perfil', peca: 'king', telas: ['perfil', 'aparencia'] },
 ] as const;
 
@@ -60,6 +62,8 @@ export function App() {
       <main>
         {rota.tela === 'partida' ? (
           <TelaDaPartida key={rota.id} id={rota.id} />
+        ) : rota.tela === 'revisao' ? (
+          <TelaDaRevisao key={rota.id} id={rota.id} />
         ) : tela === 'perfil' ? (
           <Perfil />
         ) : tela === 'aparencia' ? (

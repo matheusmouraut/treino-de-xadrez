@@ -11,6 +11,8 @@ export function Lances(props: {
   lances: readonly LanceFeito[];
   vendo: number;
   aoVer: (posicao: number) => void;
+  /** Sinal curto depois do lance, com o nome para leitor de tela. */
+  sinais?: readonly ({ sinal: string; nome: string; tom: string } | null)[];
 }) {
   const { lances, vendo, aoVer } = props;
   const { figuras } = usePreferencias();
@@ -42,6 +44,12 @@ export function Lances(props: {
         onClick={() => aoVer(i + 1)}
       >
         {escreverLance(lance.san, figuras)}
+        {props.sinais?.[i] && (
+          <span className="sinal" data-tom={props.sinais[i].tom}>
+            <span aria-hidden="true">{props.sinais[i].sinal}</span>
+            <span className="oculto">{props.sinais[i].nome}</span>
+          </span>
+        )}
       </button>
     );
   };

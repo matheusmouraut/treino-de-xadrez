@@ -307,10 +307,15 @@ function Mesa({ registro }: { registro: Registro }) {
               <button type="button" className="b" onClick={() => irPara('jogar')}>
                 Outro adversário
               </button>
-              <button type="button" className="b forte" onClick={() => void novaContraOMesmo()}>
+              <button type="button" className="b" onClick={() => void novaContraOMesmo()}>
                 Revanche
               </button>
             </div>
+            {total >= 4 && (
+              <a className="b forte" href={`#/revisao/${registro.id}`}>
+                Revisar a partida
+              </a>
+            )}
           </>
         ) : (
           <div className="acoes">

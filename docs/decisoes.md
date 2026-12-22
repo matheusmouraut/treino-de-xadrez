@@ -47,4 +47,5 @@
 | Rotas pelo `#` do endereço e estado em módulo próprio | São cinco telas. Dispensa duas bibliotecas | React Router e zustand |
 | Motores em cache próprio, baixados na primeira partida | São cerca de 27 MB. A primeira tela carrega com 630 KB | Baixar tudo ao instalar |
 | Sons sintetizados | Nenhum arquivo nem licença a conferir | Pacote de sons |
+| Repositório público e site no GitHub Pages | Pedido do dono. O Pages só funciona com repositório público no plano atual. O histórico foi refeito antes, sem e-mail pessoal e sem o protótipo | Hospedar em outro lugar |
 | Testes de tela contra a versão final | O modo sem internet só existe nela | Servidor de desenvolvimento |

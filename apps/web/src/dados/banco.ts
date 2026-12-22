@@ -1,5 +1,6 @@
 import {
   atualizarForca,
+  type Avaliacao,
   categoria,
   type Categoria,
   type Cor,
@@ -42,11 +43,15 @@ export type Registro = {
 type Perfil = { chave: 'eu'; respostas: Respostas; respondido: number };
 type ForcaGravada = Forca & { categoria: Categoria };
 
+/** O que o motor disse de cada posição. Classes e comentários são refeitos ao abrir. */
+export type AnaliseGravada = { partidaId: string; avaliacoes: Avaliacao[]; quando: number };
+
 export const banco = new Dexie('xadrez') as Dexie & {
   partidas: EntityTable<Registro, 'id'>;
   eventos: EntityTable<EventoGravado, 'id'>;
   forcas: EntityTable<ForcaGravada, 'categoria'>;
   perfil: EntityTable<Perfil, 'chave'>;
+  analises: EntityTable<AnaliseGravada, 'partidaId'>;
 };
 banco.version(1).stores({
   partidas: 'id, atualizada',
@@ -55,9 +60,11 @@ banco.version(1).stores({
   perfil: 'chave',
 });
 
+banco.version(2).stores({ analises: 'partidaId' });
+
 const DESVIO_DO_BOT = 60;
 
-function gravarEvento(evento: Evento) {
+export function gravarEvento(evento: Evento) {
   return banco.eventos.add({
     ...evento,
     id: crypto.randomUUID(),
@@ -85,7 +92,10 @@ export async function forcaEm(tipo: Categoria): Promise<Forca> {
 }
 
 export const salvarPartida = (registro: Registro) => banco.partidas.put(registro);
-export const apagarPartida = (id: string) => banco.partidas.delete(id);
+export const apagarPartida = (id: string) =>
+  banco.transaction('rw', banco.partidas, banco.analises, async () => {
+    await Promise.all([banco.partidas.delete(id), banco.analises.delete(id)]);
+  });
 
 /** Fecha a partida, grava o evento e, se for séria, atualiza a força. Tudo ou nada. */
 export const terminarPartida = (registro: Registro, fim: Fim) =>

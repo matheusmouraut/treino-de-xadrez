@@ -18,6 +18,8 @@ O código deste projeto está sob **AGPL-3.0-or-later** (texto em `LICENSE`), co
 | dexie-react-hooks | 4.4.0 | Apache-2.0 | `apps/web` |
 | Darker Grotesque, Atkinson Hyperlegible Next, Figtree | ver amostras abaixo | OFL-1.1 | `packages/ui/fontes` |
 | Peças, peão professor, azulejos, ícone e sons | deste projeto | AGPL-3.0-or-later | `packages/ui`, `apps/web` |
+| Nomes de aberturas, lichess-org/chess-openings | commit `48a8c0e` | CC0 | `packages/content`, traduzidos por `data/aberturas.ts` |
+| 447 exercícios do Lichess com temas | cópia do protótipo | CC0 | Só nos testes de `packages/core` |
 | fastify | 5.12.10 | MIT | `apps/api` |
 | pg | 8.23.1 | MIT | `apps/api` |
 | fastapi | 0.168.4 | MIT | `services/maia` |

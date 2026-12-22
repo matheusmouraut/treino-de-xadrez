@@ -84,6 +84,7 @@
   --barra-tinta: #eee;
   --boa: #74dca9;
   --ruim: #ff9b9f;
+  --bom: #86dba2;
 }
 [data-cor][data-tema='claro'] {
   --fundo: oklch(0.95 calc(var(--c) * 0.35) var(--h));
@@ -97,6 +98,7 @@
   --barra-tinta: #eee;
   --boa: #0c6b47;
   --ruim: #b3202f;
+  --bom: #1b6338;
 }
 [data-cor='contraste'][data-tema='escuro'] {
   --fundo: #000;

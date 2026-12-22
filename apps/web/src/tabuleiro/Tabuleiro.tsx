@@ -37,6 +37,10 @@ export type PropsDoTabuleiro = {
   /** Mudar este número devolve as peças ao lugar, por exemplo ao cancelar uma promoção. */
   versao?: number;
   nome?: string;
+  /** Casas para destacar. */
+  marcas?: readonly string[];
+  /** Setas de origem e destino, em UCI. */
+  setas?: readonly string[];
 };
 
 export function Tabuleiro(props: PropsDoTabuleiro) {
@@ -137,6 +141,19 @@ export function Tabuleiro(props: PropsDoTabuleiro) {
       highlight: { custom: cursor ? new Map([[cursor, 'cursor']]) : new Map() },
     });
   }, [cursor]);
+
+  const { marcas, setas } = props;
+  useEffect(() => {
+    if (anotando) return;
+    api.current?.setAutoShapes([
+      ...(marcas ?? []).map((casa) => ({ orig: casa as Key, brush: 'blue' })),
+      ...(setas ?? []).map((uci) => ({
+        orig: uci.slice(0, 2) as Key,
+        dest: uci.slice(2, 4) as Key,
+        brush: 'green',
+      })),
+    ]);
+  }, [marcas, setas, anotando, fen]);
 
   const descrever = (casa: Key): string => {
     const peca = api.current?.state.pieces.get(casa);
