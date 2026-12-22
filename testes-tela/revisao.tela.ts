@@ -23,7 +23,8 @@ for (const [largura, altura] of [
     await page.getByRole('link', { name: 'Revisar a partida' }).click();
     const comecar = page.getByRole('button', { name: /^Tentar de novo/ });
     await expect(comecar).toBeVisible({ timeout: 45_000 });
-    await expect(page.getByText('Casa atacada')).toBeVisible();
+    // Qual erro custou mais depende de quanto o motor pensou. Haver uma lição, não.
+    await expect(page.locator('.licao .titulo')).toHaveCount(1);
     await page.screenshot({ path: `capturas/revisao-resumo-${largura}.png` });
     await auditar(page, `resumo em ${largura}`);
 

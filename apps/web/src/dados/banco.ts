@@ -12,6 +12,7 @@ import {
   palpiteInicial,
   Partida,
   pontos,
+  type Prova,
   type Respostas,
   type Ritmo,
 } from '@xadrez/core';
@@ -75,6 +76,19 @@ export function gravarEvento(evento: Evento) {
     versao: 1,
     quando: Date.now(),
   });
+}
+
+/** Uma vez por partida: abrir a revisão de novo não soma provas. */
+export function guardarProvas(partidaId: string, provas: Prova[]) {
+  const evento: EventoGravado = {
+    tipo: 'partida-analisada',
+    partidaId,
+    provas,
+    id: `analise-${partidaId}`,
+    versao: 1,
+    quando: Date.now(),
+  };
+  return banco.eventos.put(evento);
 }
 
 export const responder = (respostas: Respostas) =>

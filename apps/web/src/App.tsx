@@ -63,7 +63,7 @@ export function App() {
         {rota.tela === 'partida' ? (
           <TelaDaPartida key={rota.id} id={rota.id} />
         ) : rota.tela === 'revisao' ? (
-          <TelaDaRevisao key={rota.id} id={rota.id} />
+          <TelaDaRevisao key={rota.id} id={rota.id} lance={rota.lance} />
         ) : tela === 'perfil' ? (
           <Perfil />
         ) : tela === 'aparencia' ? (

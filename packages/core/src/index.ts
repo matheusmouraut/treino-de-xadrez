@@ -6,6 +6,7 @@ export * from './eventos.ts';
 export * from './fatos.ts';
 export * from './forca.ts';
 export * from './maia.ts';
+export * from './mapa.ts';
 export * from './notacao.ts';
 export * from './partida.ts';
 export * from './pgn.ts';

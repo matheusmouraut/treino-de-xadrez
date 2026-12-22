@@ -4,6 +4,8 @@ import {
   chance,
   type Cor,
   dicas,
+  habilidadeDoComentario,
+  provasDaPartida,
   HABITOS,
   linhaEmPortugues,
   type Partida,
@@ -12,7 +14,7 @@ import {
 import { PeaoProfessor } from '@xadrez/ui';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
-import { banco, gravarEvento, partidaDe, type Registro } from '../dados/banco.ts';
+import { banco, gravarEvento, guardarProvas, partidaDe, type Registro } from '../dados/banco.ts';
 import { nomeDoRival } from '../dados/exportar.ts';
 import { usePreferencias } from '../dados/preferencias.ts';
 import { Lances } from '../jogo/Lances.tsx';
@@ -23,7 +25,9 @@ import { Promocao } from '../tabuleiro/Promocao.tsx';
 import { Tabuleiro } from '../tabuleiro/Tabuleiro.tsx';
 import { textoDoFim } from '../textos.ts';
 
-export function TelaDaRevisao({ id }: { id: string }) {
+type Inicio = { lance: number | undefined };
+
+export function TelaDaRevisao({ id, lance }: { id: string } & Inicio) {
   const registro = useLiveQuery(async () => (await banco.partidas.get(id)) ?? null, [id]);
   if (registro === undefined) return <p className="pagina">Abrindo a partida</p>;
   if (!registro?.fim) {
@@ -41,11 +45,11 @@ export function TelaDaRevisao({ id }: { id: string }) {
       </div>
     );
   }
-  return <Preparar registro={registro} />;
+  return <Preparar registro={registro} lance={lance} />;
 }
 
 /** Roda o motor posição por posição e mostra quanto falta. */
-function Preparar({ registro }: { registro: Registro }) {
+function Preparar({ registro, lance }: { registro: Registro } & Inicio) {
   const partida = useMemo(() => partidaDe(registro), [registro]);
   const [feitas, setFeitas] = useState(0);
   const [pronta, setPronta] = useState<{ avaliacoes: Avaliacao[]; livro: LivroDeNomes } | null>(
@@ -67,7 +71,7 @@ function Preparar({ registro }: { registro: Registro }) {
     return () => parar.abort();
   }, [registro.id, partida, tentativa]);
 
-  if (pronta) return <Rever registro={registro} partida={partida} {...pronta} />;
+  if (pronta) return <Rever registro={registro} partida={partida} lance={lance} {...pronta} />;
   return (
     <div className="pagina esperando">
       <h1>Revisão</h1>
@@ -111,6 +115,7 @@ function Rever(props: {
   partida: Partida;
   avaliacoes: Avaliacao[];
   livro: LivroDeNomes;
+  lance: number | undefined;
 }) {
   const { registro, partida, avaliacoes, livro } = props;
   const { cor } = registro;
@@ -118,8 +123,24 @@ function Rever(props: {
     () => montarRevisao(partida, avaliacoes, cor, livro),
     [partida, avaliacoes, cor, livro],
   );
-  const [modo, setModo] = useState<Modo>({ tela: 'resumo' });
-  const [vendo, setVendo] = useState(partida.lances.length);
+  useEffect(() => {
+    if (!registro.fim) return;
+    const provas = provasDaPartida({
+      id: registro.id,
+      partida,
+      avaliacoes,
+      lances: revisao.lances,
+      cor,
+      fim: registro.fim,
+      ritmo: registro.ritmo,
+      relogios: registro.relogios,
+      comAjuda: registro.modo === 'professor' || registro.voltados > 0,
+      quando: registro.atualizada,
+    });
+    void guardarProvas(registro.id, provas);
+  }, [registro, partida, avaliacoes, revisao, cor]);
+  const [modo, setModo] = useState<Modo>({ tela: props.lance ? 'lances' : 'resumo' });
+  const [vendo, setVendo] = useState(Math.min(partida.lances.length, props.lance ?? Infinity));
 
   if (modo.tela === 'momento') {
     const indice = revisao.momentos[modo.qual] as number;
@@ -363,6 +384,7 @@ function Momento(props: {
       partidaId: registro.id,
       lance: indice,
       habito: comentario?.habito ?? null,
+      habilidade: habilidadeDoComentario(comentario),
       acertou,
       tentativas: quantas,
       dicas: dadas,

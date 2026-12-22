@@ -16,7 +16,7 @@ Começou em 22/12/2026, a pedido do dono, logo depois da Fase 1.
 |---|---|
 | **1. Revisão da partida:** classe de cada lance, precisão, abertura, comentário, uma lição e até cinco momentos para tentar de novo, com dicas | Pronta |
 | **2. Professor na partida:** aviso de ameaça, dicas em quatro passos, objetivo e plano conferido pelo motor | Pronta |
-| **3. Mapa de habilidades,** primeira versão | A fazer |
+| **3. Mapa de habilidades,** primeira versão | Pronta |
 | **4. Importar** do Chess.com, do Lichess e de PGN | A fazer |
 
 ## Como o comentário é feito
@@ -34,6 +34,15 @@ Começou em 22/12/2026, a pedido do dono, logo depois da Fase 1.
 - **Texto do professor:** mais de 2.000 comentários, ameaças e dicas conferidos por um verificador à parte, que lê só o tabuleiro e os lances legais. Nenhum citou peça, casa ou lance inexistente.
 - **Planos:** 60 posições, cinco para cada um dos 12 planos, escritas antes de rodar o código. A ideia esperada e a condição de parada batem em todas.
 - **Custo dos planos:** cada plano oferecido nessas 60 posições é conferido de novo com o dobro ou mais do tempo, e nenhum perde mais de 5 pontos. Na primeira medida, um perdia 5,2. A partida passou a oferecer só o que perde até 3 na conferência rápida.
+
+## O mapa, primeira versão
+
+São 17 habilidades em 7 áreas: só as que uma partida revisada consegue provar. As cerca de 60 da especificação chegam com os treinos.
+
+- Uma partida dá no máximo uma prova por habilidade, e só da que teve chance de aparecer.
+- O estado muda quando a faixa de 80% inteira passa do limite **e** duas fontes seguidas concordam. Erro nunca promove e acerto nunca manda para o treino.
+- Testado em 1.500 histórias sorteadas: nenhuma prova sozinha mudou um estado assentado.
+- Os pesos são ponto de partida. Falta compará-los com o que a pessoa acerta depois, o que depende de uso real (Fase 5).
 
 ## Fora desta fase
 

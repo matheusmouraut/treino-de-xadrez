@@ -6,6 +6,7 @@ import { apagarTudo, banco, partidaDe } from '../dados/banco.ts';
 import { exportarPgn, exportarTudo, nomeDoRival } from '../dados/exportar.ts';
 import { instalarPeloMenu, useInstalar } from '../instalar.ts';
 import { irPara } from '../rotas.ts';
+import { Mapa } from './Mapa.tsx';
 import { Miniatura } from '../tabuleiro/Tabuleiro.tsx';
 import {
   dataCurta,
@@ -56,6 +57,8 @@ export function Perfil() {
           Aparência e tabuleiro
         </a>
       </header>
+
+      <Mapa />
 
       <section aria-labelledby="suas-partidas">
         <h2 id="suas-partidas">Partidas</h2>

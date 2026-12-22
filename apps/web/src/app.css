@@ -596,6 +596,108 @@ progress {
   margin-bottom: 10px;
 }
 
+/* Mapa: parede de azulejos que se completa */
+.mapa {
+  grid-column: 1 / -1;
+}
+.areas {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.areas details {
+  background: var(--papel);
+  border-radius: var(--raio);
+}
+.areas summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.areas summary::-webkit-details-marker {
+  display: none;
+}
+.areas summary > span:first-child {
+  display: grid;
+  line-height: 1.25;
+}
+.areas summary b {
+  font: 900 1.15rem/1.15 var(--titulo);
+}
+.ladrilhos {
+  display: flex;
+  gap: 3px;
+}
+.areas i {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--suave);
+}
+.areas i[data-estado='nao-sei'] {
+  border-style: dashed;
+}
+.areas i[data-estado='treinar'] {
+  border-color: var(--ruim);
+  background: linear-gradient(135deg, var(--ruim) 50%, transparent 50%);
+}
+.areas i[data-estado='oscila'] {
+  background: conic-gradient(
+    var(--suave) 25%,
+    transparent 0 50%,
+    var(--suave) 0 75%,
+    transparent 0
+  );
+}
+.areas i[data-estado='indo-bem'] {
+  border-color: var(--ac);
+  background: linear-gradient(0deg, var(--ac) 60%, transparent 60%);
+}
+.areas i[data-estado='firme'] {
+  border-color: var(--ac);
+  background: var(--ac);
+}
+.areas i[data-estado='revisar'] {
+  border-color: var(--ac);
+  background: repeating-linear-gradient(135deg, var(--ac) 0 3px, transparent 3px 7px);
+}
+.areas li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 12px;
+  padding: 10px 12px;
+  border-top: 2px solid var(--linha);
+}
+.areas li p:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.areas li p:first-child span {
+  white-space: nowrap;
+}
+.provas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.provas a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (min-width: 900px) {
+  .areas {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
 /* Aparência */
 .temas {
   display: grid;
