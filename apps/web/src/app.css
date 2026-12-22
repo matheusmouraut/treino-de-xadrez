@@ -596,6 +596,48 @@ progress {
   margin-bottom: 10px;
 }
 
+/* Importar */
+.importar,
+.importar form,
+.entrada {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.entrada {
+  gap: 6px;
+}
+.entrada input {
+  width: min(420px, 100%);
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 2px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--papel);
+}
+.importar .b {
+  justify-self: start;
+}
+.importar [role='status'] {
+  min-height: 1.5em;
+}
+.aviso-de-erro {
+  color: var(--ruim);
+}
+.fila {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  /* O botão vira barra de progresso sem empurrar o mapa. */
+  min-height: 104px;
+  align-content: center;
+}
+.fila label {
+  display: grid;
+  gap: 8px;
+  width: min(420px, 100%);
+}
+
 /* Mapa: parede de azulejos que se completa */
 .mapa {
   grid-column: 1 / -1;

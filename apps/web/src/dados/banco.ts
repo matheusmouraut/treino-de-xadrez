@@ -15,6 +15,7 @@ import {
   type Prova,
   type Respostas,
   type Ritmo,
+  type Site,
 } from '@xadrez/core';
 import { Dexie, type EntityTable } from 'dexie';
 
@@ -43,6 +44,8 @@ export type Registro = {
   inicio: number;
   atualizada: number;
   fim: Fim | null;
+  /** Jogada em outro site. `personagem` fica vazio e `rating` é o do rival, ou zero. */
+  fora?: { site: Site; rival: string };
 };
 
 type Perfil = { chave: 'eu'; respostas: Respostas; respondido: number };

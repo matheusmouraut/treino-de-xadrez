@@ -17,7 +17,7 @@ Começou em 22/12/2026, a pedido do dono, logo depois da Fase 1.
 | **1. Revisão da partida:** classe de cada lance, precisão, abertura, comentário, uma lição e até cinco momentos para tentar de novo, com dicas | Pronta |
 | **2. Professor na partida:** aviso de ameaça, dicas em quatro passos, objetivo e plano conferido pelo motor | Pronta |
 | **3. Mapa de habilidades,** primeira versão | Pronta |
-| **4. Importar** do Chess.com, do Lichess e de PGN | A fazer |
+| **4. Importar** do Chess.com, do Lichess e de PGN | Pronta |
 
 ## Como o comentário é feito
 
@@ -43,6 +43,14 @@ São 17 habilidades em 7 áreas: só as que uma partida revisada consegue provar
 - O estado muda quando a faixa de 80% inteira passa do limite **e** duas fontes seguidas concordam. Erro nunca promove e acerto nunca manda para o treino.
 - Testado em 1.500 histórias sorteadas: nenhuma prova sozinha mudou um estado assentado.
 - Os pesos são ponto de partida. Falta compará-los com o que a pessoa acerta depois, o que depende de uso real (Fase 5).
+
+## Importação
+
+- Busca as 20 últimas partidas terminadas, sem bala, direto do navegador para o site escolhido. Só o nome de usuário sai do aparelho. Não há senha nem conta.
+- PGN com variações, partida em andamento ou posição montada: a linha principal entra, e as outras duas ficam de fora.
+- Quando o arquivo não diz como a partida acabou, o app mostra só o resultado.
+- Partida importada não altera a força usada para escolher bots.
+- O Chess.com e o Lichess barram navegador automático. Os testes usam respostas simuladas no formato real, e a busca de verdade foi conferida à mão em um navegador comum.
 
 ## Fora desta fase
 

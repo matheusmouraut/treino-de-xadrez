@@ -7,6 +7,7 @@ export type Rota =
   | { tela: 'partida'; id: string }
   /** `lance` abre a revisão já naquela posição. */
   | { tela: 'revisao'; id: string; lance?: number }
+  | { tela: 'importar' }
   | { tela: 'perfil' }
   | { tela: 'aparencia' };
 
@@ -16,7 +17,9 @@ function lerRota(hash: string): Rota {
   if (tela === 'revisao' && id) {
     return { tela, id, ...(/^\d+$/.test(lance ?? '') && { lance: Number(lance) }) };
   }
-  if (tela === 'conversa' || tela === 'perfil' || tela === 'aparencia') return { tela };
+  if (tela === 'conversa' || tela === 'perfil' || tela === 'aparencia' || tela === 'importar') {
+    return { tela };
+  }
   return { tela: 'jogar' };
 }
 

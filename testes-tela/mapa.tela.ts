@@ -22,10 +22,8 @@ test('mapa vazio diz que não sabe e convida a revisar', async ({ page }) => {
   await page.reload();
   await expect(page.getByText('Uma só não basta para concluir nada')).toBeVisible();
   await expect(page.locator('.areas summary .suave')).toHaveText(Array(7).fill('Ainda não sei'));
-  await page.getByRole('link', { name: 'Revisar a última partida' }).click();
-  await expect(page.getByRole('button', { name: /^Tentar de novo/ })).toBeVisible({
-    timeout: 45_000,
-  });
+  await page.getByRole('button', { name: 'Analisar 1 partida' }).click();
+  await expect(page.locator('.fila')).toHaveCount(0, { timeout: 45_000 });
   // Uma partida, com um erro grave, não muda nada no mapa.
   await page.goto('/#/perfil');
   await expect(page.locator('.areas summary .suave')).toHaveText(Array(7).fill('Ainda não sei'));

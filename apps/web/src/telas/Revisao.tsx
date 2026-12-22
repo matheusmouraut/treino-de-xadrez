@@ -5,7 +5,6 @@ import {
   type Cor,
   dicas,
   habilidadeDoComentario,
-  provasDaPartida,
   HABITOS,
   linhaEmPortugues,
   type Partida,
@@ -14,13 +13,14 @@ import {
 import { PeaoProfessor } from '@xadrez/ui';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
-import { banco, gravarEvento, guardarProvas, partidaDe, type Registro } from '../dados/banco.ts';
+import { banco, gravarEvento, partidaDe, type Registro } from '../dados/banco.ts';
 import { nomeDoRival } from '../dados/exportar.ts';
 import { usePreferencias } from '../dados/preferencias.ts';
 import { Lances } from '../jogo/Lances.tsx';
 import { avaliar, avaliarPartida } from '../revisao/avaliar.ts';
 import { Grafico } from '../revisao/Grafico.tsx';
 import { CLASSES, EM_DESTAQUE, montarRevisao, type Revisao } from '../revisao/montar.ts';
+import { abrirLivro, provar } from '../revisao/provar.ts';
 import { Promocao } from '../tabuleiro/Promocao.tsx';
 import { Tabuleiro } from '../tabuleiro/Tabuleiro.tsx';
 import { textoDoFim } from '../textos.ts';
@@ -60,12 +60,8 @@ function Preparar({ registro, lance }: { registro: Registro } & Inicio) {
 
   useEffect(() => {
     const parar = new AbortController();
-    Promise.all([
-      avaliarPartida(registro.id, partida, setFeitas, parar.signal),
-      import('@xadrez/content/nomes-de-aberturas.json'),
-    ]).then(
-      ([avaliacoes, livro]) =>
-        !parar.signal.aborted && setPronta({ avaliacoes, livro: livro.default as LivroDeNomes }),
+    Promise.all([avaliarPartida(registro.id, partida, setFeitas, parar.signal), abrirLivro()]).then(
+      ([avaliacoes, livro]) => !parar.signal.aborted && setPronta({ avaliacoes, livro }),
       () => !parar.signal.aborted && setFalhou(true),
     );
     return () => parar.abort();
@@ -124,21 +120,8 @@ function Rever(props: {
     [partida, avaliacoes, cor, livro],
   );
   useEffect(() => {
-    if (!registro.fim) return;
-    const provas = provasDaPartida({
-      id: registro.id,
-      partida,
-      avaliacoes,
-      lances: revisao.lances,
-      cor,
-      fim: registro.fim,
-      ritmo: registro.ritmo,
-      relogios: registro.relogios,
-      comAjuda: registro.modo === 'professor' || registro.voltados > 0,
-      quando: registro.atualizada,
-    });
-    void guardarProvas(registro.id, provas);
-  }, [registro, partida, avaliacoes, revisao, cor]);
+    void provar(registro, partida, avaliacoes, revisao);
+  }, [registro, partida, avaliacoes, revisao]);
   const [modo, setModo] = useState<Modo>({ tela: props.lance ? 'lances' : 'resumo' });
   const [vendo, setVendo] = useState(Math.min(partida.lances.length, props.lance ?? Infinity));
 

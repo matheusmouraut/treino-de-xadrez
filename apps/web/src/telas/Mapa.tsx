@@ -9,8 +9,9 @@ import {
   provasDosEventos,
 } from '@xadrez/core';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useMemo } from 'react';
-import { banco } from '../dados/banco.ts';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { banco, type Registro } from '../dados/banco.ts';
+import { analisarFila, partidasPorAnalisar } from '../revisao/provar.ts';
 import { dataCurta } from '../textos.ts';
 
 const ESTADOS: Record<Estado, string> = {
@@ -37,17 +38,15 @@ const contar = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um :
 /** O painel de azulejos: cada peça é uma habilidade, e se completa com as provas. */
 export function Mapa() {
   const dados = useLiveQuery(async () => {
-    const [eventos, partidas, analises] = await Promise.all([
+    const [eventos, ids, porRever] = await Promise.all([
       banco.eventos.where('tipo').anyOf('partida-analisada', 'momento-revisto').toArray(),
-      banco.partidas.orderBy('atualizada').reverse().toArray(),
-      banco.analises.toCollection().primaryKeys(),
+      banco.partidas.toCollection().primaryKeys(),
+      partidasPorAnalisar(),
     ]);
-    const revistas = new Set(analises);
-    const terminadas = partidas.filter((p) => p.fim && p.lances.length >= 4);
     return {
       provas: provasDosEventos(eventos),
-      existem: new Set(partidas.map((p) => p.id)),
-      porRever: terminadas.filter((p) => !revistas.has(p.id)),
+      existem: new Set<string>(ids),
+      porRever,
       agora: Date.now(),
     };
   }, []);
@@ -61,17 +60,10 @@ export function Mapa() {
       <h2 id="mapa">O que você sabe</h2>
       <p>
         {conhecidas === 0
-          ? 'O mapa se forma com as partidas que você revisa. Uma só não basta para concluir nada.'
+          ? 'O mapa se forma com as partidas analisadas. Uma só não basta para concluir nada.'
           : `${contar(conhecidas, 'habilidade com resposta', 'habilidades com resposta')} de ${mapa.length}.`}
       </p>
-      {porRever[0] && (
-        <a className="b forte" href={`#/revisao/${porRever[0].id}`}>
-          Revisar a última partida
-        </a>
-      )}
-      {porRever.length > 1 && (
-        <p className="suave">{porRever.length} partidas ainda sem revisão.</p>
-      )}
+      {porRever.length > 0 && <Analisar fila={porRever} />}
       <div className="areas">
         {(Object.keys(AREAS) as Area[]).map((area) => {
           const nos = mapa.filter((x) => HABILIDADES[x.habilidade].area === area);
@@ -106,6 +98,59 @@ export function Mapa() {
   );
 }
 
+/** Analisa em fila no próprio aparelho. Sair da tela pausa. */
+function Analisar({ fila }: { fila: Registro[] }) {
+  const [andamento, setAndamento] = useState<{ total: number; feitas: number } | null>(null);
+  const [falhou, setFalhou] = useState(false);
+  const parar = useRef<AbortController>(null);
+  useEffect(() => () => parar.current?.abort(), []);
+
+  const comecar = () => {
+    const controle = new AbortController();
+    parar.current = controle;
+    const total = fila.length;
+    setFalhou(false);
+    setAndamento({ total, feitas: 0 });
+    analisarFila(
+      fila,
+      (i, fracao) => !controle.signal.aborted && setAndamento({ total, feitas: i + fracao }),
+      controle.signal,
+    )
+      .catch(() => !controle.signal.aborted && setFalhou(true))
+      .finally(() => setAndamento(null));
+  };
+
+  if (andamento) {
+    const { total, feitas } = andamento;
+    return (
+      <div className="fila">
+        <label>
+          Analisando a partida {Math.min(total, Math.floor(feitas) + 1)} de {total}
+          <progress value={feitas} max={total} />
+        </label>
+        <button
+          type="button"
+          className="b"
+          onClick={() => {
+            parar.current?.abort();
+            setAndamento(null);
+          }}
+        >
+          Parar
+        </button>
+      </div>
+    );
+  }
+  return (
+    <div className="fila">
+      {falhou && <p role="alert">A análise parou. Confira a internet e tente de novo.</p>}
+      <button type="button" className="b forte" onClick={comecar}>
+        Analisar {contar(fila.length, 'partida', 'partidas')}
+      </button>
+    </div>
+  );
+}
+
 function Linha({ no, existem }: { no: NoMapa; existem: Set<string> }) {
   const { provas, estado } = no;
   const certas = provas.filter((p) => p.acertou).length;
@@ -130,7 +175,7 @@ function Linha({ no, existem }: { no: NoMapa; existem: Set<string> }) {
         <p className="suave">
           {ultima
             ? `${contar(certas, 'acerto', 'acertos')} e ${contar(erros, 'erro', 'erros')}, o último em ${dataCurta(ultima.quando)}.`
-            : 'Ainda não apareceu em uma partida revisada.'}
+            : 'Ainda não apareceu em uma partida analisada.'}
           {falta.length > 0 && ` Para firmar: ${falta.join(' e ')}.`}
         </p>
         {paraVer.length > 0 && (

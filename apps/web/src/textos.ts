@@ -49,11 +49,12 @@ const COMO: Record<Fim['motivo'], string> = {
   tempo: 'no tempo',
   desistência: 'por desistência',
   acordo: 'por acordo',
+  'não informado': '',
 };
 
 export function textoDoFim(fim: Fim, cor: Cor): string {
   const p = pontos(fim.resultado, cor);
-  return `${p === 1 ? 'Vitória' : p === 0 ? 'Derrota' : 'Empate'} ${COMO[fim.motivo]}`;
+  return `${p === 1 ? 'Vitória' : p === 0 ? 'Derrota' : 'Empate'} ${COMO[fim.motivo]}`.trim();
 }
 
 export function relogioLegivel(ms: number): string {

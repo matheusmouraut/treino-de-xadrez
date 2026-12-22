@@ -23,7 +23,9 @@ export type Motivo =
   | '50 lances'
   | 'tempo'
   | 'desistência'
-  | 'acordo';
+  | 'acordo'
+  /** Partida de fora que não diz como acabou. */
+  | 'não informado';
 export type Fim = { resultado: Resultado; motivo: Motivo };
 
 export type LanceFeito = {

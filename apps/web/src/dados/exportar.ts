@@ -2,17 +2,19 @@ import { personagemPorId } from '@xadrez/content';
 import { categoria, paraPgn } from '@xadrez/core';
 import { banco, partidaDe, type Registro } from './banco.ts';
 
-export const nomeDoRival = (registro: Pick<Registro, 'personagem' | 'rating'>) =>
-  `${personagemPorId(registro.personagem)?.nome ?? 'Bot'} ${registro.rating}`;
+export const nomeDoRival = (registro: Pick<Registro, 'personagem' | 'rating' | 'fora'>) =>
+  registro.fora
+    ? `${registro.fora.rival} ${registro.rating || ''}`.trim()
+    : `${personagemPorId(registro.personagem)?.nome ?? 'Bot'} ${registro.rating}`;
 
 export function pgnDe(registro: Registro): string {
-  const rival = `${nomeDoRival(registro)} (bot)`;
+  const rival = `${nomeDoRival(registro)}${registro.fora ? '' : ' (bot)'}`;
   const euDeBrancas = registro.cor === 'white';
   return paraPgn(partidaDe(registro), {
     brancas: euDeBrancas ? 'Eu' : rival,
     pretas: euDeBrancas ? rival : 'Eu',
     data: new Date(registro.inicio),
-    evento: `Treino, ${categoria(registro.ritmo)}`,
+    evento: registro.fora ? registro.fora.site : `Treino, ${categoria(registro.ritmo)}`,
     fim: registro.fim,
     relogios: registro.relogios,
   });

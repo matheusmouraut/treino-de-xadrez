@@ -48,4 +48,6 @@
 | Motores em cache próprio, baixados na primeira partida | São cerca de 27 MB. A primeira tela carrega com 630 KB | Baixar tudo ao instalar |
 | Sons sintetizados | Nenhum arquivo nem licença a conferir | Pacote de sons |
 | Repositório público e site no GitHub Pages | Pedido do dono. O Pages só funciona com repositório público no plano atual. O histórico foi refeito antes, sem e-mail pessoal e sem o protótipo | Hospedar em outro lugar |
+| Importação direto do navegador, sem passar por servidor | O site publicado não tem servidor, e o nome de usuário só vai para o site escolhido | Buscar pela API do app |
+| Planos e comentários por regras, sem modelo de linguagem | Funciona sem internet, custa zero e cada frase é conferida | Texto gerado por IA |
 | Testes de tela contra a versão final | O modo sem internet só existe nela | Servidor de desenvolvimento |

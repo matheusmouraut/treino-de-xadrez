@@ -62,6 +62,9 @@ export function Perfil() {
 
       <section aria-labelledby="suas-partidas">
         <h2 id="suas-partidas">Partidas</h2>
+        <a className="b" href="#/importar">
+          Importar do Chess.com, Lichess ou PGN
+        </a>
         {total === 0 ? (
           <p>
             Nenhuma partida ainda. <a href="#/jogar">Jogar a primeira</a>
@@ -72,7 +75,7 @@ export function Perfil() {
               const p = registro.fim && pontos(registro.fim.resultado, registro.cor);
               return (
                 <li key={registro.id}>
-                  <a href={`#/partida/${registro.id}`}>
+                  <a href={`#/${registro.fora ? 'revisao' : 'partida'}/${registro.id}`}>
                     <Miniatura fen={partidaDe(registro).fen} orientacao={registro.cor} />
                     <span>
                       <b>{nomeDoRival(registro)}</b>
