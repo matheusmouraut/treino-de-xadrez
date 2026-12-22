@@ -1,8 +1,10 @@
 # Especificação
 
+Documento vivo. Começou como cópia de `PROMPT-SUPER-APP-XADREZ.md` e, quando os dois divergem, vale este. Mudanças em 22/12/2026: seções 5.6 e 7.1 a 7.3 novas; ajustes em 1, 4.2, 4.4, 10, 11 e 12. Base em `docs/pesquisa.md`.
+
 ## 1. Seu papel e o objetivo
 
-Você vai construir um aplicativo de xadrez completo, em português do Brasil, para um jogador de rating por volta de 1200 que quer evoluir de verdade. O nome provisório é **Treino de Xadrez**. Deixe o nome em um único arquivo de configuração, porque ele vai mudar.
+Você vai construir um aplicativo de xadrez completo, em português do Brasil, para quem quer evoluir de verdade, com qualquer nível. O app descobre o que cada pessoa sabe e se ajusta a ela. O nome provisório é **Treino de Xadrez**. Deixe o nome em um único arquivo de configuração, porque ele vai mudar.
 
 O app reúne quatro coisas que hoje ficam espalhadas em produtos diferentes:
 
@@ -120,7 +122,7 @@ Regras de importação:
 
 ### 4.2 Bots por rating
 
-- Faixa de 400 a 2800, de 100 em 100, mais o modo **Automático**, que acompanha o rating do usuário.
+- Faixa de 400 a 2800, de 100 em 100, mais o modo **Automático**, que acompanha a força de jogo estimada (seção 7.1). Essa força serve só para escolher adversário. O que estudar vem do mapa de habilidades.
 - De 600 a 2200: Maia-3 com o rating escolhido. **[conferir]** a faixa em que o modelo foi validado. Sorteie entre os lances previstos conforme a probabilidade; não escolha sempre o mais provável, senão o bot repete partidas.
 - Abaixo de 600: Maia no mínimo da faixa, mais limitações humanas simples (não ver ameaças de dois lances, trocar peças cedo).
 - Acima de 2200: Stockfish com `UCI_LimitStrength` e `UCI_Elo`.
@@ -168,7 +170,7 @@ Cada ficha traz biografia curta com fonte, repertório, 10 partidas-modelo comen
 ### 4.4 Modos
 
 - Partida livre, com rating próprio por ritmo: bala, blitz, rápida, clássica, sem relógio.
-- **Com professor:** comentário a cada lance, voltar lance, dica por conceito. Não vale rating.
+- **Com professor:** objetivo e plano da partida (seção 5.6), comentário a cada lance, voltar lance, dica por conceito. Não vale rating.
 - **Séria:** sem ajuda, vale rating, análise só no fim.
 - A partir de uma posição, de uma abertura, de um final ou de um lance de partida-modelo.
 - Partida com vantagem (sem dama, sem torre, tempo menor).
@@ -247,6 +249,44 @@ O relatório termina em um plano, não em gráficos.
 
 ---
 
+### 5.6 Plano e objetivos durante a partida
+
+Responde à dúvida "não sei para onde ir". O professor trabalha em três prazos:
+
+| Prazo | Pergunta | Quando aparece |
+|---|---|---|
+| Este lance | O que mudou? Há ameaça, peça solta, xeque ou captura? | Todo lance, em silêncio. Só fala se houver algo |
+| Próximos 3 a 6 lances | Qual é o objetivo e o próximo passo? | Cartão fixo com o objetivo atual |
+| Fase da partida | Onde jogar e com que estrutura? | Só nos momentos de virada |
+
+**Momentos de virada:** fim do desenvolvimento, mudança na estrutura de peões, troca de damas, entrada no final, ganho ou perda de material e plano concluído. Fora deles, o professor não pede plano novo.
+
+**Como o objetivo é escolhido**
+
+1. O código identifica fase, estrutura de peões, segurança dos reis, pior peça de cada lado, colunas, casas fracas, maiorias e rupturas possíveis.
+2. Um catálogo de planos por estrutura propõe até três ideias. Cada plano tem condições, passos, casas e sinais de que deixou de valer.
+3. O motor testa os passos na posição real. Plano que perde mais de 5 pontos de chance não é oferecido.
+4. O usuário escolhe, ou responde "ainda não sei" e recebe a comparação entre as ideias. Escolher faz parte do treino.
+5. A cada lance do adversário, o plano é testado de novo. Se há ameaça, o cartão muda para "Responda à ameaça primeiro" e o plano espera. Se a posição mudou, o professor diz por que o plano deixou de valer.
+
+**Catálogo inicial:** desenvolvimento e roque; estrutura Carlsbad (ataque de minoria, ruptura em e4, plano das pretas); peão da dama isolado, dos dois lados; peões pendentes; cadeia da Francesa e da Caro-Kann avanço; Eslava e Semi-Eslava; centro fechado da Índia do Rei; Maroczy; Siciliana aberta; Espanhola fechada; Italiana com d3; simétrica com coluna aberta. Além desses, planos gerais: melhorar a pior peça, trocar a peça ruim, atacar o rei preso no centro, dominar a coluna aberta, simplificar com vantagem, complicar com desvantagem, ativar o rei no final e criar peão passado.
+
+**Quando não há plano claro,** o professor conduz uma rotina curta: o que o adversário quer, qual é a minha pior peça, qual é o alvo e qual ruptura existe.
+
+**Ajuda que diminui.** O nível de ajuda é por habilidade, não por rating:
+
+- Base: objetivo, passos e casas no tabuleiro.
+- Em construção: objetivo e pergunta. Os passos ficam em "ver mais".
+- Firme: silêncio. O professor confere o plano depois da partida.
+
+**Dicas.** Pergunta, tema, peça e lance. A partir da terceira, o app convida o usuário a apontar uma casa antes de seguir, sem bloquear. Dica usada reduz o peso daquele acerto no mapa.
+
+**Depois da partida,** a revisão mostra os planos escolhidos, onde mudaram e se a mudança foi pedida pela posição.
+
+O usuário pode silenciar o professor sem perder o plano. Em partida séria ou contra pessoas, nada disso aparece.
+
+---
+
 ## 6. Memorizar
 
 ### 6.1 Motor de revisão
@@ -301,10 +341,57 @@ Partidas-modelo em que o usuário joga pelo mestre e pontua pela qualidade do la
 
 ---
 
-## 7. Estudar: currículo e plano do dia
+## 7. Estudar: mapa de habilidades, currículo e plano do dia
 
-- Trilhas por faixa (até 800, 800 a 1200, 1200 a 1600, 1600 a 2000) com aulas curtas interativas. Cada aula: uma ideia, dois exemplos, três exercícios.
-- Teste de nivelamento de 10 minutos, com tática, final, estratégia e uma partida curta.
+### 7.1 Mapa de habilidades
+
+O objetivo do app é aprender. Rating é um número só e esconde o que importa: duas pessoas com 1200 podem saber coisas opostas. O centro do app é um mapa por habilidade, diferente para cada usuário.
+
+**Áreas:** segurança das peças, tática, cálculo e visão, aberturas, planos de meio-jogo, finais e uso do tempo. Cada área se divide em habilidades pequenas, cerca de 60 no total, com pré-requisitos ("Lucena" depende de "rei e peão").
+
+**O que o app guarda por habilidade:** estimativa, incerteza, provas que a sustentam, data da última prova e estado de memória. "Ainda não sei" é um estado válido e aparece assim na tela.
+
+| O que o usuário fez | Efeito no domínio |
+|---|---|
+| Leu ou assistiu | Nenhum. Registra contato e agenda uma pergunta |
+| Acertou logo depois da aula | Quase nenhum |
+| Acertou com dica | Pequeno |
+| Acertou sozinho, com temas misturados | Médio |
+| Acertou sozinho dias depois | Grande |
+| Usou na própria partida, sem aviso | O maior |
+| Errou uma vez | Pequeno. O app observa |
+| Errou de novo, em outro dia ou contexto | Grande. Entra no treino |
+
+**Regras**
+
+- Uma partida ou uma leitura nunca muda sozinha o estado mostrado. O estado só muda quando a faixa de incerteza inteira passa do limite.
+- "Firme" exige pelo menos três acertos sem ajuda em dois dias diferentes, um deles depois de sete dias ou mais e um em exercício misturado ou partida.
+- Em partida, só conta a habilidade que teve chance de aparecer. Quem nunca chegou a um final não ganha nem perde nota em finais.
+- Erro por falta de tempo conta em uso do tempo, e pesa menos na habilidade.
+- Sem prática, a incerteza cresce. O estado vira "Vale revisar", nunca "Você piorou".
+- O usuário pode dizer "Já sei isso". O próximo treino traz três posições para confirmar.
+- Toda recomendação mostra o motivo e as provas.
+
+**Cálculo.** Uma estimativa no estilo Elo por habilidade, com incerteza que controla o tamanho do ajuste, ligada à área por uma parte compartilhada. Os pesos começam nos valores acima e são ajustados pelo que melhor prevê o próximo acerto do usuário. O relatório compara previsão e resultado em `docs/calibracao.md`. O modelo fica em `packages/core`, sem depender da interface.
+
+**Força de jogo** é uma estimativa separada, em Glicko-2 por ritmo. Serve para escolher adversário e fica em segundo plano na tela.
+
+### 7.2 Como o app conhece o usuário
+
+1. **Conversa inicial, até dois minutos:** objetivo, tempo por semana, experiência, aberturas que joga, o que mais incomoda. Rating de outra plataforma é opcional e vale como pista fraca. Tudo pode ser pulado.
+2. **Partidas anteriores, opcional:** importa do Chess.com ou do Lichess e analisa.
+3. **Descoberta, cerca de 10 minutos:** posições curtas no tabuleiro, cada uma escolhida para reduzir a maior dúvida, cobrindo todas as áreas. Para quando não aprende mais nada útil. Pode ser dividida em dias.
+4. **Durante o uso:** cerca de um em cada seis exercícios testa algo incerto ou antigo, no meio do treino, sem parecer prova.
+5. **Conferência mensal:** posições novas de cada área, para saber se o avanço é real ou se o usuário só decorou os exercícios.
+
+### 7.3 O que estudar agora
+
+A prioridade de um tema junta quanto ele custa nas partidas do usuário, quão longe está de "Firme", se os pré-requisitos estão prontos, o objetivo declarado e o risco de esquecer. Tema com muita incerteza recebe teste curto antes de aula. O usuário pode trocar o tema, e o app respeita.
+
+### 7.4 Currículo e plano do dia
+
+- Trilhas por habilidade, com nível próprio em cada uma: a mesma pessoa pode estar no básico em finais e no avançado em tática. Aulas curtas e interativas. Cada aula: uma ideia, dois exemplos, três exercícios.
+- Nivelamento conforme a seção 7.2.
 - **Plano do dia** com 15, 30 ou 60 minutos. Padrão para 30: 8 de revisão, 12 de tática, 10 de tema da semana ou revisão de partida.
 - **Tema da semana** escolhido pelo diagnóstico, com aula, exercícios, partida-modelo e trecho de livro.
 - Trilha **Encontre seu estilo:** a partir de pelo menos 20 partidas, compara o usuário aos perfis da seção 4.3 e sugere um mestre para estudar. Mostra as evidências e deixa claro que é sugestão.
@@ -381,7 +468,7 @@ Algumas dessas, publicadas nos anos 1930, ainda podem estar protegidas nos EUA. 
 
 ### Estrutura
 
-Cinco destinos no celular, em barra inferior: **Hoje**, **Jogar**, **Treinar**, **Estudar**, **Perfil**. No computador, barra lateral. Análise abre de qualquer tabuleiro.
+Cinco destinos no celular, em barra inferior: **Hoje**, **Jogar**, **Treinar**, **Estudar**, **Perfil**. Perfil abre no mapa de habilidades. No computador, barra lateral. Análise abre de qualquer tabuleiro.
 
 **Hoje** responde a uma pergunta: o que faço agora? Traz o plano do dia com tempo estimado, a partida em andamento e a última lição. Sem mural de cartões nem gráficos.
 
@@ -417,7 +504,7 @@ Vazio, carregando, sem internet, erro, muito conteúdo e tela de 360 px.
 ## 11. Conta, progresso e segurança
 
 - Usar sem conta, com dados no aparelho; criar conta depois sem perder nada.
-- Rating Glicko-2 separado por ritmo, tática e modo contra bots. Mostre a incerteza no começo.
+- Mapa de habilidades como medida principal (seção 7.1). Glicko-2 separado por ritmo e modo contra bots, só para escolher adversário, em segundo plano.
 - Conquistas por domínio ("converteu 10 finais de torre"), não por tempo de tela.
 - Exportar tudo: partidas em PGN, cartões, anotações e repertório.
 - LGPD: consentimento, exportação e exclusão de conta. Coletar só o necessário.
@@ -431,11 +518,11 @@ Vazio, carregando, sem internet, erro, muito conteúdo e tela de 360 px.
 | Fase | Entrega | Pronto quando |
 |---|---|---|
 | **0. Base** | Monorepo, `CLAUDE.md`, `BOAS-PRATICAS.md`, `LICENSES.md`, `docs/decisoes.md`, testes, integração contínua, três direções visuais | Um comando sobe o projeto; o usuário escolheu a direção |
-| **1. Tabuleiro e bots** | Tabuleiro completo, Stockfish, bots calibrados, relógio, partidas salvas | 50 partidas automáticas sem lance ilegal; relatório de calibração; toque em até 50 ms |
-| **2. Professor e revisão** | Fatos, comentários, classificação, momentos decisivos, importação do Chess.com e do Lichess | 200 posições de referência com fato esperado; nenhum comentário cita casa ou lance inexistente |
+| **1. Tabuleiro e bots** | Tabuleiro completo, Stockfish, Maia, bots calibrados, relógio, partidas salvas, conversa inicial curta, registro de eventos para o mapa | 50 partidas automáticas sem lance ilegal; relatório de calibração; toque em até 50 ms |
+| **2. Professor e revisão** | Fatos, comentários, classificação, momentos decisivos, importação do Chess.com e do Lichess, objetivos e planos (5.6) com desenvolvimento, Carlsbad, peão isolado e planos gerais, primeira versão do mapa | 200 posições de referência com fato esperado; 60 posições de plano com ideia esperada e condição de parada; nenhum plano oferecido perde mais de 5 pontos; o mapa não muda de estado com uma única prova; nenhum comentário cita casa ou lance inexistente |
 | **3. Memória** | FSRS, táticas, padrões de mate, ciclos, meus erros | 50 mil exercícios importados; revisão funciona offline |
-| **4. Aberturas e finais** | Explorador, repertório, linhas comentadas, currículo de finais com tabelas | Todas as linhas validadas por código; finais julgados pela tabela |
-| **5. Plano e diagnóstico** | Nivelamento, trilhas, plano do dia, relatório | Plano muda conforme erros reais |
+| **4. Aberturas e finais** | Explorador, repertório, linhas comentadas, restante do catálogo de planos, currículo de finais com tabelas | Todas as linhas validadas por código; finais julgados pela tabela |
+| **5. Plano e diagnóstico** | Descoberta completa, trilhas, plano do dia, relatório, conferência mensal | Plano muda conforme erros reais; a previsão de acerto do mapa é melhor que a de um rating único |
 | **6. Biblioteca** | Leitor, catálogo com direitos, busca com fonte, enciclopédia, minha biblioteca | *Chess Fundamentals* inteiro navegável; 30 perguntas de teste com fonte correta |
 | **7. Grandes mestres** | Nível A para 12 mestres, fichas, adivinhe o lance | Validação publicada em `docs/mestres.md` |
 | **8. Pessoas** | Contas, sincronização, partida por link, integração com Lichess | Reconexão testada; ajuda bloqueada no servidor |

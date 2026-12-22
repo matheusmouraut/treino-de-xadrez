@@ -1,8 +1,8 @@
 # Treino de Xadrez
 
-App de xadrez em português para um jogador de rating por volta de 1200: jogar, entender cada lance, memorizar e estudar. O nome é provisório e fica só em `config/app.json`.
+App de xadrez em português para quem quer evoluir, com qualquer nível: jogar, entender cada lance, memorizar e estudar. O centro é o mapa do que cada pessoa sabe, não o rating. O nome é provisório e fica só em `config/app.json`.
 
-**Fase atual:** 0 (base), aguardando a escolha da direção visual e a confirmação da licença. Não adiantar fases.
+**Fase atual:** 0 (base), aguardando a escolha da direção visual. Licença AGPL-3.0 confirmada. Não adiantar fases.
 
 ## Comandos
 
@@ -31,7 +31,7 @@ packages/srs        cartões e agendamento (Fase 3)
 packages/content    aberturas, finais, táticas, currículo (Fase 1 em diante)
 packages/ui         tokens e componentes, depois da escolha da direção
 data/               scripts de importação, nunca os arquivos baixados
-docs/direcoes       amostras das três direções visuais, sem relação com o código do app
+docs/direcoes       amostras das direções visuais, sem relação com o código do app
 prototipo/          versão antiga, só para consulta
 ```
 
@@ -41,6 +41,8 @@ prototipo/          versão antiga, só para consulta
 - O que não funciona não aparece na tela.
 - Não inventar dado. Tudo tem fonte registrada.
 - O texto do professor só cita casa, peça e lance que existem nos fatos detectados.
+- Uma partida ou leitura nunca muda sozinha o mapa de habilidades. "Ainda não sei" é estado válido.
+- Plano oferecido na partida é conferido pelo motor e espera quando há ameaça.
 - Dica não entrega o lance: pergunta, tema, peça e só então o lance.
 - Em partida contra pessoas, a ajuda é bloqueada no servidor.
 - Conferir versão e licença antes de instalar e atualizar `LICENSES.md`.
@@ -50,6 +52,7 @@ prototipo/          versão antiga, só para consulta
 ## Documentos
 
 - [Especificação](docs/especificacao.md)
+- [Pesquisa](docs/pesquisa.md)
 - [Dúvidas e recomendações](docs/duvidas.md)
 - [Decisões](docs/decisoes.md)
 - [Fase 0](docs/fases/fase-0.md)

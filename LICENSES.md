@@ -1,6 +1,6 @@
 # Licenças
 
-O código deste projeto está sob **AGPL-3.0-or-later** (texto em `LICENSE`), padrão da especificação, **pendente de confirmação do dono do projeto**. Versões e licenças conferidas em 22/12/2026 no npm, no PyPI, no Docker Hub e nos repositórios oficiais.
+O código deste projeto está sob **AGPL-3.0-or-later** (texto em `LICENSE`), confirmada pelo dono do projeto em 22/12/2026. Versões e licenças conferidas em 22/12/2026 no npm, no PyPI, no Docker Hub e nos repositórios oficiais.
 
 ## Em uso
 
@@ -45,6 +45,8 @@ As dependências indiretas do npm usam MIT, Apache-2.0, ISC, BSD, MPL-2.0, BlueO
 | Jost | OFL-1.1 | https://github.com/indestructible-type/Jost |
 | Besley | OFL-1.1 | https://github.com/indestructible-type |
 | Hanken Grotesk | OFL-1.1 | https://github.com/marcologous/hanken-grotesk |
+| Figtree | OFL-1.1 | https://github.com/erikdkennedy/figtree |
+| Bricolage Grotesque | OFL-1.1 | https://github.com/ateliertriay/bricolage |
 | Peças torneadas e geométricas, ícones | AGPL-3.0-or-later | Desenhadas para este projeto |
 | chess.js | BSD-2-Clause | Cópia do protótipo |
 | Partida e avaliações de exemplo | Sem dado de terceiros | Geradas com Stockfish 19 lite. O motor não é distribuído aqui |

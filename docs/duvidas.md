@@ -4,21 +4,12 @@ Fontes consultadas em 22/12/2026.
 
 ## Preciso da sua resposta
 
-### 1. Licença AGPL-3.0
+**Direção visual.** A, B e C foram descartadas. Escolher entre D, Familiar, e E, Moderna, em `docs/direcoes/index.html`.
 
-A especificação adota AGPL-3.0 por padrão e pede confirmação. `chessops`, que já está instalado, é GPL-3.0-or-later, assim como o tabuleiro previsto. Com AGPL dá para cobrar pelo serviço, mas quem usa o app tem direito ao código-fonte.
+## Respondidas em 22/12/2026
 
-**Recomendação:** confirmar AGPL-3.0. Código fechado exigiria trocar regras e tabuleiro, tirar o Maia-3 e consultar um advogado sobre o Stockfish.
-
-### 2. Direção visual
-
-Três amostras em `docs/direcoes/index.html`. **Recomendação:** B, Relógio. O motivo está em `docs/fases/fase-0.md`.
-
-### 3. De onde vem o seu 1200?
-
-O rating do Chess.com, o do Lichess e o da FIDE usam escalas diferentes. O Maia-3 foi treinado com partidas do Lichess e o `UCI_Elo` do Stockfish foi ajustado à escala CCRL Blitz. Sem saber a plataforma e o ritmo do seu 1200, o modo Automático pode começar fácil ou difícil demais.
-
-**Recomendação:** usar a escala do Lichess como referência interna e perguntar plataforma e ritmo na primeira abertura. Preciso saber qual é o seu.
+- **Licença:** AGPL-3.0 confirmada.
+- **Rating:** o app não parte de um rating. Ele pergunta, analisa partidas anteriores se houver e continua avaliando por habilidade. Ver seções 7.1 a 7.3 da especificação.
 
 ## Contradições, com a saída que recomendo
 

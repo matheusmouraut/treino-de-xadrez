@@ -12,7 +12,7 @@
 
 - `pnpm subir` constrói e sobe web, API, Maia e banco. A tela inicial mostra a situação de cada serviço.
 - `packages/core` tem as regras, validadas por perft até profundidade 4 em seis posições, e a notação em português.
-- Três direções visuais em `docs/direcoes/index.html`, com claro e escuro.
+- Duas direções visuais novas em `docs/direcoes/index.html`, com claro e escuro.
 
 O serviço Maia ainda não carrega modelo. Ele só responde que está no ar.
 
@@ -26,21 +26,27 @@ O serviço Maia ainda não carrega modelo. Ele só responde que está no ar.
 
 ## Direções visuais
 
-| | A. Planilha | B. Relógio | C. Caixa de peças |
-|---|---|---|---|
-| Material | Planilha de anotação em três vias | Relógio analógico de torneio | Caixa de madeira forrada de feltro |
-| O que é só dela | A cor da folha diz quem fala: branca é você, amarela é o professor, rosa é a revisão | O plano do dia é um mostrador, com o tempo de cada etapa em arco | Cada etapa ocupa um compartimento do tamanho do tempo dela |
-| Peças | Torneadas, em traço | Geométricas | Torneadas, em tom de madeira |
-| Ponto forte | O papel do texto fica claro sem rótulo | A tela Hoje se lê em um segundo | A mais acolhedora, com cara de clube |
-| Risco | O amarelo e o rosa pesam em uso longo | O mostrador ocupa meia tela no celular | Madeira e feltro cansam se passarem para todas as telas |
+A primeira rodada (A, B e C) foi recusada. A segunda parte do que é familiar no Chess.com.
 
-**Recomendação: B.** A especificação pede que Hoje responda "o que faço agora?", e o mostrador faz isso com a própria forma. Dá para levar para a B a ideia da A de separar por cor a fala do professor.
+| | D. Familiar | E. Moderna |
+|---|---|---|
+| Organização | Navegação ao lado, tabuleiro grande, professor em balão, painel à direita | Objetivo acima do tabuleiro no celular e à esquerda no computador |
+| Aparência | Grafite, azul-ardósia e âmbar, botões que afundam, peças torneadas | Clara, ameixa e coral, cantos amplos, peças geométricas |
+| Tema padrão | Escuro | Claro |
+| Ponto forte | Quem vem do Chess.com não precisa reaprender nada | O plano da partida é a primeira coisa que se lê |
+| Risco | Parecer mais um app do gênero | Exige se acostumar com o objetivo em destaque |
 
-A partida das amostras é de exemplo: abertura fixa e o resto jogado por Stockfish 19 lite contra ele mesmo, limitado a 1320. As classes dos lances vêm de avaliação real do motor, na profundidade 13 ou 14. A precisão usa a fórmula do Lichess, ainda sem decisão para o app.
+As duas têm quatro telas: Hoje, Jogar com escolha de plano, Revisão e o mapa de habilidades em Perfil.
+
+O que as duas fazem diferente do Chess.com, a partir de queixas em fóruns de lá (ver `docs/pesquisa.md`): o professor pode ser silenciado, o texto tem espaço reservado e não empurra o tabuleiro, e tentar de novo está sempre à mão.
+
+**Recomendação: D como base,** com o objetivo acima do tabuleiro no celular, como na E.
+
+A partida das amostras é de exemplo: abertura fixa e o resto jogado por Stockfish 19 lite contra ele mesmo, limitado a 1320. As classes dos lances vêm de avaliação real do motor, na profundidade 12 a 14. As duas linhas de plano foram conferidas lance a lance. A precisão, só na primeira rodada, usa a fórmula do Lichess.
 
 ## Pendente
 
-- Escolha da direção visual e confirmação da licença.
-- Plataforma e ritmo do rating 1200.
+- Escolha da direção visual.
+- Nas amostras, o mapa de habilidades tem dados inventados para mostrar a tela, e o rótulo "Dados de exemplo" fica visível.
 - A integração contínua está escrita e só roda depois que o repositório for para o GitHub.
 - `DESIGN.md` e os tokens em `packages/ui`, depois da escolha.
