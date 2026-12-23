@@ -244,9 +244,14 @@ function Rever(props: {
           ▶
         </button>
         {modo.tela === 'lances' ? (
-          <button type="button" className="b" onClick={() => setModo({ tela: 'resumo' })}>
-            Resumo
-          </button>
+          <>
+            <a className="b" href={`#/analise/partida/${registro.id}/${vendo}`}>
+              Analisar
+            </a>
+            <button type="button" className="b" onClick={() => setModo({ tela: 'resumo' })}>
+              Resumo
+            </button>
+          </>
         ) : (
           <a className="b" href={`#/partida/${registro.id}`}>
             Sair

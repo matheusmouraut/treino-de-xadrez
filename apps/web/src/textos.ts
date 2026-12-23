@@ -75,3 +75,5 @@ export const lancesCheios = (meios: number) => {
   const n = Math.ceil(meios / 2);
   return `${n} ${n === 1 ? 'lance' : 'lances'}`;
 };
+
+export const contar = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;

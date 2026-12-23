@@ -52,7 +52,8 @@ export type Evento =
       exercicio: string;
       /** Habilidades que o exercício pede. */
       habilidades: Habilidade[];
-      modo: 'misto' | 'tema' | 'revisao' | 'abertura' | 'erros' | 'final' | 'corrida' | 'ciclo';
+      modo:
+        'misto' | 'tema' | 'revisao' | 'abertura' | 'erros' | 'final' | 'corrida' | 'ciclo' | 'dia';
       acertou: boolean;
       dicas: number;
       ms: number;
@@ -60,9 +61,17 @@ export type Evento =
     }
   | {
       tipo: 'corrida-terminada';
-      modo: 'corrida' | 'sobrevivencia';
+      /** Os três últimos são treinos de visão. */
+      modo: 'corrida' | 'sobrevivencia' | 'casas' | 'cores' | 'cavalo';
       certos: number;
       erros: number;
+    }
+  | {
+      tipo: 'duelo-terminado';
+      rival: { personagem: string; rating: number };
+      certos: number;
+      erros: number;
+      certosDoRival: number;
     }
   /** Respondeu à pergunta do fim de uma aula de teoria. Não entra no mapa. */
   | { tipo: 'aula-feita'; aula: string; acertou: boolean }

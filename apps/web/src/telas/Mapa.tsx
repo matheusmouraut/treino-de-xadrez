@@ -12,7 +12,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { banco, type Registro } from '../dados/banco.ts';
 import { analisarFila, partidasPorAnalisar } from '../revisao/provar.ts';
-import { dataCurta } from '../textos.ts';
+import { contar, dataCurta } from '../textos.ts';
 
 const ESTADOS: Record<Estado, string> = {
   'nao-sei': 'Ainda não sei',
@@ -32,8 +32,6 @@ const NO_RESUMO: Record<Estado, string> = {
 };
 /** Ordem do que mais pede atenção, para o resumo da área. */
 const ATENCAO: Estado[] = ['treinar', 'revisar', 'oscila', 'indo-bem', 'firme'];
-
-const contar = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
 
 /** O painel de azulejos: cada peça é uma habilidade, e se completa com as provas. */
 export function Mapa() {
@@ -99,7 +97,7 @@ export function Mapa() {
 }
 
 /** Analisa em fila no próprio aparelho. Sair da tela pausa. */
-function Analisar({ fila }: { fila: Registro[] }) {
+export function Analisar({ fila }: { fila: Registro[] }) {
   const [andamento, setAndamento] = useState<{ total: number; feitas: number } | null>(null);
   const [falhou, setFalhou] = useState(false);
   const parar = useRef<AbortController>(null);

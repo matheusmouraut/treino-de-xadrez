@@ -1,7 +1,9 @@
 import type { Cor } from '@xadrez/core';
 import type { TipoDeLicao } from './licao/montar.ts';
+import type { OrigemDaAnalise } from './telas/Analise.tsx';
 import type { Aba } from './telas/Estudar.tsx';
-import { useSyncExternalStore } from 'react';
+import type { ModoDeVisao } from './telas/Visao.tsx';
+import { useMemo, useSyncExternalStore } from 'react';
 
 // Rotas no hash: funcionam sem internet e sem regra no servidor.
 const LICOES = new Set(['tema', 'padrao', 'abertura', 'final', 'plano', 'teoria', 'partida']);
@@ -15,6 +17,9 @@ export type Rota =
   | { tela: 'ciclos' }
   | { tela: 'volta' }
   | { tela: 'corrida'; id: 'corrida' | 'sobrevivencia' }
+  | { tela: 'duelo' }
+  | { tela: 'visao'; modo: ModoDeVisao | null }
+  | { tela: 'dia'; data: string | null }
   | { tela: 'estudar'; aba: Aba }
   | { tela: 'licao'; tipo: TipoDeLicao; id: string }
   | { tela: 'creditos' }
@@ -27,9 +32,20 @@ export type Rota =
   | { tela: 'partida'; id: string }
   /** `lance` abre a revisão já naquela posição. */
   | { tela: 'revisao'; id: string; lance?: number }
+  | { tela: 'analise'; origem: OrigemDaAnalise }
+  | { tela: 'estatisticas' }
+  | { tela: 'conquistas' }
   | { tela: 'importar' }
   | { tela: 'perfil' }
   | { tela: 'aparencia' };
+
+function decodificar(texto: string): string {
+  try {
+    return decodeURIComponent(texto);
+  } catch {
+    return '';
+  }
+}
 
 function lerRota(hash: string): Rota {
   const [tela, id, lance, resto] = hash.replace(/^#\/?/, '').split('/');
@@ -42,8 +58,22 @@ function lerRota(hash: string): Rota {
   if (tela === 'treinar' && (id === 'corrida' || id === 'sobrevivencia')) {
     return { tela: 'corrida', id };
   }
+  if (tela === 'treinar' && id === 'duelo') return { tela: id };
+  if (tela === 'treinar' && id === 'dia') return { tela: id, data: lance ?? null };
+  if (tela === 'treinar' && id === 'visao') {
+    const modo = lance === 'casas' || lance === 'cores' || lance === 'cavalo' ? lance : null;
+    return { tela: id, modo };
+  }
   if (tela === 'treinar') return id ? { tela: 'sessao', id } : { tela };
-  if (tela === 'creditos') return { tela };
+  if (tela === 'creditos' || tela === 'estatisticas' || tela === 'conquistas') return { tela };
+  if (tela === 'analise') {
+    if (id === 'partida' && lance) {
+      return { tela, origem: { tipo: id, id: lance, lance: Number(resto) || 0 } };
+    }
+    // A barra da FEN vai codificada, para não virar parte do endereço.
+    if (id === 'fen' && lance) return { tela, origem: { tipo: id, fen: decodificar(lance) } };
+    return { tela, origem: { tipo: 'vazia' } };
+  }
   if (tela === 'licao' && lance && LICOES.has(id ?? '')) {
     return { tela, tipo: id as TipoDeLicao, id: lance };
   }
@@ -74,7 +104,10 @@ const ouvir = (avisar: () => void) => {
   return () => removeEventListener('hashchange', avisar);
 };
 
-export const useRota = (): Rota => lerRota(useSyncExternalStore(ouvir, () => location.hash));
+export function useRota(): Rota {
+  const hash = useSyncExternalStore(ouvir, () => location.hash);
+  return useMemo(() => lerRota(hash), [hash]);
+}
 
 export function irPara(caminho: string, opcoes: { trocar?: boolean } = {}) {
   if (opcoes.trocar) {

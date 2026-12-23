@@ -1,12 +1,18 @@
-import type { Exercicio } from '@xadrez/core';
+import { type Exercicio, type PassoDoRival, placarDoRival, simularRival } from '@xadrez/core';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { banco, gravarEvento } from '../dados/banco.ts';
 import { irPara } from '../rotas.ts';
 import { concluir, escolherSubindo, type Resultado } from '../treino/dados.ts';
 import { Resolver } from '../treino/Resolver.tsx';
+import type { Rival } from './Duelo.tsx';
 
-export type ModoDeCorrida = 'corrida' | 'sobrevivencia';
+export type ModoDeCorrida = 'corrida' | 'sobrevivencia' | 'duelo';
+const NOMES: Record<ModoDeCorrida, string> = {
+  corrida: 'Corrida',
+  sobrevivencia: 'Sobrevivência',
+  duelo: 'Duelo',
+};
 const TEMPO_MS = 180_000;
 const VIDAS = 3;
 /** Tempo para ver o que aconteceu antes do próximo. */
@@ -18,13 +24,22 @@ const relogio = (ms: number) => {
 };
 
 /** Exercícios cada vez mais difíceis. Acaba no terceiro erro e, na corrida, também no tempo. */
-export function Corrida({ modo }: { modo: ModoDeCorrida }) {
+type Props = {
+  modo: ModoDeCorrida;
+  /** Só no duelo. */
+  rival?: Rival;
+  aoSair?: () => void;
+};
+
+export function Corrida(props: Props) {
   const [rodada, setRodada] = useState(0);
-  return <Uma key={rodada} modo={modo} aoRepetir={() => setRodada(rodada + 1)} />;
+  return <Uma key={rodada} {...props} aoRepetir={() => setRodada(rodada + 1)} />;
 }
 
-function Uma({ modo, aoRepetir }: { modo: ModoDeCorrida; aoRepetir: () => void }) {
-  const nome = modo === 'corrida' ? 'Corrida' : 'Sobrevivência';
+function Uma({ modo, rival, aoSair, aoRepetir }: Props & { aoRepetir: () => void }) {
+  const nome = NOMES[modo];
+  const temRelogio = modo !== 'sobrevivencia';
+  const [passos, setPassos] = useState<PassoDoRival[]>([]);
   const [fila, setFila] = useState<Exercicio[] | null>(null);
   const [falhou, setFalhou] = useState(false);
   const [notas, setNotas] = useState<boolean[]>([]);
@@ -42,12 +57,21 @@ function Uma({ modo, aoRepetir }: { modo: ModoDeCorrida; aoRepetir: () => void }
     );
   }, [modo]);
 
+  const ratingDoRival = rival?.rating;
   useEffect(() => {
     let vale = true;
     escolherSubindo().then(
       (f) => {
         if (!vale) return;
         setFila(f);
+        if (ratingDoRival !== undefined) {
+          setPassos(
+            simularRival(
+              ratingDoRival,
+              f.map((e) => e.rating),
+            ),
+          );
+        }
         setAgora(Date.now());
         setFim(Date.now() + TEMPO_MS);
       },
@@ -56,25 +80,36 @@ function Uma({ modo, aoRepetir }: { modo: ModoDeCorrida; aoRepetir: () => void }
     return () => {
       vale = false;
     };
-  }, []);
+  }, [ratingDoRival]);
 
   const certos = notas.filter(Boolean).length;
   const erros = notas.length - certos;
   const resta = fim - agora;
-  const acabou =
-    !!fila && (erros >= VIDAS || atual >= fila.length || (modo === 'corrida' && resta <= 0));
+  const acabou = !!fila && (erros >= VIDAS || atual >= fila.length || (temRelogio && resta <= 0));
 
   useEffect(() => {
-    if (modo !== 'corrida' || !fila || acabou) return;
+    if (!temRelogio || !fila || acabou) return;
     const tique = setInterval(() => setAgora(Date.now()), 250);
     return () => clearInterval(tique);
-  }, [modo, fila, acabou]);
+  }, [temRelogio, fila, acabou]);
+  // Quem parou antes espera o rival gastar o tempo dele.
+  const dele = placarDoRival(passos, acabou ? TEMPO_MS : TEMPO_MS - resta, VIDAS);
+  const certosDoRival = dele.certos;
 
   useEffect(() => {
     if (!acabou || gravou.current) return;
     gravou.current = true;
-    void gravarEvento({ tipo: 'corrida-terminada', modo, certos, erros });
-  }, [acabou, modo, certos, erros]);
+    if (modo !== 'duelo') void gravarEvento({ tipo: 'corrida-terminada', modo, certos, erros });
+    else if (rival) {
+      void gravarEvento({
+        tipo: 'duelo-terminado',
+        rival: { personagem: rival.personagem.id, rating: rival.rating },
+        certos,
+        erros,
+        certosDoRival,
+      });
+    }
+  }, [acabou, modo, certos, erros, rival, certosDoRival]);
 
   const exercicio = fila?.[atual];
   const aoTerminar = useCallback(
@@ -99,17 +134,32 @@ function Uma({ modo, aoRepetir }: { modo: ModoDeCorrida; aoRepetir: () => void }
           <p>Separando os exercícios</p>
         ) : (
           <>
-            <p className="grande">{certos}</p>
-            <p>
-              {certos === 1 ? 'resolvido' : 'resolvidos'}. Sua melhor marca é{' '}
-              {Math.max(recorde ?? 0, certos)}.
-            </p>
+            <p className="grande">{rival ? `${certos} a ${certosDoRival}` : certos}</p>
+            {rival ? (
+              <p>
+                {certos === certosDoRival
+                  ? `Empate com ${rival.personagem.nome}.`
+                  : certos > certosDoRival
+                    ? `Você venceu ${rival.personagem.nome}.`
+                    : `${rival.personagem.nome} venceu.`}
+              </p>
+            ) : (
+              <p>
+                {certos === 1 ? 'resolvido' : 'resolvidos'}. Sua melhor marca é{' '}
+                {Math.max(recorde ?? 0, certos)}.
+              </p>
+            )}
             {erros > 0 && <p>Os que você errou voltam na revisão.</p>}
           </>
         )}
         {(falhou || fila) && (
           <button type="button" className="b forte" onClick={aoRepetir}>
-            Tentar de novo
+            {rival && !falhou ? 'Revanche' : 'Tentar de novo'}
+          </button>
+        )}
+        {aoSair && (
+          <button type="button" className="b" onClick={aoSair}>
+            Outro rival
           </button>
         )}
         <a className="b" href="#/treinar">
@@ -137,7 +187,13 @@ function Uma({ modo, aoRepetir }: { modo: ModoDeCorrida; aoRepetir: () => void }
               {erros} de {VIDAS}
             </dd>
           </div>
-          {modo === 'corrida' && (
+          {rival && (
+            <div>
+              <dt>{rival.personagem.nome}</dt>
+              <dd>{dele.erros >= VIDAS ? `${dele.certos}, parou` : dele.certos}</dd>
+            </div>
+          )}
+          {temRelogio && (
             <div>
               <dt>Tempo</dt>
               <dd>{relogio(resta)}</dd>
@@ -148,7 +204,7 @@ function Uma({ modo, aoRepetir }: { modo: ModoDeCorrida; aoRepetir: () => void }
       seguir=""
       aoTerminar={aoTerminar}
       aoSeguir={() => undefined}
-      aoSair={() => irPara('treinar')}
+      aoSair={aoSair ?? (() => irPara('treinar'))}
     />
   );
 }

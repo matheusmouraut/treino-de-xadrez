@@ -5,6 +5,7 @@ import {
   HABILIDADES,
   montarMapa,
   Partida,
+  sequencia,
   provasDosEventos,
   TEMAS,
 } from '@xadrez/core';
@@ -180,6 +181,10 @@ async function planoDeHoje(): Promise<Passo[]> {
 
 export function Hoje() {
   const passos = useLiveQuery(planoDeHoje, []);
+  const dias = useLiveQuery(
+    async () => sequencia(await banco.eventos.toArray(), Date.now()).atual,
+    [],
+  );
   if (!passos) return <p className="pagina">Abrindo</p>;
   const proximo = passos.find((p) => !p.feito);
   const falta = passos.filter((p) => !p.feito).reduce((n, p) => n + p.minutos, 0);
@@ -196,6 +201,7 @@ export function Hoje() {
             {proximo
               ? `${passos.length} passos, cerca de ${falta} minutos.`
               : 'O plano de hoje está completo. O que vier agora é extra.'}
+            {!!dias && dias > 1 && ` Você está há ${dias} dias seguidos no xadrez.`}
           </p>
         </header>
         <ol className="passos">
@@ -218,6 +224,13 @@ export function Hoje() {
             );
           })}
         </ol>
+        <a className="porta" href="#/treinar/dia">
+          <span>
+            <b>Exercício do dia</b>
+            <span>Uma posição, igual para todo mundo.</span>
+          </span>
+          <span className="b">Abrir</span>
+        </a>
       </div>
     </div>
   );

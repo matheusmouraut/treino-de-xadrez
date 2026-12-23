@@ -4,7 +4,13 @@ import { useEffect } from 'react';
 import app from '../../../config/app.json';
 import { banco } from './dados/banco.ts';
 import { type Rota, useRota } from './rotas.ts';
+import { Analise } from './telas/Analise.tsx';
+import { Estatisticas } from './telas/Estatisticas.tsx';
 import { Aparencia } from './telas/Aparencia.tsx';
+import { Conquistas } from './telas/Conquistas.tsx';
+import { Dia, Dias } from './telas/Dia.tsx';
+import { Duelo } from './telas/Duelo.tsx';
+import { EscolherVisao, Visao } from './telas/Visao.tsx';
 import { Conversa } from './telas/Conversa.tsx';
 import { Licao } from './licao/Licao.tsx';
 import { Creditos } from './telas/Creditos.tsx';
@@ -31,6 +37,9 @@ const TITULOS: Record<Rota['tela'], string> = {
   sessao: 'Treino',
   mates: 'Padrões de mate',
   corrida: 'Corrida',
+  duelo: 'Duelo de táticas',
+  visao: 'Visão do tabuleiro',
+  dia: 'Exercício do dia',
   ciclos: 'Ciclos',
   volta: 'Volta do ciclo',
   licao: 'Aula',
@@ -43,6 +52,9 @@ const TITULOS: Record<Rota['tela'], string> = {
   conversa: 'Sobre você',
   partida: 'Partida',
   revisao: 'Revisão',
+  analise: 'Análise',
+  estatisticas: 'Estatísticas',
+  conquistas: 'Conquistas',
   importar: 'Importar partidas',
   perfil: 'Perfil',
   aparencia: 'Aparência',
@@ -60,15 +72,20 @@ const DESTINOS = [
     rota: 'treinar',
     nome: 'Treinar',
     peca: 'rook',
-    telas: ['treinar', 'sessao', 'mates', 'corrida', 'ciclos', 'volta'],
+    telas: ['treinar', 'sessao', 'mates', 'corrida', 'ciclos', 'volta', 'duelo', 'visao', 'dia'],
   },
   {
     rota: 'estudar',
     nome: 'Estudar',
     peca: 'bishop',
-    telas: ['estudar', 'repertorio', 'licao', 'linha', 'montar', 'final'],
+    telas: ['estudar', 'repertorio', 'licao', 'linha', 'montar', 'final', 'analise'],
   },
-  { rota: 'perfil', nome: 'Perfil', peca: 'king', telas: ['perfil', 'aparencia', 'importar'] },
+  {
+    rota: 'perfil',
+    nome: 'Perfil',
+    peca: 'king',
+    telas: ['perfil', 'aparencia', 'importar', 'estatisticas', 'conquistas'],
+  },
 ] as const;
 
 /** No celular a barra some: o tabuleiro e os botões ocupam a tela. */
@@ -77,11 +94,13 @@ const COM_TABULEIRO = new Set<Rota['tela']>([
   'revisao',
   'sessao',
   'corrida',
+  'duelo',
   'volta',
   'licao',
   'linha',
   'montar',
   'final',
+  'analise',
 ]);
 
 export function App() {
@@ -90,6 +109,10 @@ export function App() {
   const perfil = useLiveQuery(async () => (await banco.perfil.get('eu')) ?? null, []);
   const primeiraVez = perfil === null && (rota.tela === 'hoje' || rota.tela === 'jogar');
   const tela = primeiraVez ? 'conversa' : rota.tela;
+  const foco =
+    COM_TABULEIRO.has(tela) ||
+    (rota.tela === 'visao' && !!rota.modo) ||
+    (rota.tela === 'dia' && !!rota.data);
   // Aula de tema ou de mate pertence a Treinar. As outras, a Estudar.
   const area =
     rota.tela === 'licao' && (rota.tipo === 'tema' || rota.tipo === 'padrao') ? 'treinar' : tela;
@@ -107,7 +130,7 @@ export function App() {
     );
   }
   return (
-    <div className="moldura" data-tela={tela} data-foco={COM_TABULEIRO.has(tela)}>
+    <div className="moldura" data-tela={tela} data-foco={foco}>
       <nav className="destinos" aria-label="Principal">
         {DESTINOS.map(({ rota: destino, nome, peca, telas }) => (
           <a
@@ -131,6 +154,26 @@ export function App() {
           <Importar />
         ) : tela === 'aparencia' ? (
           <Aparencia />
+        ) : rota.tela === 'analise' ? (
+          <Analise key={JSON.stringify(rota.origem)} origem={rota.origem} />
+        ) : rota.tela === 'estatisticas' ? (
+          <Estatisticas />
+        ) : rota.tela === 'conquistas' ? (
+          <Conquistas />
+        ) : rota.tela === 'duelo' ? (
+          <Duelo />
+        ) : rota.tela === 'dia' ? (
+          rota.data ? (
+            <Dia key={rota.data} data={rota.data} />
+          ) : (
+            <Dias />
+          )
+        ) : rota.tela === 'visao' ? (
+          rota.modo ? (
+            <Visao key={rota.modo} modo={rota.modo} />
+          ) : (
+            <EscolherVisao />
+          )
         ) : rota.tela === 'sessao' ? (
           <Sessao key={rota.id} qual={rota.id} />
         ) : rota.tela === 'licao' ? (

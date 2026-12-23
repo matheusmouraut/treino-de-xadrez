@@ -70,3 +70,7 @@
 | Linha própria convive com as do app, e lance ruim avisa sem bloquear | Quem monta a linha decide. O aviso mostra o que o motor viu | Impedir de guardar |
 | Final jogado vira cartão próprio, fora da revisão de tática | A revisão pede um lance certo. Um final se joga até o fim, contra o Stockfish | Misturar os dois |
 | Partidas comentadas com lances conferidos na Wikipédia, em versão fixa, e comentários nossos | Lances e datas são fatos. A pergunta só entra onde o Stockfish vê um lance melhor com folga | Baixar base de partidas sem licença clara |
+| Recursos do plano pago do Chess.com entram no app, menos os que pedem servidor | Pedido do dono em 23/12/2026. Partidas entre pessoas, clubes e torneios esperam a fase com contas | Esperar a Fase 5 |
+| Exercício do dia sai do calendário, sem servidor | Todo aparelho chega à mesma posição e funciona sem internet depois do primeiro uso | Sortear em cada aparelho |
+| Rival do duelo é personagem inventado, com a tela dizendo que é simulado | A chance de acerto segue a curva do Elo. Simular tática de mestre real seria inventar dado | Mestres como rivais |
+| Explorador mostra resultados só das partidas da pessoa | São conferíveis e já estão no aparelho | Estatística de fora sem licença conferida |

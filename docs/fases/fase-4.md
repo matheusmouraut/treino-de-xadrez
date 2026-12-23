@@ -18,7 +18,13 @@ Começou em 23/12/2026. A primeira versão de aberturas e finais veio adiantada 
 | Cores por classe no tabuleiro, na lista, no gráfico e na contagem da revisão | Pronta |
 | Teoria: 22 aulas com pergunta no tabuleiro, ligadas aos erros da revisão | Pronta |
 | Linhas próprias, montadas no tabuleiro e conferidas pelo motor | Pronta |
-| Explorador com nomes e estatísticas | A fazer. Falta escolher a fonte e conferir a licença |
+| Explorador com os nomes da base do Lichess e os resultados das suas partidas | Pronta. Frequência de outros jogadores fica para quando houver fonte com licença |
+| Tabuleiro de análise: três linhas do motor, FEN e PGN, e jogar a partir da posição | Pronta |
+| Estatísticas: aberturas, cor, hora, fase, peça, precisão, vantagem e aperto | Pronta |
+| Exercício do dia, com os seis dias anteriores | Pronta |
+| Duelo de táticas contra rival simulado | Pronta |
+| Visão do tabuleiro: achar a casa, cor da casa, caminho do cavalo | Pronta |
+| 27 conquistas e sequência de dias | Pronta |
 | Mais linhas nas 10 aberturas: de 27 para 56, com motivo em cada lance e cada lance medido no motor | Pronta |
 | Partidas comentadas: 7 clássicas, com os lances conferidos na fonte e 17 momentos para achar o lance | Pronta |
 | Restante do catálogo de planos | A fazer |
@@ -32,4 +38,7 @@ Começou em 23/12/2026. A primeira versão de aberturas e finais veio adiantada 
 - Nenhuma frequência de fora: os números são das últimas 200 partidas da pessoa.
 - Linha nova de uma abertura entra no fim da lista: o cartão de quem já estuda é pela posição na lista.
 - Linha própria convive com as do app, mesmo com outro lance na mesma posição.
+- Partida em andamento não abre no tabuleiro de análise.
+- Porcentagem de pontos só aparece com cinco partidas ou mais.
+- Visão, corrida e duelo não entram no mapa. Do exercício do dia, só a primeira resposta conta.
 - Final jogado até o fim vira cartão e volta em Hoje e em Finais, contra o Stockfish. Fica fora da revisão de tática, que é por lance certo.

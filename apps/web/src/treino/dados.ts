@@ -2,6 +2,7 @@ import {
   atualizarForca,
   type Exercicio,
   type EventoGravado,
+  exercicioDoDia,
   type Forca,
   forcaInicial,
   habilidadesDe,
@@ -112,6 +113,14 @@ export async function escolherSubindo(): Promise<Exercicio[]> {
   return faixas.flatMap((f) => embaralhar(f).slice(0, 12));
 }
 
+/** A posição marcada para a data, "2026-12-23". */
+export async function doDia(data: string): Promise<Exercicio | null> {
+  const marcado = exercicioDoDia(data);
+  if (!marcado) return null;
+  const lista = await faixa(marcado.faixa);
+  return lista[marcado.indice(lista.length)] ?? null;
+}
+
 /** Posições sem nada para ganhar, as mais próximas da força da pessoa entre as que ela não fez. */
 async function escolherCalmas(rating: number, feitos: Set<string>, quantas: number) {
   const perto = (await calmas())
@@ -175,7 +184,7 @@ export async function concluir(exercicio: Exercicio, resultado: Resultado, modo:
       memoria: rever(memoriaNova(agora), { acertou, dicas, ms, lances: 1 }, agora),
       criado: agora,
     });
-  } else if (!acertou && ['misto', 'tema', 'corrida', 'ciclo'].includes(modo)) {
+  } else if (!acertou && ['misto', 'tema', 'corrida', 'ciclo', 'dia'].includes(modo)) {
     // Errou uma tática: ela volta na revisão.
     await guardarCartao('tatica', exercicio, agora + DEZ_MINUTOS);
   }

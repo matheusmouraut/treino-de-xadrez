@@ -56,12 +56,20 @@ export function Perfil() {
         <a className="b" href="#/aparencia">
           Aparência e tabuleiro
         </a>
+        <a className="b" href="#/conquistas">
+          Conquistas
+        </a>
       </header>
 
       <Mapa />
 
       <section aria-labelledby="suas-partidas">
         <h2 id="suas-partidas">Partidas</h2>
+        {total > 0 && (
+          <a className="b" href="#/estatisticas">
+            Ver estatísticas
+          </a>
+        )}
         <a className="b" href="#/importar">
           Importar do Chess.com, Lichess ou PGN
         </a>

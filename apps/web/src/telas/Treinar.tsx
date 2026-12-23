@@ -124,6 +124,36 @@ export function Treinar() {
           <h2 id="ritmo">Outros jeitos</h2>
           <ul className="lista curta">
             <li>
+              <a href="#/treinar/dia">
+                <span>
+                  <b>Exercício do dia</b>
+                  <span className="suave">
+                    Uma posição por dia, de segunda fácil a domingo difícil.
+                  </span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#/treinar/duelo">
+                <span>
+                  <b>Duelo de táticas</b>
+                  <span className="suave">
+                    Contra um rival, nas mesmas posições. Não conta no mapa.
+                  </span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#/treinar/visao">
+                <span>
+                  <b>Visão do tabuleiro</b>
+                  <span className="suave">
+                    Casas, cores e o caminho do cavalo, um minuto por vez.
+                  </span>
+                </span>
+              </a>
+            </li>
+            <li>
               <a href="#/treinar/mates">
                 <span>
                   <b>Padrões de mate</b>

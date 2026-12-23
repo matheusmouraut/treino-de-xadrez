@@ -35,6 +35,8 @@ export type PropsDoTabuleiro = {
   destinos?: Map<string, string[]>;
   aoJogar?: (de: string, para: string) => void;
   anotando?: boolean;
+  /** Qualquer toque em casa, com ou sem peça. Serve para treino de visão. */
+  aoTocar?: (casa: string) => void;
   coordenadas?: boolean;
   mostrarDestinos?: boolean;
   /** Mudar este número devolve as peças ao lugar, por exemplo ao cancelar uma promoção. */
@@ -71,6 +73,7 @@ export function Tabuleiro(props: PropsDoTabuleiro) {
   const aoMover = useEffectEvent((de: string, para: string) => props.aoJogar?.(de, para));
   // Modo de anotação: um toque marca a origem, outro o destino. Dois na mesma casa fazem círculo.
   const aoTocar = useEffectEvent((casa: Key) => {
+    props.aoTocar?.(casa);
     if (!anotando || !api.current) return;
     const { shapes } = api.current.state.drawable;
     const origem = primeiraAnotacao.current;
