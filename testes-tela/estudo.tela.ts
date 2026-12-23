@@ -87,12 +87,19 @@ test('final: escorregar volta o lance, e ganhar marca como feito', async ({ page
     ['a4', 'a5'],
     ['a5', 'a6'],
     ['a6', 'a7'],
-  ]) {
-    await tocar(page, de as string, para as string);
-    await expect(page.getByText(/Seu lance \d/)).toBeVisible({ timeout: 20_000 });
-    await page.waitForTimeout(900);
+    ['a7', 'a8'],
+  ] as const) {
+    // Os destinos só aparecem quando o motor já respondeu. Antes disso, o toque se perde.
+    await expect(async () => {
+      await tocar(page, de);
+      await expect(page.locator('.area-do-tabuleiro square.move-dest:visible').first()).toBeVisible(
+        {
+          timeout: 300,
+        },
+      );
+    }).toPass({ timeout: 20_000 });
+    await tocar(page, para);
   }
-  await tocar(page, 'a7', 'a8');
   await page.getByRole('button', { name: /dama/i }).click();
   await expect(page.getByText('O final está ganho')).toBeVisible({ timeout: 20_000 });
 });
