@@ -14,6 +14,9 @@ Começou em 23/12/2026. A primeira versão de aberturas e finais veio adiantada 
 | Meu repertório: escolher aberturas, trocar as que conflitam, ver o que falta responder | Pronta |
 | Repertório comparado com as partidas: lance do rival sem resposta e lance seu fora do plano | Pronta |
 | Próxima linha a estudar pela frequência nas suas partidas, também na tela Hoje | Pronta |
+| Professor explica todo lance, dos dois lados, com classe, motivo, princípio e o que era melhor | Pronta |
+| Cores por classe no tabuleiro, na lista, no gráfico e na contagem da revisão | Pronta |
+| Teoria: 14 aulas com pergunta no tabuleiro, ligadas aos erros da revisão | Pronta |
 | Linhas próprias, montadas no tabuleiro e conferidas pelo motor | A fazer |
 | Explorador com nomes e estatísticas | A fazer. Falta escolher a fonte e conferir a licença |
 | Mais linhas nas 10 aberturas, começando pelos buracos mais comuns | A fazer |

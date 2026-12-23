@@ -55,7 +55,7 @@ Raio de 3 px em controles e zero no tabuleiro, marcha, casas e azulejos. Sem som
 - Azulejo atrás de texto.
 - Grade de cartões iguais, ícone de biblioteca, pílula colorida de estado.
 - Peão comemorando a cada acerto ou cobrando presença.
-- Cor, peça, som ou nome de recurso do Chess.com, do Lichess ou do Chessable.
+- Peça, som, texto ou nome de recurso do Chess.com, do Lichess ou do Chessable. As cores das classes de lance seguem a convenção comum (verde bom, azul único, turquesa genial, marrom teoria, amarelo impreciso, laranja erro, vermelho grave) com tons próprios, definidos em `packages/ui/src/temas.css`. A cor nunca vem sozinha: sempre com símbolo e palavra.
 - Cópia de painel de artista. Os padrões são desenhados aqui, a partir do movimento das peças.
 
 ## 8. Responsivo

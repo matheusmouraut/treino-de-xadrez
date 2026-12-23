@@ -62,3 +62,8 @@
 | Buracos do repertório saem das linhas do app e das partidas da pessoa | São fatos conferíveis. Frequência de fora exige uma fonte com licença, ainda não escolhida | Estatística geral sem fonte |
 | Um repertório tem uma resposta por posição: abertura que conflita troca de lugar com a antiga | Decorar duas respostas para a mesma posição atrapalha a memória | Aceitar todas |
 | Só a primeira volta do ciclo conta no mapa e na força em tática | Depois dela a pessoa já viu a resposta: mede memória, não a habilidade | Contar todas |
+| Cores das classes de lance seguem a convenção dos sites de xadrez, com tons próprios | Pedido do dono em 23/12/2026. Quem já joga reconhece na hora. O contraste é testado nos 12 temas | Três tons próprios, bom, neutro e ruim |
+| Todo lance tem explicação, montada por regras a partir da posição | O professor só falava em erro ou ameaça. Cada frase é um fato conferido no tabuleiro, e um teste passa por mais de 1.500 lances | Texto gerado por IA |
+| O professor não mostra a continuação de um lance bom, nem como aproveitar o erro do rival | Seria entregar o lance da vez | Mostrar a linha do motor |
+| No celular, a fala tem quatro linhas fixas, e "Explicar" abre o resto | O tabuleiro e os botões não se movem | Texto que cresce |
+| Aula de teoria termina com uma pergunta respondida no tabuleiro | Ler não basta. As respostas aceitas são conferidas pelo Stockfish em teste. Fazer a aula não muda o mapa | Múltipla escolha |
