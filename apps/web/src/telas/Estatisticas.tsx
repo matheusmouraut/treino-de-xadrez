@@ -21,7 +21,7 @@ const MINIMO = 5;
 const FILTROS: Record<Filtro, string> = {
   todas: 'Todas',
   bots: 'Contra os bots',
-  fora: 'Importadas',
+  fora: 'Contra pessoas',
 };
 const FASES = { abertura: 'Abertura', meio: 'Meio-jogo', final: 'Final' };
 const PECAS: Record<Peca, string> = {

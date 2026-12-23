@@ -43,6 +43,24 @@ jobs:
         if: failure()
         with: { name: resultados-de-tela, path: test-results }
 
+  servidor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with: { version: 11.20.0 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: pnpm }
+      - uses: supabase/setup-cli@v3
+        with: { version: 3.4.0 }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: supabase start
+      - run: pnpm test:servidor
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with: { name: resultados-do-servidor, path: test-results }
+
   maia:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: services/maia } }

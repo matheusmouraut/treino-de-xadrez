@@ -89,3 +89,7 @@
 | Partidas do PGN Mentor só para medir, fora do Git | A fonte não diz que se pode redistribuir. Médias e contagens são fatos | Publicar os arquivos |
 | Bots dos mestres sem ajuste de estilo | Nas partidas separadas, o ajuste não aproximou o bot do mestre. Ver `docs/mestres.md` | Manter números postos à mão |
 | Repetir o lance do mestre vale os 3 pontos, a não ser que o motor o reprove | O jogo é entender o mestre, e o motor às vezes prefere outro por pouco | Nota só pelo motor |
+| Supabase para partidas entre pessoas e contas | Escolha do dono em 23/12/2026. Banco, contas, aviso ao vivo e função em um lugar só, com plano grátis | Servidor próprio |
+| Quem aceita um convite entra sem cadastro | A identidade é anônima e vale só naquele navegador. Pedir e-mail faria a outra pessoa desistir | Conta obrigatória |
+| Durante a partida com pessoa, toda tela que ajuda fica fechada, não só a análise | Livro e explorador de aberturas também são ajuda de fora | Fechar só o motor |
+| Entre duas versões do mesmo registro, fica a que andou mais | Partida terminada não reabre, e revisão feita não se perde. A regra é igual em todo aparelho | A última que chegar |

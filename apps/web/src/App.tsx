@@ -3,6 +3,8 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { lazy, Suspense, useEffect } from 'react';
 import app from '../../../config/app.json';
 import { banco } from './dados/banco.ts';
+import { temSessao, useEmJogo } from './pessoas/configuracao.ts';
+import { Fechado } from './pessoas/Fechado.tsx';
 import { type Rota, useRota } from './rotas.ts';
 import { Analise } from './telas/Analise.tsx';
 import { Descoberta } from './telas/Descoberta.tsx';
@@ -36,6 +38,7 @@ import { Perfil } from './telas/Perfil.tsx';
 
 const TelasDaBiblioteca = lazy(() => import('./biblioteca/index.tsx'));
 
+const TelasDasPessoas = lazy(() => import('./pessoas/index.tsx'));
 const TelasDosMestres = lazy(() => import('./mestres/index.tsx'));
 
 const TITULOS: Record<Rota['tela'], string> = {
@@ -64,6 +67,9 @@ const TITULOS: Record<Rota['tela'], string> = {
   leitor: 'Leitura',
   conceitos: 'Enciclopédia',
   conceito: 'Enciclopédia',
+  amigo: 'Jogar com alguém',
+  sala: 'Partida por link',
+  conta: 'Conta',
   mestres: 'Mestres',
   mestre: 'Mestre',
   'meu-estilo': 'Encontre seu estilo',
@@ -88,7 +94,7 @@ const DESTINOS = [
     rota: 'jogar',
     nome: 'Jogar',
     peca: 'knight',
-    telas: ['creditos', 'jogar', 'simultanea', 'partida', 'revisao'],
+    telas: ['creditos', 'jogar', 'simultanea', 'partida', 'revisao', 'amigo', 'sala'],
   },
   {
     rota: 'treinar',
@@ -124,7 +130,7 @@ const DESTINOS = [
     rota: 'perfil',
     nome: 'Perfil',
     peca: 'king',
-    telas: ['perfil', 'aparencia', 'importar', 'estatisticas', 'conquistas', 'relatorio'],
+    telas: ['perfil', 'aparencia', 'importar', 'estatisticas', 'conquistas', 'relatorio', 'conta'],
   },
 ] as const;
 
@@ -142,16 +148,26 @@ const COM_TABULEIRO = new Set<Rota['tela']>([
   'final',
   'analise',
   'leitor',
+  'sala',
 ]);
+
+/** O que continua aberto enquanto se joga com uma pessoa. Nada daqui ajuda a achar lance. */
+const SEM_AJUDA = new Set<Rota['tela']>(['jogar', 'amigo', 'sala', 'perfil', 'aparencia', 'conta']);
 
 export function App() {
   const rota = useRota();
+  const emJogo = useEmJogo();
+  useEffect(() => {
+    if (!temSessao()) return;
+    void import('./pessoas/servidor.ts').then((s) => s.conferirEmJogo());
+    void import('./pessoas/sincronia.ts').then((s) => s.ligarSincronia());
+  }, []);
   // Indefinido enquanto o banco abre; nulo quando a pessoa ainda não respondeu.
   const perfil = useLiveQuery(async () => (await banco.perfil.get('eu')) ?? null, []);
   const primeiraVez = perfil === null && (rota.tela === 'hoje' || rota.tela === 'jogar');
   const tela = primeiraVez ? 'conversa' : rota.tela;
   const foco =
-    COM_TABULEIRO.has(tela) ||
+    (COM_TABULEIRO.has(tela) && !(emJogo && tela !== 'sala')) ||
     (rota.tela === 'visao' && !!rota.modo) ||
     (rota.tela === 'dia' && !!rota.data) ||
     (rota.tela === 'adivinhe' && !!rota.id);
@@ -186,7 +202,13 @@ export function App() {
         ))}
       </nav>
       <main>
-        {rota.tela === 'partida' ? (
+        {emJogo && !SEM_AJUDA.has(tela) ? (
+          <Fechado sala={emJogo} />
+        ) : rota.tela === 'amigo' || rota.tela === 'sala' || rota.tela === 'conta' ? (
+          <Suspense fallback={<p className="pagina">Abrindo</p>}>
+            <TelasDasPessoas rota={rota} />
+          </Suspense>
+        ) : rota.tela === 'partida' ? (
           <TelaDaPartida key={rota.id} id={rota.id} />
         ) : rota.tela === 'revisao' ? (
           <TelaDaRevisao key={rota.id} id={rota.id} lance={rota.lance} />

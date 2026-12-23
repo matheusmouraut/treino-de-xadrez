@@ -6,6 +6,7 @@ import { banco, forcaEm, type Modo, partidaDe, salvarPartida } from '../dados/ba
 import { nomeDoRival } from '../dados/exportar.ts';
 import { novoRegistro } from '../jogo/controle.ts';
 import { irPara } from '../rotas.ts';
+import { SERVIDOR } from '../pessoas/configuracao.ts';
 import { Retrato } from '../tabuleiro/Retrato.tsx';
 import { Miniatura } from '../tabuleiro/Tabuleiro.tsx';
 import { lancesCheios, RITMO_PADRAO, RITMOS } from '../textos.ts';
@@ -145,6 +146,15 @@ export function Jogar({ rival }: { rival: string | null }) {
     <div className="pagina jogar">
       <h1>Jogar</h1>
       <EmAberto />
+      {SERVIDOR && (
+        <a className="porta" href="#/jogar/amigo">
+          <span>
+            <b>Jogar com alguém</b>
+            <span>Mande um link. A outra pessoa não precisa de cadastro.</span>
+          </span>
+          <span className="b">Convidar</span>
+        </a>
+      )}
       <a className="porta" href="#/jogar/simultanea">
         <span>
           <b>Simultânea</b>

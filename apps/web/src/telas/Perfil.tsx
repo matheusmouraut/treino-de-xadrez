@@ -5,6 +5,7 @@ import app from '../../../../config/app.json';
 import { apagarTudo, banco, partidaDe } from '../dados/banco.ts';
 import { exportarPgn, exportarTudo, nomeDoRival } from '../dados/exportar.ts';
 import { instalarPeloMenu, useInstalar } from '../instalar.ts';
+import { SERVIDOR, useEmJogo } from '../pessoas/configuracao.ts';
 import { irPara } from '../rotas.ts';
 import { Mapa } from './Mapa.tsx';
 import { Miniatura } from '../tabuleiro/Tabuleiro.tsx';
@@ -23,6 +24,7 @@ const ORDEM: Categoria[] = ['bala', 'blitz', 'rápida', 'clássica', 'sem relóg
 export function Perfil() {
   const [quantas, setQuantas] = useState(POR_VEZ);
   const instalar = useInstalar();
+  const emJogo = useEmJogo();
   const dialogo = useRef<HTMLDialogElement>(null);
   const dados = useLiveQuery(async () => {
     const [partidas, total, forcas, perfil] = await Promise.all([
@@ -163,7 +165,14 @@ export function Perfil() {
 
         <section aria-labelledby="seus-dados">
           <h2 id="seus-dados">Seus dados</h2>
-          <p>Ficam só neste aparelho.</p>
+          {SERVIDOR ? (
+            <p>
+              Ficam neste aparelho e, se você criar uma conta, também no servidor.{' '}
+              <a href="#/conta">Conta</a>
+            </p>
+          ) : (
+            <p>Ficam só neste aparelho.</p>
+          )}
           <div className="opcoes">
             <button
               type="button"
@@ -176,7 +185,13 @@ export function Perfil() {
             <button type="button" className="b" onClick={() => void exportarTudo()}>
               Baixar tudo
             </button>
-            <button type="button" className="b" onClick={() => dialogo.current?.showModal()}>
+            <button
+              type="button"
+              className="b"
+              // Apagaria também quem a pessoa é na partida que está correndo.
+              disabled={!!emJogo}
+              onClick={() => dialogo.current?.showModal()}
+            >
               Apagar tudo
             </button>
           </div>

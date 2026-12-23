@@ -2,6 +2,7 @@ import type { Cor } from '@xadrez/core';
 import type { TipoDeLicao } from './licao/montar.ts';
 import type { OrigemDaAnalise } from './telas/Analise.tsx';
 import type { Aba } from './telas/Estudar.tsx';
+import { SERVIDOR } from './pessoas/configuracao.ts';
 import type { ModoDeVisao } from './telas/Visao.tsx';
 import { useMemo, useSyncExternalStore } from 'react';
 
@@ -37,6 +38,9 @@ export type Rota =
   | { tela: 'leitor'; id: string; secao: string; bloco: number | null }
   | { tela: 'conceitos' }
   | { tela: 'conceito'; id: string }
+  | { tela: 'amigo' }
+  | { tela: 'sala'; id: string }
+  | { tela: 'conta' }
   | { tela: 'mestres' }
   | { tela: 'mestre'; id: string }
   | { tela: 'meu-estilo' }
@@ -125,6 +129,10 @@ function lerRota(hash: string): Rota {
     return { tela, busca: id === 'busca' ? decodificar(lance ?? '') : '' };
   }
   if (tela === 'jogar' && id === 'simultanea') return { tela: id, grupo: lance ?? null };
+  // Montado sem servidor, o app não tem estas telas.
+  if (SERVIDOR && tela === 'jogar' && id === 'amigo') return { tela: id };
+  if (SERVIDOR && tela === 'sala' && id) return { tela, id };
+  if (SERVIDOR && tela === 'conta') return { tela };
   if (tela === 'jogar') return { tela, rival: id || null };
   if (tela === 'mestres') {
     if (id === 'estilo') return { tela: 'meu-estilo' };

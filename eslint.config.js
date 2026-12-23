@@ -5,6 +5,7 @@ export default tseslint.config(
   {
     ignores: [
       '**/dist',
+      '**/dist-servidor',
       '**/node_modules',
       '**/.venv',
       'prototipo',

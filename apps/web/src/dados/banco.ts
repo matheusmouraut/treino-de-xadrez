@@ -18,9 +18,11 @@ import {
   type Respostas,
   type Ritmo,
   type Site,
+  type TabelaDaConta,
 } from '@xadrez/core';
 import type { Memoria, Volta } from '@xadrez/srs';
-import { Dexie, type EntityTable } from 'dexie';
+import { Dexie, type EntityTable, type Table } from 'dexie';
+import { CHAVE_DA_SESSAO, SERVIDOR } from '../pessoas/configuracao.ts';
 
 /** Só a séria conta para a força. Nas outras dá para voltar lances. */
 export type Modo = 'seria' | 'livre' | 'professor';
@@ -123,6 +125,23 @@ export type MeuLivro = {
   conteudo: Pick<Livro, 'secoes' | 'arvores' | 'blocos'>;
 };
 
+/** O que o servidor tem de cada registro, para saber o que mudou aqui. Resumo nulo é apagado. */
+export type Conhecido = {
+  tabela: TabelaDaConta;
+  chave: string;
+  ordem: number;
+  resumo: string | null;
+};
+/** De quem são os dados deste aparelho e até onde ele já recebeu. */
+export type Conta = {
+  id: 'eu';
+  usuario: string;
+  ordem: number;
+  quando?: number;
+  /** Registros grandes demais para subir. */
+  grandes?: number;
+};
+
 export const banco = new Dexie('xadrez') as Dexie & {
   partidas: EntityTable<Registro, 'id'>;
   eventos: EntityTable<EventoGravado, 'id'>;
@@ -137,6 +156,8 @@ export const banco = new Dexie('xadrez') as Dexie & {
   leituras: EntityTable<Leitura, 'livro'>;
   marcas: EntityTable<Marca, 'id'>;
   meusLivros: EntityTable<MeuLivro, 'id'>;
+  conhecidos: Table<Conhecido, [string, string]>;
+  conta: EntityTable<Conta, 'id'>;
 };
 banco.version(1).stores({
   partidas: 'id, atualizada',
@@ -151,6 +172,7 @@ banco.version(4).stores({ ciclos: 'id, criado' });
 banco.version(5).stores({ repertorio: 'abertura' });
 banco.version(6).stores({ linhas: 'id' });
 banco.version(7).stores({ leituras: 'livro, quando', marcas: 'id, livro', meusLivros: 'id' });
+banco.version(8).stores({ conhecidos: '[tabela+chave]', conta: 'id' });
 
 const DESVIO_DO_BOT = 60;
 
@@ -238,6 +260,8 @@ export const partidaDe = (registro: Registro): Partida =>
   Partida.deLances(registro.lances, registro.inicial);
 
 export async function apagarTudo() {
+  // Sai da conta junto: senão a próxima conversa com o servidor traria tudo de volta.
+  if (SERVIDOR) localStorage.removeItem(CHAVE_DA_SESSAO);
   await banco.delete();
   await banco.open();
 }
