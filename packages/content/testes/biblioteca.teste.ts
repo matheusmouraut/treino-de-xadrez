@@ -1,6 +1,6 @@
 import { buscar, indexar, parecidas, Partida, posicaoDeFen } from '@xadrez/core';
 import { describe, expect, test } from 'vitest';
-import { abrirDaEstante, ESTANTE, trechosDoLivro } from '../src/index.ts';
+import { abrirDaEstante, ESTANTE, LEITURAS, quadrosDo, trechosDoLivro } from '../src/index.ts';
 
 const livro = await (abrirDaEstante('chess-fundamentals') as NonNullable<
   ReturnType<typeof abrirDaEstante>
@@ -49,6 +49,32 @@ describe('Fundamentos do Xadrez', () => {
     expect(secoes.at(-1)?.ate).toBe(livro.blocos.length);
   });
 
+  test('toda leitura sugerida existe na estante', () => {
+    for (const { livro: id, secao } of Object.values(LEITURAS)) {
+      const obra = ESTANTE.find((e) => e.ficha.id === id);
+      expect(
+        obra?.secoes.some((s) => s.id === secao),
+        `${id}/${secao}`,
+      ).toBe(true);
+    }
+  });
+
+  test('o quadro numera o lance como o livro', () => {
+    const ramo = {
+      fen: '4k3/8/8/8/8/8/4P3/4K3 w - - 0 1',
+      nos: [
+        [-1, 'e2e4', 'e4'],
+        [0, 'e8e7', 'Ke7'],
+        [1, '--', '--'],
+        [2, 'e7e6', 'Ke6'],
+      ],
+    } as const;
+    const quadro = quadrosDo({ fen: ramo.fen, nos: ramo.nos.map(([a, b, c]) => [a, b, c]) });
+    expect(quadro(3)).toMatchObject({ numero: '2...', san: 'Ke6', vez: 'white' });
+    expect(quadro(0)).toMatchObject({ numero: '1.', vez: 'black' });
+    expect(quadro(-1).san).toBeUndefined();
+  });
+
   test('a tradução não tem travessão nem lance por traduzir', () => {
     for (const b of livro.blocos) {
       if (b.t === 'diagrama') continue;
@@ -92,7 +118,7 @@ const PERGUNTAS: [string, string[]][] = [
 ];
 
 describe('busca na biblioteca', () => {
-  const trechos = trechosDoLivro(livro);
+  const trechos = trechosDoLivro(livro, 'chess-fundamentals');
   const indice = indexar(trechos);
   const onde = new Map(trechos.map((t) => [t.id, t.secao]));
 

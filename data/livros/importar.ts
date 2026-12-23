@@ -42,6 +42,16 @@ for (const entrada of catalogo) {
   const { arvores, blocos } = traduzirLivro(montado.arvores, montado.blocos, linhas, notas, (a) =>
     avisos.push(a),
   );
+  // Lances que o motor reprovou, conferidos por packages/motores/calibracao.
+  const piora = new Set(ler(`${pasta}/piora.txt`).trim().split('\n'));
+  for (const ramo of arvores) {
+    const caminhos: string[][] = [];
+    ramo.nos.forEach(([pai, uci]) => caminhos.push([...(caminhos[pai] ?? []), uci]));
+    const piores = caminhos.flatMap((c, no) =>
+      piora.has(`${ramo.fen}|${c.join(' ')}`) ? [no] : [],
+    );
+    if (piores.length) ramo.piora = piores;
+  }
   const secoes: SecaoDoLivro[] = montarSecoes(blocos);
   const livro: Livro = { ficha: ficha as FichaDoLivro, secoes, arvores, blocos };
   writeFileSync(aqui(`../../packages/content/src/livros/${ficha.id}.json`), JSON.stringify(livro));

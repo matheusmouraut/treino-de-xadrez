@@ -29,6 +29,13 @@ export type Rota =
   /** `lances` já vêm no tabuleiro, em UCI. */
   | { tela: 'montar'; cor: Cor; lances: string[] }
   | { tela: 'final'; id: string }
+  /** `busca` abre já com o resultado. */
+  | { tela: 'biblioteca'; busca: string }
+  | { tela: 'posicao'; fen: string }
+  | { tela: 'livro'; id: string }
+  | { tela: 'leitor'; id: string; secao: string; bloco: number | null }
+  | { tela: 'conceitos' }
+  | { tela: 'conceito'; id: string }
   | { tela: 'conversa' }
   | { tela: 'partida'; id: string }
   /** `lance` abre a revisão já naquela posição. */
@@ -52,7 +59,7 @@ function decodificar(texto: string): string {
 }
 
 function lerRota(hash: string): Rota {
-  const [tela, id, lance, resto] = hash.replace(/^#\/?/, '').split('/');
+  const [tela, id, lance, resto, fim] = hash.replace(/^#\/?/, '').split('/');
   if (tela === 'partida' && id) return { tela, id };
   if (tela === 'revisao' && id) {
     return { tela, id, ...(/^\d+$/.test(lance ?? '') && { lance: Number(lance) }) };
@@ -96,6 +103,21 @@ function lerRota(hash: string): Rota {
       tela,
       aba: id === 'finais' || id === 'meio-jogo' || id === 'aberturas' ? id : 'teoria',
     };
+  }
+  if (tela === 'biblioteca') {
+    if (id === 'livro' && lance && resto) {
+      return {
+        tela: 'leitor',
+        id: lance,
+        secao: resto,
+        bloco: /^\d+$/.test(fim ?? '') ? Number(fim) : null,
+      };
+    }
+    if (id === 'livro' && lance) return { tela: id, id: lance };
+    if (id === 'conceito' && lance) return { tela: id, id: lance };
+    if (id === 'conceitos') return { tela: id };
+    if (id === 'posicao' && lance) return { tela: id, fen: decodificar(lance) };
+    return { tela, busca: id === 'busca' ? decodificar(lance ?? '') : '' };
   }
   if (tela === 'jogar' && id === 'simultanea') return { tela: id, grupo: lance ?? null };
   if (tela === 'jogar') return { tela };

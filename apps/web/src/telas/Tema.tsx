@@ -1,6 +1,7 @@
 import { TRILHAS } from '@xadrez/content';
 import { HABILIDADES, type MotivoDeEstudo, type Prioridade, temaDaSemana } from '@xadrez/core';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { LeituraDoTema } from '../biblioteca/LeituraDoTema.tsx';
 import { banco, gravarEvento } from '../dados/banco.ts';
 import { contar } from '../textos.ts';
 import { passosDaTrilha } from '../treino/trilha.ts';
@@ -74,6 +75,7 @@ export function Tema() {
           <p>Trilha completa nesta semana. O mapa confirma com o tempo e com partidas.</p>
         )}
       </section>
+      <LeituraDoTema habilidade={tema.habilidade} />
       <section aria-labelledby="trocar">
         <h2 id="trocar">Trocar de tema</h2>
         <p>Vale até domingo. Na segunda eu sugiro de novo.</p>

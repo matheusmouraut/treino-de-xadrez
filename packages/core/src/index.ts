@@ -30,3 +30,4 @@ export * from './prioridade.ts';
 export * from './relatorio.ts';
 export * from './descritiva.ts';
 export * from './busca.ts';
+export * from './pgn-comentado.ts';

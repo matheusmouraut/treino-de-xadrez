@@ -2,7 +2,12 @@
 
 /** Pai (-1 é a posição inicial), lance em UCI (`--` é a vez passada) e em notação algébrica. */
 export type NoDoLivro = [pai: number, uci: string, san: string];
-export type Ramo = { fen: string; nos: NoDoLivro[] };
+export type Ramo = {
+  fen: string;
+  nos: NoDoLivro[];
+  /** Lances que perdem muito, segundo o Stockfish. Boa parte o próprio livro critica. */
+  piora?: number[];
+};
 
 /**
  * No texto, `[[12]]` é o lance 12 da árvore e `[[~|Nf3]]`, um lance sem posição.

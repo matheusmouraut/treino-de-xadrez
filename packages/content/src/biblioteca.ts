@@ -1,5 +1,6 @@
 import indice from './livros/indice.json' with { type: 'json' };
-import type { FichaDoLivro, Livro, SecaoDoLivro } from './livros.ts';
+import { type Cor, paraPortugues, Partida } from '@xadrez/core';
+import type { FichaDoLivro, Livro, Ramo, SecaoDoLivro } from './livros.ts';
 
 export type LivroDaEstante = { ficha: FichaDoLivro; secoes: SecaoDoLivro[] };
 /** O catálogo fica no app. O texto de cada livro só vem quando a pessoa abre. */
@@ -22,11 +23,61 @@ export function abrirDaEstante(id: string): Promise<Livro> | null {
   return agora;
 }
 
-/** Texto sem as marcas de lance, para buscar e para citar. */
+/** O que o tabuleiro mostra em um ponto do livro. */
+export type Quadro = {
+  fen: string;
+  vez: Cor;
+  xeque: boolean;
+  /** Os três faltam na posição inicial. */
+  uci?: string;
+  san?: string;
+  /** "12." ou "12...", como o livro numera. */
+  numero?: string;
+};
+
+/** Monta as posições de um ramo conforme são pedidas. `-1` é a inicial. */
+export function quadrosDo({ fen, nos }: Ramo): (no: number) => Quadro {
+  const partidas = new Map<number, Partida>([[-1, Partida.nova(fen)]]);
+  const partidaEm = (no: number): Partida => {
+    const pronta = partidas.get(no);
+    if (pronta) return pronta;
+    const [pai, uci] = nos[no] ?? [-1, ''];
+    const de = partidaEm(pai);
+    let nova: Partida;
+    if (uci === '--') {
+      // A vez passa para mostrar o que um lado ameaça.
+      const outra = de.posicao.clone();
+      outra.turn = outra.turn === 'white' ? 'black' : 'white';
+      outra.epSquare = undefined;
+      nova = Partida.daPosicao(outra);
+    } else nova = de.jogar(uci);
+    partidas.set(no, nova);
+    return nova;
+  };
+  return (no) => {
+    const partida = partidaEm(no);
+    const { posicao, vez } = partida;
+    const [, uci, san] = nos[no] ?? [];
+    return {
+      fen: partida.fen,
+      vez,
+      xeque: posicao.isCheck(),
+      ...(uci && uci !== '--' && san
+        ? {
+            uci,
+            san,
+            numero: vez === 'black' ? `${posicao.fullmoves}.` : `${posicao.fullmoves - 1}...`,
+          }
+        : {}),
+    };
+  };
+}
+
+/** Texto sem as marcas de lance, para buscar e para citar. Os lances saem em português. */
 export const semMarcas = (texto: string, lance: (no: number) => string) =>
   texto
-    .replace(/\[\[(\d+)(?:\|[^\]]*)?\]\]/g, (_, no: string) => lance(Number(no)))
-    .replace(/\[\[~\|([^\]]*)\]\]/g, '$1')
+    .replace(/\[\[(\d+)(?:\|[^\]]*)?\]\]/g, (_, no: string) => paraPortugues(lance(Number(no))))
+    .replace(/\[\[~\|([^\]]*)\]\]/g, (_, san: string) => paraPortugues(san))
     .replace(/[*]|\^\d+\^/g, '');
 
 export type TrechoDoLivro = {
@@ -45,7 +96,10 @@ export type TrechoDoLivro = {
 const MINIMO = 90;
 
 /** Parágrafos que se sustentam sozinhos, cada um com o lugar de onde saiu. */
-export function trechosDoLivro({ ficha, secoes, arvores, blocos }: Livro): TrechoDoLivro[] {
+export function trechosDoLivro(
+  { secoes, arvores, blocos }: Pick<Livro, 'secoes' | 'arvores' | 'blocos'>,
+  livro: string,
+): TrechoDoLivro[] {
   return secoes
     .filter((s) => s.id !== 'notas')
     .flatMap((s) => {
@@ -59,11 +113,11 @@ export function trechosDoLivro({ ficha, secoes, arvores, blocos }: Livro): Trech
         .filter((t) => t.texto.length >= MINIMO)
         .map((t) => ({
           ...t,
-          id: `${ficha.id}/${s.id}/${t.bloco}`,
+          id: `${livro}/${s.id}/${t.bloco}`,
           titulo: s.titulo,
-          grupo: `${ficha.id}/${s.id}`,
+          grupo: `${livro}/${s.id}`,
           capitulo: s.capitulo,
-          livro: ficha.id,
+          livro,
           secao: s.id,
         }));
     });

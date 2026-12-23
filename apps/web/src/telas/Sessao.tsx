@@ -1,6 +1,7 @@
-import { PADROES_DE_MATE } from '@xadrez/content';
-import { type Exercicio, TEMAS } from '@xadrez/core';
+import { LEITURAS, PADROES_DE_MATE } from '@xadrez/content';
+import { type Exercicio, habilidadesDe, TEMAS } from '@xadrez/core';
 import { useCallback, useEffect, useState } from 'react';
+import { LeituraDoTema } from '../biblioteca/LeituraDoTema.tsx';
 import { Licao } from '../licao/Licao.tsx';
 import { irPara } from '../rotas.ts';
 import {
@@ -76,6 +77,14 @@ export function Sessao({ qual }: { qual: string }) {
   if (!dados || !dados.fila.length || !exercicio) {
     const acabou = !!dados?.fila.length;
     const certos = notas.filter(Boolean).length;
+    // Uma leitura sobre o que mais falhou, se houver seção que combine.
+    const falhas = Map.groupBy(
+      (dados?.fila ?? []).flatMap((e, i) => (notas[i] === false ? habilidadesDe(e.temas) : [])),
+      (h) => h,
+    );
+    const errada = [...falhas]
+      .filter(([h]) => LEITURAS[h])
+      .sort(([, a], [, b]) => b.length - a.length)[0]?.[0];
     return (
       <div className="pagina esperando">
         <h1>{nome}</h1>
@@ -94,6 +103,7 @@ export function Sessao({ qual }: { qual: string }) {
                 ? 'Todos de primeira.'
                 : 'Os que você errou voltam na revisão, no momento certo.'}
             </p>
+            {errada && <LeituraDoTema habilidade={errada} />}
           </>
         ) : (
           <p>

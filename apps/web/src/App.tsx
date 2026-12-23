@@ -4,6 +4,10 @@ import { useEffect } from 'react';
 import app from '../../../config/app.json';
 import { banco } from './dados/banco.ts';
 import { type Rota, useRota } from './rotas.ts';
+import { Biblioteca, BuscaPorPosicao } from './biblioteca/Biblioteca.tsx';
+import { Conceito, Conceitos } from './biblioteca/Conceitos.tsx';
+import { TelaDoLeitor } from './biblioteca/Leitor.tsx';
+import { Sumario } from './biblioteca/Sumario.tsx';
 import { Analise } from './telas/Analise.tsx';
 import { Descoberta } from './telas/Descoberta.tsx';
 import { Relatorio } from './telas/Relatorio.tsx';
@@ -54,6 +58,12 @@ const TITULOS: Record<Rota['tela'], string> = {
   montar: 'Montar linha',
   repertorio: 'Meu repertório',
   final: 'Final',
+  biblioteca: 'Biblioteca',
+  posicao: 'Posição nos livros',
+  livro: 'Sumário',
+  leitor: 'Leitura',
+  conceitos: 'Enciclopédia',
+  conceito: 'Enciclopédia',
   conversa: 'Sobre você',
   partida: 'Partida',
   revisao: 'Revisão',
@@ -86,7 +96,21 @@ const DESTINOS = [
     rota: 'estudar',
     nome: 'Estudar',
     peca: 'bishop',
-    telas: ['estudar', 'repertorio', 'licao', 'linha', 'montar', 'final', 'analise'],
+    telas: [
+      'estudar',
+      'repertorio',
+      'licao',
+      'linha',
+      'montar',
+      'final',
+      'analise',
+      'biblioteca',
+      'posicao',
+      'livro',
+      'leitor',
+      'conceitos',
+      'conceito',
+    ],
   },
   {
     rota: 'perfil',
@@ -109,6 +133,7 @@ const COM_TABULEIRO = new Set<Rota['tela']>([
   'montar',
   'final',
   'analise',
+  'leitor',
 ]);
 
 export function App() {
@@ -164,6 +189,23 @@ export function App() {
           <Aparencia />
         ) : rota.tela === 'analise' ? (
           <Analise key={JSON.stringify(rota.origem)} origem={rota.origem} />
+        ) : rota.tela === 'biblioteca' ? (
+          <Biblioteca busca={rota.busca} />
+        ) : rota.tela === 'posicao' ? (
+          <BuscaPorPosicao key={rota.fen} fen={rota.fen} />
+        ) : rota.tela === 'livro' ? (
+          <Sumario key={rota.id} id={rota.id} />
+        ) : rota.tela === 'leitor' ? (
+          <TelaDoLeitor
+            key={`${rota.id}/${rota.secao}/${rota.bloco}`}
+            id={rota.id}
+            secao={rota.secao}
+            bloco={rota.bloco}
+          />
+        ) : rota.tela === 'conceitos' ? (
+          <Conceitos />
+        ) : rota.tela === 'conceito' ? (
+          <Conceito key={rota.id} id={rota.id} />
         ) : rota.tela === 'descoberta' ? (
           <Descoberta />
         ) : rota.tela === 'tema' ? (

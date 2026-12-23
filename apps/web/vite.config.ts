@@ -34,13 +34,19 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{html,js,css,woff2,svg,txt,webp}'],
         // Os motores entram no cache "motores" na primeira partida. Ver src/motores/arquivos.ts.
-        globIgnores: ['**/stockfish*', '**/*.tsv'],
+        globIgnores: ['**/stockfish*', '**/*.tsv', '**/pdf*.js'],
         navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => /\/assets\/(stockfish|maia3|ort-wasm)/.test(url.pathname),
             handler: 'CacheFirst',
             options: { cacheName: 'motores' },
+          },
+          {
+            // Só quem abre um PDF baixa o leitor.
+            urlPattern: ({ url }) => /\/assets\/pdf[^/]*\.m?js$/.test(url.pathname),
+            handler: 'CacheFirst',
+            options: { cacheName: 'pdf' },
           },
           {
             urlPattern: ({ url }) => /\/assets\/\d+-[^/]+\.tsv$/.test(url.pathname),

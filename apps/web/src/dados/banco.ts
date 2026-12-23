@@ -1,3 +1,4 @@
+import type { Livro } from '@xadrez/content';
 import {
   atualizarForca,
   type Avaliacao,
@@ -62,7 +63,7 @@ export type AnaliseGravada = { partidaId: string; avaliacoes: Avaliacao[]; quand
 /** Uma posição para decorar. Guarda o exercício inteiro: a revisão funciona sem internet. */
 export type Cartao = {
   id: string;
-  tipo: 'tatica' | 'erro' | 'abertura' | 'final';
+  tipo: 'tatica' | 'erro' | 'abertura' | 'final' | 'livro';
   exercicio: Exercicio;
   memoria: Memoria;
   criado: number;
@@ -92,6 +93,36 @@ export type LinhaPropria = {
   criada: number;
 };
 
+/** Onde a pessoa parou em cada livro. */
+export type Leitura = {
+  livro: string;
+  secao: string;
+  bloco: number;
+  /** Seções lidas até o fim. */
+  lidas: string[];
+  quando: number;
+};
+
+/** Parágrafo marcado. Guarda o texto: continua legível se o livro mudar. */
+export type Marca = {
+  id: string;
+  livro: string;
+  secao: string;
+  bloco: number;
+  texto: string;
+  nota: string;
+  criada: number;
+};
+
+/** Arquivo que a pessoa abriu. Fica só neste aparelho. */
+export type MeuLivro = {
+  id: string;
+  titulo: string;
+  formato: 'pgn' | 'epub' | 'pdf';
+  criado: number;
+  conteudo: Pick<Livro, 'secoes' | 'arvores' | 'blocos'>;
+};
+
 export const banco = new Dexie('xadrez') as Dexie & {
   partidas: EntityTable<Registro, 'id'>;
   eventos: EntityTable<EventoGravado, 'id'>;
@@ -103,6 +134,9 @@ export const banco = new Dexie('xadrez') as Dexie & {
   repertorio: EntityTable<Escolhida, 'abertura'>;
   linhas: EntityTable<LinhaPropria, 'id'>;
   tatica: EntityTable<Forca & { id: 'eu' }, 'id'>;
+  leituras: EntityTable<Leitura, 'livro'>;
+  marcas: EntityTable<Marca, 'id'>;
+  meusLivros: EntityTable<MeuLivro, 'id'>;
 };
 banco.version(1).stores({
   partidas: 'id, atualizada',
@@ -116,6 +150,7 @@ banco.version(3).stores({ cartoes: 'id, memoria.vence, tipo', tatica: 'id' });
 banco.version(4).stores({ ciclos: 'id, criado' });
 banco.version(5).stores({ repertorio: 'abertura' });
 banco.version(6).stores({ linhas: 'id' });
+banco.version(7).stores({ leituras: 'livro, quando', marcas: 'id, livro', meusLivros: 'id' });
 
 const DESVIO_DO_BOT = 60;
 

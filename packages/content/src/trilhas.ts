@@ -165,3 +165,17 @@ export const TRILHAS: Record<Habilidade, Trilha> = {
     ],
   },
 };
+
+/** A seção do livro que combina com cada habilidade. Onde nenhuma combina, falta de propósito. */
+export const LEITURAS: Partial<Record<Habilidade, { livro: string; secao: string }>> = {
+  'ver-ameaca': { livro: 'chess-fundamentals', secao: '22' },
+  'prever-golpe': { livro: 'chess-fundamentals', secao: '8' },
+  'peca-de-graca': { livro: 'chess-fundamentals', secao: '5' },
+  'mate-em-1': { livro: 'chess-fundamentals', secao: '1' },
+  'mate-em-varios': { livro: 'chess-fundamentals', secao: '4' },
+  'sair-da-abertura': { livro: 'chess-fundamentals', secao: '6' },
+  'posicao-calma': { livro: 'chess-fundamentals', secao: '20' },
+  'usar-vantagem': { livro: 'chess-fundamentals', secao: '27' },
+  'final-de-peoes': { livro: 'chess-fundamentals', secao: '3' },
+  'final-com-pecas': { livro: 'chess-fundamentals', secao: '28' },
+};

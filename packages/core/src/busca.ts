@@ -58,6 +58,8 @@ const semAcento = (texto: string) => texto.normalize('NFD').replace(/\p{M}/gu, '
 
 /** Corta plural e terminações comuns, o bastante para juntar "peões" e "peão". */
 export function raiz(palavra: string): string {
+  // Peão passado é um nome: não pode se misturar com "passar".
+  if (/^passad[oa]s?$/i.test(palavra)) return 'passado';
   const p = semAcento(palavra)
     .replace(/(oes|aes)$/, 'ao')
     .replace(/([aeiou])is$/, '$1l')
@@ -177,6 +179,41 @@ export function buscar(indice: Indice, pergunta: string, quantos = 8): Achado[] 
     if (nota > (melhores.get(chave)?.nota ?? 0)) melhores.set(chave, { id, nota });
   }
   return [...melhores.values()].sort((a, b) => b.nota - a.nota).slice(0, quantos);
+}
+
+/** O pedaço do trecho em volta do que foi pedido, com as palavras achadas separadas para grifar. */
+export function grifar(texto: string, pergunta: string, tamanho = 260) {
+  const pedidos = new Set(termos(pergunta).flatMap((t) => [t, ...(TROCAS.get(t) ?? [])]));
+  const partes = texto.split(/(\p{L}+)/u).map((parte) => ({
+    texto: parte,
+    grifo: /\p{L}/u.test(parte) && !VAZIAS.has(semAcento(parte)) && pedidos.has(raiz(parte)),
+  }));
+  let antes = 0;
+  const primeira = partes.findIndex((p) => {
+    if (p.grifo) return true;
+    antes += p.texto.length;
+    return false;
+  });
+  // Começa um pouco antes da primeira palavra achada, sempre em começo de palavra.
+  let pular = primeira < 0 || texto.length <= tamanho ? 0 : Math.max(0, antes - tamanho / 3);
+  const saida: { texto: string; grifo: boolean }[] = [];
+  let soma = 0;
+  for (const parte of partes) {
+    if (pular > 0) {
+      pular -= parte.texto.length;
+      if (pular <= 0) saida.push({ texto: '… ', grifo: false });
+      continue;
+    }
+    if (soma > tamanho) {
+      saida.push({ texto: '…', grifo: false });
+      break;
+    }
+    soma += parte.texto.length;
+    const ultima = saida.at(-1);
+    if (ultima && ultima.grifo === parte.grifo) ultima.texto += parte.texto;
+    else saida.push({ ...parte });
+  }
+  return saida;
 }
 
 /* Busca por posição */

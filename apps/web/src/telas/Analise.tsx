@@ -384,6 +384,9 @@ function Mexer(props: { partida: Partida; vendo: number; cor: Cor }) {
           </div>
         </form>
       </section>
+      <a className="b" href={`#/biblioteca/posicao/${encodeURIComponent(mostrada.fen)}`}>
+        Procurar esta posição nos livros
+      </a>
       {!fim && (
         <button type="button" className="b" onClick={() => void jogarDaqui()}>
           Jogar daqui contra um bot

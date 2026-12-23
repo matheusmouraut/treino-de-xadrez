@@ -78,9 +78,14 @@ export function Estudar({ aba }: { aba: Aba }) {
         <header>
           <h1>Estudar</h1>
           <p>{frase}</p>
-          <a className="b" href="#/analise">
-            Tabuleiro de análise e explorador
-          </a>
+          <div className="atalhos">
+            <a className="b" href="#/biblioteca">
+              Biblioteca
+            </a>
+            <a className="b" href="#/analise">
+              Tabuleiro de análise e explorador
+            </a>
+          </div>
         </header>
         <nav className="abas" aria-label="Assuntos">
           {(Object.keys(ABAS) as Aba[]).map((a) => (
