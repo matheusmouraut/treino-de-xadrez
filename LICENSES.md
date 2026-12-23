@@ -14,6 +14,7 @@ O código deste projeto está sob **AGPL-3.0-or-later** (texto em `LICENSE`), co
 | stockfish (compilação lite, um núcleo) | 19.0.2 | GPL-3.0 | `packages/motores`, roda no navegador |
 | Maia-3, código e pesos de 5M | commit `1e13597` de 25/05/2026 | AGPL-3.0 no repositório. O cartão dos pesos remete a ela, ver `docs/duvidas.md` | `packages/motores/modelo`, convertido por `services/maia/converter.py` |
 | onnxruntime-web | 1.31.1 | MIT | `packages/motores` |
+| @supabase/supabase-js | 2.121.0 | MIT | `apps/web` |
 | dexie | 4.4.7 | Apache-2.0 | `apps/web` |
 | dexie-react-hooks | 4.4.0 | Apache-2.0 | `apps/web` |
 | Darker Grotesque, Atkinson Hyperlegible Next, Figtree | ver amostras abaixo | OFL-1.1 | `packages/ui/fontes` |

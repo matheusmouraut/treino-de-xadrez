@@ -32,3 +32,5 @@ export * from './descritiva.ts';
 export * from './busca.ts';
 export * from './pgn-comentado.ts';
 export * from './estilo.ts';
+export * from './sala.ts';
+export * from './sincronia.ts';

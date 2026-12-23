@@ -3,7 +3,8 @@ import type { Color } from 'chessops/types';
 import { type Fim, type Motivo, Partida, type Resultado } from './partida.ts';
 import type { Ritmo } from './relogio.ts';
 
-export type Site = 'chess.com' | 'lichess' | 'pgn';
+/** `amigo` é a partida por link deste app. */
+export type Site = 'chess.com' | 'lichess' | 'pgn' | 'amigo';
 
 /** Uma partida terminada, jogada em outro lugar. */
 export type PartidaDeFora = {

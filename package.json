@@ -17,6 +17,7 @@
     "formatar": "prettier --write .",
     "test": "vitest run",
     "test:tela": "playwright test",
+    "test:servidor": "node supabase/testes/rodar.mjs",
     "verificar": "pnpm run \"/^(lint|tipos|test)$/\"",
     "tipos:web": "tsc --noEmit -p apps/web",
     "tipos:api": "tsc --noEmit -p apps/api",
@@ -30,6 +31,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
+    "@supabase/supabase-js": "2.121.0",
     "@types/node": "^24.19.5",
     "chessops": "0.15.2",
     "eslint": "^10.17.0",

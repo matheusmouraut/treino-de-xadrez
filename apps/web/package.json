@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@lichess-org/chessground": "10.5.0",
+    "@supabase/supabase-js": "2.121.0",
     "@xadrez/content": "workspace:*",
     "@xadrez/core": "workspace:*",
     "@xadrez/motores": "workspace:*",

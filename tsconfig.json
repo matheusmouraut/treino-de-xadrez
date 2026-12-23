@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": { "types": ["node"], "lib": ["ES2024", "DOM"] },
-  "include": ["*.ts", "testes-tela"]
+  "include": ["*.ts", "testes-tela", "supabase/testes", "supabase/telas"]
 }
