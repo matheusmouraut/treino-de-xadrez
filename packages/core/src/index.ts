@@ -28,3 +28,5 @@ export * from './embaralhada.ts';
 export * from './sondagem.ts';
 export * from './prioridade.ts';
 export * from './relatorio.ts';
+export * from './descritiva.ts';
+export * from './busca.ts';

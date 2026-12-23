@@ -44,6 +44,7 @@ O código deste projeto está sob **AGPL-3.0-or-later** (texto em `LICENSE`), co
 | typescript-eslint | 8.76.0 | MIT |
 | eslint-plugin-react-hooks | 7.1.1 | MIT |
 | prettier | 3.10.3 | MIT |
+| yaml | 2.9.1 | ISC |
 | @types/* | ver lockfile | MIT |
 | pytest | 9.2.0 | MIT |
 | httpx | 0.29.0 | BSD-3-Clause |

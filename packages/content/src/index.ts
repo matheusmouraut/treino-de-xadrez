@@ -1,5 +1,7 @@
 export * from './aberturas.ts';
 export * from './estudo.ts';
+export * from './biblioteca.ts';
+export * from './livros.ts';
 export * from './nomes.ts';
 export * from './partidas.ts';
 export * from './personagens.ts';

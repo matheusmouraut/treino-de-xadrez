@@ -1,0 +1,117 @@
+#139 *Exemplo 18.*
+#140 Um lance tímido. As pretas assumem logo uma atitude defensiva. Em princípio, o lance está errado. Nas aberturas, sempre que possível, *devem-se mover peças em vez de peões*.
+#141 As brancas tomam a ofensiva imediatamente e lutam para controlar o centro, a fim de ter bastante espaço para distribuir suas forças.
+#142 As pretas não querem abandonar o centro e preferem o lance da partida a §, que seria a casa mais natural para o cavalo. Mas, em princípio, o lance está errado: bloqueia a ação do bispo da dama e, em vez de facilitar a ação das peças pretas, tende a apertá-las.
+#143 As pretas são obrigadas a pagar o preço do lance anterior. Um lance assim condena, por si só, qualquer abertura que o torne necessário. As brancas ameaçavam §, e as pretas não podiam impedir com 4...§, por causa de 5 §, § (se 5...§, 6 §); 6 §, §; 7 §, e as brancas ganham um peão e ainda têm uma posição perfeitamente segura.
+#144 Repare que as brancas ainda não rocam. O motivo é que querem primeiro distribuir as forças e, com o último lance, obrigar as pretas a jogar § para dar lugar à dama, já que ameaçam §, seguido de §. As outras alternativas acabariam obrigando as pretas a jogar §{exd4}, abandonando o centro às brancas.
+#145 Com este último lance, as brancas completam o desenvolvimento, enquanto as pretas estão visivelmente tolhidas. Basta um exame simples para ver que a posição branca é inatacável. Não há pontos fracos na armadura, e as peças estão prontas para qualquer manobra que queiram fazer para iniciar o ataque. O estudante deve estudar este exemplo com atenção. Ele mostra que às vezes convém adiar o roque. Dei os lances conforme me vieram à mente, sem seguir nenhum livro consagrado de aberturas. Não sei se eles concordam ou não com as obras consagradas, mas, nesta altura do livro, não convém entrar em discussões puramente técnicas, que o estudante entenderá quando tiver mais prática.
+#146 *Exemplo 19.*
+#147 Um lance ruim, que viola um dos princípios expostos: pelo menos um cavalo deve ser desenvolvido antes que os bispos saiam. Além disso, troca um bispo por um cavalo, o que na abertura costuma ser ruim, a não ser que haja alguma compensação.
+#148 4...§ perde um peão.
+#149 Se §; § ganha um peão.
+#150 Para impedir §.
+#151 As pretas, porém, só têm a dama em jogo. As brancas, com um bispo e um cavalo já desenvolvidos, têm a chance de obter vantagem depressa jogando § de qualquer maneira. Fica para o estudante trabalhar as muitas variantes que nascem desta posição.
+#152 Estes exemplos mostram a aplicação prática dos princípios já enunciados. Fica o aviso para o estudante: no começo da partida, não jogue peões em vez de peças, em especial § e §, lances muito comuns entre iniciantes.
+#153 8. CILADAS
+#154 Vou mostrar agora algumas posições ou ciladas a evitar nas aberturas, nas quais, como mostra a prática, os iniciantes caem com frequência.
+#155 *Exemplo 20.*
+#156 As brancas jogam:
+#157 As pretas deveriam ter retomado com o peão.
+#158 *Exemplo 21.*
+#159 As pretas, que têm a vez, deveriam jogar §. Mas suponha que joguem §. Então vem
+#160 § também daria vantagem às brancas, com a ameaça, é claro, de 2 §{=Bxf7#} se §{=Bxd1}. E §{=Bh5} não ajuda, por causa de 2 §. Já 1...§ deixa as pretas com posição inferior. Mas o lance das brancas na partida garante vantagem material imediata, e o iniciante, em todo caso, nunca deve deixar passar uma oportunidade assim em troca de uma vantagem posicional incerta.
+#161 e as brancas ganharam um peão, além de terem a melhor posição.
+#162 Há muitas outras ciladas. Existe até um livro só sobre ciladas no tabuleiro. Mas o tipo mostrado acima é o mais comum de todos.
+#163 CAPÍTULO II
+#164 Outros princípios do jogo de finais
+#165 Vamos voltar agora aos finais em busca de mais alguns princípios, depois ao meio-jogo e, por fim, às aberturas outra vez, para que o avanço seja não só gradual, mas homogêneo. Assim, o alicerce sobre o qual esperamos construir será firme e sólido.
+#166 9. UM PRINCÍPIO FUNDAMENTAL
+#167 Na posição acima, as brancas podem empatar com §, segundo a regra geral desses casos: *avançar o peão que está livre de oposição*. Mas suponha que as brancas, por não conhecerem o princípio ou por não darem aqui o devido valor à sua aplicação, joguem 1 §. Então as pretas podem ganhar com 1...§, aplicando um dos princípios fundamentais da alta estratégia do xadrez:
+#168 *Uma unidade que segura duas.*
+#169 Neste caso, um peão segura dois peões do adversário. Não há como exagerar a importância deste princípio. Ele pode ser aplicado de muitas maneiras e é uma das principais armas nas mãos de um mestre.
+#170 *Exemplo 22.* O exemplo dado deve bastar como prova. Seguem alguns lances da variante principal:
+#171 (O melhor. Descubra por quê.)
+#172 (O melhor.)
+#173 Isto leva a partida a uma posição ganha para as pretas, que é um dos finais clássicos de rei e peões. Vou tentar explicar a ideia que o orienta a quem não o conhece.
+#174 10. UM FINAL CLÁSSICO
+#175 *Exemplo 23.* Nesta posição, a melhor defesa das brancas é manter o peão onde está, em h2. Assim que ele avança, fica mais fácil para as pretas ganhar. Já o plano das pretas para ganhar, supondo que as brancas não avancem o peão, pode ser dividido em três partes. A primeira é levar o rei a h3, mantendo intacta a posição dos peões. (Isto é da maior importância: para ganhar, é essencial que, no fim, as pretas possam avançar o peão de trás uma ou duas casas, conforme a posição do rei branco.)
+#176 Se 2 §, §; 3 §, § ganha.
+#177 A primeira parte está completa.
+#178 A segunda parte é curta e consiste em avançar o peão de h até o rei.
+#179 Aqui termina a segunda parte.
+#180 A terceira parte consiste em calcular o avanço do peão de g para jogar §{=g3} quando o rei branco estiver em h1. Agora fica claro como é necessário poder mover o peão de g uma ou duas casas, conforme a posição do rei branco, como foi indicado.^2^ Neste caso, como é a vez das brancas, o peão avançará duas casas, já que o rei branco estará no canto. Se fosse a vez das pretas, o peão de g deveria avançar apenas uma casa, já que o rei branco está em g1.
+#181 Se §, §.
+#182 e ganham.
+#183 É desta maneira analítica que o estudante deve tentar aprender. Assim ele treina a mente para seguir uma sequência lógica ao pensar em qualquer posição. Este exemplo é um excelente treino, porque é fácil dividi-lo em três etapas e explicar o ponto principal de cada uma.
+#184 O próximo assunto é a oposição simples. Antes de nos dedicarmos a ela, quero chamar a atenção para duas coisas.
+#185 11. COMO OBTER UM PEÃO PASSADO
+#186 Quando três ou mais peões se enfrentam em uma posição como a do Exemplo 24, há sempre a chance de um dos lados obter um peão passado.
+#187 *Exemplo 24.* Na posição acima, a maneira de obter um peão passado é avançar o peão do meio.
+#188 Se §; §,
+#189 e, como neste caso o peão branco está mais perto de virar dama do que qualquer peão preto, as brancas ganham. Se fosse a vez das pretas, elas poderiam jogar
+#190 Não seria aconselhável tentar obter um peão passado, porque os peões brancos estariam mais perto da promoção do que o único peão preto.
+#191 e a partida, bem jogada, seria empate. O estudante deve verificar isso por conta própria.
+#192 12. COMO SABER QUAL PEÃO VIRA DAMA PRIMEIRO
+#193 Quando dois peões estão livres, ou ficarão livres, para avançar até a dama, dá para descobrir, contando, qual deles chega primeiro.
+#194 *Exemplo 25.* Nesta posição, ganha quem joga primeiro.
+#195 A primeira coisa é descobrir, contando, se o rei adversário chega a tempo de deter o peão passado. Quando, como aqui, isso não é possível, a questão é contar qual peão chega primeiro. Neste caso o tempo é o mesmo, mas o peão que chega antes à oitava casa e vira dama fica em condição de capturar a dama do adversário quando ele fizer a sua. Assim:
+#196 Agora vem um pequeno cálculo. As brancas podem capturar o peão, mas, se fizerem isso, não controlarão, ao promover, a casa em que as pretas também vão promover. Por isso, em vez de tomar, jogam:
+#197 O estudante faz bem em conhecer vários finais simples deste tipo, para adquirir o hábito de contar e saber com facilidade quando chega ou não chega primeiro. Mais uma vez, chamo a atenção para o fato de que um livro, sozinho, não ensina a jogar. Ele só serve de guia. O resto se aprende com a experiência e, se houver um professor ao mesmo tempo, o estudante aprenderá mais depressa.
+#198 13. A OPOSIÇÃO
+#199 Quando os reis precisam se mover e um jogador consegue levar o seu, à força, a uma posição como a do diagrama a seguir, de modo que o adversário seja obrigado a sair e abrir caminho, diz-se que esse jogador tem *a oposição*.
+#200 *Exemplo 26.* Suponha que, na posição acima, as brancas joguem
+#201 Agora as pretas podem escolher: opor-se à passagem do rei branco com § ou, se preferirem, *passar* com o próprio rei, respondendo §{Kf5}. Repare que os reis estão frente a frente e que o número de casas entre eles é ímpar: neste caso, uma.
+#202 A oposição pode ter a forma acima, que se pode chamar de oposição frontal próxima, ou esta forma:
+#203 que se pode chamar de oposição diagonal próxima, ou ainda esta:
+#204 que se pode chamar de oposição lateral próxima.
+#205 Na prática, são todas a mesma coisa. Os reis estão sempre em casas da mesma cor, há apenas uma casa entre eles, e quem jogou por último "*tem a oposição*".
+#206 Se o estudante se der ao trabalho de recuar cada rei na mesma linha frontal, diagonal ou lateral dos diagramas, terá o que se pode chamar de oposição *distante* frontal, diagonal e lateral.
+#207 A oposição é muito importante e às vezes toma formas um tanto complicadas, todas com solução matemática. Por enquanto, o estudante deve considerar apenas as formas mais simples. (O exame de alguns dos finais de rei e peões já vistos mostrará vários casos de oposição próxima.)
+#208 Em todas as formas simples de oposição,
+#209 *quando os reis estão na mesma linha e o número de casas entre eles é par, quem tem a vez de jogar tem a oposição*.
+#210 *Exemplo 27.* A posição acima mostra bem o enorme valor da oposição. Ela é muito simples. Resta muito pouco no tabuleiro e, para um iniciante, provavelmente parece igual. Não é o caso. *Quem tem a vez ganha.* Repare que os reis estão frente a frente e que o número de casas entre eles é *par*.
+#211 Agora, o procedimento para ganhar uma posição assim. O começo certo é subir em linha reta. Assim:
+#212 Agora as brancas podem escolher entre jogar §, passando com o rei, ou jogar §, impedindo que o rei preto passe e mantendo a oposição. Basta contar para ver que o primeiro caminho só leva ao empate. Por isso as brancas escolhem o segundo e jogam:
+#213 Se 4...§; 5 § ganha.
+#214 Contando, vê-se que as brancas ganham capturando o peão de b das pretas.
+#215 O processo foi relativamente simples na variante acima, mas as pretas têm outras linhas de defesa mais difíceis de superar. Vamos começar de novo.
+#216 Se agora 2 §, §, ou se 2 §, §, as pretas obtêm a oposição nos dois casos. (Quando os reis estão frente a frente e o número de casas entre eles é *ímpar*, tem a oposição quem jogou por último.)
+#217 Para ganhar, o rei branco precisa avançar. Só há uma outra casa para onde ele pode ir, f3, e essa é a casa certa. Vê-se, portanto, que nesses casos, quando o adversário faz um lance de espera, você deve avançar deixando uma fileira ou coluna livre entre os reis. Temos então
+#218 Agora seria ruim avançar, porque as pretas, trazendo o rei para a frente do seu, obteriam a oposição. É a vez de as brancas fazerem um lance parecido com o primeiro das pretas:
+#219 o que devolve a posição à primeira variante mostrada. O estudante faz bem em se familiarizar com o manejo do rei em todos os exemplos de oposição. Muitas vezes isso decide a partida.
+#220 *Exemplo 28.* A posição a seguir é uma excelente prova do valor da oposição como meio de defesa.
+#221 As brancas têm um peão a menos e parecem perdidas, mas conseguem empatar assim:
+#222 A posição dos peões não permite que as brancas empatem com a oposição próxima. Por isso tomam a oposição distante. De fato, se 1 § (oposição próxima), §; 2 §, § e as brancas não podem manter a oposição lateral, essencial para sua segurança, por causa do próprio peão em f3. Já depois do lance da partida, se
+#223 atacando o peão e obrigando as pretas a jogar 6...§, quando o rei branco pode voltar para g3, como já foi mostrado, e manter sempre a oposição.
+#224 Voltando à posição original, se
+#225 as brancas não jogam §, porque § ganha, mas sim:
+#226 Se 2...§; 3 §, seguido de §, empata.
+#227 e basta contar para ver que os dois lados fazem dama, com empate.
+#228 Se o estudante voltar agora aos exemplos de rei e peões deste livro,^3^ perceberá que em todos eles a oposição é de importância capital. É assim, na verdade, em quase todos os finais de rei e peões, exceto quando a própria posição dos peões garante a vitória.
+#229 14. O VALOR RELATIVO DO CAVALO E DO BISPO
+#230 Antes de entrar neste assunto, convém dizer que *dois cavalos sozinhos não podem dar mate*. Em certas condições, porém, podem, se o adversário tiver um ou mais peões.
+#231 *Exemplo 29.* Na posição acima, as brancas não podem ganhar, embora o rei preto esteja encurralado. Mas, na posição a seguir, em que as pretas têm um peão,
+#232 as brancas ganham, com ou sem a vez. Assim:
+#233 As brancas não podem tomar o peão, porque a partida empataria, como já foi explicado.
+#234 O motivo desta peculiaridade do xadrez é evidente.
+#235 *Com dois cavalos, as brancas só conseguem afogar o rei, a não ser que as pretas tenham um peão que possa se mover.*
+#236 *Exemplo 30.* Embora tenham um bispo e um peão a mais, as brancas não podem ganhar a posição a seguir.
+#237 Esta é a maior fraqueza do bispo: quando o peão de torre promove em uma casa de cor oposta à dele e o rei adversário está na frente do peão, o bispo não vale absolutamente nada. Basta às pretas continuar movendo o rei perto da casa do canto.
+#238 *Exemplo 31.* Na posição acima, as brancas ganham com ou sem a vez. Veja a variante mais difícil.
+#239 Vistos estes casos excepcionais, podemos analisar os diferentes méritos e o valor relativo do cavalo e do bispo.
+#240 Os amadores costumam achar que o cavalo é a mais valiosa das duas peças, principalmente porque, ao contrário do bispo, ele pode controlar casas pretas e brancas. Mas costuma-se esquecer que o cavalo, a cada momento, só alcança uma cor. Leva muito mais tempo para levar um cavalo de uma ala à outra. Além disso, como mostra o exemplo a seguir, um bispo pode deixar um cavalo sem lances, gentileza que o cavalo não consegue retribuir.
+#241 *Exemplo 32.*
+#242 Quanto mais fraco o jogador, mais terrível lhe parece o cavalo. À medida que ele se fortalece, o valor do bispo fica mais evidente e, é claro, há ou deveria haver uma queda correspondente na sua avaliação do cavalo em comparação com o bispo. Neste ponto, como em muitos outros, os mestres de hoje estão muito à frente dos mestres de gerações anteriores. Não faz muito tempo, alguns dos melhores, como Pillsbury e Tchigorin, preferiam cavalos a bispos. Hoje, dificilmente se acha um mestre que não concorde por completo com o que foi dito acima.
+#243 *Exemplo 33.* Este é praticamente o único caso em que o cavalo vale mais que o bispo.
+#244 É o que se chama de "*posição bloqueada*", com todos os peões em um lado do tabuleiro. (Se houvesse peões nos dois lados, não haveria vantagem em ter o cavalo.) Em uma posição assim, as pretas têm excelentes chances de ganhar. É claro que há uma fraqueza extra nas brancas: os peões estão em casas da mesma cor do bispo. É um erro que os jogadores cometem com frequência. Em um final, o certo, em geral, é ter os peões em casas de cor oposta à do próprio bispo. Quando os peões estão em casas da mesma cor, limitam a ação do bispo e, com isso, diminuem o valor dele, já que o valor de uma peça muitas vezes pode ser medido pelo número de casas que ela controla. Já que falamos disso, chamo também a atenção para o fato de que, em geral, é preferível manter os peões em casas da mesma cor do bispo adversário, sobretudo se forem peões passados apoiados pelo rei. Os princípios podem ser enunciados assim:
+#245 *Quando o adversário tem um bispo, mantenha seus peões em casas da mesma cor do bispo dele.*
+#246 *Sempre que você tiver um bispo, tenha o adversário um ou não, mantenha seus peões em casas de cor oposta à do seu bispo.*
+#247 Naturalmente, estes princípios às vezes precisam ser adaptados às exigências da posição.
+#248 *Exemplo 34.* Na posição a seguir, os peões estão em um só lado do tabuleiro, e não há vantagem em ter cavalo ou bispo. A partida certamente deve terminar em empate.
+#249 *Exemplo 35.* Agora vamos somar três peões de cada lado à posição acima, para que haja peões nos dois lados do tabuleiro.
+#250 Agora é preferível ter o bispo, embora a posição, bem jogada, deva terminar em empate. A vantagem do bispo está tanto na capacidade de controlar de longe, a partir do centro, os dois lados do tabuleiro, quanto na de ir depressa de um lado ao outro.
+#251 *Exemplo 36.* Na posição acima, é sem dúvida uma vantagem ter o bispo. Embora os dois tenham o mesmo número de peões, eles não estão equilibrados em cada lado do tabuleiro. Na ala do rei, as brancas têm três contra dois; na ala da dama, são as pretas que têm três contra dois. Ainda assim, bem jogada, a partida deve terminar em empate, embora as brancas tenham chances um pouco melhores.
+#252 *Exemplo 37.* Eis uma posição em que ter o bispo é uma vantagem decidida: não só há peões nos dois lados do tabuleiro, como há um peão passado (o de h para as brancas, o de a para as pretas). As pretas devem ter extrema dificuldade para empatar esta posição, se é que conseguem.
+#253 *Exemplo 38.* Aqui, de novo, as pretas teriam grande dificuldade para empatar.
+#254 O estudante deve examinar estas posições com cuidado. Espero que os muitos exemplos o ajudem a compreender, no seu verdadeiro valor, os méritos relativos do cavalo e do bispo. Quanto ao método geral, o melhor é um professor ou a experiência prática. Posso dizer, porém, que o caminho certo nestes finais, como em todos os parecidos, é: avançar o rei para o centro do tabuleiro, ou em direção aos peões passados ou aos que possam ser atacados, e avançar depressa o peão ou os peões passados até onde a segurança deles permitir.
+#255 Dar uma linha fixa de jogo seria tolice. Cada final é diferente e pede um tratamento diferente, conforme o que o adversário pretende fazer. O que conta é o cálculo, visualizando as posições futuras.

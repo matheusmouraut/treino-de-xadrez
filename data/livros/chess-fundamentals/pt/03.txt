@@ -1,0 +1,224 @@
+#256 15. COMO DAR MATE COM CAVALO E BISPO
+#257 Antes de voltar ao meio-jogo e às aberturas, vamos ver como dar mate com cavalo e bispo e, depois, como ganhar com dama contra torre.
+#258 Com cavalo e bispo, *o mate só pode ser dado nos cantos da mesma cor do bispo*.
+#259 *Exemplo 39.* Neste exemplo, o mate tem de ser em a1 ou em h8. O final pode ser dividido em duas partes. A primeira consiste em levar o rei preto para a última linha. Podemos começar, como se faz em geral nesses casos, avançando o rei para o centro do tabuleiro:
+#260 As pretas, para dificultar, vão em direção ao canto branco:
+#261 A primeira parte terminou: o rei preto está no canto branco.
+#262 A segunda e última parte consiste em levar o rei preto de a8 para a1 ou h8, para dar mate. Nesta posição, a1 é o mais rápido.
+#263 As pretas tentam ir com o rei para h8. As brancas têm duas maneiras de impedir. Uma é 14 §, §; 15 §. A outra é a que dou na linha principal e que considero melhor para o estudante aprender, porque é mais metódica e está mais de acordo com o espírito de todos esses finais: *usar o rei o máximo possível*.
+#264 Como se vê, o final é bastante trabalhoso. Dois pontos se destacam: o rei que acompanha de perto e o controle das casas de cor oposta à do bispo pela ação conjunta do cavalo e do rei. O estudante faz bem em treinar este final com método. Ele dá uma ideia muito boa da força real das peças e exige previsão para completar o mate dentro dos cinquenta lances que as regras concedem.
+#265 16. DAMA CONTRA TORRE
+#266 Este é um dos finais sem peões mais difíceis. Os recursos da defesa são muitos e, quando usados com habilidade, só um jogador muito bom consegue ganhar dentro do limite de cinquenta lances permitido pelas regras. (A regra é que, a qualquer momento, você pode exigir que o adversário dê mate em cinquenta lances. Mas, cada vez que uma peça é trocada ou um peão avança, a contagem recomeça.)
+#267 *Exemplo 40.* Esta é uma das posições típicas que as pretas muitas vezes conseguem alcançar. Agora é a vez das brancas. Se fosse a vez das pretas, seria simples: elas teriam de afastar a torre do rei (descubra por quê), e então ficaria relativamente fácil ganhar a torre. Concluímos que o objetivo principal é forçar a torre preta a se afastar do rei que a defende e que, para isso, precisamos chegar à posição do diagrama com a vez das *pretas*. Quando se sabe o que é necessário, fica mais fácil achar o caminho. Assim:
+#268 Não 1 §, por causa de §; 2 §, §; 3 §. Afogamento. (O iniciante cai sempre nesta armadilha.)
+#269 Em poucos lances, atingimos o objetivo. A primeira parte está concluída. Chegamos à segunda. A torre só pode ir para uma casa branca. Caso contrário, o primeiro xeque com a dama a ganha. Portanto
+#270 (O estudante deve descobrir sozinho como ganhar quando 3...§; 4 §, §.)
+#271 *Exemplo 41.* O procedimento aqui é muito parecido. É preciso lembrar que a torre deve ser impedida de se interpor em b8, por causa do mate imediato, e que, do mesmo modo, o rei deve ser impedido de ir para a6 ou c8.
+#272 *Exemplo 42.* Vamos examinar agora uma posição mais difícil.
+#273 Muitos jogadores se enganariam com esta posição. O lance que parece mais provável não é o melhor. Suponha que comecemos com
+#274 A única defesa, mas, infelizmente, muito eficaz e que torna tudo muito difícil para as brancas. Elas não podem jogar 3 §, por causa de 3...§; 4 §, § com empate. Também não ganham depressa com 3 §, porque 3...§, 4 §, § ! faz o rei branco recuar.
+#275 Agora que vimos as dificuldades da situação, vamos voltar. O melhor lance é
+#276 Se §; 2 §, §; 3 § !
+#277 Se 3...§; 4 § leva a uma posição semelhante às dos Exemplos 40 e 41.
+#278 e temos a posição do Exemplo 40, com a vez das pretas.
+#279 Vamos voltar mais uma vez.
+#280 A melhor casa para a torre longe do rei. 3...§; 4 §, §; 5 § levaria a posições semelhantes às que já vimos.
+#281 5 §, §; 6 §, §; 7 § também ganharia a torre. O lance principal foi escolhido para mostrar a sutileza desses finais. As brancas ameaçam agora mate em d8.
+#282 As brancas ameaçavam mate em h8.
+#283 e a torre está perdida.
+#284 Repare, nestes exemplos, que os xeques de longe, pelas diagonais, foram muitas vezes a chave das manobras de vitória. Repare também que a dama e o rei costumam ficar em linhas diferentes. O estudante deve repassar estas posições com cuidado e considerar todas as possibilidades que não estão no texto.
+#285 Deve também reler tudo o que foi escrito até aqui antes de seguir adiante.
+#286 CAPÍTULO III
+#287 Como planejar a vitória no meio-jogo
+#288 Vou mostrar agora algumas posições ganhas tiradas das minhas próprias partidas. Escolhi as que considero *tipos*, isto é, posições que podem facilmente voltar a ocorrer de forma parecida. Conhecer posições assim ajuda muito. Na verdade, nunca se conhecem demais. Muitas vezes isso ajuda o jogador a encontrar, com pouco esforço, o lance certo, que talvez não encontrasse de jeito nenhum sem esse conhecimento.
+#289 17. ATAQUE SEM A AJUDA DOS CAVALOS
+#290 *Exemplo 43.* É a vez das pretas. Como têm um cavalo e um peão a menos, precisam ganhar depressa, ou não ganham. Elas jogam:
+#291 Se §, §; §, § e o mate vem em poucos lances.
+#292 *Exemplo 44.* O último lance das pretas foi §{=e3}, para impedir o que pensavam ser a ameaça das brancas, §, à qual teriam respondido §, com empate por xeque perpétuo. As brancas, porém, têm um lance mais forte e dão mate em três:
+#293 *Exemplo 45.* As brancas têm uma bela posição, mas ainda assim é melhor ganhar algum material, se puderem, antes que as pretas consolidem a defesa. Por isso jogam:
+#294 Se §; § e as pretas ficariam indefesas.
+#295 Nestes exemplos, o ataque foi feito por torres e bispos em combinação com a dama. Nenhum cavalo participou. Vamos dar agora alguns exemplos em que os cavalos têm papel de destaque como força de ataque.
+#296 18. ATAQUE COM OS CAVALOS EM DESTAQUE
+#297 *Exemplo 46.* As brancas têm dois peões a menos. Precisam, portanto, insistir no ataque. A partida continua:
+#298 Um erro evidente, que facilitou a vitória das brancas: elas simplesmente tomaram a torre com o cavalo e mantiveram o ataque. As pretas deveriam ter jogado 1...§. Então viria: 2 §, §; 3 §, § (o melhor); 4 §, §; 5 §, §; 6 §, e as pretas devem perder.^4^
+#299 *Exemplo 47.* O estudante deve examinar esta posição com cuidado. O sacrifício do bispo em situações parecidas é típico, e a chance de fazê-lo aparece com frequência na prática. A partida continua:
+#300 O melhor. Se 2...§; 3 § ganha a dama, e se 2...§; 3 §, com ataque irresistível.
+#301 As brancas acabaram ganhando.^5^
+#302 19. VITÓRIA POR ATAQUE INDIRETO
+#303 Até aqui vimos posições em que os ataques eram violentos e dirigidos contra a posição do rei. Muitas vezes, porém, os ataques do meio-jogo são feitos contra uma posição, contra peças ou até contra peões.
+#304 *Entre bons jogadores de força igual, ganhar um peão muitas vezes significa ganhar a partida.*
+#305 Por isso o estudo dessas posições é de grande importância. Seguem duas posições em que o ataque visa ao ganho de um simples peão como meio de vencer a partida no fim.
+#306 *Exemplo 48.* As pretas têm um peão a menos, e não há ataque direto e violento contra o rei branco. As peças pretas, porém, estão muito bem colocadas e livres para agir. Coordenando a ação de todas elas, as pretas logo conseguem não só recuperar o peão, mas ficar com o melhor jogo. O estudante deve examinar com cuidado esta posição e os lances seguintes. É um ótimo exemplo de coordenação no manejo das forças. A partida continua:
+#307 O melhor lance das brancas era §. Viria então §; 3 §, § e as pretas acabariam ganhando o peão de a, mantendo sempre uma leve vantagem de posição. O lance da partida facilita as coisas.
+#308 As pretas poderiam ter recuperado o peão com §, mas veem que há mais a ganhar e por isso aumentam a pressão contra a ala da dama das brancas. Agora ameaçam, entre outras coisas, §.
+#309 Com a ameaça de ganhar a qualidade por §.
+#310 Isto ameaça ganhar o cavalo e obriga as brancas a entregar a qualidade.
+#311 Agora as pretas vão recuperar o peão.
+#312 *Exemplo 49.* O exame desta posição mostra que a principal fraqueza das pretas está na posição exposta do rei e no fato de a torre da dama ainda não ter entrado em jogo. Se fosse a vez das pretas, poderíamos concluir que elas teriam o melhor jogo, por terem três peões contra dois na ala da dama e o bispo dominando a grande diagonal.
+#313 Mas é a vez das brancas, e elas têm dois caminhos a escolher. O lance óbvio, §, talvez bastasse, já que, depois de 1 §, §; 2 §, ficaria difícil para as pretas. Mas há outro lance, que desmonta por completo a posição preta e ganha um peão, além de obter a melhor posição. Esse lance é § ! A partida continua assim:
+#314 Não há nada melhor, porque as brancas ameaçavam §.
+#315 E as brancas, com a melhor posição, têm um peão a mais.
+#316 Estas posições foram dadas para que o estudante conheça diferentes tipos de combinação. Espero que também ajudem a desenvolver a imaginação, qualidade muito necessária a um bom jogador. O estudante deve notar, em todas estas posições de meio-jogo, que
+#317 *quando surge a oportunidade, todas as peças entram em ação, em massa, se necessário;* e que *todas elas coordenam sua ação com precisão de máquina.*
+#318 É assim, pelo menos, que deveria ser o meio-jogo ideal, se não é exatamente assim em todos estes exemplos.
+#319 CAPÍTULO IV
+#320 Teoria geral
+#321 Antes de voltar à técnica das aberturas, convém tratar um pouco da teoria geral, para que se compreenda melhor a relação das aberturas com o resto da partida.
+#322 20. A INICIATIVA
+#323 Com as peças arrumadas no tabuleiro, os dois lados têm a mesma posição e a mesma quantidade de material. As brancas, porém, têm a vez, e a vez, neste caso, significa *a iniciativa*. Em igualdade de condições, a iniciativa é uma vantagem. Ela deve ser mantida o maior tempo possível e só deve ser cedida em troca de outra vantagem, material ou posicional. Segundo os princípios já expostos, as brancas desenvolvem as peças o mais depressa possível, mas, ao mesmo tempo, tentam atrapalhar o desenvolvimento do adversário, fazendo pressão onde puderem. Tentam, antes de tudo, controlar o centro e, se não conseguem, obter alguma vantagem posicional que permita continuar incomodando o inimigo. Só abandonam a iniciativa quando recebem por ela alguma vantagem material, em condições tão favoráveis que lhes deem a certeza de resistir ao contra-ataque e, por fim, com a superioridade material, retomar a iniciativa, que é a única coisa que pode dar a vitória. Esta última afirmação é evidente: para ganhar, é preciso levar o rei adversário a uma posição em que ele esteja atacado e sem saída. Depois que as peças estão bem desenvolvidas, as posições que resultam podem ser de vários tipos. Pode ser o caso de um ataque direto ao rei; ou de melhorar uma posição que já é vantajosa; ou, por fim, de ganhar algum material à custa de ceder a iniciativa por um período mais ou menos longo.
+#324 21. ATAQUES DIRETOS EM MASSA
+#325 No primeiro caso, o ataque deve ser conduzido com força suficiente para garantir o sucesso. Em nenhuma hipótese se deve levar um ataque direto ao rei às últimas consequências sem a certeza absoluta de que dará certo, porque o fracasso, nesses casos, significa desastre.
+#326 *Exemplo 50.* O diagrama a seguir mostra um bom exemplo de ataque direto ao rei que deu certo:
+#327 Nesta posição, as brancas poderiam simplesmente jogar §{=Bc2} e continuar com a melhor posição, mas preferem um ataque imediato na ala do rei, com a certeza de que ele leva à vitória. A partida continua assim:^6^
+#328 O melhor. § seria fatal na hora. Assim: 14...§; 15 §, §; 16 § ! §; 17 §, §; 18 §, §; 19 §, §; 20 §, § (se §, § ganha a dama); 21 §, §; 22 §, § (se §, mate em dois); 23 § e mate em cinco lances.
+#329 Se §; § e mate em poucos lances.
+#330 Este erro grave perde na hora, mas a partida já não tinha salvação. Por exemplo: 23...§; 24 §, §; 25 §
+#331 *Exemplo 51.* Outro exemplo do mesmo tipo:
+#332 Na posição acima, o simples § ganharia, mas as brancas procuram as complicações e suas belezas. É um caminho muito arriscado enquanto uma longa experiência de partidas de mestre não tiver desenvolvido uma boa visão de todas as possibilidades de uma posição. Esta partida, que ganhou o prêmio de beleza em São Petersburgo, em 1914, continuou assim:
+#333 Se §; 24 §, §; 25 mate.
+#334 Se 26...§; 27 §, §; 28 §, §; 29 §, §; 30 § e mate no lance seguinte.
+#335 O ponto alto da combinação iniciada com 21 §. As brancas continuam ameaçando mate, e a melhor maneira de evitá-lo é as pretas devolverem todo o material que ganharam e ficarem com três peões a menos.
+#336 O estudante deve notar que, nos exemplos dados, o ataque é feito com todas as peças disponíveis e que muitas vezes, como em algumas das variantes indicadas, é a entrada em ação da última peça disponível que finalmente derruba o inimigo. Isso demonstra o princípio já enunciado:
+#337 *Ataques diretos e violentos contra o rei devem ser feitos em massa, com força total, para garantir o sucesso. A resistência tem de ser vencida a qualquer custo. O ataque não pode ser interrompido, porque em todos esses casos isso significa derrota.*
+#338 22. A FORÇA DA AMEAÇA DE ATAQUE
+#339 No segundo caso, sem oportunidade para um ataque direto, é preciso tentar aumentar qualquer fraqueza que exista na posição do adversário ou, se não houver nenhuma, criar uma ou mais. É sempre uma vantagem ameaçar alguma coisa, mas a ameaça só deve ser executada se houver um ganho imediato. Mantida em suspenso, ela obriga o adversário a se prevenir e a manter material pronto para enfrentá-la. Assim ele deixa passar com mais facilidade um golpe em outro ponto ou não consegue apará-lo. Executada a ameaça, ela deixa de existir, e o adversário pode se dedicar aos próprios planos. Uma das melhores manobras neste tipo de jogo é fazer uma demonstração de um lado, para atrair as forças do adversário, e depois, graças à maior mobilidade das suas peças, passar depressa para o outro lado e romper antes que o adversário tenha tempo de trazer as forças necessárias à defesa.
+#340 A partida a seguir mostra um bom exemplo de jogo posicional:
+#341 *Exemplo 52.* Jogada no Torneio Internacional de Mestres de Havana, 1913. (Defesa Francesa.) Brancas: J. R. Capablanca. Pretas: R. Blanco.
+#342 Este lance me foi mostrado pela primeira vez pelo talentoso amador venezuelano M. Ayala. O objetivo é impedir o desenvolvimento do bispo da dama das pretas por b7, depois de §, que é o desenvolvimento habitual das pretas nesta variante. Em geral, é ruim mover a mesma peça duas vezes na abertura antes que as outras tenham saído. A violação desse princípio é a única objeção que se pode fazer a este lance, que no resto só tem qualidades.
+#343 § talvez fosse melhor. O lance da partida dá às pretas uma oportunidade que elas não aproveitam.
+#344 §{c5} era o lance certo. Levaria a complicações em que as pretas poderiam se sustentar. Pelo menos, o jogo das brancas seria muito difícil. O lance da partida não consegue nada e deixa as pretas em posição totalmente defensiva. A ameaça velada de §, seguido de §, é fácil de enfrentar.
+#345 O fato de as pretas terem agora de recuar o bispo mostra com clareza que o plano de desenvolvimento delas é falho. Perderam tempo demais, e as brancas levam as peças às posições de maior ataque sem nenhum obstáculo.
+#346 A alternativa era §. Sem isso, as brancas jogariam §, e as pretas seriam obrigadas a jogar §{g6} (não §{h6}, por causa do sacrifício §), enfraquecendo seriamente a ala do rei.
+#347 As brancas já não têm ataque, mas obrigaram as pretas a criar uma fraqueza marcada. Agora todo o plano das brancas será explorar essa fraqueza (o peão de e, fraco), e o estudante pode ver como os princípios expostos antes se aplicam nesta partida. Cada lance busca tornar insustentável o peão fraco do rei ou aproveitar a inatividade das peças pretas que o defendem para melhorar a posição branca em outros pontos.
+#348 Enfim o bispo sai, não como peça ativa de ataque, mas apenas para abrir caminho para a torre.
+#349 Um lance muito engenhoso, que procura impedir § e tenta as brancas a jogar §, seguido de §, o que seria ruim, como mostra a variante: 19 §, §; 20 §, §; 21 §, §; 22 §, §; 23 §, §; 24 §, §; 25 §, §. Mas sempre acontece, nesses casos, que, se uma linha de ataque é prevista, há outra. Aqui não é exceção, como se verá.
+#350 Aparentemente, a melhor maneira de enfrentar as várias ameaças das brancas. § pioraria as coisas, porque o bispo branco acabaria atacando o peão fraco do rei a partir de c4.
+#351 Forçado, porque as brancas ameaçavam § e também §
+#352 § era melhor. Mas as pretas querem tentar as brancas a jogar §{dxe6}, achando que logo recuperarão o peão com uma posição segura. Não é o caso, como as brancas logo demonstram. Devo acrescentar que, em qualquer hipótese, a posição preta é, na minha opinião, insustentável: todas as peças estão presas à defesa de um peão, enquanto as brancas estão livres para agir.
+#353 A manobra decisiva, no momento certo. Todas as peças pretas ficam inúteis depois que este bispo chega a d5.
+#354 Agora está claro que todas as peças pretas estão amarradas, e só resta às brancas achar o caminho mais rápido para decidir. Elas vão tentar colocar a dama em h6 e depois avançar o peão de h até h5, para desfazer os peões pretos que defendem o rei.
+#355 Se 28...§; 29 §, §; 30 §, §; 31 §, §; 32 §, §; 33 §, §; 34 §, e as pretas logo ficam indefesas, porque têm de marcar passo com as peças enquanto as brancas preparam o avanço §{=h5} e, por fim, no momento certo, §, ganhando.
+#356 Comentando o jogo das brancas nesta partida, o Dr. E. Lasker disse na época que, se ele fosse bem analisado, talvez se descobrisse que não havia como melhorá-lo.
+#357 Estas partidas de aparência simples são muitas vezes das mais difíceis. É muito mais difícil alcançar a perfeição nelas do que nas posições que pedem um brilhante ataque direto ao rei, com sacrifícios de peças.
+#358 23. CEDER A INICIATIVA
+#359 No terceiro caso, obtida a vantagem material, não há o que fazer senão se submeter por algum tempo ao ataque do adversário e, quando ele for repelido, agir depressa com todas as forças e ganhar pelo material. Segue um bom exemplo deste tipo de partida.
+#360 *Exemplo 53.* Do Torneio Internacional de Mestres de Havana, 1913. (Ruy Lopez.) Brancas: J. R. Capablanca. Pretas: D. Janowski.
+#361 § talvez fosse melhor, mas na época eu não conhecia bem essa variante e por isso joguei o que sabia ser bom.
+#362 As pretas oferecem a qualidade para ganhar tempo e obter um ataque. Sem discutir se esse caminho era justificado, é evidente que, para as brancas, só há uma coisa a fazer: ganhar a qualidade e se preparar para a tempestade. Depois que ela passar, agir depressa com todas as forças para tirar proveito da superioridade material.
+#363 Para obrigar as brancas a jogar § e criar assim um buraco em d4 para o cavalo.^7^ Uma tática tão grandiosa revela a mão de um mestre.
+#364 § era melhor.
+#365 Para impedir §, que devolveria a qualidade, mas ganharia um peão e aliviaria a posição.
+#366 Para jogar § sem bloquear a torre.
+#367 As manobras das pretas em busca de vantagem posicional são admiráveis em toda a partida. Se elas perdem, é só porque o sacrifício da qualidade, sem nem mesmo um peão em troca, não poderia dar certo contra uma defesa sólida.
+#368 A posição começa a parecer realmente perigosa para as brancas. Na verdade, o ataque das pretas está chegando à força máxima. Muito em breve atingirá o auge, e então as brancas, que estão bem preparadas, começarão o contra-ataque e, com a superioridade material, obterão uma vantagem indiscutível.
+#369 As pretas não podiam jogar §, por causa de §. Além disso, querem estar prontas para §. Por enquanto, as brancas não podem jogar § com segurança, mas logo prepararão o caminho. Então, entregando uma torre por um bispo e um peão, vão desmontar por completo o ataque das pretas e sair com um peão a mais. Toda a manobra defensiva das brancas se baseia nisso.
+#370 Agora a torre preta entra em jogo, mas as brancas estão preparadas. Chegou a hora de devolver a qualidade.
+#371 § talvez fosse melhor. O lance da partida não se mostrou tão forte quanto se esperava.
+#372 § perderia com facilidade.
+#373 Muito fino. As brancas não podem jogar Tc7+, por causa de §; §{=Rxb7}, §{=Rxe4} e ganham.
+#374 O final é muito difícil de ganhar. Neste ponto, as brancas tiveram de fazer o último lance antes da suspensão da partida.
+#375 Passei pela partida sem me aprofundar, por ser difícil e porque agora nos interessam mais a abertura e o meio-jogo do que os finais, que serão tratados à parte.
+#376 24. TIRAR PEÇAS DO CENTRO DA AÇÃO
+#377 Muitas vezes, um mestre joga apenas para isolar, por assim dizer, uma das peças do local do conflito. Muitas vezes, um bispo ou um cavalo fica completamente fora de ação. Nesses casos, podemos dizer que a partida está ganha a partir desse momento, porque, na prática, um lado passa a ter uma peça a mais que o outro. A partida a seguir ilustra isso muito bem.
+#378 *Exemplo 54.* Jogada no Torneio da Vitória, em Hastings, 1919. (Quatro Cavalos.) Brancas: W. Winter. Pretas: J. R. Capablanca.
+#379 A variante de Niemzowitch, que joguei com sucesso em muitas partidas. Ela dá às brancas um jogo muito sólido. A ideia de Niemzowitch é que as brancas, no devido tempo, poderão jogar §{=f4}, abrindo uma linha para as torres. Isso, combinado com um cavalo em f5, deve bastar para ganhar. Ele acha que, se as pretas tentarem impedir o cavalo de chegar a f5, terão de enfraquecer seu jogo de alguma outra forma. Se isso é verdade, ainda está por provar, mas, na minha opinião, o lance é perfeitamente bom. Por outro lado, não há dúvida de que as pretas conseguem desenvolver as peças com facilidade. É preciso considerar, porém, que nesta variante as brancas não tentam atrapalhar o desenvolvimento das pretas. Tentam apenas construir uma posição que consideram inexpugnável e a partir da qual possam começar um ataque no momento oportuno.
+#380 A alternativa, §, dá às brancas, sem dúvida, o melhor jogo.^8^
+#381 Este lance não combina em nada com a natureza desta variante. O plano estratégico geral das brancas é jogar §, seguido, no tempo certo, do avanço do peão de g até g4 e da ida do cavalo da dama para f5, por e2 e g3 ou por d1 e e3. Depois, se possível, o cavalo do rei se liga ao outro, em h4, g3 ou e3, conforme a ocasião. O rei branco às vezes fica em g1 e outras vezes vai para g2, mas quase sempre para h1. Por fim, na maioria dos casos, vem §{=f4}, e então começa o verdadeiro ataque. Às vezes é um assalto direto ao rei,^9^ outras vezes é apenas uma luta sutil por vantagem posicional no final, depois de trocada a maioria das peças.^10^
+#382 Para impedir § e atrair as brancas a jogar §, que seria fatal. O plano das pretas é jogar §, assim que as circunstâncias permitirem, para livrar a dama e o cavalo da cravada do bispo.
+#383 As brancas caem na armadilha. Só a falta de experiência explica este lance. As brancas deveriam ter pensado que um jogador da minha experiência e força nunca permitiria um lance assim se ele fosse bom.
+#384 Depois deste lance, a partida das brancas está perdida. Elas não podem jogar §, porque § ganha uma peça. Por isso têm de jogar §, antes ou depois de §, com resultado desastroso nos dois casos, como se verá.
+#385 Um exame simples mostra que, na prática, as brancas têm um bispo a menos. Só podem libertá-lo sacrificando um peão, e talvez nem assim. No mínimo, perderiam tempo além do peão. As pretas dedicam agora toda a energia à ala da dama e, tendo na prática um bispo a mais, o resultado não pode ser posto em dúvida. O resto da partida é dado para que o estudante veja como é simples ganhar uma partida assim.
+#386 Não é preciso dar atenção à ala do rei, porque as brancas não ganham nada trocando peões e abrindo a coluna da torre do rei.
+#387 Se as brancas tomarem o peão oferecido, as pretas o recuperam na hora com §{=Rb4}, depois de §.
+#388 As brancas abandonam
+#389 25. OS MOTIVOS DE UM JOGADOR, CRITICADOS EM UMA PARTIDA-MODELO
+#390 Depois de algumas partidas minhas com minhas próprias notas, ofereço para estudo atento uma partida muito boa de Sir George Thomas, um dos principais jogadores da Inglaterra, contra o Sr. F. F. L. Alexander, no campeonato do City of London Chess Club, no inverno de 1919-1920. Para o estudante, ela tem um interesse especial: Sir George Thomas gentilmente escreveu as notas da partida a meu pedido, com o acordo de que eu faria sobre elas os comentários que julgasse apropriados. As notas de Sir George Thomas estão entre parênteses e assim se distinguem dos meus comentários.
+#391 *Exemplo 55.* Gambito da Dama recusado. (*As notas entre parênteses são de Sir George Thomas.*) Brancas: Sr. F. F. L. Alexander. Pretas: Sir George Thomas.
+#392 (Um dos objetivos do método de defesa das pretas é atacar duas vezes o cavalo da dama das brancas com §{^-- | Ne4}, seguido de §{>-- | dxc4}. Mas 7 § é provavelmente uma maneira forte de enfrentar essa ameaça.) Há, além disso, duas boas razões para este método de defesa: primeiro, ele não é tão jogado quanto outras defesas e, por isso, não é tão conhecido; segundo, deixa as pretas com dois bispos contra bispo e cavalo, o que, em termos gerais, é uma vantagem.
+#393 Esta não é a casa lógica para o bispo, que deveria ter ido para d6. Na abertura, o tempo é de grande importância. Por isso o jogador deve ter extremo cuidado no desenvolvimento e garantir que põe as peças nos lugares certos.
+#394 (Eu não queria que o cavalo branco chegasse a e5, de onde eu não poderia desalojá-lo com § sem enfraquecer meu peão de e.) O mesmo resultado poderia ser obtido com §. Isso, aliás, confirma o que eu disse antes: o bispo deveria ter ido desde o início para d6.
+#395 A alternativa era §, seguido de § e depois §. As brancas assumiriam assim a iniciativa, mas enfraqueceriam bastante a posição dos peões e poderiam ser obrigadas a arriscar tudo em um ataque violento contra o rei. Este é um ponto de virada na partida. É em posições assim que o temperamento e o estilo do jogador decidem o rumo da luta.
+#396 (As brancas poderiam jogar 15 §, mantendo a opção de romper o centro mais tarde. Eu queria que elas avançassem este peão, porque agora há um ótimo posto para o meu bispo em c5.) Com este lance, as brancas mostram que não compreendem o verdadeiro valor da sua posição. A única vantagem delas estava no bispo da dama das pretas, ainda não desenvolvido. Deveriam, portanto, ter feito um plano para impedir a saída desse bispo ou, se isso não fosse possível, tentar obrigar as pretas a enfraquecer a posição dos peões para sair com ele. Havia três lances a considerar. Primeiro, §{^< | a4}, para manter o bispo branco na posição dominante que ocupa agora. A resposta seria §{>Qc7}. Segundo, qualquer uma das torres em d1, para ameaçar 16 §{^< Rad1 -- | dxe5}, §{>Bxe5}; 17 §{>Nxe5}, §{>Qxe5}; 18 §{>Bxf7+}. A resposta seria §{^< Rad1 | Bg4}. Terceiro, §{^< | h3}, para impedir §{=Bg4} e, com uma das torres em d1, seguido como foi dito antes, obrigar as pretas a jogar §{>-- Rad1 | b5}, o que enfraqueceria os peões da ala da dama. Assim, jogando §{^< | h3}, as brancas teriam alcançado o objetivo. O lance da partida bloqueia a ação do bispo branco e facilita o desenvolvimento das pretas. Daqui em diante, as brancas ficam na defensiva, e o interesse do resto da partida se concentra no jogo das pretas e na maneira como conduzem o ataque.
+#397 (Isto parece errado, porque facilita o desenvolvimento da ala da dama das pretas. No momento, elas não podem jogar §, por causa da resposta §{=dxc6}, seguida de §{=Bd5}.)
+#398 (Com a ideia de § e §. Mas isso só obriga as pretas a levar o bispo para c5, o que fariam de qualquer maneira.)
+#399 (Provavelmente seria melhor jogar 20...§, com a ideia de § logo depois.) O jogo das pretas neste trecho é fraco: falta força, e não parece haver um plano de ataque bem definido. É verdade que estas são as posições mais difíceis de conduzir em uma partida. Nesses casos, o jogador precisa conceber um plano em grande escala, com chances de sucesso e que, além disso, possa ser executado com os meios de que dispõe. Pelo aspecto da posição, parece que a melhor chance das pretas seria concentrar as forças em um ataque contra o centro das brancas, seguido de um ataque direto ao rei. Deveriam, portanto, jogar §, com a ameaça de §. Se as brancas conseguissem derrotar esse plano, ou melhor, impedi-lo, então, depois de fixar algumas peças brancas na ala do rei, as pretas deveriam passar depressa o ataque para a ala da dama e abrir uma linha para as torres. Estas, uma vez em ação, dariam vantagem graças à grande força dos dois bispos.
+#400 (As brancas claramente perderam tempo com os lances de torre.)
+#401 (Para trazer a dama depois de § e §{>-- | Be2}.)
+#402 (Achei esta troca necessária aqui, porque as brancas ameaçam levar o bispo a e6 por g4. Se elas retomassem com o peão do bispo, eu pretendia trocar os bispos e confiar nos dois peões contra um na ala da dama. Eu não esperava que retomassem com o peão do rei, o que parecia expô-las a um violento ataque na ala do rei.) Neste caso, creio que o julgamento das pretas é falho. Se as brancas tivessem retomado com o peão do bispo, como elas esperavam, as pretas ficariam com a pior posição de peões, porque as brancas teriam um peão passado bem apoiado na ala da dama. A única vantagem das pretas seria ter um bispo muito bem colocado contra um cavalo mal colocado, além do fato de que, em posições como esta, o bispo é sempre mais forte que o cavalo. Elas poderiam e deveriam ter evitado tudo isso com §. Se as brancas respondessem §, poderiam então jogar §, e as brancas não conseguiriam retomar com o peão do bispo, por causa de §, que ganha a qualidade.
+#403 Não gosto deste lance. Seria melhor guardá-lo em reserva e jogar §, seguido, no devido tempo, de § e §{=f4}, depois de colocar a dama em d7, f7 ou outra casa, conforme a ocasião. O lance da partida bloqueia a ação do forte bispo de c5 e tende a tornar a posição das brancas mais segura do que deveria ser. Em si, é um lance de ataque muito forte, mas é isolado e não tem continuação eficaz. Em regra, avanços assim só devem ser feitos quando podem ser seguidos de uma ação conjunta das peças.
+#404 (Se agora 34 §, §; 35 §, §, com ataque ganhador.)
+#405 § era a alternativa. O único lance das brancas seria §{Kh1}. A posição está agora evidentemente ganha para as pretas, e é só questão de achar o caminho certo. Sir George Thomas conduz o ataque final de maneira irrepreensível.
+#406 (Impedindo de novo § com o ataque indireto à torre branca. Por isso as brancas protegem a torre.) Se §, § !; 39 §, §; 40 §, § !!; 41 §, o melhor, § e as brancas estão perdidas. Se, porém, contra 38 §, as pretas jogarem § e as brancas 39 §, tenho o prazer de oferecer a posição aos leitores como uma vitória belíssima e extraordinária das pretas, que começa com 39...§ !!! Deixo as variantes para o estudante trabalhar.
+#407 (Fazendo um ataque duplo à torre, que ainda não pode ser tomada, e preparando a defesa do peão de h.) Se a torre ou o bispo forem tomados, as brancas levam mate em poucos lances.
+#408 (Se 40...§; 41 §, §; 42 §. Por isso as pretas tentam afastar a dama da defesa.) Um lance muito bonito e a melhor maneira de levar o ataque adiante.
+#409 (A melhor defesa era 41 §, mas as pretas sairiam com dama contra torre e cavalo.)
+#410 (De novo, não §, por causa de §)
+#411 (Se 42 §, então, enfim, § ganha.)
+#412 (A dama não tem saída, mas as brancas não têm tempo de tomá-la.)
+#413 As brancas abandonam. Um desfecho muito bonito.
+#414 CAPÍTULO V
+#415 Estratégia de finais
+#416 Precisamos voltar mais uma vez aos finais. A importância deles deve ter ficado evidente para quem se deu ao trabalho de estudar minha partida com Janowski (Exemplo 53). Depois de uma abertura sem novidades, uma Ruy Lopez em uma de suas variantes normais, meu adversário de repente tornou as coisas interessantes ao oferecer a qualidade, oferta que, é claro, aceitei. Seguiu-se uma luta dura e árdua, em que tive de me defender de um ataque muito perigoso, resultado das excelentes manobras do adversário. Por fim, chegou o momento em que pude devolver o material, trocar a maioria das peças e chegar a um final em que eu tinha clara vantagem. Mas o final em si não era tão simples quanto parecia e, talvez por um lance fraco meu, acabou ficando muito difícil achar a vitória. Se eu fosse um jogador fraco em finais, a partida provavelmente terminaria empatada, e todo o meu esforço anterior teria sido em vão. Infelizmente, é o que acontece muitas vezes com a grande maioria dos jogadores: são fracos nos finais, defeito de que às vezes nem os mestres de primeira linha escapam. Aliás, chamo a atenção para o fato de que todos os campeões mundiais dos últimos sessenta anos foram fortíssimos nos finais: Morphy, Steinitz e o Dr. Lasker não tinham superiores nessa parte do jogo enquanto detiveram o título.
+#417 26. O ATAQUE REPENTINO PELO OUTRO LADO
+#418 Já disse, ao falar da teoria geral, que às vezes a maneira de ganhar consiste em atacar primeiro de um lado e depois, com maior mobilidade das peças, passar depressa o ataque para o outro, rompendo antes que o adversário consiga trazer forças suficientes para resistir. Este princípio do meio-jogo às vezes pode ser aplicado nos finais de maneira parecida.
+#419 *Exemplo 56.*
+#420 Na posição acima, eu, com as pretas, joguei:
+#421 A ideia, como logo se verá, é jogar § para fixar os peões brancos da ala do rei, com vistas ao futuro. Está claro para as pretas que as brancas querem levar o rei a b3 para apoiar os dois peões fracos e isolados e assim liberar as torres. As pretas, portanto, planejam passar o ataque para a ala do rei no momento certo, para tirar proveito da maior mobilidade das suas torres.
+#422 para obrigar a torre a ir para a1, mantendo as duas torres amarradas.
+#423 As pretas começam a transferir o ataque para a ala do rei.
+#424 Um erro grave, que perde depressa. As brancas deveriam ter jogado 8 §. As pretas responderiam 8...§; 9 §, e teriam uma entrada em g3 para o rei, o que no fim poderia lhes dar a vitória.
+#425 Agora o rei não pode ir para b3, por causa de §
+#426 Se §, §, seguido de §, ganha.
+#427 e as pretas ganharam depois de poucos lances.
+#428 *Exemplo 57.* Outro bom exemplo da vantagem da maior mobilidade das peças em um final vem da partida Capablanca-Kupchick, jogada no Torneio de Mestres de Havana, 1913. A partida completa, com notas, está no livro do torneio.
+#429 Na posição acima, a única vantagem das brancas é que têm a coluna aberta e a vez, o que lhes garante a iniciativa. Há também a leve vantagem de ter os peões da ala da dama unidos, enquanto as pretas têm o peão de a isolado. O caminho certo, como no final anterior, é avançar as torres, para que pelo menos uma delas possa passar de um lado do tabuleiro ao outro e assim impedir que as torres pretas se movam com liberdade. O que isso significa na teoria geral já foi dito: *continue incomodando o inimigo; obrigue-o a usar as peças grandes para defender peões. Se ele tem um ponto fraco, tente enfraquecê-lo mais ou criar outra fraqueza em outro lugar, e a posição dele cairá mais cedo ou mais tarde. Se ele tem uma fraqueza e consegue se livrar dela, trate de criar outra em outro lugar*.
+#430 A partir da posição em questão, a partida continuou assim:
+#431 para repetir a manobra das brancas e também para não lhes ceder o controle da coluna aberta.
+#432 As pretas querem levar o rei ao centro do tabuleiro, para ficar mais perto de qualquer ponto que as brancas decidam atacar. O lance se justifica ao menos pela regra geral de que, em finais assim, o rei deve estar no meio do tabuleiro. Afinal, as pretas apenas seguem os passos das brancas. Além disso, é difícil apontar algo melhor. Se 4...§; 5 §, seguido de §, deixaria as pretas em posição muito desagradável. Se 4...§; 5 §! §? 6 §, §; 7 §, §; 8 §, ganhando o peão de a. As brancas ficariam, na prática, com um peão passado a mais na ala da dama, porque os três peões pretos da ala do rei seriam contidos pelos dois das brancas.
+#433 O estudante deve notar que, com a mesma manobra, as pretas são levadas a uma posição semelhante à do final anterior.
+#434 Este lance tem vários objetivos. Na prática, fixa todos os peões pretos, menos o de d, o único que pode avançar duas casas. Impede em especial o avanço dos peões de f das pretas e, ao mesmo tempo, ameaça o avanço dos peões de f das brancas até f4 e f5. Com essa ameaça, praticamente obriga as pretas a jogar §, que é tudo o que as brancas desejam, por motivos que logo ficarão claros.
+#435 Evidentemente forçado, já que o único outro lance para salvar um peão seria §, que deixaria todos os peões pretos isolados e fracos. Se 8...§; 9 §, §; 10 §! §; 11 §, e o jogo das pretas não tem esperança.
+#436 Aparentemente muito forte, porque força a troca de torres pela ameaça de §. Na realidade, não leva a nada. A melhor chance era Tg8.
+#437 Até aqui as brancas jogaram com precisão, mas este último lance é fraco. § era a continuação certa, para obrigar as pretas a entregar o peão de a ou o de c.
+#438 Outro lance ruim. 13 § era a continuação certa e, se então 13...§; 14 §, §; 15 §, §; 16 §, com excelentes chances de vitória. Na verdade, creio que seria uma partida ganha.
+#439 As pretas perdem a única chance. § teria empatado.
+#440 O rei volta para apoiar o peão de e e assim poder usar a torre. Mas é inútil, e só o jogo fraco das brancas mais adiante lhe dá novas chances de empate.
+#441 Para impedir que a torre preta controle a coluna aberta.
+#442 As pretas precisam manter o rei desse lado, porque as brancas ameaçam marchar com o rei até a6 por b4.
+#443 Não há nada a fazer senão esperar pelas brancas. O lance da partida impede que elas movam a torre, mas só por um lance.
+#444 O único outro lance era §, e as brancas poderiam jogar § ou até §.
+#445 Um lance fraco, que dá às pretas uma chance de lutar. Neste final, como acontece com a maioria dos jogadores, as brancas fazem os melhores lances sempre que a situação é difícil e exige cuidado. Mas, quando a posição parece esmagadora, relaxam, e o resultado não é motivo de orgulho. O lance certo era 28 §.
+#446 As pretas perdem a última chance: §, obrigando o rei a ir para c3 a fim de evitar o xeque perpétuo, provavelmente empataria. O leitor deve lembrar que meu adversário era então muito jovem e inexperiente e, por isso, merece muito crédito pela luta que ofereceu.
+#447 §{^Rg2}, seguido de §{>Rh2}, oferecia chances melhores.
+#448 Este final mostra como é fácil fazer lances fracos e quantas vezes, mesmo entre mestres, erros são cometidos e oportunidades se perdem. Mostra que, enquanto não há grande vantagem material, mesmo com boa posição, um jogador, por mais forte que seja, não pode relaxar a atenção nem por um lance.
+#449 27. O PERIGO DE UMA POSIÇÃO SEGURA
+#450 *Exemplo 58.* Uma boa prova da afirmação anterior está no final a seguir, entre Marshall e Kupchick, em uma das duas partidas deles no mesmo torneio (Havana, 1913).
+#451 É evidente que Marshall (brancas) passa por grandes dificuldades na posição acima. Não só vai perder um peão, como a posição é bastante ruim. O melhor que podia esperar era o empate, a não ser que acontecesse algo totalmente inesperado, como aconteceu. A única explicação para a derrota das pretas é que elas se sentiram tão seguras, com um peão a mais e uma posição que consideravam sem riscos, que ficaram descuidadas ao extremo e não perceberam o perigo que de fato existia. Vamos ver como foi.
+#452 Começam os erros. Este é o primeiro. As pretas veem que podem tomar um peão sem perigo e não param para pensar se há algo melhor. § era o lance certo. Se então §, §. Se, em vez disso, as brancas jogassem §, então §, seguido de §.
+#453 Erro número dois, e desta vez tão grave que quase perde a partida. O lance certo era §, para desfazer os peões brancos e, ao mesmo tempo, abrir espaço para o rei preto, que está de fato em perigo, como logo se verá.
+#454 Erro número três, e desta vez fatal. O melhor lance era §. Depois do lance da partida, não há defesa. O jogo das pretas está perdido. Isso mostra que mesmo um final de aparência simples precisa ser jogado com cuidado. De uma posição praticamente ganha, as pretas chegaram a uma partida perdida em apenas três lances.
+#455 Se 4...§; 5 §, §; 6 §, §; 7 §, §; 8 §, §; 9 §, §; 10 §, §; 11 §, e ganham com facilidade.
+#456 O motivo é evidente. Se 6...§; 7 §, §; 8 §, §; 9 §, §; 10 §
+#457 28. FINAIS DE UMA TORRE E PEÕES
+#458 A esta altura, o leitor provavelmente já percebeu que os finais de duas torres e peões são muito difíceis e que o mesmo vale para os de uma torre e peões. Os de duas torres e peões não são muito comuns na prática, mas os de uma torre e peões são talvez os mais comuns de todos. Mesmo assim, poucos os dominam por completo. Muitas vezes são dificílimos e, às vezes, enquanto parecem muito simples, são na realidade extremamente complexos. Eis um exemplo de uma partida entre Marshall e Rosenthal, no campeonato do Manhattan Chess Club de 1909-1910.
+#459 *Exemplo 59.*
+#460 Nesta posição, Marshall tinha uma vitória simples com §, mas jogou § e deu às pretas uma chance de empatar. Por sorte dele, as pretas não viram o lance do empate, jogaram mal e perderam. Se estivessem à altura da situação, teriam empatado com §.
+#461 Agora as brancas têm duas continuações: (*a*) § ou (*b*) §. Temos então:
+#462 (*a*) 2. § § !
+#463 e as brancas acabarão tendo de sacrificar a torre pelo peão preto. Ou
+#464 (*b*) 2. § § !
+#465 um lance muito importante, porque contra §, § ganha.
+#466 e as brancas acabarão tendo de sacrificar a torre pelo peão ou empatar por xeque perpétuo.
+#467 Se não houvesse mais nada neste final, ele não teria grande valor, mas há outros pontos muito interessantes. Suponha agora que, depois de 1 §, §; 2 §, as pretas não percebessem que § era o único lance para empatar. Teríamos então a seguinte posição:
+#468 Agora haveria outros dois lances a tentar: (*a*) § ou (*b*) §. Vamos examiná-los.
+#469 (*a*) 1. ........ §
+#470 Se §; § ganha, porque, se o rei recuar, então §{=Rh6}, e, se o rei avançar, então §{=Rh4+}, seguido de §{=Rf4}, ganha.
+#471 Se §{^Rd6+}; §{>Ke4} ganha.
+#472 (*b*) 1. ........ §
+#473 Se §; §, e as brancas ou capturam o peão ou vão para f3 e saem com um final ganho.
+#474 e as brancas ou capturam o peão ou jogam §{=Rf3}, conforme as circunstâncias, e saem com um final ganho.
+#475 Voltando à primeira posição do Exemplo 59, suponha que, depois de 1 §{=f6}, §{=Rd6}; 2 §{=Rc7+}, as pretas não percebessem que §{=Kd4} era o único lance para empatar e, por isso, jogassem §{=Kb6}. Teríamos então a seguinte posição:
+#476 Agora a melhor continuação seria:
+#477 As brancas ameaçavam dar xeque com a torre em e6.
+#478 O melhor. Se §, tanto § quanto § ganham. O segundo, em especial, ganha com facilidade.
+#479 A posição a que chegamos está ganha para as brancas, porque há duas colunas entre o rei adversário e o peão, do qual ele está cortado pela torre. Além disso, o peão pode avançar até a quarta fileira antes que a torre adversária comece a dar xeques pela coluna. Esta última condição é muito importante. Se, em vez da posição do diagrama, a torre preta estivesse em h8 e as pretas tivessem a vez, elas poderiam empatar impedindo o avanço do peão, com xeques constantes ou jogando §{=Rf8} no momento certo.

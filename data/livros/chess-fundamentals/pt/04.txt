@@ -1,0 +1,366 @@
+#480 Explicados os motivos por que esta posição está ganha, deixamos para o estudante achar a solução correta.
+#481 De um único final, aparentemente simples, tiramos vários finais dos mais incomuns e difíceis. Isso deve bastar para mostrar ao estudante a necessidade de conhecer bem todos os tipos de finais, em especial os de torre e peões.
+#482 29. UM FINAL DIFÍCIL: DUAS TORRES E PEÕES
+#483 Seguindo a ideia de que a melhor maneira de aprender finais, assim como aberturas, é estudar as partidas dos mestres, damos mais dois finais de duas torres e peões. Como já foi dito, eles não são muito comuns, e o autor teve a sorte de jogar mais finais desse tipo do que é habitual. Comparando e estudando com cuidado os finais já dados (Exemplos 56 e 57) com os seguintes, o estudante certamente terá uma ideia do método correto nesses casos. O modo de proceder é parecido em todos eles.
+#484 *Exemplo 60.* De uma partida Capablanca-Kreymborg, no campeonato do Estado de Nova York de 1910.
+#485 É a vez das pretas, que, certamente achando fácil empatar uma posição assim (era só o que buscavam), se contentaram em esperar. Essa conduta deve ser sempre criticada. Muitas vezes leva ao desastre. *A melhor maneira de defender posições assim é tomar a iniciativa e manter o adversário na defensiva.*
+#486 O primeiro lance já está errado. Não se ganha nada com ele. As pretas deveriam jogar §, seguido de §, a menos que as brancas joguem §. Isso *fixaria* a ala da dama. Depois elas poderiam decidir que demonstração fazer com as torres para manter à distância as do adversário.
+#487 Este lance não só impede §, que as pretas pretendiam, como ameaça §{b3}, seguido, depois de §{=cxb3+}, do ataque de uma ou das duas torres ao peão de a das pretas.
+#488 provavelmente com a ideia de uma demonstração na ala do rei com § e depois Tg2.
+#489 §{Ra1} deveria ter sido jogado agora, para obrigar as pretas a defender com §. As brancas, porém, não querem revelar logo o plano e alertar as pretas para o perigo da posição. Daí este lance, que parece visar à ruptura dos peões pretos da ala da dama.
+#490 Isto é um erro. As pretas não percebem o perigo da posição. Deveriam ter jogado §, com a ameaça de §. Com essa demonstração contra o peão de h das brancas, parariam o ataque aos seus peões da ala da dama, que agora vai se desenvolver.
+#491 As pretas não podiam jogar §, porque § ganharia pelo menos um peão. Só isso já condena o último lance delas, §{=Ke6}, que apenas tornou a situação praticamente sem esperança.
+#492 Agora é forçado, mas um pouco tarde. Não podiam jogar 8...§, porque § deixaria o jogo delas completamente paralisado. As pretas enfim percebem o perigo e tentam se salvar com a contrademonstração na ala do rei, que deveriam ter começado antes. É claro que as brancas não podem jogar §, por causa de §{Rxa7}, seguido de §{=Rh6}, que recupera o peão com vantagem.
+#493 As pretas estão agora em posição muito desagradável. Se jogassem 9...§, 10 § as deixaria em situação muito incômoda: não poderiam voltar com o rei nem fazer muito com nenhuma das torres. Praticamente teriam de jogar 10...§, e as brancas responderiam 11 §, com a ameaça de ganhar um peão por § ou, se isso não bastasse, poderiam jogar §, seguido da entrada do rei em c5 ou e5.
+#494 De novo as pretas não podem jogar §, porque § as deixaria paralisadas. O avanço do peão de h das pretas daria segurança ao peão de h das brancas, e a torre teria então de recuar para f7 para defender o peão de a. Isso impediria o rei de ir para d7, por causa do peão de a, e nenhum peão preto poderia avançar. Por outro lado, as brancas jogariam §, com a ameaça de ganhar um peão por §, ou poderiam jogar antes §{=Kd4} e depois, no momento certo, §{=b5}, se não houvesse nada melhor. Enquanto isso, as pretas só poderiam marcar passo com uma das torres. Compare este sistema de engarrafar o adversário com o final do Exemplo 57 e verá que é muito parecido.
+#495 Provavelmente errado. § na hora era o lance certo. O lance da partida dá às pretas boas chances de empate.
+#496 Isto nunca teria acontecido se as brancas tivessem jogado 12 §, porque poderiam ter continuado com §{>Kd6 | b5} depois do §{=Kd6} das pretas.
+#497 Não é bom. § oferecia as melhores chances de ganhar à força. Se então 14...§; 15 §, §; 16 §, §; 17 §, §; 18 §, §; 19 §, com chances de vitória.
+#498 As pretas perdem a última chance. § empataria. Se então 15 §, § !; 16 §, §; 17 §, § !
+#499 § resistiria mais, mas a posição está perdida de qualquer maneira. (Deixo ao estudante a tarefa de verificar.)
+#500 Nada adiantaria. Se 21...§; 22 § ! §; 23 §, §; 24 §, §; 25 §, §; 26 §, e as brancas ganham com facilidade.
+#501 As pretas estão desesperadas. Veem que já não podem defender os peões.
+#502 *Exemplo 61.* Da partida Capablanca-Janowski, Torneio Nacional de Nova York de 1913.
+#503 O jogo das pretas tem a desvantagem do peão de c dobrado, que, para piorar, elas não podem avançar: assim que jogarem §, as brancas respondem §{b4}. É nesse fato que as brancas baseiam seus planos. Vão impedir o avanço dos peões pretos da ala da dama e depois levar o próprio rei a e3. Então, no devido tempo, jogarão § e, por fim, § ou §{=g5}, forçando uma troca de peões e obtendo assim um peão passado livre na coluna e. Veremos que esse plano foi executado ao longo da partida e que as brancas obtiveram assim a vantagem decisiva. Todo o jogo se baseou na chance de obter um peão passado na coluna e, com o qual as brancas esperavam ganhar.
+#504 já preparando § para quando chegar a hora.
+#505 As pretas querem jogar §, mas as brancas, é claro, impedem.
+#506 Este rei deveria ir para a ala do rei, onde está o perigo.
+#507 Com a intenção de jogar § e §, seguido de §, e assim ter uma coluna aberta para a torre e poder fazer uma contrademonstração na ala da dama, para deter o avanço das brancas à direita. As brancas, porém, impedem isso também.
+#508 É claro que, se §, as pretas ficam com todos os peões da ala da dama desfeitos e isolados, e as brancas recuperam com facilidade o peão perdido colocando qualquer uma das torres na coluna a.
+#509 As pretas ainda querem jogar §, mas, como é fácil prever que as brancas vão impedir de novo, este lance é na verdade uma séria perda de tempo. As pretas deveriam levar o rei imediatamente para o outro lado.
+#510 A primeira parte do plano estratégico das brancas está cumprida. Na prática, os peões pretos da ala da dama estão *fixos*.
+#511 Se §, § daria às brancas um centro muito poderoso. Mesmo assim, talvez fosse a melhor chance das pretas.
+#512 A segunda parte do plano estratégico das brancas está cumprida. Falta saber se a vantagem obtida basta para ganhar. As brancas não só têm um peão passado, como o rei está em posição dominante no centro do tabuleiro, pronto para apoiar o avanço dos peões ou, se necessário, ir para c5 ou para a ala direita em caso de perigo. Além disso, uma das torres brancas domina a coluna aberta. No conjunto, a posição branca é superior, e as chances de vitória são excelentes.
+#513 para impedir §. As pretas também receiam manter a torre na frente dos dois peões da ala do rei, que talvez queiram usar mais tarde.
+#514 As brancas ameaçam §, que acabaria obrigando as pretas a tomar. Então elas dobrariam as torres contra o peão isolado e o ganhariam ou amarrariam por completo as torres pretas. O lance da partida, porém, só ajuda as brancas. As pretas não tinham nada melhor do que se manter firmes e esperar. § não ajudaria muito, porque as brancas responderiam simplesmente §, §; §, e, qualquer que fosse a torre que as pretas tomassem, as brancas teriam um jogo fácil. (O estudante deve examinar estas variantes com cuidado.)
+#515 §{Kd7} não ajudaria muito, mas, depois do lance anterior, as pretas deveriam ser coerentes e jogá-lo.
+#516 A tática vencedora em todos estes finais consistiu apenas em manter as torres do adversário presas à defesa de um ou mais peões, deixando as minhas livres para agir. É um princípio geral que vale para qualquer parte da partida. Em termos gerais, significa:
+#517 *Mantenha a liberdade de manobra enquanto dificulta a do adversário.*
+#518 Há mais um ponto de grande importância: o lado vencedor sempre teve um plano estratégico geral que podia ser executado com os meios à disposição, enquanto o lado perdedor muitas vezes não tinha plano nenhum e apenas jogava conforme a necessidade do momento.
+#519 30. TORRE, BISPO E PEÕES CONTRA TORRE, CAVALO E PEÕES
+#520 Vamos examinar agora um final de torre, bispo e peões contra torre, cavalo e peões. Veremos que a torre é às vezes usada da mesma maneira que nos finais já dados.
+#521 *Exemplo 62.* Da primeira partida do match Lasker-Marshall pelo campeonato, em 1907.
+#522 Nesta posição, é a vez das pretas. Para um iniciante, a posição pode parecer empatada, mas o jogador avançado percebe na hora que as pretas têm grandes possibilidades de ganhar, não só porque têm a iniciativa, mas porque a ala da dama das brancas não está desenvolvida e porque, em uma posição assim, o bispo é melhor que o cavalo (veja a seção 14). As brancas vão levar algum tempo para pôr a torre e o cavalo na luta, e as pretas podem aproveitá-lo para obter vantagem. Há dois caminhos. O mais evidente, que a maioria dos jogadores seguiria, é avançar logo o peão a c5 e c4, em conjunto com o xeque de bispo em a6 e qualquer outro lance de torre que fosse necessário. O outro, mais sutil, foi o que as pretas escolheram. Consiste em usar a torre como nos finais anteriores, obrigando as brancas a defender alguma coisa o tempo todo, restringindo a ação do cavalo e da torre brancos e mantendo a liberdade de ação da própria torre e do bispo.
+#523 Isto força §, o que bloqueia essa casa para o cavalo branco.
+#524 trazendo a torre para atacar os peões da ala do rei, a fim de obrigar o rei a ir para esse lado defendê-los e, indiretamente, dar mais segurança aos peões pretos da ala da dama.
+#525 Repare que o raio de ação do cavalo branco é muito limitado e que, depois de §, os próprios peões brancos ficam no caminho dele.
+#526 Este xeque não consegue nada. Só empurra o rei preto para onde ele quer ir. É, portanto, um lance muito ruim. § na hora era o melhor lance.
+#527 Preparando-se para passar o ataque à ala da dama, onde as pretas têm vantagem de material e posição.
+#528 Repare como as manobras desta torre são parecidas com as dos finais anteriores.
+#529 Paralisando a ação do cavalo e *fixando* toda a ala do rei.
+#530 As brancas não podem responder §, porque §, seguido de §, ganha um peão, por causa do xeque em f6, que não pode ser evitado.
+#531 Agora o rei ataca os peões brancos, e tudo logo estará terminado.
+#532 Apenas para esgotar os lances das brancas, o que acabará por obrigá-las a mover o rei ou o cavalo.
+#533 O caminho mais rápido para ganhar. As brancas deveriam abandonar.
+#534 As brancas abandonam.
+#535 Um exemplo muito bom, por parte das pretas, de como conduzir um final assim.
+#536 CAPÍTULO VI
+#537 Mais aberturas e meio-jogo
+#538 31. ALGUNS PONTOS IMPORTANTES SOBRE OS PEÕES
+#539 Antes de voltar às aberturas e às posições de meio-jogo, convém ter em mente alguns fatos sobre posições de peões. Eles certamente ajudarão a entender certos lances, às vezes até o objetivo de certas variantes de abertura, e algumas manobras do meio-jogo.
+#540 *Exemplo 63.* Na posição do diagrama, a formação de peões das pretas é extremamente ruim. O peão de c está completamente atrasado, e as brancas poderiam, pela coluna aberta, concentrar as forças contra esse ponto fraco. Há também a casa c5, controlada pelas brancas, de onde uma peça branca, uma vez instalada, não poderia ser desalojada. Para se livrar dela, as pretas teriam de trocá-la, o que nem sempre é fácil e muitas vezes, mesmo quando possível, não convém. O mesmo vale para os peões pretos de e, f e g, que criam o que se chama de "buraco" em f6. Formações assim levam sempre ao desastre e, portanto, devem ser evitadas.
+#541 *Exemplo 64.* Nesta posição, podemos dizer que os peões brancos do centro têm a posição de ataque, e os pretos, a de defesa. Essa formação ocorre na Defesa Francesa. Em posições assim, as brancas tentam quase sempre, com §{=f4} e f5, obter um ataque esmagador contra o rei preto, que costuma estar rocado na ala do rei. Para impedir isso e também tomar a iniciativa ou obter vantagem material, as pretas fazem uma contrademonstração com §{=c5}, seguido de §{=cxd4} (quando as brancas defendem o peão com §{=c3}), e concentram as peças contra o peão branco de d4. Em essência, é um ataque decidido ao centro das brancas para paralisar o ataque direto ao rei preto. Lembre que, no começo do livro, foi dito que *o controle do centro era condição essencial para um ataque ao rei dar certo*.
+#542 De maneira abstrata, podemos dizer que dois ou mais peões têm mais força quando estão na mesma fileira, um ao lado do outro. Assim, os peões do centro têm sua maior força própria, por assim dizer, em e4 e d4. Por isso a decisão de avançar um ou outro até a quinta fileira precisa ser considerada com o maior cuidado. O avanço de qualquer um deles muitas vezes determina o rumo da partida.
+#543 Outro ponto a considerar é o caso de um ou mais peões passados, quando estão isolados, sozinhos ou em pares. Podemos dizer que um peão passado é ou muito fraco ou muito forte, e que essa fraqueza ou força, conforme o caso, aumenta à medida que ele avança e está diretamente ligada ao número de peças no tabuleiro. Quanto a isso, pode-se dizer em geral que *um peão passado ganha força à medida que diminui o número de peças no tabuleiro*.
+#544 Com tudo isso claro, vamos voltar às aberturas e ao meio-jogo. Analisaremos partidas com cuidado, do começo ao fim, segundo os princípios gerais. Sempre que possível, usarei minhas próprias partidas, não porque ilustrem melhor o ponto, mas porque, conhecendo-as a fundo, posso explicá-las com mais autoridade do que as dos outros.
+#545 32. ALGUNS DESENVOLVIMENTOS POSSÍVEIS DE UMA RUY LOPEZ
+#546 O caso a seguir mostra com facilidade que algumas variantes de abertura e manobras de meio-jogo se baseiam muitas vezes nos princípios elementares que acabamos de expor:
+#547 *Exemplo 65.*
+#548 Até aqui, uma variante muito conhecida da Ruy Lopez. São, de fato, os lances da partida Janowski-Lasker, em Paris, 1912.
+#549 Suponha que a partida continue e que, de algum modo, as brancas, jogando um dos cavalos para d4 no momento certo, forcem a troca dos dois cavalos. Depois os dois bispos também são trocados, e chegamos a uma posição como a do diagrama seguinte. (Obtive uma posição assim, de maneira muito parecida, em Lodz, na Polônia. Eu jogava com as brancas contra uma equipe em consulta liderada por Salwe.)
+#550 Teríamos aqui o caso do peão de c atrasado, que não conseguirá de maneira nenhuma avançar a c5. Pode-se dizer que uma posição assim está teoricamente perdida e, na prática, um mestre de primeira linha sempre a ganhará das pretas. (Se me permitem a referência, digo que ganhei a partida mencionada acima.)
+#551 Depois de alguns lances, a posição pode facilmente ser esta:
+#552 Pode-se dizer que as peças pretas estão *fixas*. Se as brancas jogam §, as pretas têm de responder §{Qd7}, ou perdem um peão. Se as brancas voltam com a dama para a3, as pretas têm de voltar a b7 ou perder um peão. Assim, as pretas só podem se mover conforme as brancas mandam e, nessas condições, as brancas podem avançar com facilidade os peões até f4 e g4, até que as pretas sejam obrigadas a deter §{=f5} jogando §. Poderíamos então chegar a uma posição como esta:
+#553 *Exemplo 66.*
+#554 Nesta situação, a partida poderia continuar assim:
+#555 1. §, §; 2. §, §
+#556 As brancas ameaçavam ganhar um peão com §, e as pretas não podiam jogar 2...§, porque 3 § também ganharia pelo menos um peão.
+#557 Suponha agora que, na posição do diagrama anterior, fosse a vez das pretas e elas jogassem §{=Rf8}. As brancas defenderiam simplesmente o peão de f com um lance como §{=Qf3}, com a ameaça de §{=Rxc6}. Depois levariam o rei a g3 e, na hora certa, romperiam, como no caso anterior. As brancas poderiam até chegar à seguinte posição:
+#558 As pretas seriam agora obrigadas a jogar §, e as brancas poderiam jogar §{Qc2}, seguido de Df2 e Df3, e assim obrigar as pretas a jogar §{fxg4}, o que daria às brancas uma vantagem ainda maior.
+#559 Um exame cuidadoso de todas estas posições mostra que, além da vantagem da liberdade de manobra das brancas, o poder do peão de e5 é enorme. A posição dominante desse peão e o fato de ele estar livre para avançar, depois de trocadas todas as peças, são o eixo de todas as manobras das brancas.
+#560 Dei de propósito posições sem os lances que levam a elas, para que o estudante se acostume a construir na própria mente as posições que podem surgir de uma situação qualquer. Assim aprenderá a fazer planos estratégicos e estará a caminho da classe de mestre. O estudante pode tirar enorme proveito de mais prática desse tipo.
+#561 33. A INFLUÊNCIA DE UM "BURACO"
+#562 A influência do chamado "buraco" em uma partida já foi ilustrada na minha partida contra Blanco (Exemplo 52), em que se viu a influência das diferentes peças postadas no buraco criado em e5.
+#563 *Exemplo 67.* Para ilustrar melhor este ponto, dou agora uma partida do Torneio Internacional de Mestres de Havana, de 1913. (Gambito da Dama recusado.) Brancas: D. Janowski. Pretas: A. Kupchick.
+#564 A ideia, é claro, é instalar um cavalo em d5, mas, como é o outro cavalo que vai para lá, a manobra não parece lógica. O cavalo de b6 não faz nada além de impedir o desenvolvimento do próprio bispo da dama. O caminho normal, § seguido de §, é mais razoável. Para uma bela ilustração de como jogar de brancas nessa variante, veja a partida Janowski-Rubinstein do Torneio de São Petersburgo de 1914.
+#565 § tem alguns pontos a favor nesta posição. O mais importante é a possibilidade de avançar o peão do rei logo depois de 8...§; 9 §, §.
+#566 Se o bispo das brancas estivesse em b3, elas poderiam jogar agora §, como indicado na nota anterior. Na posição atual não podem, por causa de §, que ameaça não só o peão de g, mas também §. Como o bispo do rei das brancas nunca deve ser trocado nesta abertura sem uma razão muito boa, as brancas não podem jogar §.
+#567 As brancas estão perfeitamente desenvolvidas e ameaçam agora ganhar um peão assim: §, §; §, seguido de §.
+#568 O fato de as pretas serem praticamente obrigadas a fazer este lance para não perder um peão já basta para condenar todo o seu sistema de desenvolvimento. Elas jogam §{=Bd7} e agora têm de fechar a ação do próprio bispo, que por algum tempo se torna pouco mais que um peão. É difícil ver como esse bispo um dia poderá atacar alguma coisa. Além disso, é fácil ver que as brancas logo colocarão os dois cavalos em e5 e c5, e que as pretas não conseguirão desalojá-los sem enfraquecer seriamente o próprio jogo, se é que conseguirão. Por tudo isso, provavelmente seria melhor para as pretas jogar § e se livrar de um dos dois cavalos brancos antes de assumir uma posição tão defensiva. Nesses casos, quanto menos peças no tabuleiro, melhores as chances de escapar.
+#569 Isto é praticamente um suicídio, porque cria em e5 um buraco para o cavalo branco, de onde será quase impossível desalojá-lo. Se as pretas pretendiam jogar assim, deveriam ter feito isso antes, quando ao menos haveria o propósito de impedir o cavalo branco de chegar a c5.
+#570 Pode-se dizer que a posição dos cavalos brancos, em especial a do cavalo de e5, é ideal. Um simples olhar mostra como eles dominam a posição. A questão agora é como as brancas vão tirar todo o proveito de uma situação tão vantajosa. É o que logo veremos.
+#571 Este lance não tem objetivo, a não ser que venha depois §. Como não é o caso, a torre poderia ter ido para c8, como vai depois.
+#572 As brancas ameaçavam ganhar a qualidade com § ou §.
+#573 Talvez todas estas precauções sejam desnecessárias, mas as brancas sentem que têm tempo de sobra para preparar o ataque e querem estar seguras em todos os aspectos antes de começar.
+#574 Seria melhor § e tentar mais tarde se livrar dos cavalos brancos com §.
+#575 com este sacrifício da torre por cavalo e peão, as brancas obtêm uma posição esmagadora.
+#576 § era melhor, para se livrar de um dos dois cavalos brancos. Havia, porém, várias boas respostas, entre elas: §, §; §, §; §, §; §. Com dois peões pela qualidade e uma posição tão favorável, as brancas não deveriam ter dificuldade para ganhar.
+#577 Todos estes lances são praticamente forçados e, como é fácil ver, amarram cada vez mais a posição das pretas. As manobras das brancas do lance 24 em diante são muito instrutivas.
+#578 Este cavalo errante não fez nada em toda a partida.
+#579 Se §; § e as pretas ficariam indefesas.
+#580 Não há nada a fazer. Se §; §, §; §.
+#581 O estudante deve notar que, entre outras coisas, as brancas controlaram durante toda a partida as casas pretas, principalmente e5 e c5.
+#582 Daqui até o fim do livro, darei uma coleção de partidas minhas, perdidas e ganhas, escolhidas para ilustrar os princípios gerais expostos nas páginas anteriores.
+#583 PARTE II
+#584 PARTIDA 1. GAMBITO DA DAMA RECUSADO
+#585 (Match, 1909)
+#586 Brancas: F. J. Marshall. Pretas: J. R. Capablanca.
+#587 Eu já tinha jogado esta defesa duas vezes no match, com bons resultados e, embora tenha perdido esta partida, continuei a jogá-la até a última, quando mudei de tática. O motivo era meu total desconhecimento das diferentes variantes desta abertura, somado ao fato de eu saber que o Dr. E. Lasker tinha tido sucesso com ela contra o próprio Marshall em 1907. Pensei que, se o Dr. Lasker a tinha jogado tantas vezes, ela devia ser boa. O objetivo é trocar algumas peças e, ao mesmo tempo, chegar a uma posição cheia de possibilidades e com boas chances de sucesso no final. Pelos princípios gerais, deveria ser errada, porque o mesmo cavalo é movido três vezes na abertura, embora isso envolva a troca de duas peças. Na realidade, a dificuldade desta variante, como a de quase todas as do Gambito da Dama, está no lento desenvolvimento do bispo da dama das pretas. Se esta variante pode ou não ser jogada com segurança é uma questão ainda por decidir e fora do alcance deste livro. Acrescento que hoje prefiro outro sistema de desenvolvimento, mas não é improvável que um dia eu volte a esta variante.
+#588 §{^< | cxd5} é preferível, por motivos que logo veremos.
+#589 Agora §{dxc4} seria uma maneira melhor de desenvolver o jogo. A ideia é que, depois de 8...§; 9 §, §, seguido de §, o bispo das pretas teria um alcance poderoso. Para esta variante, veja a décima primeira partida do match.
+#590 Já não seria bom 9...§; 10 §, §, porque 11 § impediria §, por causa de §.
+#591 Jogado com a intenção de obter a maioria de peões na ala da dama. Mas é duvidoso que este lance seja bom, porque deixa um tanto desfeitos os peões pretos dessa ala. O caminho mais seguro seria jogar §.
+#592 Isto expõe as pretas a mais ataque com §, sem nenhuma compensação. Se hoje eu tivesse de jogar esta posição, jogaria simplesmente 13...§. Então, depois de 14 §, viria §, e creio que as pretas recuperariam o peão. Se, em vez disso, as brancas jogassem 14 §, então § daria às pretas um jogo excelente.
+#593 A posição das pretas era ruim e talvez perdida de qualquer maneira, mas este lance piora as coisas. A verdade é que nunca vi a resposta § das brancas. Nem me passou pela cabeça que isso era uma ameaça. O melhor lance das pretas seria 16...§. Se esse perde, qualquer outro também perderia.
+#594 De mal a pior. § era a única esperança.
+#595 A partida estava perdida. Um lance valia tanto quanto outro.
+#596 É claro que, se 25 §, § empataria. O lance da partida é bonito e termina depressa. Uma partida bem jogada por Marshall.
+#597 PARTIDA 2. GAMBITO DA DAMA RECUSADO
+#598 (San Sebastián, 1911)
+#599 Brancas: A. K. Rubinstein. Pretas: J. R. Capablanca.
+#600 § é o lance normal nesta variante. O desenvolvimento das brancas foi introduzido por Schlechter e depois elaborado por Rubinstein. Visa ao isolamento do peão de d das pretas, contra o qual as peças brancas se concentram pouco a pouco. Com o lance da partida, eu tentava evitar o caminho batido. Como é um lance de desenvolvimento, não deveria haver objeção quanto aos princípios gerais, a não ser que os cavalos devem sair antes dos bispos.
+#601 Seguindo a ideia de mudar o curso normal desta variante, mas com muito pouco sucesso. Em teoria, o lance deve ser incorreto, já que o cavalo do rei das pretas ainda não está desenvolvido. Eu ainda não conhecia o ataque baseado em §{Ng5} e na troca do bispo de e6. Tanto § quanto §{h6}, para impedir Bg5 ou §, eram certos.
+#602 Isto é um erro. O lance certo era §, para tirar a torre da linha do bispo de h3 e, ao mesmo tempo, apoiar o peão de d. Isso mostra, aliás, que as brancas não aproveitaram bem os lances fracos das pretas na abertura. Contra o lance da partida, as brancas fazem uma combinação muito bonita, que eu tinha visto, mas achava que podia ser refutada.
+#603 Considerei §, que parecia me dar um jogo aceitável, mas achei incorreta a combinação das brancas e por isso deixei que a fizessem, para meu eterno arrependimento.
+#604 *Este* é o lance que eu não tinha considerado. Pensei que Rubinstein teria de jogar §, e eu tinha em mente a seguinte combinação ganhadora: 16 §, § ! 17 § (se §, § !! §, § ganha), §; 18 § (se §, § ganha a qualidade), §; 19 §, §; 20 §, §, e as pretas devem ganhar. É curioso que esta combinação tenha passado despercebida. Deram como certo que eu não vi o 17º lance, §.
+#605 Depois do último lance das brancas, eu não tinha nada a fazer senão aceitar o inevitável.
+#606 Isto dá uma chance às pretas. As brancas deveriam ter jogado §. Se então §; §, §; §, §; §, § (se §; §, §; § ganharia); §, §; §, §; § ganha.
+#607 Um lance ruim, que entrega qualquer chance legítima que as pretas tinham de empatar. Perde um lance muito importante. Na verdade, como o curso da partida mostrará, perde vários. O certo era §. Se então §, §; §, §, seguido de §, e as brancas teriam um jogo dificílimo para empatar, por causa da posição dominante do cavalo em d4, junto com o peão a mais na ala da dama e a posição incômoda do rei branco. (Veja por quê.)
+#608 Com estes três últimos lances, as brancas dão de novo uma chance às pretas. Mesmo antes do último lance, § ganharia com relativa facilidade, mas o lance da partida é um erro grosseiro, que, felizmente para as brancas, as pretas não aproveitam.
+#609 §{^Rxa2} tornaria a vitória praticamente impossível para as brancas, se é que elas podem ganhar. A melhor continuação das brancas seria então: 39 §{>Bc4}, §{>Rc2}; 40 §{>Rb5+}, §{>Kc7}; 41 §{>Bg8}, §{>a3}; 42 §{>h5}, §{>a2}; 43 §{>Bxa2}, §{>Rxa2}. Se há uma vitória, é muito difícil achá-la, porque contra 44 §{>h6}, §{>Ra6} ! oferece excelentes chances de empate.
+#610 Se 40...§; 41 §, §; 42 §.
+#611 Como final, é uma exibição bastante triste para dois mestres. O que salva a partida é a bela combinação de Rubinstein no meio-jogo, que começa com 14 §.
+#612 PARTIDA 3. DEFESA IRREGULAR
+#613 (Havana, 1913)
+#614 Brancas: D. Janowski. Pretas: J. R. Capablanca.
+#615 Enfim as pretas estão a caminho do desenvolvimento completo. A ideia desta abertura irregular é principalmente deixar as brancas entregues aos próprios recursos. Na época da partida, o sistema de defesa não era tão conhecido quanto as formas regulares das aberturas do peão da dama. Se é correto ou não, ainda está por provar. Suas qualidades são manter o centro intacto, sem criar nenhuma fraqueza especial, e dar muitas oportunidades para manobras profundas e disfarçadas. A desvantagem é o longo tempo que as pretas levam para desenvolver o jogo. É natural supor que as brancas usarão esse tempo para preparar um ataque bem concebido, ou que usarão a vantagem no desenvolvimento para impedir o desenvolvimento completo das pretas ou, se não conseguirem, para obter alguma vantagem material definida.
+#616 Um erro muito sério. Pensei em rocar, que era o lance certo, mas desisti com medo de que, com 13 §, §; 14 §, §; 15 §, as brancas obtivessem uma posição ganha para o final. Certo ou errado, isso mostra como todas as partes da partida estão ligadas e, portanto, como uma influencia a outra.
+#617 Não é bom. O lance natural e correto seria §, para pôr em jogo todas as peças pretas. § na hora também era bom, porque aliviaria a pressão contra o peão do rei das pretas e, ao mesmo tempo, simplificaria o jogo.
+#618 Vê-se aqui como deixar de seguir as razões lógicas elementares que governam uma posição muitas vezes traz problemas ao jogador. Sem dúvida, fui influenciado na escolha dos lances pelo medo de §{^< Ne6 | Bf5}, que era um lance muito ameaçador.
+#619 §, seguido de §, talvez fosse uma maneira mais vigorosa de levar o ataque. O ponto fraco das pretas é, sem dúvida, o peão de e5, que elas são obrigadas a defender com o rei. O lance da partida pretende dobrar as torres, com o objetivo final de colocar uma delas em d6, apoiada por um peão em c5. As pretas só poderiam impedir isso jogando §, o que criaria um "buraco" em d5, ou jogando §{b6}, o que prenderia a dama preta à defesa do peão de c, além do peão de e, que ela já defende. As pretas, porém, podem responder a tudo isso oferecendo a troca de torres, o que destrói os planos das brancas. Por isso § parece a maneira correta de levar o ataque.
+#620 Este lance prepara §{g6}, que daria segurança à posição das pretas. Infelizmente para elas, as pretas não executaram o plano original.
+#621 §{g6} deixaria as pretas com um jogo perfeitamente seguro.
+#622 Um erro muito sério, que perde um peão. §{g6} era o lance certo e deixaria as pretas com um jogo muito bom. Na verdade, em um final simples, a posição do rei preto seria uma vantagem.
+#623 Isto ganha um peão, como logo se verá. As pretas não podem responder 24...§, porque 25 §, §; 26 § ganha o cavalo.
+#624 A partida continuou por mais alguns lances e, como não havia maneira de deter o avanço dos dois peões passados das brancas, as pretas abandonaram.
+#625 PARTIDA 4. DEFESA FRANCESA
+#626 (São Petersburgo, 1913)
+#627 Brancas: J. R. Capablanca. Pretas: E. A. Snosko-Borovski.
+#628 Esta é a *variante McCutcheon*. Busca tirar a iniciativa das brancas. Em vez de defender, as pretas fazem uma contrademonstração na ala da dama. Leva a partidas muito interessantes.
+#629 Na época desta partida, a variante 5 § estava em moda, mas eu considerava então, como considero agora, que o lance da partida é o mais forte.
+#630 É considerado superior a §. Tem por objetivo, como eu disse antes, tirar a iniciativa das brancas desfazendo a ala da dama delas. As brancas, porém, têm compensação mais que suficiente ao romper a ala do rei das pretas. Pode-se estabelecer como princípio da abertura que *a ruptura da ala do rei tem mais importância do que uma ocorrência semelhante na ala da dama*.
+#631 O plano das pretas nesta variante é postar o bispo na grande diagonal para poder, mais tarde, junto com a ação das torres na coluna g aberta, fazer um ataque violento contra o rei branco. Espera-se, é claro, que as brancas roquem na ala do rei, por causa dos peões desfeitos na ala da dama.
+#632 Uma ideia original, creio eu, jogada pela primeira vez em posição semelhante em uma partida contra o Sr. Walter Penn Shipley, da Filadélfia. Minha ideia é que, sem o bispo preto e com as peças pretas desenvolvidas para um ataque na ala do rei, será impossível para as pretas aproveitar a posição aparentemente desprotegida do rei branco. Duas possibilidades devem ser consideradas. Primeira: se as pretas rocam na ala da dama, como nesta partida, é evidente que não há perigo de ataque. Segunda: se as pretas rocam na ala do rei, as brancas começam o ataque primeiro, aproveitando a posição incômoda da dama preta. Além das chances de ataque, com um só lance as brancas põem o rei em segurança e uma das torres em jogo. Ganham assim vários lances, "tempos", como são chamados, que servirão para desenvolver o plano que quiserem.
+#633 Sem dúvida um erro, que não viu a boa resposta das brancas. Mas um exame cuidadoso mostra que as brancas já têm a melhor posição.
+#634 Este lance foi criticado porque deixa o cavalo fora de jogo por alguns lances. Mas, ao forçar §, as brancas ganham um lance muito importante com §, que não só consolida a posição, como afasta a dama e a deixa fora de jogo no momento. A dama vale certamente muito mais que o cavalo, sem falar no tempo ganho e na liberdade de ação que isso dá às peças mais importantes das brancas.
+#635 Em posições assim, geralmente é muito vantajoso eliminar o bispo preto que controla a6 e c6, casas que são "buracos" para as peças brancas. O bispo tem, nessas posições, um valor defensivo muito grande. Daí a vantagem de se livrar dele.
+#636 As brancas ameaçavam §{=c6+}.
+#637 Para impedir o cavalo de ir a d6 por d2 e e4 ou c4. É evidente que as brancas têm grande vantagem de posição.
+#638 Eu tinha considerado §, que era o lance certo, mas desisti porque parecia lento demais e porque, em uma posição assim, tinha de haver um caminho mais rápido para ganhar.
+#639 §{Ne4} ou §{Nb3} levaria a um final vantajoso para as brancas.
+#640 Se §; 28 §, §; 29 § ganharia.
+#641 § era o lance certo. Eu continuava, porém, à procura da "grande combinação" e pensei que o peão que mais tarde teria em d6 ganharia a partida. As pretas merecem grande crédito pela maneira como conduziram esta defesa dificílima. Poderiam ter errado com facilidade várias vezes, mas, do lance 22 em diante, fizeram sempre o melhor lance.
+#642 A posição é interessantíssima. Creio que perdi aqui minha última chance de ganhar a partida e, se isso for verdade, justifica meu julgamento quando, no lance 28, joguei §{=c4}. O estudante pode descobrir o que aconteceria se as brancas jogassem § ! na hora. Examinei as seguintes variantes: 35 §, § (é claro que, se §, § ganha); 36 § ! §; 37 §, § o melhor (se §{>Qe4+}; §{>Ka1}, §{>Kb8}; §{>Rb1} ganha); 38 § e as brancas terão pelo menos o empate.
+#643 Não há nada a fazer contra este lance simples, porque as brancas não podem jogar §, por causa de § com mate.
+#644 As brancas abandonam.
+#645 Uma batalha muito interessante.
+#646 PARTIDA 5. RUY LOPEZ
+#647 (São Petersburgo, 1914)
+#648 Brancas: Dr. E. Lasker. Pretas: J. R. Capablanca.
+#649 O objetivo deste lance é chegar depressa a um meio-jogo sem damas, em que as brancas têm quatro peões contra três na ala do rei, enquanto a superioridade de peões das pretas do outro lado é, em parte, anulada por um dos peões estar dobrado. Por outro lado, as pretas têm a vantagem de ficar com dois bispos contra um das brancas.
+#650 A ideia das pretas é rocar na ala do rei. A razão é que o rei deve ficar do lado mais fraco, para se opor mais tarde ao avanço dos peões brancos. Em teoria, há muito a dizer a favor desse raciocínio, mas seria bastante difícil provar que, na prática, esse é o melhor sistema. O estudante deve notar que, se todas as peças fossem trocadas agora, as brancas teriam na prática um peão a mais e, portanto, um final ganho.
+#651 Uma forma de desenvolvimento perfeitamente correta. De nenhuma outra maneira o cavalo preto poderia ser desenvolvido tão depressa ou tão bem. A casa e7 é a posição natural do cavalo preto nesta variante, para não atrapalhar os peões pretos e também, em alguns casos, para ir a g6. Há também a possibilidade de ele ir a d4 por c6, depois de §.
+#652 Considerei este lance fraco na época e ainda considero. Deixa fraco o peão de e, a não ser que ele avance a e5, e também permite às pretas cravar o cavalo com §.
+#653 O melhor. Ameaça §; §, §. Também impede §{Be3}, por causa de § ou do cavalo em f5.
+#654 Prepara §, seguido de § e §, em conjunto com §, o que deixaria as brancas em grandes dificuldades para enfrentar o ataque combinado contra os dois peões do centro.
+#655 Afirmou-se, erradamente, que isto ganha a partida, mas eu não gostaria de nada melhor do que ter de novo uma posição assim. Foram necessários vários erros meus para chegar, por fim, a uma posição perdida.
+#656 Jogado contra meu melhor julgamento. O lance certo era, é claro, §. O Dr. Lasker dá a seguinte variante: 13...§; 14 §, §; 15 §, §; 16 §, §; 17 §, §; 18 §, §; 19 §, e afirma que as brancas estão melhor. Mas, como Niemzowitch apontou logo depois da partida, 16...§, dado na variante do Dr. Lasker, não é o melhor. Se 16...§ !, as brancas terão grande dificuldade para empatar, já que não há boa maneira de impedir as pretas de jogar §, seguido de §, com a ameaça de §. E, se as brancas tentarem enfrentar essa manobra retirando o cavalo de b3, o cavalo preto pode ir a d4, e o peão branco de e4 será alvo do ataque. Mesmo na variante do Dr. Lasker, porém, qualquer vantagem que houvesse desaparece na hora se as pretas jogam 19...§, com a ameaça de § e também de §, sem que nenhuma das duas possa ser impedida. Se as brancas respondem 20 §, com § as pretas pelo menos empatam. De fato, depois de 19...§, as pretas ameaçam tantas coisas que é difícil ver como as brancas evitam a perda de um ou mais peões.
+#657 É um fato curioso, mas verdadeiro: não vi este lance quando joguei 13...§. Do contrário, teria jogado o lance certo, 13...§.
+#658 A partida ainda está longe de perdida, porque, contra a entrada do cavalo, as pretas podem jogar mais tarde §, seguido de §.
+#659 Eu estava a ponto de jogar §, seguido de §, que achava que me daria o empate, mas de repente fiquei ambicioso e pensei que podia jogar o lance da partida, 17...§, e mais tarde sacrificar a qualidade pelo cavalo de e6, ganhando um peão por ela e deixando ainda mais fraco o peão de e das brancas. Pretendia executar esse plano antes ou depois de jogar §, conforme as circunstâncias. Vamos analisar: 17...§. Se 18 §, §; 19 §, §; e uma análise cuidadosa mostra que as pretas não têm nada a temer. O plano delas nesse caso seria levar o cavalo a e5, por c8, b6 e c4 ou d7. Ou então 17...§; 18 §, §; 19 §, §; 20 § (o melhor, já que, se §, § dá vantagem às pretas), §; 21 §, §; e não há boa razão para as pretas perderem.
+#660 Mudei de plano mais uma vez, e desta vez sem nenhuma boa razão. Se eu tivesse jogado agora §; §, §, como pretendia quando voltei com o cavalo a c8, duvido muito que as brancas conseguissem ganhar. Pelo menos seria extremamente difícil.
+#661 Isto, é claro, já não tem objetivo. As pretas, com um jogo ruim, se debatem à procura de um lance. Seria melhor jogar §, para manter a coluna aberta e, ao mesmo tempo, ameaçar sair com o cavalo por b6 e c4.
+#662 Ruim de novo. Os dois últimos lances das brancas foram fracos, porque o rei branco não faz nada aqui. Elas deveriam ter jogado a torre para g3 no lance 27. As pretas deveriam ter jogado agora §. Depois de perderem essa chance, as brancas fazem tudo à sua maneira e terminam a partida com grande precisão, enquanto as pretas ficam mais indefesas a cada lance. A partida não precisa de mais comentários, a não ser que o meu jogo foi, do começo ao fim, muito indeciso. Quando se faz um plano, ele deve ser executado, se for possível. Quanto ao jogo das brancas, considero muito fracos o 10º e o 12º lances. Depois disso, jogaram bem até o 27º, que foi ruim, assim como o 28º. O resto do jogo delas foi bom, provavelmente perfeito.
+#663 PARTIDA 6. DEFESA FRANCESA
+#664 (Torneio Memorial Rice, 1916)
+#665 Brancas: O. Chajes. Pretas: J. R. Capablanca.
+#666 De todas as variantes da Defesa Francesa, é desta que mais gosto, porque dá às pretas mais chances de obter a iniciativa.
+#667 Embora eu considere § o melhor lance, há muito a dizer a favor deste, mas não da variante como um todo, que as brancas adotaram nesta partida.
+#668 A alternativa, §, deixa muito fraca a ala do rei das pretas. As brancas, com §, obrigariam as pretas a jogar §{h5} e, mais tarde, com o bispo em d3, ameaçariam o peão de g enfraquecido. Com o lance da partida, as pretas abrem mão do roque, mas ganham tempo para atacar o centro e a ala da dama das brancas.
+#669 Com a ameaça de §, que assim impede a ameaça § das brancas. Mostra que o último lance das brancas foi pura perda de tempo e só enfraqueceu a posição delas.
+#670 As pretas saíram da abertura com um peão a mais. O desenvolvimento delas, porém, sofreu um pouco, e há bispos de cores opostas, de modo que ainda não se pode dizer que a partida esteja ganha. Mas elas têm certamente a melhor posição: além do peão a mais, ameaçam o peão de e das brancas, que precisa ser defendido, e isso lhes dará a oportunidade de postar o cavalo em d5, por e7. Quando o cavalo preto estiver em d5, o bispo será desenvolvido a c6, por d7, assim que houver ocasião. As pretas terão então a iniciativa e poderão decidir o rumo da partida.
+#671 Para impedir §{^Ne7}, que seria respondido com §{>Nxc3} ou, melhor ainda, com §{>Ba3}. O lance, porém, é estrategicamente errado: ao levar as peças para a ala da dama, as brancas perdem qualquer chance de um ataque decidido na ala do rei antes que as pretas estejam bem preparadas.
+#672 Seria melhor §, para jogar §. O bispo branco ficaria muito mais bem colocado na diagonal aberta do que aqui, onde só defende.
+#673 Este cavalo paralisa por completo o ataque, porque domina toda a situação e não há como desalojá-lo. Atrás dele, as pretas podem desenvolver as peças com calma. Pode-se dizer agora que a partida está estrategicamente ganha para as pretas.
+#674 Para cravar o cavalo e poder voltar a e7 ou f8. Também para impedir §{Rb1}. Na realidade, quase todas estas precauções são desnecessárias, já que o ataque das brancas não dá em nada. Provavelmente as pretas deveriam deixar de lado todas essas considerações e jogar § agora, para continuar com §, como fizeram depois, mas em circunstâncias menos favoráveis.
+#675 Não é o melhor, como as brancas logo provarão. § evitaria tudo, mas as pretas querem tomar a iniciativa na hora e mergulham em complicações. Como logo se verá, porém, o lance está longe de ser perdedor.
+#676 Isto ganha a dama.
+#677 A posição parece interessantíssima. Pensei que seria possível montar um ataque tão forte contra o rei branco que ele não resistiria por muito tempo, mas eu estava errado, a não ser que isso pudesse ser feito jogando antes §, forçando §{>g3}, e só então §{>Kh5}. Segui um plano semelhante, mas perdi um lance muito importante jogando §, que deu às brancas tempo para §{>Rd1}. Estou convencido, porém, de que § na hora era o lance certo. As brancas seriam obrigadas a jogar §{>g3}, e as pretas responderiam com §{>Kh5}, como já indicado, que parece o melhor (o plano, é claro, é jogar §{>-- | Rh8} e continuar com §{>-- | Kg4}, com ameaça de mate, ou algum outro lance conforme as circunstâncias. Em alguns casos, é claro, será melhor jogar antes §{>< < < < -- | Kg4}), ou com §{>< < < | Ne4}, que dará pelo menos o empate. Há tantas possibilidades nesta posição que seria impossível dar todas. Vale o tempo do leitor examinar com cuidado as linhas indicadas acima.
+#678 Como já foi dito, § era o melhor lance.
+#679 O plano, é claro, como explicado acima, é ir a g4 no devido tempo e ameaçar mate em h1. Mas agora é tarde: a torre branca chegou a tempo de impedir a manobra. Por isso, em vez do lance da partida, as pretas deveriam ter jogado §, que daria no mínimo o empate. Depois dos lances da partida, a situação se inverte. Agora são as brancas que estão por cima, e as pretas que têm de lutar pelo empate.
+#680 § ainda era o lance certo e provavelmente a última chance das pretas de empatar contra o melhor jogo das brancas.
+#681 §; §, § não era melhor.
+#682 A maioria dos jogadores deve estar se perguntando, como fizeram os espectadores, por que não abandonei. A razão é que, embora eu soubesse que a partida estava perdida, esperava a seguinte variante, que Chajes esteve muito perto de jogar: 51 §, §; 52 §, §; 53 §, §; 54 §, §; e, embora as brancas tenham uma partida ganha, ela não é nada fácil. Se o leitor não acredita, que jogue com as brancas contra um mestre e veja o que acontece. Meu adversário, que resolveu não correr riscos, jogou 51 § e acabou ganhando, como se mostra a seguir.
+#683 e, depois de pouquíssimos lances, as pretas abandonaram.
+#684 Uma partida muito boa de Chajes do lance 25 em diante: enquanto as pretas, com a melhor posição, perderam várias chances, as brancas não perderam nenhuma.
+#685 PARTIDA 7. RUY LOPEZ
+#686 (San Sebastián, 1911)
+#687 Brancas: J. R. Capablanca. Pretas: A. Burn.
+#688 Este é um desenvolvimento muito sólido, a que eu era muito apegado na época, por desconhecer as múltiplas variantes das aberturas.
+#689 Nesta variante, há a alternativa de desenvolver este bispo por g7, depois de §.
+#690 Evidentemente para abrir espaço para a dama em e7, mas não acho o lance aconselhável neste momento. § é um lance mais natural e eficaz. Desenvolve uma peça e ameaça §, que teria de ser impedido.
+#691 Agora já não é tão eficaz, porque o bispo da dama das brancas está fora, e o cavalo, ao ir a e3 para defender a casa c4, não bloqueia esse bispo.
+#692 Isto é ruim. O jogo das pretas já não era bom. Provavelmente não tinham escolha senão tomar o cavalo com o bispo antes de fazer este lance.
+#693 para levá-lo a d7, em apoio ao outro cavalo e também ao peão do rei. As brancas, porém, não dão tempo para isso e, aproveitando a posição superior, conseguem ganhar um peão.
+#694 Como não tinham como evitar a perda de um peão, as pretas deveriam tê-lo entregado onde está e jogado §, para tornar a posição mais sólida. O lance da partida não só perde um peão, como deixa o jogo das pretas muito enfraquecido.
+#695 Com um peão a mais e todas as peças prontas para agir, enquanto as pretas ainda estão atrasadas no desenvolvimento, só resta às brancas fazer valer a vantagem antes que as pretas consigam sair com as peças. Nesse caso, usando a coluna h aberta, elas poderiam começar um forte ataque contra o rei branco. Com o próximo lance, as brancas conseguem eliminar todo o perigo.
+#696 Isto é praticamente forçado. As pretas não podiam jogar §, por causa de §, e as brancas, enquanto isso, ameaçavam §{^< -- | Qh8+}, seguido de §{>Ke7 | Nf5+} e §{=Qxg7+}.
+#697 As pretas têm de perder tempo para garantir a segurança deste peão.
+#698 As pretas travam uma batalha sem esperança. Na prática, têm dois peões a menos, e os que têm estão isolados e precisam ser defendidos por peças.
+#699 As brancas ameaçavam §, seguido de §{=Rc7+}.
+#700 Se §; §, é claro, ganharia uma peça.
+#701 PARTIDA 8. ABERTURA DO CENTRO
+#702 (Berlim, 1913)
+#703 Brancas: J. Mieses. Pretas: J. R. Capablanca.
+#704 Nesta posição, em vez do lance da partida, joga-se muitas vezes § para desenvolver o bispo da dama. Minha ideia era fazer pressão suficiente contra o peão de e para ganhá-lo e obter assim uma vantagem material que ao menos compensasse qualquer leve vantagem de posição das brancas. O plano, creio, é bem viável. Minhas dificuldades posteriores vieram da execução defeituosa.
+#705 A ameaça das brancas de recuperar o peão tinha apenas a ideia de ganhar tempo para desenvolver as peças. As pretas poderiam ter jogado §{^d6}, abrindo caminho para o bispo da dama. Viria então 11 §{>Bd3}, §{>Re8}; 12 §{>Nf3}, e as brancas logo começariam um poderoso ataque direto contra o rei preto. Com o lance da partida, as pretas buscam tirar a iniciativa das brancas, de acordo com os princípios expostos neste livro.
+#706 Se §, §, e o bispo branco ficaria completamente fechado e só poderia ser libertado, se pudesse, com séria perda de posição. O lance da partida busca o desenvolvimento rápido para manter a iniciativa.
+#707 Agora este não é só um lance de desenvolvimento: também ameaça ganhar uma peça com §.
+#708 Isto complica a partida sem necessidade. §{Re8} era simples e perfeitamente seguro.
+#709 Isto é um erro grave. A posição era interessantíssima e, embora perigosa na aparência para as pretas, não o era na realidade. O lance certo seria 13...§, e teríamos 14 §, §; 15 §, §; 16 §, §; 17 § (o melhor), §; 18 §, §; 19 §, §, e as pretas ficam com o melhor jogo, com quatro peões por um cavalo, além do fato de todos os peões brancos estarem isolados.
+#710 Não havia nada melhor.
+#711 § daria às brancas uma vantagem decidida, suficiente para ganhar com jogo correto. Mieses, porém, temia as dificuldades de um final em que, embora com a qualidade a mais, teria um peão a menos. Preferiu manter as damas no tabuleiro e continuar o ataque. À primeira vista, e mesmo depois de pensar com cuidado, não parece haver objeção ao plano dele, mas na verdade há. A partir daqui, o jogo vai melhorar pouco a pouco para as pretas, até que as brancas, com a qualidade a mais, estejam perdidas.
+#712 Meu plano no momento é muito simples. Consiste em levar o bispo a f6. Depois tentarei paralisar o ataque das brancas contra meu rei jogando §{h6} e também impedir que elas joguem §{=g5}. Com o rei a salvo, começarei a avançar os peões da ala da dama, onde são quatro contra três. Essa vantagem, somada ao enorme poder de ataque do bispo em f6, me dará pelo menos chances iguais de sucesso.
+#713 Para impedir §, a que eu responderia §, ganhando a dama. Pode-se considerar que meu rei está agora a salvo do ataque. As brancas terão de retirar a dama por h3, e as pretas podem usar esse tempo para começar o avanço na ala da dama.
+#714 Repare que, ao assumir a defensiva, as brancas colocaram as torres corretamente do ponto de vista da estratégia. As duas estão em casas brancas, livres do possível ataque do bispo preto.
+#715 Isto ganha tempo ao atacar a torre e prender por ora a dama branca em h3, por causa do peão de g. Além disso, a dama precisa estar no meio da luta agora que é hora de concretizar o ataque. As brancas têm, na verdade, mais material, e por isso as pretas precisam usar tudo o que têm para vencer.
+#716 com a ameaça de §, que abriria a linha de ação do bispo e também garantiria um peão passado.
+#717 defendendo indiretamente o peão de d, que as brancas não podem tomar, por causa de §.
+#718 O ataque ganha força à medida que se volta pouco a pouco diretamente contra o rei. A posição é agora interessantíssima e extremamente difícil. É duvidoso que haja uma defesa válida contra o melhor jogo das pretas. As variantes são numerosas e difíceis.
+#719 As pretas têm agora um peão passado, e o bispo exerce grande pressão. As brancas não podem jogar bem 37 §, por causa de §; 38 §, §; e não poderiam tomar o bispo, porque §{>Qxb2 | Qe4+} ganharia a torre, deixando as pretas com um peão passado limpo a mais.
+#720 § também ganharia, o que mostra que o jogo das brancas está completamente perdido. Nesses casos, porém, não se deve fazer o lance mais bonito, e sim o mais eficaz, aquele que faz o adversário abandonar mais cedo.
+#721 As brancas abandonam.
+#722 É claro que as brancas têm de jogar §, e então as pretas jogam §.
+#723 PARTIDA 9. GAMBITO DA DAMA RECUSADO
+#724 (Berlim, 1913)
+#725 Brancas: J. R. Capablanca. Pretas: R. Teichmann.
+#726 Uma invenção minha, creio eu. Joguei no impulso do momento, só para mudar o curso normal da partida. Em geral, o bispo vai para d3 ou para a6, depois de §. O lance da partida tem a natureza de um lance comum de desenvolvimento e, como não viola nenhum princípio, não pode ser ruim.
+#727 Se §; §, e as brancas jogariam para ganhar um dos peões centrais das pretas. A desvantagem do lance da partida é que deixa isolado o peão de d das pretas e, portanto, fraco e sujeito a ataque.
+#728 A alternativa seria 14...§; 15 §, §; 16 §, §.
+#729 As pretas buscam a troca de damas para ficar com dois bispos no final, mas, nesta posição, esse caminho é um erro, porque o bispo de b7 está inativo e não consegue entrar em jogo de maneira nenhuma, a não ser que as pretas entreguem o peão isolado de d, que o bispo tem de defender.
+#730 Não §, é claro, por causa de §; §, §; e não haveria boa maneira de impedir §.
+#731 Repare na coordenação dos lances dos cavalos. Eles são manobrados em cadeia, por assim dizer, para manter um deles em d4 ou pronto para ir para lá. Agora as brancas ameaçam tomar a coluna aberta e, por isso, forçam o próximo lance das pretas.
+#732 O estudante deve examinar esta posição com cuidado. Não parece haver nenhum perigo especial, mas, como as brancas vão demonstrar, pode-se dizer que as pretas estão perdidas. Se a partida não está de todo perdida, a defesa é pelo menos das mais difíceis. Confesso que não vejo defesa adequada contra o próximo lance das brancas.
+#733 Se 20...§; 21 §, §; 22 §, §; 23 §, §; 24 §, §; 25 §, e as brancas têm um peão a mais. Se, no lance 20, o bispo vai para qualquer outra casa, então §, que dobra o peão de f e isola todos os peões pretos da ala do rei.
+#734 Isto é praticamente forçado, porque as brancas ameaçavam §. Repare que o cavalo preto está cravado de tal maneira que só se solta entregando o peão de h ou abandonando a coluna aberta com a torre, o que seria desastroso, porque as brancas a tomariam na hora.
+#735 As pretas não podiam fazer nada além de marcar passo com a torre na coluna aberta, já que, assim que saíssem, as brancas a tomariam. As brancas, por outro lado, ameaçam marchar com o rei até e5 por f2, g3 e f4, depois, é claro, de preparar o caminho. Por isso a melhor chance das pretas era entregar um peão, como na partida, para libertar o cavalo.
+#736 As pretas trocam os cavalos para ficar com bispos de cores opostas, o que lhes dá a melhor chance de empatar.
+#737 27...§ seria pior, porque as brancas poderiam então postar o bispo em e5.
+#738 As pretas querem forçar §. §{=g3} seria ruim, por causa de §, que poria o bispo preto em jogo, ainda que as brancas pudessem responder §. O lance da partida, porém, é fraco, como logo se verá. A melhor chance era jogar §, seguido de § e §. Enquanto isso, as brancas poderiam jogar §{g4} e h5, obtendo um peão passado que, com jogo correto, deveria ganhar.
+#739 Há agora bispos de cores opostas, mas, mesmo assim, as brancas têm uma partida fácil de ganhar.
+#740 Praticamente forçado. Do contrário, o rei branco marcharia até d4 e depois c5 e ganharia os peões pretos da ala da dama. Se as pretas tentassem impedir isso com o rei em c6, o rei branco entraria por e5 na ala do rei das pretas e ganharia com a mesma facilidade.
+#741 É melhor não apressar §, por causa de §. Embora as brancas pudessem ganhar de qualquer maneira, demoraria mais. Agora o rei branco ameaça ajudar entrando por f4, depois de o bispo se postar em g7, onde não só protege o peão de d, como também, indiretamente, o de b.
+#742 O estudante já deve ter percebido, a esta altura, a enorme importância de jogar bem todo tipo de final. Também nesta partida, praticamente desde a abertura, as brancas não buscaram nada além de isolar o peão de d das pretas. Depois de conseguir isso, tentaram e, felizmente, obtiveram outra vantagem de posição em outro lugar, que se traduziu na vantagem material de um peão. Depois, com jogo preciso no final, foram pouco a pouco fazendo valer a vantagem. Este final tem o mérito de ter sido jogado contra um dos melhores jogadores do mundo.
+#743 PARTIDA 10. DEFESA PETROFF
+#744 (São Petersburgo, 1914)
+#745 Brancas: J. R. Capablanca. Pretas: F. J. Marshall.
+#746 Jogado por Morphy, e um lance muito bom. O ponto é que, se as pretas trocarem as damas, ficarão um lance atrás no desenvolvimento e, portanto, com um jogo apertado, se as brancas jogarem com precisão.
+#747 Marshall pensava na época que este era o melhor lance e por isso o jogou em vez de §.
+#748 É hora de examinar o resultado da abertura. Do lado das brancas, as peças menores estão bem colocadas, e a dama está fora, em um lugar um pouco estranho, é verdade, mas a salvo de ataques e já atacando um peão. As brancas também estão prontas para rocar. A posição delas está evidentemente livre de perigo, e as peças podem manobrar com facilidade.
+#749 Do lado das pretas, a primeira coisa que se nota é que elas conservam os dois bispos, sem dúvida uma vantagem. Por outro lado, as peças estão amontoadas demais, e a dama corre o risco de ser atacada sem ter uma boa casa para onde ir. O bispo de e7 não tem liberdade e bloqueia a dama, que, por sua vez, bloqueia o bispo. Além disso, as pretas não podem rocar na ala do rei, porque §{^O-O | Qxb7}, §{>Rab8}; §{>Qe4}, com ameaça de mate, ganha um peão. Também não podem rocar na ala da dama, porque §{^O-O-O | Qa5} poria o jogo delas em perigo iminente, já que não podem jogar §{>a6}, por causa de §{>Bxa6}, nem §{^O-O-O Qa5 | Kb8}, por causa de §{>Nb5}. Devemos concluir, portanto, que a abertura é toda favorável às brancas.
+#750 Para abrir espaço para a dama, ameaçando também §.
+#751 entregando um peão na tentativa de libertar o jogo e tomar a iniciativa. Era difícil achar um lance, porque as brancas ameaçavam § e, se as pretas fossem com a dama a g7, então §, §; §{=Nxd6+}, seguido de §{=Bxf5}.
+#752 Para romper o centro das brancas, levar o cavalo a c5 e assim lançar as bases de um ataque violento contra o rei branco. O plano, porém, falha, como sempre falha nesses casos, porque o desenvolvimento das pretas está atrasado e, portanto, as peças não estão bem colocadas.
+#753 Um lance simples, que destrói por completo o plano das pretas. Elas já não terão ação conjunta das peças e, como todos os seus peões são fracos, mais cedo ou mais tarde os perderão.
+#754 O fato de as pretas terem de trocar as damas com um peão a menos mostra que a partida delas está perdida.
+#755 O cavalo era ameaçador demais. Mas agora surge um final em que o bispo é mais forte que o cavalo, o que torna desesperadora a situação das pretas. A partida não tem mais interesse, e só a apresentei pelo valor como estudo desta variante da Petroff. As pretas conseguiram lutar até o sexagésimo lance por causa de algum jogo fraco das brancas. O resto dos lances é dado apenas por formalidade.
+#756 PARTIDA 11. RUY LOPEZ
+#757 (São Petersburgo, 1914)
+#758 Brancas: J. R. Capablanca. Pretas: D. Janowski.
+#759 Joguei este lance depois de discuti-lo várias vezes com Alechin. Alechin o considerava, na época, superior a §, que é o que se joga em geral. Ele mesmo o jogou mais tarde no torneio, em uma das partidas contra o Dr. E. Lasker, e obteve o melhor jogo, que só perdeu por um erro grave.
+#760 § é provavelmente o melhor lance nesta posição. Não gosto do lance da partida.
+#761 Isto abre a coluna f para as brancas e também reforça o centro delas, mas as pretas, naturalmente, não queriam fazer um segundo lance com este bispo.
+#762 Jogo ousado, típico de Janowski.
+#763 O problema das brancas agora é avançar o peão de b até b5 o mais depressa possível. Se jogam §{b4} na hora, as pretas simplesmente o tomam. Se jogam antes § e depois §, ainda terão de proteger o peão de b antes de poder continuar com § e §{=b5}. As brancas fizeram um lance bastante incomum, mas que, nas circunstâncias, era o melhor, porque depois dele podiam jogar na hora §{b4}, depois §{a4} e §{b5}.
+#764 As pretas simplificam, na esperança de aliviar o ataque das brancas, que terá de ser conduzido praticamente só com as peças pesadas no tabuleiro. Talvez também tenham feito isso para jogar § e depois Ce6.
+#765 Tomar com o peão abriria a possibilidade de um contra-ataque.
+#766 As pretas são forçadas a isto para evitar a ruptura dos peões da ala da dama. A única alternativa seria §, que, à primeira vista, parece ruim.
+#767 O cavalo branco é agora uma torre de força. Atrás dele, as brancas poderão preparar um ataque, que começará com §, para afastar a dama preta e assim ficar livres para jogar §{=c5}. Só há uma coisa a cuidar: impedir que as pretas sacrifiquem a torre pelo cavalo e um peão.
+#768 Se as brancas, no lance 19, tivessem jogado §{^< < < < | Rff1} em vez de §{=Rf2}, as pretas poderiam ter jogado agora, em vez do lance da partida, §{>Ne6 Qc3 | Rxd5}; §{>exd5}, §{>Qxe3+}, seguido de §{>Kh1 | Nc5}, com jogo ganhador.
+#769 Seria melhor para as pretas jogar §. O lance da partida perde muito depressa.
+#770 PARTIDA 12. DEFESA FRANCESA
+#771 (Nova York, 1918)
+#772 Brancas: J. R. Capablanca. Pretas: O. Chajes.
+#773 Não é o lance preferido, mas é um lance de desenvolvimento perfeitamente natural e, portanto, não pode ser ruim.
+#774 4... §
+#775 § é o que se joga em geral neste caso, em vez do lance da partida.
+#776 Jogado para impedir §{b6}, seguido de §{Bb7}, que é a forma geral de desenvolvimento das pretas nesta variante. Se as pretas jogam agora 8...§; 9. §, §; 10. § e as brancas obtêm uma vantagem considerável de posição.
+#777 É claro que as pretas não podiam jogar §, por causa de §, seguido de §.
+#778 Isto enfraquece a ala do rei das pretas. § era o lance certo.
+#779 Isto é simplesmente entregar um peão para sair depressa com o bispo da dama. Mas, como as pretas não obtêm nenhuma compensação pelo peão, o lance é ruim. Deveriam ter jogado § e tentado lutar assim. Poderia ter continuado: 13. §, §; 14. §, §; 15. §, §; 16. §, com vantagem considerável de posição para as brancas. O lance da partida pode ser considerado uma forma branda de suicídio.
+#780 Para impedir que a dama preta entre em jogo.
+#781 Um plano melhor seria jogar §, com a ameaça de §.
+#782 É claro que, se §; §, §; §. As pretas, com um peão a menos, lutam muito.
+#783 O peão precisava agora ser defendido, depois do último lance das pretas, porque, depois de §; §, §; §{=Re3}, as pretas poderiam agora jogar §, defendendo a torre.
+#784 O plano das brancas agora é *fixar* a ala da dama para poder manobrar com liberdade do outro lado, onde têm a vantagem de material.
+#785 As pretas veem que estão agora na sua melhor posição defensiva e por isso esperam que as brancas mostrem como pretendem romper. Notam, é claro, que o cavalo branco está no caminho do peão de f, que não pode avançar a f4 para defender, ou melhor, apoiar o peão de e5.
+#786 As pretas insistem em esperar. Veem que, se §, §; §, a dama vai para h3 e as brancas terão de enfrentar sérias dificuldades. Nesta situação, as brancas decidem que o único caminho é levar o rei a g3, para defender as casas h3 e g4, onde a dama preta poderia incomodar.
+#787 Agora que completaram a marcha do rei, as brancas estão prontas para avançar.
+#788 39...§ seria respondido com §, com jogo ganhador.
+#789 Contra §, as brancas jogariam §, praticamente forçando a troca de damas. Depois disso, teriam pouca dificuldade para ganhar o final, porque o bispo preto não poderia fazer muito na posição resultante.
+#790 As pretas não veem a força de 42 §. A melhor defesa era §, contra o qual as brancas poderiam avançar o rei ou jogar §, com a ameaça de §{Ng6+}.
+#791 Isto perde uma peça, mas a posição das pretas já não tinha nenhuma esperança.
+#792 O interesse desta partida está principalmente na abertura e na marcha do rei branco na fase final. É um exemplo do rei que se torna peça de combate mesmo com as damas ainda no tabuleiro.
+#793 PARTIDA 13. RUY LOPEZ
+#794 (Nova York, 1918)
+#795 Brancas: J. S. Morrison. Pretas: J. R. Capablanca.
+#796 Nesta forma de defesa da Ruy Lopez, o desenvolvimento do bispo do rei por g7 é, creio eu, de grande importância. O bispo de g7 exerce grande pressão na grande diagonal. Ao mesmo tempo, a posição do bispo e dos peões na frente do rei, depois do roque, tem grande força defensiva. Por isso, nesta forma de desenvolvimento, podemos dizer que o bispo exerce sua força máxima. (Compare esta nota com a da partida Capablanca-Burn, em San Sebastián, a Partida 7.)
+#797 É claro que não §, por causa de §{Nd5}. A alternativa seria §, seguido de §, mas nesta posição é preferível ter o cavalo em f6.
+#798 Um erro de julgamento. As brancas querem manter o cavalo cravado, mas era mais importante impedir as pretas de rocar imediatamente. §{Bf4} faria isso.
+#799 Jogo ousado, mas de novo um julgamento falho, a não ser que as brancas quisessem jogar para ganhar ou perder, sem ligar para a segurança. O bispo preto de g7 se torna uma peça de ataque muito poderosa. A disposição estratégica das peças pretas é agora muito superior à das brancas. Por isso serão as pretas que tomarão a ofensiva.
+#800 As brancas queriam manter a torre da dama na coluna aberta e, por isso, trazem a outra torre para o centro, em defesa do peão de e, que as pretas ameaçavam ganhar com §, seguido de §.
+#801 Agora que a torre do rei está no centro, as pretas podem avançar com segurança, porque, para atacar na ala do rei, as brancas teriam de deslocar as torres, o que não podem fazer enquanto as pretas mantiverem a pressão no centro.
+#802 Descobrindo o bispo, que agora age na grande diagonal, e impedindo ao mesmo tempo §, que seria respondido com §; §, § e assim por diante, ganhando um peão.
+#803 As pretas afastam o bispo para *descravar* as peças e poder manobrar com liberdade.
+#804 Preparando a investida. As peças pretas começam a pressionar a posição do rei.
+#805 Com o último lance, as brancas não só bloqueiam a ação do bispo do rei das pretas, como também pretendem colocar o bispo em b1 e a dama em c2, para depois avançar o peão de e e dar xeque em h7.
+#806 Iniciando um ataque para o qual não há resposta e que tem como objetivo final ganhar o bispo da dama das brancas ou tirá-lo do jogo. (Compare esta partida com a Winter-Capablanca, em Hastings.)
+#807 O bispo está agora fora de ação. As brancas, naturalmente, contra-atacam com violência a posição aparentemente exposta do rei preto e, com muito bom julgamento, até oferecem o bispo.
+#808 Tomar o bispo seria perigoso, se não francamente ruim, enquanto o lance da partida cumpre o objetivo das pretas, que é pôr o bispo fora de ação.
+#809 Este lance, sem dúvida, perde tempo. Como as brancas teriam de recuar o bispo a h2 mais cedo ou mais tarde, poderiam ter feito isso já. É duvidoso, porém, que neste momento ainda fosse possível salvar a partida.
+#810 Era difícil decidir como retomar. Tomei com a torre para tê-la pronta para um possível ataque contra o rei.
+#811 Agora que o bispo branco foi repelido, as pretas querem se livrar do cavalo branco fortemente postado em d5, que bloqueia o ataque do bispo de f7. Pode-se dizer que o cavalo de d5 é a chave da defesa das brancas.
+#812 As brancas se esforçam não só para dar jogo ao bispo, como também para desfazer os peões pretos e contra-atacar. A alternativa seria 23 §, §; e as pretas ameaçariam § e também §. O estudante deve notar que a desvantagem das pretas em tudo isso é estarem jogando sem os serviços da torre da dama. É isso que permite às brancas resistir por mais tempo.
+#813 § era a alternativa, mas, de qualquer maneira, as brancas não poderiam resistir ao ataque. Deixo ao leitor a tarefa de verificar, porque as variantes são tão numerosas que ocupariam espaço demais.
+#814 Isto obriga o rei a ir para o canto, onde ficará em uma rede de mate.
+#815 Agora, enfim, a torre da dama entra em jogo, e a batalha logo termina.
+#816 Se §, §; §, §.
+#817 a maneira mais rápida de terminar a partida.
+#818 As brancas abandonam.
+#819 Uma partida muito animada.
+#820 PARTIDA 14. GAMBITO DA DAMA RECUSADO
+#821 (Nova York, 1918)
+#822 Brancas: F. J. Marshall. Pretas: J. R. Capablanca.
+#823 Este é um dos sistemas de defesa mais antigos contra o Gambito da Dama. Eu já o tinha jogado neste torneio contra Kostic, e sem dúvida Marshall o esperava. Às vezes mudo minhas defesas, ou melhor, meus sistemas de defesa. Por outro lado, durante um torneio, se um deles me deu bons resultados, costumo jogá-lo o tempo todo.
+#824 Esta é a chave deste sistema de defesa. Tendo simplificado bastante a partida com uma série de trocas, as pretas vão agora desenvolver o bispo da dama na grande diagonal sem ter criado nenhuma fraqueza aparente. O bom desenvolvimento do bispo da dama é o maior problema das pretas no Gambito da Dama.
+#825 Pode-se dizer que a fase de desenvolvimento está completa dos dois lados. A abertura terminou e começa o meio-jogo. As brancas, como costuma acontecer, obtiveram o centro. As pretas, por outro lado, estão entrincheiradas nas suas três primeiras fileiras e, se tiverem tempo, postarão a torre da dama em c8 e o cavalo em f6 e, por fim, jogarão §, para romper o centro das brancas e dar plena ação ao bispo postado em b7. Nesta partida, as brancas tentam se antecipar a esse plano com um avanço no centro que, bem analisado, é na verdade um ataque ao peão de e das pretas.
+#826 Contra Kostic, em uma partida anterior, eu tinha jogado §. Foi descuido meu, mas Marshall achou que não. Do contrário, não teria jogado esta variante, porque, se tivesse analisado este lance, creio que perceberia que as pretas obtêm um jogo excelente. As pretas ameaçam agora não só §, como também §, seguido de §. A posição é muito interessante e cheia de possibilidades.
+#827 jogado com a impressão de que as brancas teriam de perder tempo defendendo o peão de a, quando eu poderia jogar §, com um jogo muito superior. Mas, como se verá, meu adversário tinha uma bela surpresa para mim.
+#828 É claro que, se 18...§; 19 § ganharia a dama. O lance da partida é provavelmente o único satisfatório na posição. O lance óbvio seria §{^< | Qd7}, para defender o peão de c, e então viria 19 §{>Nf5}, §{>f6}; 20 §{>Qg3} (com a ameaça de §{>-- | Rcd1}), §{>< < | Kh8}; 21 §{>Rcd1}, §{>Qf7}; 22 §{>h4}, com enorme vantagem de posição. O lance da partida, por outro lado, garante às pretas no mínimo um jogo igual, como logo se verá.
+#829 Um erro de julgamento muito sério. As brancas têm a impressão de estar melhor, porque têm um peão a mais, mas não é assim. A forte posição da torre preta em d2 compensa por completo o peão a menos. Além disso, o bispo combina melhor com as torres do que o cavalo (veja a seção 14, em que se comparam os valores relativos do cavalo e do bispo) e, como já foi dito, com peões dos dois lados do tabuleiro, o bispo é superior por causa do longo alcance. Este final, aliás, vai demonstrar a grande força do bispo. A melhor chance das brancas era aceitar o empate na hora, assim: 21 § §; 22 § § (não §, porque §{f3} daria às brancas o melhor jogo); 23 § (o melhor; não §, por causa de §, seguido de §), §; 24 §, §; 25 §, §, e com jogo correto as brancas empatam.
+#830 É curioso que, mesmo com um peão a mais, sejam as brancas que estão sempre em perigo. Só agora, depois de ver esta análise, é que se pode apreciar por completo o valor do 18º lance das pretas, §{=Qe5}.
+#831 Com este lance poderoso, as pretas começam, contra o centro das brancas, um ataque que logo passará a ser contra o próprio rei. As brancas têm medo de jogar 22 §, por causa de §{f5}.
+#832 Para impedir §{f4}. O cavalo branco está praticamente cravado, porque não ousa se mover, por causa de §.
+#833 É a sequência do lance anterior. As brancas esperam desfazer os peões pretos e assim enfraquecê-los.
+#834 Embora dobrado e isolado, este peão exerce enorme pressão. As pretas ameaçam agora §, seguido de § e § e, no momento certo, h2.
+#835 As brancas não suportam mais a morte lenta. Veem perigo por toda parte e querem evitá-lo entregando os peões da ala da dama, na esperança de se recuperar mais tarde com a iniciativa na ala do rei.
+#836 Muito melhor do que tomar peões. Isto obriga as brancas a defender o cavalo com a torre de e1, por causa da ameaça §{Rg6}.
+#837 Prepara §{Rg6}. A partida vai ser decidida na ala do rei, e é o peão dobrado e isolado que dará o toque final.
+#838 Para impedir §{=b5}, que defenderia o cavalo e libertaria as torres.
+#839 Repare na notável posição das peças. As brancas não podem mover nada sem alguma perda. A melhor chance seria jogar 29 §, mas isso só prolongaria a partida, que está perdida de qualquer maneira.
+#840 Obrigando de novo as brancas a mover e a perder alguma coisa com isso, já que todas as suas peças estão amarradas.
+#841 Nem mesmo agora as brancas podem mover o cavalo, por causa de §; §, §; §, §{=Rh1#}.
+#842 Se 33 §, §; 34 §, §; 35 §, §, ganhando com facilidade.
+#843 Um final que merece um estudo muito cuidadoso.
+#844 Notas
+#845 [1] O valor da iniciativa é explicado na seção 20. [2] Veja a página 37 da edição original. [3] Veja a página 13 da edição original. [4] A partida completa, com notas, está em My Chess Career, de J. R. Capablanca (partida nº 11). [5] Esta posição é desenvolvida no Exemplo 50. [6] Daqui em diante, damos partidas e notas para que o estudante se familiarize com as muitas e variadas considerações que o mestre de xadrez tem sempre em mente. Supomos que o estudante já chegou a um ponto em que, mesmo sem entender por completo cada lance, pode tirar proveito de qualquer discussão sobre eles. [7] No xadrez, "buraco" passou a significar um defeito na formação de peões que permite ao adversário instalar suas forças em cunha ou de outra forma, sem que se possa desalojá-lo com lances de peão. [8] Veja a partida Capablanca-Kupchick, no livro do Torneio Internacional de Mestres de Havana, 1913, de J. R. Capablanca, ou uma partida do Torneio de Carlsbad de 1911, em que Vidmar joga de pretas contra Alechin. [9] Veja a partida de Niemzowitch no Torneio de Mestres de Todas as Rússias, 1914, em São Petersburgo, contra Levitzki, creio eu. [10] Veja a partida Capablanca-Janowski, Torneio de Mestres de Nova York, 1913.

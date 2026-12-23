@@ -1,0 +1,2 @@
+#384 O Stockfish não vê uma partida perdida aqui. Depois de §{^Nxf6+}, §{>Qxf6}; §{>Bg3}, §{>Bg4}, a posição está quase igual: 0,3 para as pretas (Stockfish 19, profundidade 22).
+#406 O Stockfish concorda que as pretas ganham depois de 39 §{>< < | Qc2}, mas com §{>e2}, e não com §{>< | Qh3+}. Depois de 40 §{>Nxh3}, §{>gxh3+}; 41 §{>Kh1}, quem fica melhor são as brancas. A nota passa de 9 para as pretas a 2,9 para as brancas (Stockfish 19, profundidade 22).

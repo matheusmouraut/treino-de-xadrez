@@ -1,0 +1,19 @@
+# Uma entrada por livro. O importador recusa a que não tiver todos os campos.
+# O livro só entra se estiver liberado no Brasil: 70 anos depois da morte do autor (Lei 9.610/98, art. 41).
+- id: chess-fundamentals
+  titulo: Fundamentos do Xadrez
+  original: Chess Fundamentals
+  autor: José Raúl Capablanca
+  morte: 1942
+  tradutor: nenhum, o original é em inglês
+  edicao: Harcourt, Brace and Company, Nova York, 1921, na transcrição do Projeto Gutenberg
+  ano: 1921
+  origem: https://www.gutenberg.org/ebooks/33870
+  arquivo: 33870.html
+  baixado: '2026-12-23'
+  brasil: domínio público desde 1º de janeiro de 2013, 70 anos depois da morte do autor
+  eua: >-
+    domínio público pela publicação em 1921. A transcrição traz um prefácio de 1934 e um aviso de
+    1949 de Olga Capablanca. O prefácio ficou de fora.
+  nivel: do iniciante ao intermediário
+  traducao: tradução própria deste app, feita por IA e sem revisão humana

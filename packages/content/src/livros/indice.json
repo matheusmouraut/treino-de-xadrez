@@ -1,0 +1,372 @@
+[
+ {
+  "ficha": {
+   "id": "chess-fundamentals",
+   "titulo": "Fundamentos do Xadrez",
+   "original": "Chess Fundamentals",
+   "autor": "José Raúl Capablanca",
+   "morte": 1942,
+   "tradutor": "nenhum, o original é em inglês",
+   "edicao": "Harcourt, Brace and Company, Nova York, 1921, na transcrição do Projeto Gutenberg",
+   "ano": 1921,
+   "origem": "https://www.gutenberg.org/ebooks/33870",
+   "baixado": "2026-12-23",
+   "brasil": "domínio público desde 1º de janeiro de 2013, 70 anos depois da morte do autor",
+   "eua": "domínio público pela publicação em 1921. A transcrição traz um prefácio de 1934 e um aviso de 1949 de Olga Capablanca. O prefácio ficou de fora.",
+   "nivel": "do iniciante ao intermediário",
+   "traducao": "tradução própria deste app, feita por IA e sem revisão humana"
+  },
+  "secoes": [
+   {
+    "id": "1",
+    "titulo": "1. Alguns mates simples",
+    "capitulo": "Primeiros princípios: finais, meio-jogo e aberturas",
+    "de": 1,
+    "ate": 32
+   },
+   {
+    "id": "2",
+    "titulo": "2. Promoção do peão",
+    "capitulo": "Primeiros princípios: finais, meio-jogo e aberturas",
+    "de": 32,
+    "ate": 62
+   },
+   {
+    "id": "3",
+    "titulo": "3. Finais de peões",
+    "capitulo": "Primeiros princípios: finais, meio-jogo e aberturas",
+    "de": 62,
+    "ate": 99
+   },
+   {
+    "id": "4",
+    "titulo": "4. Algumas posições ganhas no meio-jogo",
+    "capitulo": "Primeiros princípios: finais, meio-jogo e aberturas",
+    "de": 99,
+    "ate": 138
+   },
+   {
+    "id": "5",
+    "titulo": "5. Valor relativo das peças",
+    "capitulo": "Primeiros princípios: finais, meio-jogo e aberturas",
+    "de": 138,
+    "ate": 147
+   },
+   {
+    "id": "6",
+    "titulo": "6. Estratégia geral da abertura",
+    "capitulo": "Primeiros princípios: finais, meio-jogo e aberturas",
+    "de": 147,
+    "ate": 176
+   },
+   {
+    "id": "7",
+    "titulo": "7. Controle do centro",
+    "capitulo": "Primeiros princípios: finais, meio-jogo e aberturas",
+    "de": 176,
+    "ate": 212
+   },
+   {
+    "id": "8",
+    "titulo": "8. Ciladas",
+    "capitulo": "Primeiros princípios: finais, meio-jogo e aberturas",
+    "de": 212,
+    "ate": 232
+   },
+   {
+    "id": "9",
+    "titulo": "9. Um princípio fundamental",
+    "capitulo": "Outros princípios do jogo de finais",
+    "de": 232,
+    "ate": 252
+   },
+   {
+    "id": "10",
+    "titulo": "10. Um final clássico",
+    "capitulo": "Outros princípios do jogo de finais",
+    "de": 252,
+    "ate": 281
+   },
+   {
+    "id": "11",
+    "titulo": "11. Como obter um peão passado",
+    "capitulo": "Outros princípios do jogo de finais",
+    "de": 281,
+    "ate": 295
+   },
+   {
+    "id": "12",
+    "titulo": "12. Como saber qual peão vira dama primeiro",
+    "capitulo": "Outros princípios do jogo de finais",
+    "de": 295,
+    "ate": 308
+   },
+   {
+    "id": "13",
+    "titulo": "13. A oposição",
+    "capitulo": "Outros princípios do jogo de finais",
+    "de": 308,
+    "ate": 363
+   },
+   {
+    "id": "14",
+    "titulo": "14. O valor relativo do cavalo e do bispo",
+    "capitulo": "Outros princípios do jogo de finais",
+    "de": 363,
+    "ate": 413
+   },
+   {
+    "id": "15",
+    "titulo": "15. Como dar mate com cavalo e bispo",
+    "capitulo": "Outros princípios do jogo de finais",
+    "de": 413,
+    "ate": 453
+   },
+   {
+    "id": "16",
+    "titulo": "16. Dama contra torre",
+    "capitulo": "Outros princípios do jogo de finais",
+    "de": 453,
+    "ate": 506
+   },
+   {
+    "id": "17",
+    "titulo": "17. Ataque sem a ajuda dos cavalos",
+    "capitulo": "Como planejar a vitória no meio-jogo",
+    "de": 506,
+    "ate": 535
+   },
+   {
+    "id": "18",
+    "titulo": "18. Ataque com os cavalos em destaque",
+    "capitulo": "Como planejar a vitória no meio-jogo",
+    "de": 535,
+    "ate": 548
+   },
+   {
+    "id": "19",
+    "titulo": "19. Vitória por ataque indireto",
+    "capitulo": "Como planejar a vitória no meio-jogo",
+    "de": 548,
+    "ate": 582
+   },
+   {
+    "id": "20",
+    "titulo": "20. A iniciativa",
+    "capitulo": "Teoria geral",
+    "de": 582,
+    "ate": 587
+   },
+   {
+    "id": "21",
+    "titulo": "21. Ataques diretos em massa",
+    "capitulo": "Teoria geral",
+    "de": 587,
+    "ate": 630
+   },
+   {
+    "id": "22",
+    "titulo": "22. A força da ameaça de ataque",
+    "capitulo": "Teoria geral",
+    "de": 630,
+    "ate": 690
+   },
+   {
+    "id": "23",
+    "titulo": "23. Ceder a iniciativa",
+    "capitulo": "Teoria geral",
+    "de": 690,
+    "ate": 767
+   },
+   {
+    "id": "24",
+    "titulo": "24. Tirar peças do centro da ação",
+    "capitulo": "Teoria geral",
+    "de": 767,
+    "ate": 815
+   },
+   {
+    "id": "25",
+    "titulo": "25. Os motivos de um jogador, criticados em uma partida-modelo",
+    "capitulo": "Teoria geral",
+    "de": 815,
+    "ate": 900
+   },
+   {
+    "id": "26",
+    "titulo": "26. O ataque repentino pelo outro lado",
+    "capitulo": "Estratégia de finais",
+    "de": 900,
+    "ate": 1006
+   },
+   {
+    "id": "27",
+    "titulo": "27. O perigo de uma posição segura",
+    "capitulo": "Estratégia de finais",
+    "de": 1006,
+    "ate": 1021
+   },
+   {
+    "id": "28",
+    "titulo": "28. Finais de uma torre e peões",
+    "capitulo": "Estratégia de finais",
+    "de": 1021,
+    "ate": 1073
+   },
+   {
+    "id": "29",
+    "titulo": "29. Um final difícil: duas torres e peões",
+    "capitulo": "Estratégia de finais",
+    "de": 1073,
+    "ate": 1180
+   },
+   {
+    "id": "30",
+    "titulo": "30. Torre, bispo e peões contra torre, cavalo e peões",
+    "capitulo": "Estratégia de finais",
+    "de": 1180,
+    "ate": 1231
+   },
+   {
+    "id": "31",
+    "titulo": "31. Alguns pontos importantes sobre os peões",
+    "capitulo": "Mais aberturas e meio-jogo",
+    "de": 1231,
+    "ate": 1242
+   },
+   {
+    "id": "32",
+    "titulo": "32. Alguns desenvolvimentos possíveis de uma Ruy Lopez",
+    "capitulo": "Mais aberturas e meio-jogo",
+    "de": 1242,
+    "ate": 1285
+   },
+   {
+    "id": "33",
+    "titulo": "33. A influência de um \"buraco\"",
+    "capitulo": "Mais aberturas e meio-jogo",
+    "de": 1285,
+    "ate": 1352
+   },
+   {
+    "id": "p1",
+    "titulo": "Partida 1. Gambito da Dama recusado",
+    "detalhe": "F. J. Marshall x J. R. Capablanca, Match, 1909",
+    "capitulo": "Partidas comentadas",
+    "de": 1352,
+    "ate": 1394
+   },
+   {
+    "id": "p2",
+    "titulo": "Partida 2. Gambito da Dama recusado",
+    "detalhe": "A. K. Rubinstein x J. R. Capablanca, San Sebastián, 1911",
+    "capitulo": "Partidas comentadas",
+    "de": 1394,
+    "ate": 1460
+   },
+   {
+    "id": "p3",
+    "titulo": "Partida 3. Defesa irregular",
+    "detalhe": "D. Janowski x J. R. Capablanca, Havana, 1913",
+    "capitulo": "Partidas comentadas",
+    "de": 1460,
+    "ate": 1515
+   },
+   {
+    "id": "p4",
+    "titulo": "Partida 4. Defesa Francesa",
+    "detalhe": "J. R. Capablanca x E. A. Snosko-Borovski, São Petersburgo, 1913",
+    "capitulo": "Partidas comentadas",
+    "de": 1515,
+    "ate": 1588
+   },
+   {
+    "id": "p5",
+    "titulo": "Partida 5. Ruy Lopez",
+    "detalhe": "Dr. E. Lasker x J. R. Capablanca, São Petersburgo, 1914",
+    "capitulo": "Partidas comentadas",
+    "de": 1588,
+    "ate": 1656
+   },
+   {
+    "id": "p6",
+    "titulo": "Partida 6. Defesa Francesa",
+    "detalhe": "O. Chajes x J. R. Capablanca, Torneio Memorial Rice, 1916",
+    "capitulo": "Partidas comentadas",
+    "de": 1656,
+    "ate": 1748
+   },
+   {
+    "id": "p7",
+    "titulo": "Partida 7. Ruy Lopez",
+    "detalhe": "J. R. Capablanca x A. Burn, San Sebastián, 1911",
+    "capitulo": "Partidas comentadas",
+    "de": 1748,
+    "ate": 1813
+   },
+   {
+    "id": "p8",
+    "titulo": "Partida 8. Abertura do centro",
+    "detalhe": "J. Mieses x J. R. Capablanca, Berlim, 1913",
+    "capitulo": "Partidas comentadas",
+    "de": 1813,
+    "ate": 1890
+   },
+   {
+    "id": "p9",
+    "titulo": "Partida 9. Gambito da Dama recusado",
+    "detalhe": "J. R. Capablanca x R. Teichmann, Berlim, 1913",
+    "capitulo": "Partidas comentadas",
+    "de": 1890,
+    "ate": 1958
+   },
+   {
+    "id": "p10",
+    "titulo": "Partida 10. Defesa Petroff",
+    "detalhe": "J. R. Capablanca x F. J. Marshall, São Petersburgo, 1914",
+    "capitulo": "Partidas comentadas",
+    "de": 1958,
+    "ate": 2037
+   },
+   {
+    "id": "p11",
+    "titulo": "Partida 11. Ruy Lopez",
+    "detalhe": "J. R. Capablanca x D. Janowski, São Petersburgo, 1914",
+    "capitulo": "Partidas comentadas",
+    "de": 2037,
+    "ate": 2087
+   },
+   {
+    "id": "p12",
+    "titulo": "Partida 12. Defesa Francesa",
+    "detalhe": "J. R. Capablanca x O. Chajes, Nova York, 1918",
+    "capitulo": "Partidas comentadas",
+    "de": 2087,
+    "ate": 2166
+   },
+   {
+    "id": "p13",
+    "titulo": "Partida 13. Ruy Lopez",
+    "detalhe": "J. S. Morrison x J. R. Capablanca, Nova York, 1918",
+    "capitulo": "Partidas comentadas",
+    "de": 2166,
+    "ate": 2247
+   },
+   {
+    "id": "p14",
+    "titulo": "Partida 14. Gambito da Dama recusado",
+    "detalhe": "F. J. Marshall x J. R. Capablanca, Nova York, 1918",
+    "capitulo": "Partidas comentadas",
+    "de": 2247,
+    "ate": 2322
+   },
+   {
+    "id": "notas",
+    "titulo": "Notas",
+    "capitulo": "Notas",
+    "de": 2322,
+    "ate": 2324
+   }
+  ]
+ }
+]

@@ -1,0 +1,139 @@
+#0 FUNDAMENTOS DO XADREZ
+#1 PARTE I
+#2 CAPÍTULO I
+#3 Primeiros princípios: finais, meio-jogo e aberturas
+#4 A primeira coisa que o estudante deve fazer é se familiarizar com a força das peças. O melhor caminho é aprender a dar com rapidez alguns dos mates simples.
+#5 1. ALGUNS MATES SIMPLES
+#6 *Exemplo 1.* O final de rei e torre contra rei.
+#7 *O princípio é empurrar o rei adversário para a última linha, em qualquer lado do tabuleiro*.
+#8 Nesta posição, a força da torre aparece já no primeiro lance, §, que prende o rei preto na última fileira. O mate vem depressa: 1 §, §; 2 §.
+#9 É preciso a ação conjunta do rei e da torre para chegar a uma posição em que o mate possa ser forçado. O princípio geral para quem começa é
+#10 *manter o rei, sempre que possível, na mesma fileira do rei adversário ou, como neste caso, na mesma coluna.*
+#11 Aqui, quando o rei chega à sexta fileira, é melhor colocá-lo não na mesma coluna, mas na coluna ao lado, em direção ao centro.
+#12 2...§; 3 §, §; 4 §, §; 5 §, §; 6 §.
+#13 Não §{Kc6}, porque então o rei preto volta para d8 e o mate demora muito mais. Agora, se o rei voltar para d8, § dá mate na hora.
+#14 6...§; 7 §, §; 8 §, §; 9 §, §; 10 §
+#15 Foram exatamente dez lances até o mate, a partir da posição inicial. No lance 5, as pretas poderiam ter jogado §, e as brancas, seguindo o princípio, continuariam com 6 §, § (o rei preto acaba obrigado a ficar na frente do rei branco e leva mate com §); 7 §, §; 8 §, §; 9 §, §; 10 §
+#16 *Exemplo 2.*
+#17 Como o rei preto está no centro do tabuleiro, o melhor é avançar o próprio rei: 1 §, §; 2 §. A torre ainda não entrou em jogo, por isso é melhor levar o rei direto para o centro, não na frente do outro rei, mas ao lado. Se agora o rei preto for para e5, a torre o faz recuar com §. Se, em vez disso, 2...§, então também 3 §. Se agora 3...§, segue 4 §; mas, se 3...§, então 4 §, mantendo o rei preso ao menor número de casas possível.
+#18 O final pode continuar assim: 4...§; 5 §, §; 6 §, §; 7 §, §; 8 §, §. Repare quantas vezes o rei branco ficou ao lado da torre, não só para defendê-la, mas também para tirar casas do rei adversário. Agora as brancas dão mate em três lances: 9 §, §; 10 a torre vai a qualquer casa da mesma coluna, obrigando o rei preto a ficar na frente do branco, §; 11 § Foram onze lances até o mate e, em qualquer condição, creio que ele deve sair em menos de vinte. Pode ser monótono, mas vale a pena para quem começa: ensina a manejar bem as peças.
+#19 *Exemplo 3.* Agora, dois bispos e rei contra rei.
+#20 Como o rei preto está no canto, as brancas podem jogar 1 §, §; 2 §, §; 3 §, e o rei preto já fica preso a poucas casas. Se o rei preto, na posição original, estivesse no centro do tabuleiro ou longe da última fileira, as brancas deveriam avançar o rei e depois, com a ajuda dos bispos, limitar os movimentos do rei preto ao menor número de casas possível.
+#21 Podemos continuar: 3...§; 4 §. Neste final, o rei preto precisa ser levado não só à borda do tabuleiro, mas a um canto. Antes do mate, o rei branco tem de chegar à sexta fileira e, ao mesmo tempo, a uma das duas últimas colunas: aqui, h6, g6, f7 ou f8. Como h6 e g6 são as casas mais próximas, é para uma delas que o rei deve ir. 4...§; 5 §, §; 6 §, §; 7 §, §; 8 §, §; 9 §, §. Agora as brancas precisam ganhar um tempo e mover um dos bispos, para obrigar o rei preto a voltar: 10 §, §; 11 §, §. O bispo branco deve ocupar agora uma casa de onde possa dar xeque no lance seguinte pela diagonal branca, quando o rei preto voltar para g8. 12 §, §; 13 §, §; 14 §
+#22 Foram catorze lances para forçar o mate. De qualquer posição, ele deve sair em menos de trinta.
+#23 Em todos os finais deste tipo, é preciso cuidado para não cair em afogamento.
+#24 Neste final, lembre que o rei tem de ser levado não só à borda do tabuleiro, mas também a um canto. Já nos outros finais deste tipo, tanto faz se o rei é empurrado para a última fileira ou para uma coluna da borda, por exemplo h5 ou a4, e1 ou d8.
+#25 *Exemplo 4.* Chegamos à dama e rei contra rei. Como a dama reúne a força da torre e a do bispo, este é o mate mais fácil de todos e deve sair sempre em menos de dez lances. Veja a posição:
+#26 Um bom começo é jogar primeiro com a dama, tentando limitar ao máximo a mobilidade do rei preto. Assim: 1 §, §; 2 §. O rei preto já tem uma única casa disponível: 2...§; 3 §, §; 4 §, §. (Se as pretas jogarem §, então §); 5 §, § (se §, § e mate no lance seguinte); 6 §, §; 7 §, §; 8 a dama dá mate.
+#27 Neste final, como no da torre, o rei preto precisa ser empurrado para a borda do tabuleiro. Como a dama é muito mais forte que a torre, o processo é bem mais fácil e curto. Estes são os três finais elementares, e o princípio é o mesmo em todos. Em cada caso, é preciso a cooperação do rei. Para forçar o mate sem a ajuda do rei, são necessárias pelo menos duas torres.
+#28 2. PROMOÇÃO DO PEÃO
+#29 O ganho de um peão é a menor vantagem material que se pode obter em uma partida, e muitas vezes basta para vencer, mesmo quando o peão é a única unidade que resta além dos reis. Em termos gerais, é essencial que
+#30 *o rei esteja na frente do seu peão, com pelo menos uma casa entre os dois*.
+#31 Se o rei adversário estiver logo à frente do peão, não se pode ganhar. Os exemplos a seguir explicam isso melhor.
+#32 *Exemplo 5.*
+#33 A posição é empate. O método das pretas é manter o rei sempre logo à frente do peão. Quando isso não é possível, como nesta posição, por causa do rei branco, o rei preto precisa ficar na frente do rei branco. A sequência seria: 1 §, §; 2 §, §. Este é um lance muito importante. Qualquer outro perderia, como será mostrado adiante. Como o rei preto não pode ficar colado ao peão, deve avançar o máximo possível e, ao mesmo tempo, ficar na frente do rei branco.
+#34 3 §, §; 4 §, §; 5 §, §. O mesmo caso outra vez. Quando o rei branco sobe, o rei preto precisa ficar na frente dele, já que não pode chegar ao peão.
+#35 6 §, §; 7 §, §; 8 §, §; 9 §, §; 10 §, §; 11 §, §. Se agora as brancas avançarem o peão, o rei preto se põe na frente dele, e elas têm de entregar o peão ou jogar §{>e7+ Ke8 | Ke6}, com afogamento. Se, em vez de avançar o peão, o rei branco recuar, as pretas levam o rei até o peão. Quando forem obrigadas a voltar, recuam para e8, *na frente* do peão, prontas para subir de novo ou para ficar na frente do rei branco, como antes, caso ele avance.
+#36 Todo este procedimento é muito importante, e o estudante deve conhecer bem os detalhes. Ele envolve princípios que serão retomados adiante, e muitos iniciantes já perderam posições idênticas por falta desse conhecimento. Neste ponto do livro, não há como exagerar a importância dele.
+#37 *Exemplo 6.* Nesta posição as brancas ganham, porque o rei está na frente do peão e há uma casa entre os dois.
+#38 O método é
+#39 *avançar o rei até onde a segurança do peão permitir e nunca avançar o peão antes que isso seja essencial para a segurança dele*.
+#40 Assim:
+#41 1. §, §.
+#42 As pretas não deixam o rei branco avançar. Por isso as brancas são obrigadas a avançar o peão, para forçar as pretas a sair. Depois disso, podem avançar o próprio rei.
+#43 2. §, §; 3. §, §.
+#44 Se as pretas tivessem jogado 3...§, as brancas seriam obrigadas a avançar o peão para e4, porque não poderiam avançar o rei sem dar às pretas a chance de §{Ke4}, ganhando o peão. Como não foi assim, é melhor não avançar o peão ainda, já que a segurança dele não exige isso, e tentar levar o rei mais adiante. Assim:
+#45 4. §, §; 5. §, §.
+#46 Agora o peão branco ficou muito para trás e pode ser trazido para perto da proteção do rei.
+#47 6. §, §.
+#48 Agora não serviria jogar §{^Kf7}, porque as pretas jogariam §{>Kd6}, e as brancas teriam de voltar com o rei para proteger o peão. Por isso elas precisam continuar.
+#49 7. §, §.
+#50 Se as pretas tivessem ido para qualquer outro lugar, as brancas poderiam jogar §{=Kf7}, seguido do avanço do peão para e6, e7 e e8, todas casas protegidas pelo rei. Como as pretas tentam impedir isso, as brancas precisam agora obrigá-las a sair, sempre com o rei na frente do peão. Assim:
+#51 8. §.
+#52 §{e6} daria empate, porque as pretas jogariam Rf8, e teríamos uma posição semelhante à explicada no Exemplo 5.
+#53 8...§; 9. §.
+#54 §{=O rei sai}, o peão branco avança até e8, vira dama, e está tudo acabado.
+#55 Este final se parece com o anterior e, pelos mesmos motivos, deve ser bem compreendido antes de seguir em frente.
+#56 3. FINAIS DE PEÕES
+#57 Vou mostrar agora alguns finais simples de dois peões contra um, ou três contra dois, para que o leitor veja como se ganham. Haverá menos explicações, porque cabe ao estudante trabalhar por conta própria. Além disso, ninguém aprende a jogar bem só com o estudo de um livro. Ele serve apenas de guia. O resto fica com o professor, se houver um. Se não houver, o estudante terá de descobrir, com longa e amarga experiência, a aplicação prática de muitas coisas explicadas aqui.
+#58 *Exemplo 7.*
+#59 Nesta posição, as brancas não ganham com 1 §, porque as pretas jogam, não §{gxf6}, que perderia, mas 1...§, e, se 2 §, §, com empate, como mostrado em um caso anterior. Se 2 §, §, as brancas nunca conseguirão promover o peão sem perdê-lo. Se 2 §, §; 3 §, §, com empate. As brancas, porém, podem ganhar a posição do diagrama assim:
+#60 1 §, §; 2 §, §; 3 §, §. Se 3...§; 4 §, §; 5 §
+#61 4 §, §; 5 §, §; 6 §, §; 7 §
+#62 *Exemplo 8.* Na posição acima, as brancas não ganham com 1 §. A melhor resposta das pretas é §, com empate. (O estudante deve trabalhar esta posição.) Também não ganham com 1 §, porque § empata. (Isso se deve ao princípio da "*oposição*", que governa este final e todos os finais de peões já vistos, e que será explicado melhor adiante.)
+#63 As brancas podem ganhar, porém, com: 1 §, §. (Se 1...§; 2 §, §; 3 §, §; 4 §, §; 5 §, §; 6 §, §; 7 §, §; 8 § e as brancas ganham o peão.)
+#64 2 §, §; 3 §, §. (Se este peão ficar parado, chegamos ao final do Exemplo 7.) 4 §, §; 5 §, §; 6 §, §; 7 §, §. As brancas não conseguem promover à força o peão de f (descubra por quê), mas, entregando esse peão, ganham o outro e a partida. Assim:
+#65 8 §, §; 9 §, §; 10 §, §; 11 §, §; 12 §, §; 13 §, §; 14 §, §.
+#66 Ainda há alguma resistência na posição preta. Na verdade, o único caminho para ganhar é o que está aqui, como se vê com facilidade experimentando.
+#67 15 § (se §, §; para ganhar, as brancas precisam voltar à posição atual, porque 16 §, § empata), §; 16 §, §; 17 §, §; 18 §, e as brancas promovem o peão e ganham.
+#68 Este final, de aparência tão simples, deve mostrar ao estudante as enormes dificuldades a vencer, mesmo quando quase não restam peças, contra um adversário que sabe usar os recursos de que dispõe. Deve mostrar também a necessidade de dar atenção rigorosa a estas coisas elementares, que formam a base do verdadeiro domínio do xadrez.
+#69 *Exemplo 9.* Neste final,
+#70 as brancas podem ganhar avançando qualquer um dos três peões no primeiro lance. Mas é conveniente seguir a regra geral, sempre que não houver bom motivo contra ela: *avançar o peão que não tem peão adversário na frente*. Começamos com
+#71 1. §, §.
+#72 Se §{^g6}, §{>f6+}, e temos um final semelhante a um dos mostrados acima. Se 1...§; 2 §.
+#73 2. §, §; 3. §, §.
+#74 Se 3...§; 4 §; e se 3...§; 4 §. Nos dois casos temos um final semelhante a um dos já mostrados.
+#75 4. §,
+#76 e, em seguida, §{g6} leva ao mesmo final mostrado antes. Se as pretas jogarem 4...§, então §, §{hxg6}; §{f6+} com o mesmo resultado.
+#77 Vimos os casos em que os peões estão todos de um lado do tabuleiro. Vamos examinar agora um caso com peões nos dois lados.
+#78 *Exemplo 10.* Nestes casos, a regra geral é *agir logo no lado em que você tem as forças superiores*. Temos então:
+#79 1. §.
+#80 Em geral, é aconselhável avançar o peão que está livre de oposição.
+#81 As pretas avançam no outro lado, e agora as brancas avaliam se devem ou não deter esse avanço. Neste caso, os dois caminhos ganham, mas, em geral, o avanço deve ser detido quando o rei adversário está longe.
+#82 2. §, §; 3. §, §.
+#83 Se 3...§, uma contagem simples mostra que as brancas vão com o rei para o outro lado, ganham o peão de a5 e promovem o peão que sobra muito antes de as pretas conseguirem o mesmo.
+#84 4. §, §; 5. §, §; 6. §, §.
+#85 Se 6...§; 7 §, e os dois peões se defendem sozinhos: as brancas podem ir com o rei para o outro lado e ganhar o outro peão.
+#86 7. §.
+#87 Agora é hora de ir com o rei para o outro lado, ganhar o peão preto e promover o peão que sobra. Isto é típico de todos os finais assim. O estudante deve trabalhar este caso e casos parecidos que ele mesmo pode montar.
+#88 4. ALGUMAS POSIÇÕES GANHAS NO MEIO-JOGO
+#89 Depois de digerir tudo o que foi explicado, o estudante com certeza está ansioso para chegar à partida de verdade e jogar com todas as peças. Antes das aberturas, porém, vamos dedicar um pouco de tempo a algumas combinações que aparecem com frequência e que darão ao leitor uma ideia da beleza do jogo, à medida que ele o conhecer melhor.
+#90 *Exemplo 11.*
+#91 É a vez das pretas. Pensando que as brancas ameaçam apenas § e mate em g7, elas jogam 1...§, com ameaça de mate por §. As brancas revelam então a ameaça verdadeira e mais eficaz:
+#92 1...§; 2 §, §; 3 §, §; 4 §
+#93 O mesmo tipo de combinação pode nascer de uma posição um pouco mais complicada.
+#94 *Exemplo 12.*
+#95 As brancas têm uma peça a menos e, se não a recuperarem depressa, vão perder. Por isso jogam:
+#96 As pretas não podem tomar o cavalo, porque as brancas ameaçam mate com §, seguido de §{>Kxh7 | Rh3+}.
+#97 De novo, se §; §, §; §, §; §
+#98 e as brancas ganham um dos dois bispos, ficam com dama e bispo contra torre e bispo e devem ganhar com facilidade. Estes dois exemplos mostram o perigo de avançar uma casa o peão de g depois de rocar desse lado.
+#99 *Exemplo 13.*
+#100 Este é outro tipo de combinação muito interessante. As pretas têm uma torre por um cavalo e, por isso, deveriam ganhar, a não ser que as brancas consigam alguma compensação imediata. De fato, as brancas dão mate em poucos lances:
+#101 Forçado. Caso contrário, § dá mate.
+#102 *Exemplo 14.* O mesmo tipo de combinação aparece em forma mais complicada na posição a seguir.
+#103 Se §, § ameaça mate e por isso ganha a dama, que já está atacada.
+#104 *Exemplo 15.* A posição a seguir mostra um tipo muito frequente de combinação.
+#105 Aqui as brancas têm a qualidade e um peão a menos, mas podem ganhar depressa: 1 §, §. (Se 1...§; 2 §, §; 3 §, e ganham.)
+#106 2 §, §; 3 §, e as pretas não conseguem evitar o mate em h7, a não ser entregando a dama com §, o que deixaria as brancas com dama por torre.
+#107 *Exemplo 16.* O mesmo tipo de combinação, em forma mais complicada, na posição a seguir.
+#108 As brancas jogam assim: 1 § (isto abre a linha para o bispo); § (para impedir que o cavalo vá para g5 depois do sacrifício do bispo); 2 §, § é o melhor; 3 §, §. (Se 3...§; 4 §, §; 5 §, §; 6 §, §; 7 §, §; 8 §, §; 9 §) 4 §, §; 5 §, §; 6 §, §; 7 §, §; 8 §, §; 9 §, §; 10 §
+#109 Esta combinação é bastante longa e tem muitas variantes, por isso um iniciante dificilmente conseguirá calculá-la até o fim. Mas, conhecendo o tipo de combinação, ele pode, em circunstâncias parecidas, iniciar e levar adiante um ataque brilhante em que de outro modo nunca pensaria. Repare que todas as combinações mostradas têm como base a boa coordenação das peças, todas dirigidas contra um ponto fraco.
+#110 5. VALOR RELATIVO DAS PEÇAS
+#111 Antes dos princípios gerais das aberturas, convém dar ao estudante uma ideia do valor relativo das peças. Não existe uma tabela completa e exata para todas elas. O que se pode fazer é compará-las uma a uma.
+#112 Para efeitos teóricos gerais, o bispo e o cavalo devem ser considerados de mesmo valor, embora, na minha opinião, o bispo se mostre a peça mais valiosa na maioria dos casos. E é bem sabido que dois bispos são quase sempre melhores que dois cavalos.
+#113 Contra peões, o bispo é mais forte que o cavalo. Em combinação com peões, também é mais forte contra a torre do que o cavalo seria.
+#114 Bispo e torre também são mais fortes que cavalo e torre, mas dama e cavalo podem ser mais fortes que dama e bispo.
+#115 Um bispo muitas vezes vale mais que três peões. Um cavalo, muito raramente, e pode até não valer tanto.
+#116 Uma torre vale um cavalo e dois peões, ou um bispo e dois peões. Mas, como já foi dito, o bispo é a melhor peça contra a torre.
+#117 Duas torres são um pouco mais fortes que uma dama. São um pouco mais fracas que dois cavalos e um bispo, e um tanto mais fracas ainda que dois bispos e um cavalo. A força do cavalo diminui à medida que as peças são trocadas. A da torre, ao contrário, aumenta.
+#118 O rei, peça puramente *defensiva* durante todo o meio-jogo, passa a ser uma peça *ofensiva* quando as outras saem do tabuleiro, e às vezes até quando ainda restam uma ou duas peças menores. No final, o manejo do rei ganha importância máxima.
+#119 6. ESTRATÉGIA GERAL DA ABERTURA
+#120 O principal é *desenvolver as peças depressa*. Ponha-as em jogo o mais rápido que puder.
+#121 Desde o início, dois lances, 1 §{=e4} ou 1 §{=d4}, abrem linhas para a dama e um bispo. Por isso, em teoria, um desses dois lances deve ser o melhor, já que nenhum outro primeiro lance consegue tanto.
+#122 *Exemplo 17.* Vamos supor que começamos assim:
+#123 É ao mesmo tempo um lance de ataque e de desenvolvimento. As pretas podem agora responder com o lance idêntico ou jogar
+#124 Este lance desenvolve e, ao mesmo tempo, defende o peão do rei.
+#125 Estes lances são puramente de desenvolvimento.
+#126 *Em geral, é aconselhável não sair com este bispo antes que um dos cavalos tenha saído*, de preferência o do rei. O bispo também poderia ter ido para c4, mas convém, sempre que possível, combinar desenvolvimento e ataque.
+#127 As pretas respondem da mesma maneira, ameaçando uma possível troca de bispo por cavalo, seguida de §.
+#128 uma forma indireta de impedir 5...§, que a experiência ou o estudo mostrará ser ruim. Ao mesmo tempo, *a torre entra em ação no centro, um ponto muito importante*.
+#129 As pretas seguem o mesmo raciocínio.
+#130 Estes lances têm dois objetivos: proteger o peão do rei e abrir a diagonal para o desenvolvimento do bispo da dama.
+#131 Um lance muito forte, que nos leva à fase do meio-jogo, pois já existe uma combinação para ganhar depressa com §{^-- | Nd5}. Essa ameaça impede as pretas de continuar pelo mesmo caminho. (Há uma longa análise que mostra que as pretas perdem se também jogarem §.) Elas agora são obrigadas a jogar 7...§, como a experiência mostrou, e isso chama a atenção para três coisas.
+#132 Primeira: o desenvolvimento completo da abertura levou apenas sete lances. (Isso pode chegar a dez ou doze em casos muito excepcionais. Em regra, oito devem bastar.) Segunda: as pretas foram obrigadas a trocar um bispo por um cavalo, mas, em compensação, isolaram o peão de a das brancas e dobraram um peão. (Em fase tão inicial da partida, isso é até uma vantagem para as brancas, porque o peão foi dobrado em direção ao centro.) Terceira: com a troca, as brancas trazem um peão para controlar a casa d4, põem as pretas na defensiva, como a experiência mostrará, e assim mantêm *a iniciativa*, uma vantagem inquestionável.^1^
+#133 Os princípios estratégicos expostos acima são os mesmos para todas as aberturas. Só a aplicação tática varia conforme as circunstâncias.
+#134 Antes de seguir, quero insistir em um ponto que o estudante deve ter em mente.
+#135 *Antes de completar o desenvolvimento, nenhuma peça deve ser movida mais de uma vez, a não ser que isso seja essencial para obter vantagem material ou garantir liberdade de ação.*
+#136 Quem começa faz bem em lembrar disso e do que já foi dito: *saia com os cavalos antes de sair com os bispos*.
+#137 7. CONTROLE DO CENTRO
+#138 As quatro casas e4, d4, e5 e d5 são as casas centrais, e o controle delas se chama controle do centro. *O controle do centro é de grande importância.* Nenhum ataque violento pode ter sucesso sem controlar pelo menos duas dessas casas, e talvez três. Muitas manobras de abertura têm como único objetivo o controle do centro, que sempre garante a iniciativa. Convém ter isso sempre em mente, porque muitas vezes será a razão de uma série de lances que de outro modo não seriam bem compreendidos. Ao longo do livro, vou me deter mais nestes pontos. Por ora, vou dedicar algum tempo a aberturas tomadas ao acaso e explicar os lances segundo os princípios gerais. Assim o estudante treina a mente na direção certa e terá menos dificuldade para achar uma saída diante de uma situação nova e difícil.
