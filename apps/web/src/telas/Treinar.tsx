@@ -36,13 +36,14 @@ export function Treinar() {
     };
   }, []);
   const dados = useLiveQuery(async () => {
-    const [cartoes, forca, eventos, ciclo] = await Promise.all([
+    const [todos, forca, eventos, ciclo] = await Promise.all([
       banco.cartoes.toArray(),
       forcaTatica(),
       banco.eventos.where('tipo').equals('exercicio-feito').toArray(),
       cicloAtual(),
     ]);
     const agora = Date.now();
+    const cartoes = todos.filter((c) => c.tipo !== 'final');
     const vencem = cartoes.filter((c) => c.memoria.vence <= agora);
     const porTema = new Map<string, { feitos: number; certos: number }>();
     for (const e of eventos) {

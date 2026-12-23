@@ -120,7 +120,12 @@ async function escolherCalmas(rating: number, feitos: Set<string>, quantas: numb
   return embaralhar(perto.slice(0, quantas * 3)).slice(0, quantas);
 }
 
-export const vencidos = (agora: number) => banco.cartoes.where('memoria.vence').belowOrEqual(agora);
+/** Posições que a sessão de revisão resolve. Final volta em tela própria, contra o Stockfish. */
+export const vencidos = (agora: number) =>
+  banco.cartoes
+    .where('memoria.vence')
+    .belowOrEqual(agora)
+    .and((c) => c.tipo !== 'final');
 
 /** Cria o cartão se ainda não existir. */
 export async function guardarCartao(
@@ -160,6 +165,15 @@ export async function concluir(exercicio: Exercicio, resultado: Resultado, modo:
     await banco.cartoes.put({
       ...cartao,
       memoria: rever(cartao.memoria, { acertou, dicas, ms, lances }, agora),
+    });
+  } else if (modo === 'final') {
+    // Final jogado até o fim volta depois, com ou sem escorregão.
+    await banco.cartoes.add({
+      id: exercicio.id,
+      tipo: 'final',
+      exercicio,
+      memoria: rever(memoriaNova(agora), { acertou, dicas, ms, lances: 1 }, agora),
+      criado: agora,
     });
   } else if (!acertou && ['misto', 'tema', 'corrida', 'ciclo'].includes(modo)) {
     // Errou uma tática: ela volta na revisão.

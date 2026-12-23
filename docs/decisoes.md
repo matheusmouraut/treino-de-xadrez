@@ -67,3 +67,5 @@
 | O professor não mostra a continuação de um lance bom, nem como aproveitar o erro do rival | Seria entregar o lance da vez | Mostrar a linha do motor |
 | No celular, a fala tem quatro linhas fixas, e "Explicar" abre o resto | O tabuleiro e os botões não se movem | Texto que cresce |
 | Aula de teoria termina com uma pergunta respondida no tabuleiro | Ler não basta. As respostas aceitas são conferidas pelo Stockfish em teste. Fazer a aula não muda o mapa | Múltipla escolha |
+| Linha própria convive com as do app, e lance ruim avisa sem bloquear | Quem monta a linha decide. O aviso mostra o que o motor viu | Impedir de guardar |
+| Final jogado vira cartão próprio, fora da revisão de tática | A revisão pede um lance certo. Um final se joga até o fim, contra o Stockfish | Misturar os dois |

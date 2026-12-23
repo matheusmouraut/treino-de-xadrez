@@ -23,7 +23,8 @@ const nota = async (partida: Partida, nos: number) => {
   return chance(linha?.nota ?? { cp: 0 });
 };
 
-// As 11 posições foram conferidas na tabela de finais do Lichess em 22/12/2026: metas exatas.
+// As 19 posições foram conferidas na tabela de finais do Lichess, as 11 primeiras em 22/12/2026 e as
+// outras em 23/12/2026: metas exatas.
 test('a meta de cada final é possível, segundo o motor', async () => {
   const erros: string[] = [];
   for (const f of FINAIS) {

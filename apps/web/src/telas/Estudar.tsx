@@ -225,39 +225,61 @@ function MeioJogo() {
 }
 
 function Finais() {
-  const feitos = useLiveQuery(async () => {
-    const eventos = await banco.eventos.where('tipo').equals('exercicio-feito').toArray();
-    return new Set(
+  const dados = useLiveQuery(async () => {
+    const [eventos, cartoes] = await Promise.all([
+      banco.eventos.where('tipo').equals('exercicio-feito').toArray(),
+      banco.cartoes.where('tipo').equals('final').toArray(),
+    ]);
+    const agora = Date.now();
+    const vencem = new Set(cartoes.filter((c) => c.memoria.vence <= agora).map((c) => c.id));
+    const feitos = new Set(
       eventos.flatMap((e) =>
         e.tipo === 'exercicio-feito' && e.modo === 'final' && e.acertou ? [e.exercicio] : [],
       ),
     );
+    return { vencem, feitos };
   }, []);
-  return GRUPOS.map((grupo, i) => (
+  const prontos = FINAIS.filter((f) => dados?.feitos.has(`final-${f.id}`)).length;
+  const lista = GRUPOS.map((grupo, i) => (
     <section key={grupo} aria-labelledby={`grupo-${i}`}>
       <h2 id={`grupo-${i}`}>{grupo}</h2>
       <ul className="lista">
         {FINAIS.filter((f) => f.grupo === grupo).map((f) => (
           <Item
             key={f.id}
-            href={`#/licao/final/${f.id}`}
+            href={
+              dados?.vencem.has(`final-${f.id}`)
+                ? `#/estudar/final/${f.id}`
+                : `#/licao/final/${f.id}`
+            }
             fen={f.fen}
             cor={f.cor}
             nome={f.nome}
             frase={f.ideia[0] ?? ''}
           >
             <span className="progresso">
-              {feitos?.has(`final-${f.id}`)
-                ? 'Feito sem escorregar ✓'
-                : f.meta === 'vencer'
-                  ? 'Meta: ganhar'
-                  : 'Meta: empatar'}
+              {dados?.vencem.has(`final-${f.id}`)
+                ? 'Hora de refazer'
+                : dados?.feitos.has(`final-${f.id}`)
+                  ? 'Feito sem escorregar ✓'
+                  : f.meta === 'vencer'
+                    ? 'Meta: ganhar'
+                    : 'Meta: empatar'}
             </span>
           </Item>
         ))}
       </ul>
     </section>
   ));
+  return (
+    <>
+      <p>
+        {prontos} de {FINAIS.length} feitos sem escorregar. Cada final que você joga até o fim volta
+        para refazer, no tempo certo.
+      </p>
+      {lista}
+    </>
+  );
 }
 
 export const idDaLinha = (l: LinhaDeEstudo) => `abertura-${l.id}`;

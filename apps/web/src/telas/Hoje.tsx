@@ -47,7 +47,7 @@ async function planoDeHoje(): Promise<Passo[]> {
   const treinos = hoje.flatMap((e) => (e.tipo === 'exercicio-feito' ? [e] : []));
   const passos: Passo[] = [];
 
-  const vencidos = cartoes.filter((c) => c.memoria.vence <= agora);
+  const vencidos = cartoes.filter((c) => c.tipo !== 'final' && c.memoria.vence <= agora);
   const vencem = vencidos.length;
   const reviu = treinos.some((e) => e.modo === 'revisao' || e.modo === 'erros');
   if (vencem || reviu) {
@@ -122,7 +122,22 @@ async function planoDeHoje(): Promise<Passo[]> {
   const querFinal = incomodos.includes('finais')
     ? !incomodos.includes('aberturas') || new Date(agora).getDate() % 2 === 0
     : !incomodos.includes('aberturas') && new Date(agora).getDate() % 2 === 0;
-  if (final && (querFinal || !linha)) {
+  const rever = cartoes
+    .filter((c) => c.tipo === 'final' && c.memoria.vence <= agora)
+    .sort((a, b) => a.memoria.vence - b.memoria.vence)
+    .flatMap((c) => FINAIS.find((f) => `final-${f.id}` === c.id) ?? [])[0];
+  if (rever) {
+    passos.push({
+      id: 'estudo',
+      nome: `Refazer: ${rever.nome.toLowerCase()}`,
+      porque: 'Você já jogou este final. Veja se ainda sai de memória.',
+      minutos: 4,
+      href: `#/estudar/final/${rever.id}`,
+      feito: false,
+      fen: rever.fen,
+      cor: rever.cor,
+    });
+  } else if (final && (querFinal || !linha)) {
     passos.push({
       id: 'estudo',
       nome: `Final: ${final.nome.toLowerCase()}`,

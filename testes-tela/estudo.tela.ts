@@ -145,4 +145,17 @@ test('final: escorregar volta o lance, e ganhar marca como feito', async ({ page
   await tocar(page, 'a7', 'a8');
   await page.getByRole('button', { name: /dama/i }).click();
   await expect(page.getByText('O final está ganho')).toBeVisible({ timeout: 20_000 });
+  // O final jogado vira cartão. Vencido, ele volta em Finais e em Hoje, fora da revisão de tática.
+  await page.evaluate(() => {
+    const depois = Date.now() + 60 * 86_400_000;
+    Date.now = () => depois;
+  });
+  await page.getByRole('button', { name: 'Voltar para Estudar' }).click();
+  await expect(page.getByText('Hora de refazer')).toHaveCount(1);
+  await page.screenshot({ path: 'capturas/finais-360.png' });
+  await auditar(page, 'lista de finais');
+  await page.goto('/#/hoje');
+  await expect(page.getByText('Refazer: regra do quadrado').first()).toBeVisible();
+  await page.goto('/#/treinar/revisao');
+  await expect(page.getByText('Nada para revisar agora.')).toBeVisible();
 });

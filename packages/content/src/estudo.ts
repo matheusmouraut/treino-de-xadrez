@@ -518,6 +518,42 @@ export const FINAIS: FinalDeEstudo[] = [
     ],
   },
   {
+    id: 'peao-da-torre',
+    nome: 'Peão da torre',
+    grupo: 'Rei e peão',
+    fen: '8/8/8/2k5/P7/1K6/8/8 b - - 0 1',
+    cor: 'black',
+    meta: 'empatar',
+    ideia: [
+      'Peão na borda é o mais fraco: basta o rei chegar ao canto.',
+      'Do canto, ande entre as duas casas da frente do peão. Acaba em afogamento.',
+    ],
+  },
+  {
+    id: 'peao-distante',
+    nome: 'Peão passado distante',
+    grupo: 'Rei e peão',
+    fen: '8/5k2/6p1/6P1/P4K2/8/8/8 w - - 0 1',
+    cor: 'white',
+    meta: 'vencer',
+    ideia: [
+      'O peão distante é uma isca: ele leva o rei adversário para longe.',
+      'Enquanto ele toma a isca, o seu rei ganha os peões do outro lado.',
+    ],
+  },
+  {
+    id: 'triangulo',
+    nome: 'Perder um tempo de propósito',
+    grupo: 'Rei e peão',
+    fen: '8/2k5/p1P5/P1K5/8/8/8/8 w - - 0 1',
+    cor: 'white',
+    meta: 'vencer',
+    ideia: [
+      'Se fosse a vez das pretas, elas teriam de ceder. Passe a vez para elas.',
+      'O seu rei anda em triângulo, em três lances. O rei preto só tem dois.',
+    ],
+  },
+  {
     id: 'lucena',
     nome: 'Posição de Lucena',
     grupo: 'Torre e peão',
@@ -543,6 +579,42 @@ export const FINAIS: FinalDeEstudo[] = [
     ],
   },
   {
+    id: 'torre-atras',
+    nome: 'Torre atrás do peão passado',
+    grupo: 'Torre e peão',
+    fen: '8/8/r5k1/P7/3K4/8/8/R7 w - - 0 1',
+    cor: 'white',
+    meta: 'vencer',
+    ideia: [
+      'A torre atrás do peão ganha casas quando ele avança.',
+      'A torre que bloqueia na frente perde casas. Leve o rei para expulsá-la.',
+    ],
+  },
+  {
+    id: 'rei-cortado',
+    nome: 'Rei cortado pela torre',
+    grupo: 'Torre e peão',
+    fen: '8/2k5/8/4PK2/8/8/7r/3R4 w - - 0 1',
+    cor: 'white',
+    meta: 'vencer',
+    ideia: [
+      'A torre na coluna d não deixa o rei preto chegar perto do peão.',
+      'O seu rei acompanha o peão e foge dos xeques ao lado dele.',
+    ],
+  },
+  {
+    id: 'ultima-fileira',
+    nome: 'Defesa na última fileira',
+    grupo: 'Torre e peão',
+    fen: '1r4k1/R7/5KP1/8/8/8/8/8 b - - 0 1',
+    cor: 'black',
+    meta: 'empatar',
+    ideia: [
+      'Contra o peão do cavalo, a torre pode esperar na última fileira.',
+      'Quando o peão chegar à sétima, saia dando xeques.',
+    ],
+  },
+  {
     id: 'bispo-errado',
     nome: 'Bispo da cor errada',
     grupo: 'Outros finais',
@@ -564,6 +636,30 @@ export const FINAIS: FinalDeEstudo[] = [
     ideia: [
       'Aproxime a dama com xeques até o rei tapar o próprio peão.',
       'Toda vez que ele tapar, ganhe um lance e traga o seu rei.',
+    ],
+  },
+  {
+    id: 'dama-contra-peao-bispo',
+    nome: 'Peão do bispo contra a dama',
+    grupo: 'Outros finais',
+    fen: '7K/8/8/8/1Q6/8/2pk4/8 b - - 0 1',
+    cor: 'black',
+    meta: 'empatar',
+    ideia: [
+      'Com o peão na coluna do bispo, o canto salva você.',
+      'No xeque pela coluna b, vá para o canto. Se a dama tomar o peão, é afogamento.',
+    ],
+  },
+  {
+    id: 'bispos-opostos',
+    nome: 'Bispos de cores opostas',
+    grupo: 'Outros finais',
+    fen: '8/3k4/5b2/3P4/2K1P3/3B4/8/8 b - - 0 1',
+    cor: 'black',
+    meta: 'empatar',
+    ideia: [
+      'O bispo branco nunca controla as casas escuras. Faça o bloqueio nelas.',
+      'Rei em d6 e bispo na diagonal de e5: os dois peões não andam mais.',
     ],
   },
 ];

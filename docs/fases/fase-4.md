@@ -21,7 +21,7 @@ Começou em 23/12/2026. A primeira versão de aberturas e finais veio adiantada 
 | Explorador com nomes e estatísticas | A fazer. Falta escolher a fonte e conferir a licença |
 | Mais linhas nas 10 aberturas: de 27 para 56, com motivo em cada lance e cada lance medido no motor | Pronta |
 | Restante do catálogo de planos | A fazer |
-| Currículo de finais completo, com cartões de revisão | A fazer |
+| Mais finais, de 11 para 19, conferidos na tabela exata, com cartão que traz cada um de volta | Pronta |
 
 ## Regras que o código garante
 
@@ -31,3 +31,4 @@ Começou em 23/12/2026. A primeira versão de aberturas e finais veio adiantada 
 - Nenhuma frequência de fora: os números são das últimas 200 partidas da pessoa.
 - Linha nova de uma abertura entra no fim da lista: o cartão de quem já estuda é pela posição na lista.
 - Linha própria convive com as do app, mesmo com outro lance na mesma posição.
+- Final jogado até o fim vira cartão e volta em Hoje e em Finais, contra o Stockfish. Fica fora da revisão de tática, que é por lance certo.

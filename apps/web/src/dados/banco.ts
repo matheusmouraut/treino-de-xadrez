@@ -59,7 +59,7 @@ export type AnaliseGravada = { partidaId: string; avaliacoes: Avaliacao[]; quand
 /** Uma posição para decorar. Guarda o exercício inteiro: a revisão funciona sem internet. */
 export type Cartao = {
   id: string;
-  tipo: 'tatica' | 'erro' | 'abertura';
+  tipo: 'tatica' | 'erro' | 'abertura' | 'final';
   exercicio: Exercicio;
   memoria: Memoria;
   criado: number;
