@@ -23,7 +23,7 @@ const PARTES = {
  * padrão, sem código. Ele tenta de novo em 10 segundos. Espera a primeira carta certa.
  */
 async function esperarCorreio() {
-  for (const limite = Date.now() + 60_000; Date.now() < limite; ) {
+  for (const limite = Date.now() + 60_000; Date.now() < limite;) {
     const email = `aquecer-${Date.now()}@exemplo.test`;
     await fetch(`${API_URL}/auth/v1/otp`, {
       method: 'POST',

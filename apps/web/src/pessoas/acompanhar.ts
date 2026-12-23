@@ -18,6 +18,11 @@ export const apoioDaSala: ApoioDaSala = {
         { event: 'UPDATE', schema: 'public', table: 'salas', filter: `id=eq.${id}` },
         ({ new: nova }) => aoMudar((nova as { estado: Sala }).estado),
       )
+      // "Assinado" pode chegar antes de o servidor ouvir o banco. Este aviso vem depois: liga de
+      // novo, e ligar confere o que mudou no intervalo.
+      .on('system', {}, (m: { extension: string; status: string }) => {
+        if (m.extension === 'postgres_changes' && m.status === 'ok') aoLigar(true);
+      })
       .subscribe((situacao) => aoLigar(situacao === 'SUBSCRIBED'));
     const caiu = () => aoLigar(false);
     const voltou = () => aoLigar(canal.state === 'joined');

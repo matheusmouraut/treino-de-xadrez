@@ -73,7 +73,7 @@ async function montar(ritmo = RITMO): Promise<string> {
 }
 
 describe('sala no servidor', () => {
-  test('partida inteira, com aviso ao vivo para o rival', async () => {
+  test('partida inteira, com aviso ao vivo para o rival', { timeout: 60_000 }, async () => {
     const id = await montar();
     const recebidos: Sala[] = [];
     await rui.banco.realtime.setAuth();
@@ -85,9 +85,12 @@ describe('sala no servidor', () => {
           { event: 'UPDATE', schema: 'public', table: 'salas', filter: `id=eq.${id}` },
           (m) => recebidos.push((m.new as { estado: Sala }).estado),
         )
-        .subscribe((s, e) => (s === 'SUBSCRIBED' ? pronto() : e && falha(e)));
+        // "Assinado" pode chegar antes de o servidor ouvir o banco.
+        .on('system', {}, (m: { extension: string; status: string }) => {
+          if (m.extension === 'postgres_changes' && m.status === 'ok') pronto();
+        })
+        .subscribe((_, e) => e && falha(e));
     });
-    await new Promise((r) => setTimeout(r, 1500));
     const lances = ['f2f3', 'e7e5', 'g2g4', 'd8h4'];
     for (const [em, uci] of lances.entries()) {
       const r = await mandar(em % 2 ? rui : ana, id, { tipo: 'jogar', uci, em });
