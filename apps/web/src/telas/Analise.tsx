@@ -3,12 +3,10 @@ import {
   type LancesDosJogadores,
   lancesDosJogadores,
   type LivroDeNomes,
-  personagensPara,
   reconhecerAbertura,
 } from '@xadrez/content';
 import {
   type Avaliacao,
-  categoria,
   chance,
   chaveDoExplorador,
   type Continuacao,
@@ -21,18 +19,18 @@ import {
   Partida,
 } from '@xadrez/core';
 import { useEffect, useMemo, useState } from 'react';
-import { banco, forcaEm, partidaDe, salvarPartida } from '../dados/banco.ts';
+import { banco, partidaDe } from '../dados/banco.ts';
 import { lerExplorador } from '../dados/estatisticas.ts';
 import { type Busca, preferir, type SetasDoMotor, usePreferencias } from '../dados/preferencias.ts';
-import { novoRegistro } from '../jogo/controle.ts';
+import { jogarDaqui } from '../jogo/daqui.ts';
 import { Lances } from '../jogo/Lances.tsx';
 import { motores } from '../motores/index.ts';
 import { abrirJogadores, abrirLivro } from '../revisao/provar.ts';
-import { irPara } from '../rotas.ts';
 import { tocar } from '../sons.ts';
 import { Mesa } from '../tabuleiro/Mesa.tsx';
 import { Promocao } from '../tabuleiro/Promocao.tsx';
 import { Tabuleiro } from '../tabuleiro/Tabuleiro.tsx';
+import { FaixaDosJogadores } from '../treino/FaixaDosJogadores.tsx';
 import { BarraDePlacar } from './Estatisticas.tsx';
 
 /** De onde vem a posição: uma partida gravada ou uma FEN no endereço. */
@@ -234,29 +232,6 @@ function Mexer(props: { partida: Partida; vendo: number; cor: Cor }) {
       setRecado('Não consegui copiar. O texto está no campo.');
     }
   };
-  const daInicial = partida.fenInicial === Partida.nova().fenInicial;
-  const jogarDaqui = async () => {
-    const forca = await forcaEm(categoria(null));
-    const rating = Math.min(2800, Math.max(400, Math.round(forca.rating / 100) * 100));
-    // Mestre com força de iniciante estranha aqui: o convite é para um rival do nível.
-    const daForca = personagensPara(rating);
-    const personagem = daForca.find((p) => !p.quem) ?? daForca[0];
-    if (!personagem) return;
-    const registro = {
-      ...novoRegistro({
-        personagem: personagem.id,
-        rating,
-        cor: mostrada.vez,
-        ritmo: null,
-        modo: 'livre',
-        ...(!daInicial && { inicial: partida.fenInicial }),
-      }),
-      lances: mostrada.ucis,
-      gastos: mostrada.ucis.map(() => 0),
-    };
-    await salvarPartida(registro);
-    irPara(`partida/${registro.id}`);
-  };
 
   return (
     <Mesa
@@ -432,11 +407,14 @@ function Mexer(props: { partida: Partida; vendo: number; cor: Cor }) {
           </div>
         </form>
       </section>
+      <a className="b" href={`#/analise/montar/${encodeURIComponent(mostrada.fen)}`}>
+        Montar posição, peça por peça
+      </a>
       <a className="b" href={`#/biblioteca/posicao/${encodeURIComponent(mostrada.fen)}`}>
         Procurar esta posição nos livros
       </a>
       {!fim && (
-        <button type="button" className="b" onClick={() => void jogarDaqui()}>
+        <button type="button" className="b" onClick={() => void jogarDaqui(mostrada, mostrada.vez)}>
           Jogar daqui contra um bot
         </button>
       )}
@@ -498,12 +476,6 @@ const MOSTRAR = 6;
 
 const porcento = (parte: number) =>
   parte > 0 && parte < 0.01 ? 'menos de 1%' : `${Math.round(parte * 100)}%`;
-/** "1200 a 1799", pelo começo de cada faixa. */
-const nomeDaFaixa = (faixas: readonly number[], i: number) => {
-  const proxima = faixas[i + 1];
-  if (!i) return `Abaixo de ${proxima}`;
-  return proxima ? `${faixas[i]} a ${proxima - 1}` : `${faixas[i]} ou mais`;
-};
 const nomeDoMes = (mes: string) =>
   new Date(`${mes}-15T12:00`).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
 
@@ -558,27 +530,7 @@ function TabelaDeLances(props: {
   return (
     <section className="bloco explorador">
       <h2>Explorador</h2>
-      {jogadores && (
-        <label>
-          Rating dos jogadores
-          <select
-            className="campo"
-            value={faixa ?? 'todos'}
-            onChange={(e) =>
-              preferir({
-                faixaDoExplorador: e.target.value === 'todos' ? null : Number(e.target.value),
-              })
-            }
-          >
-            <option value="todos">Todos</option>
-            {jogadores.faixas.map((_, i) => (
-              <option key={i} value={i}>
-                {nomeDaFaixa(jogadores.faixas, i)}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
+      {jogadores && <FaixaDosJogadores base={jogadores} />}
       {linhas.length ? (
         <>
           <ul>

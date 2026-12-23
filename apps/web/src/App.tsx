@@ -7,6 +7,8 @@ import { temSessao, useEmJogo } from './pessoas/configuracao.ts';
 import { Fechado } from './pessoas/Fechado.tsx';
 import { type Rota, useRota } from './rotas.ts';
 import { Analise } from './telas/Analise.tsx';
+import { MontarPosicao } from './telas/Montagem.tsx';
+import { PraticarRepertorio } from './telas/Praticar.tsx';
 import { Descoberta } from './telas/Descoberta.tsx';
 import { Relatorio } from './telas/Relatorio.tsx';
 import { Tema } from './telas/Tema.tsx';
@@ -60,6 +62,7 @@ const TITULOS: Record<Rota['tela'], string> = {
   estudar: 'Estudar',
   linha: 'Abertura',
   montar: 'Montar linha',
+  praticar: 'Praticar repertório',
   repertorio: 'Meu repertório',
   final: 'Final',
   biblioteca: 'Biblioteca',
@@ -80,6 +83,7 @@ const TITULOS: Record<Rota['tela'], string> = {
   partida: 'Partida',
   revisao: 'Revisão',
   analise: 'Análise',
+  montagem: 'Montar posição',
   estatisticas: 'Estatísticas',
   conquistas: 'Conquistas',
   importar: 'Importar partidas',
@@ -114,8 +118,10 @@ const DESTINOS = [
       'licao',
       'linha',
       'montar',
+      'praticar',
       'final',
       'analise',
+      'montagem',
       'biblioteca',
       'posicao',
       'livro',
@@ -147,8 +153,10 @@ const COM_TABULEIRO = new Set<Rota['tela']>([
   'licao',
   'linha',
   'montar',
+  'praticar',
   'final',
   'analise',
+  'montagem',
   'leitor',
 ]);
 
@@ -233,6 +241,10 @@ export function App() {
           <Importar />
         ) : tela === 'aparencia' ? (
           <Aparencia />
+        ) : rota.tela === 'praticar' ? (
+          <PraticarRepertorio key={rota.cor} cor={rota.cor} />
+        ) : rota.tela === 'montagem' ? (
+          <MontarPosicao key={rota.fen} fen={rota.fen} />
         ) : rota.tela === 'analise' ? (
           <Analise key={JSON.stringify(rota.origem)} origem={rota.origem} />
         ) : rota.tela === 'biblioteca' ||

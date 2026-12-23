@@ -30,6 +30,7 @@ export type Rota =
   | { tela: 'linha'; id: string }
   /** `lances` já vêm no tabuleiro, em UCI. */
   | { tela: 'montar'; cor: Cor; lances: string[] }
+  | { tela: 'praticar'; cor: Cor }
   | { tela: 'final'; id: string }
   /** `busca` abre já com o resultado. */
   | { tela: 'biblioteca'; busca: string }
@@ -52,6 +53,8 @@ export type Rota =
   /** `lance` abre a revisão já naquela posição. */
   | { tela: 'revisao'; id: string; lance?: number }
   | { tela: 'analise'; origem: OrigemDaAnalise }
+  /** Sem FEN, começa da posição inicial. */
+  | { tela: 'montagem'; fen: string | null }
   | { tela: 'estatisticas' }
   | { tela: 'descoberta' }
   | { tela: 'tema' }
@@ -95,6 +98,7 @@ function lerRota(hash: string): Rota {
     }
     // A barra da FEN vai codificada, para não virar parte do endereço.
     if (id === 'fen' && lance) return { tela, origem: { tipo: id, fen: decodificar(lance) } };
+    if (id === 'montar') return { tela: 'montagem', fen: lance ? decodificar(lance) : null };
     return { tela, origem: { tipo: 'vazia' } };
   }
   if (tela === 'licao' && lance && LICOES.has(id ?? '')) {
@@ -102,6 +106,7 @@ function lerRota(hash: string): Rota {
   }
   if (tela === 'estudar') {
     if (id === 'repertorio') return { tela: id };
+    if (id === 'praticar') return { tela: id, cor: lance === 'black' ? 'black' : 'white' };
     if (id === 'montar') {
       return {
         tela: id,

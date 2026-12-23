@@ -19,6 +19,8 @@ Começou e terminou em 23/12/2026. A primeira versão de aberturas e finais veio
 | Teoria: 22 aulas com pergunta no tabuleiro, ligadas aos erros da revisão | Pronta |
 | Linhas próprias, montadas no tabuleiro e conferidas pelo motor | Pronta |
 | Explorador com os nomes da base do Lichess e os resultados das suas partidas | Pronta. A frequência de outros jogadores entrou em 23/12/2026, da base CC0 do Lichess |
+| Praticar o repertório contra as respostas que os jogadores mais dão, por faixa de rating | Pronta em 23/12/2026 |
+| Montar posição peça por peça e levar para a análise | Pronta em 23/12/2026 |
 | Tabuleiro de análise: três linhas do motor, FEN e PGN, e jogar a partir da posição | Pronta |
 | Estatísticas: aberturas, cor, hora, fase, peça, precisão, vantagem e aperto | Pronta |
 | Exercício do dia, com os seis dias anteriores | Pronta |
@@ -38,7 +40,8 @@ Começou e terminou em 23/12/2026. A primeira versão de aberturas e finais veio
 - Colocar uma abertura tira só as que pedem outro lance na mesma posição.
 - A mesma posição por outra ordem de lances conta como repertório.
 - Um lance do rival só vira buraco das suas partidas a partir da segunda vez.
-- Nenhuma frequência de fora: os números são das últimas 200 partidas da pessoa.
+- As frequências de fora vêm só da base aberta do Lichess, com o mês e a quantidade de partidas à vista. As da pessoa são das últimas 200 partidas dela.
+- No treino do repertório, o primeiro lance do rival sempre leva às linhas escolhidas. Depois ele joga o que os jogadores jogam, e o treino mostra onde falta resposta.
 - Linha nova de uma abertura entra no fim da lista: o cartão de quem já estuda é pela posição na lista.
 - Linha própria convive com as do app, mesmo com outro lance na mesma posição.
 - Partida em andamento não abre no tabuleiro de análise.

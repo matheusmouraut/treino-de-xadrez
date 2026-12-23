@@ -93,6 +93,11 @@ function Lado({
         ) : (
           <p>Nada escolhido ainda.</p>
         )}
+        {temAlgo && (
+          <a className="b" href={`#/estudar/praticar/${cor}`}>
+            Praticar contra as respostas mais jogadas
+          </a>
+        )}
         <details open={!tem}>
           <summary>{tem ? 'Colocar ou trocar' : 'Escolher'}</summary>
           <ul className="lista com-botao">

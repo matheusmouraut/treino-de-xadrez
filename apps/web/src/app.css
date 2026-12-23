@@ -880,7 +880,7 @@ p .selo {
 .dos-jogadores i[data-de='pretas'] {
   background: var(--escura);
 }
-.explorador > label {
+.faixa-dos-jogadores {
   display: grid;
   gap: 4px;
   margin-bottom: 8px;
@@ -977,6 +977,27 @@ p .selo {
 .motor {
   /* Três linhas de lances: nada pula enquanto o motor pensa. */
   min-height: 180px;
+}
+.painel legend + .opcoes {
+  margin-top: 6px;
+}
+.paleta {
+  display: grid;
+  gap: 6px;
+}
+.paleta > div:not(.opcoes) {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(44px, 64px));
+  gap: 6px;
+}
+.paleta button:not(.opcao) {
+  aspect-ratio: 1;
+  padding: 3px;
+  border: 2px solid var(--linha);
+  background: var(--clara);
+}
+.paleta button:not(.opcao)[aria-pressed='true'] {
+  outline: 4px solid var(--ac);
 }
 .ajustes-do-motor summary {
   display: flex;
