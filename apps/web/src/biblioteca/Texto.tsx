@@ -59,7 +59,7 @@ export function Texto(props: {
         <button
           key={i}
           type="button"
-          className="rodape"
+          className="chamada-de-nota"
           aria-label={`Nota ${numero}`}
           onClick={() => props.aoNota?.(numero)}
         >
