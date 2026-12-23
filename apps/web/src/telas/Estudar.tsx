@@ -17,6 +17,7 @@ import { banco } from '../dados/banco.ts';
 import { notasDaLinha } from '../licao/montar.ts';
 import { irPara } from '../rotas.ts';
 import { Miniatura } from '../tabuleiro/Tabuleiro.tsx';
+import { comoAbertura } from '../treino/repertorio.ts';
 import { concluir, guardarCartao, type Resultado } from '../treino/dados.ts';
 import { Resolver } from '../treino/Resolver.tsx';
 
@@ -268,46 +269,59 @@ const comoExercicio = (a: AberturaDeEstudo, l: LinhaDeEstudo): Exercicio => ({
   temas: [],
   rating: null,
   titulo: `${a.nome}: ${l.nome}`,
-  explicacao: l.plano,
+  ...(l.plano && { explicacao: l.plano }),
 });
 
-/** Primeiro com a seta e o motivo de cada lance, depois de memória. Aí entra na revisão. */
+type Achada = { abertura: AberturaDeEstudo; linha: LinhaDeEstudo };
+
+function doApp(id: string): Achada | null {
+  for (const abertura of aberturasDeEstudo()) {
+    const linha = abertura.linhas.find((x) => x.id === id);
+    if (linha) return { abertura, linha };
+  }
+  return null;
+}
+async function daPessoa(id: string): Promise<Achada | null> {
+  const propria = await banco.linhas.get(id);
+  if (!propria) return null;
+  const abertura = comoAbertura(propria.cor, [propria]);
+  const [linha] = abertura.linhas;
+  return linha ? { abertura, linha } : null;
+}
+
 export function EstudarLinha({ id }: { id: string }) {
-  const achada = useMemo(() => {
-    for (const a of aberturasDeEstudo()) {
-      const l = a.linhas.find((x) => x.id === id);
-      if (l) {
-        return {
-          abertura: a,
-          linha: l,
-          exercicio: comoExercicio(a, l),
-          notas: notasDaLinha(l.lances),
-        };
-      }
-    }
-    return null;
-  }, [id]);
-  const [guiado, setGuiado] = useState(true);
-  const [vez, setVez] = useState(0);
-  const exercicio = achada?.exercicio;
-  const aoTerminar = useCallback(
-    (r: Resultado) => {
-      if (guiado || !exercicio) return;
-      void guardarCartao('abertura', exercicio).then(() => concluir(exercicio, r, 'abertura'));
-    },
-    [guiado, exercicio],
-  );
-  if (!achada || !exercicio) {
+  const achada = useLiveQuery(async () => doApp(id) ?? (await daPessoa(id)), [id]);
+  if (achada === undefined) return <p className="pagina">Abrindo</p>;
+  if (!achada) {
     return (
       <div className="pagina">
         <h1>Linha não encontrada</h1>
-        <a className="b" href="#/estudar">
+        <a className="b" href="#/estudar/aberturas">
           Voltar para Estudar
         </a>
       </div>
     );
   }
-  const { abertura, linha, notas } = achada;
+  return <Decorar {...achada} />;
+}
+
+/** Primeiro com a seta e o motivo de cada lance, depois de memória. Aí entra na revisão. */
+function Decorar({ abertura, linha }: Achada) {
+  // Fica com a primeira leitura: gravar no banco não recomeça a linha.
+  const [{ exercicio, notas }] = useState(() => ({
+    exercicio: comoExercicio(abertura, linha),
+    notas: notasDaLinha(linha.lances),
+  }));
+  const volta = linha.id.startsWith('minha-') ? 'estudar/repertorio' : 'estudar/aberturas';
+  const [guiado, setGuiado] = useState(true);
+  const [vez, setVez] = useState(0);
+  const aoTerminar = useCallback(
+    (r: Resultado) => {
+      if (guiado) return;
+      void guardarCartao('abertura', exercicio).then(() => concluir(exercicio, r, 'abertura'));
+    },
+    [guiado, exercicio],
+  );
   return (
     <Resolver
       key={vez}
@@ -324,11 +338,11 @@ export function EstudarLinha({ id }: { id: string }) {
       seguir={guiado ? 'Fazer de memória' : 'Voltar para Estudar'}
       aoTerminar={aoTerminar}
       aoSeguir={() => {
-        if (!guiado) return irPara('estudar/aberturas');
+        if (!guiado) return irPara(volta);
         setGuiado(false);
         setVez(vez + 1);
       }}
-      aoSair={() => irPara('estudar/aberturas')}
+      aoSair={() => irPara(volta)}
     />
   );
 }

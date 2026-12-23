@@ -1,3 +1,4 @@
+import type { Cor } from '@xadrez/core';
 import type { TipoDeLicao } from './licao/montar.ts';
 import type { Aba } from './telas/Estudar.tsx';
 import { useSyncExternalStore } from 'react';
@@ -19,6 +20,8 @@ export type Rota =
   | { tela: 'creditos' }
   | { tela: 'repertorio' }
   | { tela: 'linha'; id: string }
+  /** `lances` já vêm no tabuleiro, em UCI. */
+  | { tela: 'montar'; cor: Cor; lances: string[] }
   | { tela: 'final'; id: string }
   | { tela: 'conversa' }
   | { tela: 'partida'; id: string }
@@ -29,7 +32,7 @@ export type Rota =
   | { tela: 'aparencia' };
 
 function lerRota(hash: string): Rota {
-  const [tela, id, lance] = hash.replace(/^#\/?/, '').split('/');
+  const [tela, id, lance, resto] = hash.replace(/^#\/?/, '').split('/');
   if (tela === 'partida' && id) return { tela, id };
   if (tela === 'revisao' && id) {
     return { tela, id, ...(/^\d+$/.test(lance ?? '') && { lance: Number(lance) }) };
@@ -46,6 +49,13 @@ function lerRota(hash: string): Rota {
   }
   if (tela === 'estudar') {
     if (id === 'repertorio') return { tela: id };
+    if (id === 'montar') {
+      return {
+        tela: id,
+        cor: lance === 'black' ? 'black' : 'white',
+        lances: resto?.split('-') ?? [],
+      };
+    }
     if ((id === 'linha' || id === 'final') && lance) return { tela: id, id: lance };
     return {
       tela,

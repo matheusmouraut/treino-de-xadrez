@@ -3,7 +3,15 @@ import { Partida } from '@xadrez/core';
 import { beforeEach, expect, test } from 'vitest';
 import { apagarTudo, banco } from '../src/dados/banco.ts';
 import { novoRegistro } from '../src/jogo/controle.ts';
-import { colocar, lerRepertorio, proximaDoRepertorio, tirar } from '../src/treino/repertorio.ts';
+import {
+  aparar,
+  apagarLinha,
+  colocar,
+  guardarLinha,
+  lerRepertorio,
+  proximaDoRepertorio,
+  tirar,
+} from '../src/treino/repertorio.ts';
 
 beforeEach(apagarTudo);
 const brancas = async () => {
@@ -40,4 +48,29 @@ test('a linha que mais aparece nas partidas vem primeiro, e o buraco repetido é
     { lances: ['e2e4', 'c7c5'], vezes: 2, aberturas: ['contra-siciliana'] },
   ]);
   expect((await proximaDoRepertorio())?.l.id).toBe('italiana-3');
+});
+
+test('linha própria responde ao buraco, vem para estudar e sai junto com o cartão', async () => {
+  await jogar('e4 c5 d4', 'a');
+  await jogar('e4 c5 d4', 'b');
+  await colocar('italiana');
+  expect((await brancas()).semResposta).toHaveLength(1);
+  // A resposta do rival que sobra no fim é cortada.
+  const id = await guardarLinha({
+    cor: 'white',
+    nome: 'Morra',
+    lances: ['e2e4', 'c7c5', 'd2d4', 'c5d4'],
+    anotacao: '',
+  });
+  const lado = await brancas();
+  expect(lado.proprias[0]?.lances).toEqual(['e2e4', 'c7c5', 'd2d4']);
+  expect(lado.semResposta).toEqual([]);
+  expect((await proximaDoRepertorio())?.l.id).toBe(id);
+  await apagarLinha(id);
+  expect((await brancas()).proprias).toEqual([]);
+});
+
+test('linha sem dois lances da pessoa não serve', () => {
+  expect(aparar('white', ['e2e4', 'c7c5'])).toBeNull();
+  expect(aparar('black', ['e2e4', 'c7c5', 'g1f3', 'd7d6'])).toHaveLength(4);
 });

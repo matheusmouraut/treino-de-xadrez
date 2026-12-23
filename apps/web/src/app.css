@@ -781,6 +781,16 @@ p .selo {
 .com-botao .b {
   flex: none;
 }
+.fala.media {
+  min-height: 128px;
+}
+.guardar-linha {
+  display: grid;
+  gap: 6px;
+}
+.guardar-linha p {
+  min-height: 1.45em;
+}
 .repertorio summary {
   display: flex;
   align-items: center;
@@ -1406,6 +1416,10 @@ p .selo {
     min-height: 100%;
     overflow: hidden auto;
     scrollbar-width: thin;
+  }
+  .painel[data-solta] .lances {
+    height: 150px;
+    min-height: 0;
   }
   .lances li {
     display: grid;

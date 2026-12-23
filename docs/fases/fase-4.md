@@ -17,9 +17,9 @@ Começou em 23/12/2026. A primeira versão de aberturas e finais veio adiantada 
 | Professor explica todo lance, dos dois lados, com classe, motivo, princípio e o que era melhor | Pronta |
 | Cores por classe no tabuleiro, na lista, no gráfico e na contagem da revisão | Pronta |
 | Teoria: 14 aulas com pergunta no tabuleiro, ligadas aos erros da revisão | Pronta |
-| Linhas próprias, montadas no tabuleiro e conferidas pelo motor | A fazer |
+| Linhas próprias, montadas no tabuleiro e conferidas pelo motor | Pronta |
 | Explorador com nomes e estatísticas | A fazer. Falta escolher a fonte e conferir a licença |
-| Mais linhas nas 10 aberturas, começando pelos buracos mais comuns | A fazer |
+| Mais linhas nas 10 aberturas: de 27 para 56, com motivo em cada lance e cada lance medido no motor | Pronta |
 | Restante do catálogo de planos | A fazer |
 | Currículo de finais completo, com cartões de revisão | A fazer |
 
@@ -29,3 +29,5 @@ Começou em 23/12/2026. A primeira versão de aberturas e finais veio adiantada 
 - A mesma posição por outra ordem de lances conta como repertório.
 - Um lance do rival só vira buraco das suas partidas a partir da segunda vez.
 - Nenhuma frequência de fora: os números são das últimas 200 partidas da pessoa.
+- Linha nova de uma abertura entra no fim da lista: o cartão de quem já estuda é pela posição na lista.
+- Linha própria convive com as do app, mesmo com outro lance na mesma posição.

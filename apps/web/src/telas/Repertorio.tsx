@@ -2,10 +2,11 @@ import { type AberturaDeEstudo, aberturasDeEstudo } from '@xadrez/content';
 import { type Cor, linhaEmPortugues, numerada, Partida } from '@xadrez/core';
 import { decorado } from '@xadrez/srs';
 import { useLiveQuery } from 'dexie-react-hooks';
-import type { ReactNode } from 'react';
-import { banco } from '../dados/banco.ts';
+import { type ReactNode, useState } from 'react';
+import { banco, type LinhaPropria } from '../dados/banco.ts';
 import { Miniatura } from '../tabuleiro/Tabuleiro.tsx';
 import {
+  apagarLinha,
   colocar,
   type LadoDoRepertorio,
   lerRepertorio,
@@ -29,7 +30,7 @@ export function Repertorio() {
   }, []);
   if (!lados) return <p className="pagina">Abrindo</p>;
   const proxima = lados.flatMap((l) => l.faltam).sort((a, b) => b.vezes - a.vezes)[0];
-  const vazio = lados.every((l) => !l.escolhidas.length);
+  const vazio = lados.every((l) => !l.escolhidas.length && !l.proprias.length);
   return (
     <div className="pagina repertorio">
       <header>
@@ -71,6 +72,7 @@ function Lado({
 }) {
   const { cor, escolhidas, semResposta, saidas } = lado;
   const tem = escolhidas.length > 0;
+  const temAlgo = tem || lado.proprias.length > 0;
   // O que já apareceu nas partidas fica só lá, com a contagem.
   const vistos = new Set(semResposta.slice(0, MOSTRAR).map((o) => o.lances.join()));
   const faltam = lado.lacunas.filter((l) => !vistos.has(l.lances.join()));
@@ -113,6 +115,19 @@ function Lado({
           </ul>
         </details>
       </section>
+      <section aria-labelledby={`minhas-${cor}`}>
+        <h3 id={`minhas-${cor}`}>Minhas linhas {quadro}</h3>
+        {lado.proprias.length > 0 && (
+          <ul className="lista com-botao">
+            {lado.proprias.map((l) => (
+              <Propria key={l.id} linha={l} estado={estados?.get(`abertura-${l.id}`)} />
+            ))}
+          </ul>
+        )}
+        <a className="b" href={`#/estudar/montar/${cor}`}>
+          Montar uma linha
+        </a>
+      </section>
       {tem && faltam.length > 0 && (
         <section aria-labelledby={`falta-${cor}`}>
           <h3 id={`falta-${cor}`}>Falta resposta {quadro}</h3>
@@ -123,7 +138,7 @@ function Lado({
           </ul>
         </section>
       )}
-      {tem && lado.partidas > 0 && (
+      {temAlgo && lado.partidas > 0 && (
         <section aria-labelledby={`jogou-${cor}`}>
           <h3 id={`jogou-${cor}`}>Nas suas partidas {quadro}</h3>
           {!semResposta.length && !saidas.length && (
@@ -193,6 +208,32 @@ function Linha(props: {
   );
 }
 
+function Propria({ linha, estado }: { linha: LinhaPropria; estado: string | undefined }) {
+  const [perguntou, setPerguntou] = useState(false);
+  return (
+    <li>
+      <a href={`#/estudar/linha/${linha.id}`}>
+        <Miniatura fen={Partida.deLances(linha.lances).fen} orientacao={linha.cor} />
+        <span>
+          <b>{linha.nome}</b>
+          <span className="suave">{numerada(linha.lances)}</span>
+          <span className="progresso">
+            {estado === 'firme' ? 'Decorada ✓' : estado ? 'Em revisão' : 'Ainda sem estudo'}
+          </span>
+        </span>
+      </a>
+      <button
+        type="button"
+        className="b"
+        aria-label={`${perguntou ? 'Confirmar: apagar' : 'Apagar'} ${linha.nome}`}
+        onClick={() => (perguntou ? void apagarLinha(linha.id) : setPerguntou(true))}
+      >
+        {perguntou ? 'Confirmar' : 'Apagar'}
+      </button>
+    </li>
+  );
+}
+
 /** Um lance do rival sem resposta no repertório. */
 function Buraco(props: {
   cor: Cor;
@@ -207,7 +248,7 @@ function Buraco(props: {
     <li>
       <a
         href={
-          primeira ? `#/licao/abertura/${primeira}` : `#/revisao/${partida?.id}/${lances.length}`
+          primeira ? `#/licao/abertura/${primeira}` : `#/estudar/montar/${cor}/${lances.join('-')}`
         }
       >
         <Miniatura fen={Partida.deLances(lances).fen} orientacao={cor} />
@@ -217,7 +258,7 @@ function Buraco(props: {
             {partida && `${vezesSuas(partida.vezes)}. `}
             {primeira
               ? `Quem responde: ${aberturas.map(nomeDe).join(' ou ')}.`
-              : 'O app ainda não tem linha para isto. Veja o que o motor sugere na revisão.'}
+              : 'O app não tem linha para isto. Toque para montar a sua resposta.'}
           </span>
         </span>
       </a>

@@ -142,10 +142,114 @@ const NOTAS: Record<string, string> = {
   Bg4: 'O bispo sai antes de o peão ir para e6.',
   f3: 'Segura e4 com peão, mas tira do cavalo a casa f3.',
   Bb4: 'Crava o cavalo que defende e4.',
+
+  // Sequência inteira: vale só para esta posição.
+  'e4 e5 Cf3 Cf6': 'Em vez de defender e5, as pretas atacam e4. É a Petrov.',
+  'e4 e5 Cf3 Cf6 Cxe5': 'Toma o peão. As pretas vão recuperar, mas em ordem certa.',
+  'e4 e5 Cf3 Cf6 Cxe5 d6':
+    'Expulsa o cavalo antes de tomar em e4. Tomar logo seria erro: a dama iria a e2.',
+  'e4 e5 Cf3 Cf6 Cxe5 d6 Cf3': 'O cavalo volta para a casa natural.',
+  'e4 e5 Cf3 Cf6 Cxe5 d6 Cf3 Cxe4': 'Agora sim, o peão volta. O material fica igual.',
+  'e4 e5 Cf3 Cf6 Cxe5 d6 Cf3 Cxe4 d4': 'Toma o centro e abre o bispo de c1.',
+  'e4 e5 Cf3 Cf6 Cxe5 d6 Cf3 Cxe4 d4 d5': 'Apoia o cavalo de e4.',
+  'e4 e5 Cf3 Cf6 Cxe5 d6 Cf3 Cxe4 d4 d5 Bd3': 'Desenvolve atacando o cavalo de e4.',
+  'e4 e5 Cf3 Cc6 Bc4 h6': 'Impede Cg5 e Bg5, mas gasta um lance sem desenvolver.',
+  'd4 d5 c4 e6 Cc3 c5': 'Contra-ataca d4. As pretas aceitam um peão isolado em troca de atividade.',
+  'd4 d5 c4 e6 Cc3 c5 cxd5': 'Troca para deixar um alvo em d5.',
+  'd4 d5 c4 e6 Cc3 c5 cxd5 exd5': 'O peão retoma, e o bispo de c8 respira.',
+  'd4 d5 c4 e6 Cc3 c5 cxd5 exd5 Cf3 Cc6': 'Desenvolve e aumenta a pressão em d4.',
+  'd4 d5 c4 e6 Cc3 c5 cxd5 exd5 Cf3 Cc6 g3': 'O bispo vai para g2, de onde ataca o peão de d5.',
+  'd4 d5 c4 c6 Cf3 Cf6 Cc3 e6': 'Firma d5 com dois peões. O bispo de c8 fica preso por enquanto.',
+  'd4 d5 c4 c6 Cf3 Cf6 Cc3 e6 e3 Cbd7': 'Prepara c5 ou e5 e apoia o cavalo de f6.',
+  'e4 c5 Cf3 e6': 'Prepara d5 e abre a diagonal do bispo de f8.',
+  'e4 c5 Cf3 d6 d4 cxd4 Cxd4 Cf6 Cc3 g6': 'O bispo vai para g7, na diagonal grande. É o Dragão.',
+  'e4 c5 Cf3 Cc6 d4 cxd4 Cxd4 Cf6 Cc3 e5':
+    'Expulsa o cavalo de d4 e toma espaço. O preço é a casa d5.',
+  'e4 c5 Cf3 Cc6 d4 cxd4 Cxd4 Cf6 Cc3 e5 Cdb5':
+    'O cavalo mira d6, a casa que o peão de e5 deixou fraca.',
+  'e4 c5 Cf3 Cc6 d4 cxd4 Cxd4 Cf6 Cc3 e5 Cdb5 d6': 'Tira a casa d6 do cavalo de b5.',
+  'e4 c5 Cf3 Cc6 d4 cxd4 Cxd4 Cf6 Cc3 e5 Cdb5 d6 Bg5':
+    'Pressiona o cavalo de f6, que cuida da casa d5.',
+  'e4 e6 d4 d5 e5 c5 c3 Cc6 Cf3 Bd7':
+    'O bispo sai do caminho da torre e pode ir a b5, para trocar uma peça ruim.',
+  'e4 c6 d4 d5 e5 c5 dxc5': 'Toma o peão. As pretas gastam lances para recuperar.',
+  'e4 c6 d4 d5 e5 c5 dxc5 e6': 'Abre o bispo de f8, que ataca c5.',
+  'e4 c6 d4 d5 e5 c5 dxc5 e6 Be3': 'Segura o peão de c5.',
+  'e4 c6 d4 d5 exd5 cxd5 c4': 'Ataca d5 na hora e abre o jogo.',
+  'e4 c6 d4 d5 exd5 cxd5 c4 Cf6': 'Desenvolve e defende d5.',
+  'e4 c6 d4 d5 exd5 cxd5 c4 Cf6 Cc3': 'Desenvolve e aumenta a pressão em d5.',
+  'e4 c6 d4 d5 exd5 cxd5 c4 Cf6 Cc3 e6': 'Reforça d5 e abre o bispo de f8.',
+  'e4 c6 Cc3 d5': 'Ataca e4, com o peão de c6 no apoio.',
+  'e4 c6 Cc3 d5 Cf3 Bg4 h3': 'Pergunta ao bispo: troca ou recua?',
+  'e4 c6 Cc3 d5 Cf3 Bg4 h3 Bxf3':
+    'Troca antes de fechar com e6. Os peões ficam nas casas claras, e esse bispo faria pouca falta.',
+  'e4 c6 Cc3 d5 Cf3 Bg4 h3 Bxf3 Dxf3': 'Retoma com a dama e mantém os peões inteiros.',
+  'd4 d5 c4 e6 Cf3 Cf6': 'Desenvolve e reforça d5.',
+  'd4 d5 c4 e6 Cf3 Cf6 g3 Be7 Bg2': 'O bispo pressiona d5 e toda a diagonal.',
+  'd4 d5 c4 e6 Cf3 Cf6 g3 Be7 Bg2 O-O O-O dxc4':
+    'Toma o peão. As brancas recuperam, mas gastam lances.',
+  'd4 d5 Cf3 Cf6 e3': 'Firma d4. O bispo de c1 fica atrás dos peões.',
+  'd4 d5 Cf3 Cf6 e3 e6 Bd3 c5 c3': 'Firma d4 e prepara e4.',
+  'e4 e5 Cc3': 'Desenvolve e guarda e4. O peão f ainda pode avançar.',
+  'e4 e5 Cc3 Cf6': 'Desenvolve e olha para e4 e d5.',
+  'e4 e5 Cc3 Cf6 f4': 'Ataca e5 pelo lado.',
+  'e4 e5 Cc3 Cf6 f4 d5': 'Responde no centro. Tomar em f4 daria e5, expulsando o cavalo.',
+  'e4 e5 Bc4 Cf6': 'Desenvolve atacando e4.',
+  'e4 e5 Bc4 Cf6 d3 c6': 'Prepara d5, que ataca o bispo de c4.',
+  'e4 e5 d4 exd4 Dxd4': 'Retoma, mas a dama sai cedo demais.',
+  'e4 e5 d4 exd4 Dxd4 Cc6': 'Desenvolve atacando a dama. Um lance de graça.',
+  'e4 e5 d4 exd4 Dxd4 Cc6 De3': 'A dama foge e olha para a coluna do rei.',
+  'e4 e5 d4 exd4 Dxd4 Cc6 De3 Cf6': 'Mais uma peça no jogo, enquanto as brancas só moveram a dama.',
+  'e4 e5 Cf3 Cc6 Cc3': 'Desenvolve e defende e4. Sem pressa.',
+  'e4 e5 Cf3 Cc6 Cc3 Cf6 Bb5': 'O bispo pressiona o cavalo que defende e5.',
+  'e4 e5 Cf3 Cc6 Bb5 a6 Bxc6': 'Troca o bispo para dobrar os peões das pretas.',
+  'e4 e5 Cf3 Cc6 Bb5 a6 Bxc6 dxc6': 'Retoma para abrir a dama e o bispo de c8.',
+  'e4 e5 Cf3 Cc6 Bb5 a6 Bxc6 dxc6 O-O': 'Rei seguro. Agora tomar em e5 virou ameaça.',
+  'e4 e5 Cf3 Cc6 Bb5 a6 Bxc6 dxc6 O-O f6': 'Defende e5 com firmeza.',
+  'e4 e5 Dh5': 'Ataca e5 e mira f7. Parece forte, mas a dama vai ser perseguida.',
+  'e4 e5 Dh5 Cc6': 'Defende e5 com uma peça nova.',
+  'e4 e5 Dh5 Cc6 Bc4': 'Ameaça mate em f7.',
+  'e4 e5 Dh5 Cc6 Bc4 g6': 'Fecha a linha da dama até f7 e ataca a dama.',
+  'e4 e5 Dh5 Cc6 Bc4 g6 Df3': 'Volta a ameaçar mate em f7.',
+  'e4 e5 Dh5 Cc6 Bc4 g6 Df3 Cf6': 'Bloqueia a coluna f e desenvolve. A ameaça acabou.',
+  'e4 c5 Cf3 d6 d4 cxd4 Cxd4 Cf6 Cc3 a6 Be3 e5':
+    'Expulsa o cavalo de d4 e toma espaço. O preço é a casa d5.',
+  'e4 c5 Cf3 d6 d4 cxd4 Cxd4 Cf6 Cc3 a6 Be3 e5 Cb3 Be6':
+    'Vigia d5, a casa que o avanço deixou fraca.',
+  'e4 c5 Cf3 d6 d4 cxd4 Cxd4 Cf6 Cc3 a6 Bc4 e6': 'Fecha a diagonal que aponta para f7.',
+  'e4 c5 Cf3 d6 d4 cxd4 Cxd4 Cf6 Cc3 a6 Bc4 e6 Bb3': 'O bispo sai do alcance de b5 e d5.',
+  'e4 c5 Cf3 d6 d4 cxd4 Cxd4 Cf6 Cc3 a6 Bc4 e6 Bb3 b5':
+    'Ganha espaço e abre a casa b7 para o bispo.',
+  'e4 c5 c3': 'Prepara d4 para retomar com o peão de c3.',
+  'e4 c5 c3 d5': 'Ataca e4 na hora. O cavalo branco não tem mais a casa c3 para atacar a dama.',
+  'e4 c5 c3 d5 exd5 Dxd5': 'A dama retoma e fica bem no centro.',
+  'e4 c5 c3 d5 exd5 Dxd5 d4': 'Toma o centro. Se houver troca, o peão de c3 retoma.',
+  'e4 c5 c3 d5 exd5 Dxd5 d4 Cf6': 'Desenvolve e controla e4.',
+  'e4 c5 Cc3': 'Desenvolve sem abrir o centro. É a Siciliana Fechada.',
+  'e4 c5 Cc3 Cc6': 'Desenvolve e vigia d4.',
+  'e4 c5 Cc3 Cc6 g3 g6 Bg2': 'O bispo apoia e4 e a casa d5.',
+  'e4 c5 Cc3 Cc6 g3 g6 Bg2 Bg7': 'O bispo toma a diagonal grande e controla d4.',
+  'e4 c5 Cc3 Cc6 g3 g6 Bg2 Bg7 d3 d6': 'Segura e5 e abre o bispo de c8.',
+  'e4 c5 d4 cxd4 c3': 'Oferece um peão para desenvolver rápido. É o Gambito Morra.',
+  'e4 c5 d4 cxd4 c3 Cf6': 'Recusa o convite e ataca e4.',
+  'e4 c5 d4 cxd4 c3 Cf6 e5': 'Avança e ataca o cavalo.',
+  'e4 c5 d4 cxd4 c3 Cf6 e5 Cd5': 'O cavalo fica firme no centro.',
+  'e4 c5 Cf3 d6 Bb5+': 'Dá xeque e desenvolve. As brancas querem rocar logo.',
+  'e4 c5 Cf3 d6 Bb5+ Bd7': 'Bloqueia o xeque e propõe a troca.',
+  'e4 c5 Cf3 d6 Bb5+ Bd7 Bxd7+': 'Troca os bispos de casas claras.',
+  'e4 c5 Cf3 d6 Bb5+ Bd7 Bxd7+ Dxd7': 'Retoma com a dama e guarda c6 para o cavalo de b8.',
+  'd4 Cf6 Bf4 e6 e3 c5 c3 Cc6 Cd2 d5': 'Toma o centro. A posição é a mesma de quem começa com d5.',
+  'd4 d5 Bf4 c5 e3 Cc6 c3 Db6 Db3': 'Defende b2 e propõe trocar as damas.',
+  'e4 e5 Bc4': 'O bispo mira f7 antes mesmo de o cavalo sair.',
+  'e4 e5 Bc4 Cf6 d3 c6 Cf3 d5': 'Toma o centro atacando o bispo e o peão de e4.',
+  'e4 c5 Cf3 d6 d4 cxd4 Cxd4 Cf6 Cc3 a6 Bc4':
+    'O bispo mira f7. É a linha mais direta contra a Najdorf.',
 };
 
 /** O motivo do último lance de `sans`, pela chave mais longa que serve. */
 export function notaDoLance(sans: readonly string[]): string | undefined {
+  const exata = NOTAS[sans.join(' ')];
+  if (exata) return exata;
   for (let n = Math.min(4, sans.length); n > 0; n--) {
     const nota = NOTAS[sans.slice(-n).join(' ')];
     if (nota) return nota;

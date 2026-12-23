@@ -55,7 +55,7 @@ test('aprende uma linha com a seta, repete de memória e ela entra na revisão',
   await expect(page.getByText('Você tem mais espaço no centro.')).toBeVisible();
   await page.screenshot({ path: 'capturas/linha-fim-360.png' });
   await page.getByRole('button', { name: 'Voltar para Estudar' }).click();
-  await expect(page.getByText('1 de 3 linhas')).toBeVisible();
+  await expect(page.getByText('1 de 6 linhas')).toBeVisible();
   await page.goto('/#/hoje');
   await expect(page.locator('.passos li[data-estado="feito"]')).toHaveCount(1);
 });

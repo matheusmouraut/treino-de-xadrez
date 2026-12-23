@@ -21,6 +21,7 @@ import { TelaDaRevisao } from './telas/Revisao.tsx';
 import { Sessao } from './telas/Sessao.tsx';
 import { Treinar } from './telas/Treinar.tsx';
 import { Repertorio } from './telas/Repertorio.tsx';
+import { MontarLinha } from './telas/MontarLinha.tsx';
 import { Perfil } from './telas/Perfil.tsx';
 
 const TITULOS: Record<Rota['tela'], string> = {
@@ -36,6 +37,7 @@ const TITULOS: Record<Rota['tela'], string> = {
   creditos: 'Sobre os mestres',
   estudar: 'Estudar',
   linha: 'Abertura',
+  montar: 'Montar linha',
   repertorio: 'Meu repertório',
   final: 'Final',
   conversa: 'Sobre você',
@@ -64,7 +66,7 @@ const DESTINOS = [
     rota: 'estudar',
     nome: 'Estudar',
     peca: 'bishop',
-    telas: ['estudar', 'repertorio', 'licao', 'linha', 'final'],
+    telas: ['estudar', 'repertorio', 'licao', 'linha', 'montar', 'final'],
   },
   { rota: 'perfil', nome: 'Perfil', peca: 'king', telas: ['perfil', 'aparencia', 'importar'] },
 ] as const;
@@ -78,6 +80,7 @@ const COM_TABULEIRO = new Set<Rota['tela']>([
   'volta',
   'licao',
   'linha',
+  'montar',
   'final',
 ]);
 
@@ -146,6 +149,12 @@ export function App() {
           <Repertorio />
         ) : rota.tela === 'linha' ? (
           <EstudarLinha key={rota.id} id={rota.id} />
+        ) : rota.tela === 'montar' ? (
+          <MontarLinha
+            key={`${rota.cor}${rota.lances.join()}`}
+            cor={rota.cor}
+            comeco={rota.lances}
+          />
         ) : rota.tela === 'final' ? (
           <Final key={rota.id} id={rota.id} />
         ) : tela === 'treinar' ? (

@@ -63,6 +63,21 @@ const criar = (): AberturaDeEstudo[] => [
         'e4 e5 Cf3 Cc6 Bc4 Be7 d4 d6 O-O',
         'Você tem mais espaço no centro. Desenvolva o cavalo em c3 e mantenha a tensão.',
       ],
+      [
+        'Petrov',
+        'e4 e5 Cf3 Cf6 Cxe5 d6 Cf3 Cxe4 d4 d5 Bd3',
+        'Roque e ataque o cavalo de e4 com c4 e Te1. Ele está bonito, mas sem base firme.',
+      ],
+      [
+        'Philidor',
+        'e4 e5 Cf3 d6 d4 exd4 Cxd4 Cf6 Cc3',
+        'Você tem mais espaço. Bispo em e2, roque e peão em f4 quando estiver pronto.',
+      ],
+      [
+        'Com ...h6',
+        'e4 e5 Cf3 Cc6 Bc4 h6 d4 exd4 Cxd4',
+        'As pretas gastaram um lance na borda. Desenvolva rápido: cavalo em c3 e roque.',
+      ],
     ],
   ),
   abertura(
@@ -97,6 +112,16 @@ const criar = (): AberturaDeEstudo[] => [
         'd4 d5 c4 e5 dxe5 d4 Cf3 Cc6 g3',
         'Bispo em g2 e roque. O peão de d4 das pretas vira alvo.',
       ],
+      [
+        'Tarrasch',
+        'd4 d5 c4 e6 Cc3 c5 cxd5 exd5 Cf3 Cc6 g3',
+        'Bispo em g2 e roque. O peão de d5 vai ficar isolado: bloqueie em d4 e ataque.',
+      ],
+      [
+        'Semieslava',
+        'd4 d5 c4 c6 Cf3 Cf6 Cc3 e6 e3 Cbd7 Bd3',
+        'Roque e prepare e4. Se as pretas tomarem em c4, retome com o bispo.',
+      ],
     ],
   ),
   abertura(
@@ -115,6 +140,16 @@ const criar = (): AberturaDeEstudo[] => [
         'Contra ...g6',
         'd4 Cf6 Bf4 g6 e3 Bg7 Cf3 O-O Be2 d6 h3',
         'O lance h3 guarda uma casa de fuga para o bispo de f4. Roque e avance em c4.',
+      ],
+      [
+        'Contra ...e6',
+        'd4 Cf6 Bf4 e6 e3 c5 c3 Cc6 Cd2 d5 Cgf3',
+        'É a mesma formação de sempre. Bispo em d3, cavalo em e5 e roque.',
+      ],
+      [
+        'Contra ...Db6',
+        'd4 d5 Bf4 c5 e3 Cc6 c3 Db6 Db3',
+        'Ofereça a troca de damas. Se elas trocarem em b3, a coluna a se abre para a sua torre.',
       ],
     ],
   ),
@@ -135,6 +170,26 @@ const criar = (): AberturaDeEstudo[] => [
         'e4 c5 Cf3 Cc6 d4 cxd4 Cxd4 Cf6 Cc3 d6 Be2',
         'Não troque o cavalo de d4 sem motivo. Prepare f4 depois do roque.',
       ],
+      [
+        'Com ...e6',
+        'e4 c5 Cf3 e6 d4 cxd4 Cxd4 Cf6 Cc3 d6 Be2',
+        'Roque, bispo em e3 e peão em f4. As pretas são sólidas, e você tem mais espaço.',
+      ],
+      [
+        'Dragão',
+        'e4 c5 Cf3 d6 d4 cxd4 Cxd4 Cf6 Cc3 g6 Be3 Bg7 Be2',
+        'Roque e jogue f4, ou leve um cavalo a d5. Cuide da diagonal do bispo de g7.',
+      ],
+      [
+        'Com ...e5',
+        'e4 c5 Cf3 Cc6 d4 cxd4 Cxd4 Cf6 Cc3 e5 Cdb5 d6 Bg5',
+        'A casa d5 é sua. Troque em f6 se isso ajudar a pôr um cavalo lá.',
+      ],
+      [
+        'Dragão acelerado',
+        'e4 c5 Cf3 Cc6 d4 cxd4 Cxd4 g6 Cc3 Bg7 Be3',
+        'Bispo em e2 ou c4 e roque. Não deixe as pretas avançarem ...d5 de graça.',
+      ],
     ],
   ),
   abertura(
@@ -149,6 +204,11 @@ const criar = (): AberturaDeEstudo[] => [
         'e4 e6 d4 d5 e5 c5 c3 Cc6 Cf3 Db6 a3',
         'Prepare b4 para ganhar espaço. Defenda d4, que é o alvo das pretas.',
       ],
+      [
+        'Com ...Bd7',
+        'e4 e6 d4 d5 e5 c5 c3 Cc6 Cf3 Bd7 Be2',
+        'Roque. O peão de d4 continua sendo o alvo, então mantenha a defesa em dia.',
+      ],
     ],
   ),
   abertura(
@@ -162,6 +222,11 @@ const criar = (): AberturaDeEstudo[] => [
         'Linha principal',
         'e4 c6 d4 d5 e5 Bf5 Cf3 e6 Be2 c5 Be3',
         'Roque e responda à pressão em d4. O cavalo de b1 vai para d2.',
+      ],
+      [
+        'Com ...c5',
+        'e4 c6 d4 d5 e5 c5 dxc5 e6 Be3',
+        'Segure o peão de c5 enquanto puder e desenvolva. As pretas gastam tempo para recuperar.',
       ],
     ],
   ),
@@ -192,6 +257,16 @@ const criar = (): AberturaDeEstudo[] => [
         'e4 c6 d4 d5 f3 e6 Cc3 Bb4',
         'O avanço f3 enfraquece o rei branco. Pressione o centro com ...c5 mais tarde.',
       ],
+      [
+        'Ataque Panov',
+        'e4 c6 d4 d5 exd5 cxd5 c4 Cf6 Cc3 e6 Cf3 Be7',
+        'Roque. Se o peão de d4 das brancas ficar isolado, bloqueie em d5 com um cavalo.',
+      ],
+      [
+        'Dois Cavalos',
+        'e4 c6 Cc3 d5 Cf3 Bg4 h3 Bxf3 Dxf3 e6',
+        'As brancas têm o par de bispos. Mantenha a posição fechada, com ...Cf6 e ...Cd7.',
+      ],
     ],
   ),
   abertura(
@@ -215,6 +290,16 @@ const criar = (): AberturaDeEstudo[] => [
         'Contra o Londres',
         'd4 d5 Bf4 Cf6 e3 c5 c3 Cc6 Cd2 e6 Cgf3 Bd6',
         'Ofereça a troca do bispo bom das brancas. Depois pense em ...e5.',
+      ],
+      [
+        'Catalã',
+        'd4 d5 c4 e6 Cf3 Cf6 g3 Be7 Bg2 O-O O-O dxc4',
+        'O bispo de g2 manda na diagonal. Responda com ...a6 e ...b5 e leve o seu a b7.',
+      ],
+      [
+        'Contra o Colle',
+        'd4 d5 Cf3 Cf6 e3 e6 Bd3 c5 c3 Cc6',
+        'Bispo em d6 e roque. Fique de olho no avanço e4 das brancas.',
       ],
     ],
   ),
@@ -245,6 +330,36 @@ const criar = (): AberturaDeEstudo[] => [
         'e4 e5 f4 d5 exd5 exf4 Cf3 Cf6',
         'Devolva o peão se preciso. Desenvolva rápido com ...Bd6 e roque.',
       ],
+      [
+        'Contra a Vienense',
+        'e4 e5 Cc3 Cf6 f4 d5',
+        'Responda ao ataque no lado com golpe no centro. Depois, cavalo em e4 e desenvolvimento rápido.',
+      ],
+      [
+        'Contra a Abertura do Bispo',
+        'e4 e5 Bc4 Cf6 d3 c6 Cf3 d5',
+        'Você ganhou o centro. Bispo em d6 ou e7 e roque.',
+      ],
+      [
+        'Contra a Abertura Central',
+        'e4 e5 d4 exd4 Dxd4 Cc6 De3 Cf6',
+        'A dama branca saiu cedo e já perdeu tempo. Bispo em b4 e roque.',
+      ],
+      [
+        'Quatro Cavalos',
+        'e4 e5 Cf3 Cc6 Cc3 Cf6 Bb5 Bb4',
+        'Posição simétrica. Roque, ...d6 e procure a hora de quebrar a simetria.',
+      ],
+      [
+        'Espanhola das trocas',
+        'e4 e5 Cf3 Cc6 Bb5 a6 Bxc6 dxc6 O-O f6',
+        'Você tem o par de bispos em troca dos peões dobrados. Abra o jogo aos poucos.',
+      ],
+      [
+        'Contra a dama em h5',
+        'e4 e5 Dh5 Cc6 Bc4 g6 Df3 Cf6',
+        'O mate em f7 está defendido. Ataque a dama com ...Cd4 ou desenvolva com ...Bg7.',
+      ],
     ],
   ),
   abertura(
@@ -263,6 +378,36 @@ const criar = (): AberturaDeEstudo[] => [
         'Contra Bg5',
         'e4 c5 Cf3 d6 d4 cxd4 Cxd4 Cf6 Cc3 a6 Bg5 e6 f4 Be7',
         'Expanda com ...b5 e use a coluna c. Cuidado com e5.',
+      ],
+      [
+        'Contra Be3',
+        'e4 c5 Cf3 d6 d4 cxd4 Cxd4 Cf6 Cc3 a6 Be3 e5 Cb3 Be6',
+        'Bispo em e7, roque e ...Cbd7. A luta é pela casa d5.',
+      ],
+      [
+        'Contra Bc4',
+        'e4 c5 Cf3 d6 d4 cxd4 Cxd4 Cf6 Cc3 a6 Bc4 e6 Bb3 b5',
+        'Bispo em b7 ou e7. O avanço ...b4 pode expulsar o cavalo que defende e4.',
+      ],
+      [
+        'Contra a Alapin',
+        'e4 c5 c3 d5 exd5 Dxd5 d4 Cf6',
+        'A dama em d5 fica segura, porque o peão de c3 tira a casa do cavalo. Siga com ...e6 e ...Cc6.',
+      ],
+      [
+        'Contra a Fechada',
+        'e4 c5 Cc3 Cc6 g3 g6 Bg2 Bg7 d3 d6',
+        'Jogue na ala da dama com ...Tb8 e ...b5. As brancas atacam do outro lado.',
+      ],
+      [
+        'Contra o Gambito Morra',
+        'e4 c5 d4 cxd4 c3 Cf6 e5 Cd5',
+        'Devolva a atenção ao centro: o cavalo em d5 é forte. Siga com ...d6 ou ...e6.',
+      ],
+      [
+        'Contra Bb5+',
+        'e4 c5 Cf3 d6 Bb5+ Bd7 Bxd7+ Dxd7',
+        'Sem o bispo de casas claras, ponha peões nas casas claras. Cavalo em f6 e ...g6 servem bem.',
       ],
     ],
   ),

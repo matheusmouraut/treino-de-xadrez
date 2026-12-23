@@ -5,7 +5,6 @@ import {
   EXEMPLOS_DE_PLANO,
   FINAIS,
   lancesDaDemonstracao,
-  notaDoLance,
   PADROES_DE_MATE,
   type PassoDeTeoria,
   TEORIA,
@@ -15,6 +14,7 @@ import {
   type Exercicio,
   FEN_INICIAL,
   linhaEmPortugues,
+  motivoDoLance,
   narrar,
   Partida,
   planoPorId,
@@ -23,6 +23,7 @@ import {
 } from '@xadrez/core';
 import { attacks } from 'chessops/attacks';
 import { makeSquare, parseSquare } from 'chessops/util';
+import { notaDaAbertura } from '../revisao/notas.ts';
 import { calmas, exemplosDeTema, matesDoPadrao } from '../treino/extras.ts';
 
 export type TipoDeLicao = 'tema' | 'padrao' | 'abertura' | 'final' | 'plano' | 'teoria';
@@ -67,10 +68,13 @@ const doExercicio = (e: Exercicio, i: number): ExemploDaLicao => ({
   }),
 });
 
-/** Os motivos de cada lance de uma linha de abertura. */
+/** Os motivos de cada lance de uma linha: a nota escrita ou, sem ela, o que o lance faz. */
 export const notasDaLinha = (lances: string[]): (string | undefined)[] => {
-  const sans = linhaEmPortugues(Partida.nova().posicao, lances);
-  return sans.map((_, i) => notaDoLance(sans.slice(0, i + 1)));
+  const partida = Partida.deLances(lances);
+  return lances.map(
+    (uci, i) =>
+      notaDaAbertura(partida, i) || motivoDoLance(partida.ate(i), [uci]).texto || undefined,
+  );
 };
 
 async function deTema(id: string): Promise<Licao | null> {
