@@ -20,7 +20,7 @@ test('mapa vazio diz que não sabe e convida a revisar', async ({ page }) => {
   // A partida foi gravada por fora do app: recarrega para ele ler o banco.
   await page.goto('/#/perfil');
   await page.reload();
-  await expect(page.getByText('Uma só não basta para concluir nada')).toBeVisible();
+  await expect(page.getByText('Uma vez só não basta para concluir nada')).toBeVisible();
   await expect(page.locator('.areas summary .suave')).toHaveText(Array(7).fill('Ainda não sei'));
   await page.getByRole('button', { name: 'Analisar 1 partida' }).click();
   await expect(page.locator('.fila')).toHaveCount(0, { timeout: 45_000 });

@@ -647,23 +647,23 @@ p .selo {
   gap: 28px;
   align-content: start;
 }
-.perfil dl {
+:is(.perfil, .relatorio) dl {
   margin-bottom: 14px;
 }
-.perfil dl > div {
+:is(.perfil, .relatorio) dl > div {
   display: flex;
   justify-content: space-between;
   gap: 18px;
   padding: 9px 0;
   border-top: 2px solid var(--linha);
 }
-.perfil dt {
+:is(.perfil, .relatorio) dt {
   flex: none;
 }
 .perfil dt::first-letter {
   text-transform: uppercase;
 }
-.perfil dd {
+:is(.perfil, .relatorio) dd {
   text-align: right;
 }
 .perfil section > p {
@@ -1043,7 +1043,7 @@ textarea.campo {
   border-color: var(--ac);
   background: linear-gradient(0deg, var(--ac) 60%, transparent 60%);
 }
-.esperando .grande {
+:is(.esperando, .descoberta) .grande {
   font: 900 3rem/1 var(--titulo);
 }
 .placar {
@@ -1709,4 +1709,23 @@ textarea.campo {
   .painel[data-professor='true'] {
     grid-template-rows: auto auto minmax(110px, 1fr) auto auto;
   }
+}
+
+/* Descoberta, tema da semana e relatório */
+.mudancas li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 2px solid var(--linha);
+}
+.descoberta section {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.tema-da-semana h2 + p {
+  margin-bottom: 10px;
+}
+.tema-da-semana .passos + .b {
+  margin-top: 10px;
 }

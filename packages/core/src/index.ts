@@ -25,3 +25,6 @@ export * from './duelo.ts';
 export * from './conquistas.ts';
 export * from './dia.ts';
 export * from './embaralhada.ts';
+export * from './sondagem.ts';
+export * from './prioridade.ts';
+export * from './relatorio.ts';

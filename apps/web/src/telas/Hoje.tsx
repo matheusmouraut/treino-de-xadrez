@@ -3,20 +3,22 @@ import {
   type Cor,
   FEN_INICIAL,
   HABILIDADES,
-  montarMapa,
   Partida,
   sequencia,
-  provasDosEventos,
-  TEMAS,
+  diasAteConferir,
+  respostasEmAberto,
+  temaDaSemana,
 } from '@xadrez/core';
 import { Azulejo, PeaoProfessor } from '@xadrez/ui';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { banco, partidaDe } from '../dados/banco.ts';
+import { motivos } from './Tema.tsx';
 import { nomeDoRival } from '../dados/exportar.ts';
 import { Miniatura } from '../tabuleiro/Tabuleiro.tsx';
 import { cicloAtual, estadoDe } from '../treino/ciclos.ts';
 import { proximaDoRepertorio } from '../treino/repertorio.ts';
-import { exemplosDeTema } from '../treino/extras.ts';
+import { calmas, exemplosDeTema } from '../treino/extras.ts';
+import { passosDaTrilha } from '../treino/trilha.ts';
 import { POR_SESSAO, REVISAO_MAXIMA } from '../treino/dados.ts';
 
 type Passo = {
@@ -65,10 +67,14 @@ async function planoDeHoje(): Promise<Passo[]> {
     });
   }
 
-  const fraca = montarMapa(provasDosEventos(eventos), agora).find(
-    (x) => x.estado === 'treinar' && x.habilidade in TEMAS,
-  );
-  const [amostra] = await exemplosDeTema(fraca?.habilidade ?? 'garfo');
+  const tema = temaDaSemana(eventos, agora);
+  const trilha = passosDaTrilha(tema.habilidade, eventos, agora);
+  // Sem motivo para o tema, a tática misturada ensina mais sobre a pessoa.
+  const doTema = trilha.find((p) => p.tipo === 'treino' && (!p.feito || minutosPorDia === 60));
+  const pratica = tema.motivos.length || tema.escolhido ? doTema : undefined;
+  const assunto = pratica?.href.slice('#/treinar/'.length);
+  const [amostra] =
+    assunto === 'posicao-calma' ? await calmas() : await exemplosDeTema(assunto ?? 'garfo');
   const taticas = treinos.filter((e) => ['misto', 'tema', 'ciclo'].includes(e.modo)).length;
   // Quem começou um ciclo escolheu a própria tática: ele entra no lugar da sugerida.
   const andamento = ciclo && estadoDe(ciclo);
@@ -92,20 +98,34 @@ async function planoDeHoje(): Promise<Passo[]> {
   } else
     passos.push({
       id: 'tatica',
-      nome: fraca
-        ? `Treinar ${HABILIDADES[fraca.habilidade].nome.toLowerCase()}`
-        : 'Tática misturada',
-      porque: fraca
-        ? 'É o que mais falhou nas suas partidas e treinos.'
+      nome: pratica?.nome ?? 'Tática misturada',
+      porque: pratica
+        ? `Do tema da semana: ${HABILIDADES[tema.habilidade].nome.toLowerCase()}.`
         : 'Dez posições no seu nível, sem dizer o tema.',
       minutos: 8,
-      href: `#/treinar/${fraca ? fraca.habilidade : 'misto'}`,
+      href: `#/treinar/${assunto ?? 'misto'}`,
       feito: taticas >= POR_SESSAO,
       fen: amostra?.fen ?? FEN_INICIAL,
       cor: amostra?.cor ?? 'white',
     });
 
-  const estudou = treinos.some((e) => e.modo === 'abertura' || e.modo === 'final');
+  if (minutosPorDia === 60 && passos.at(-1)?.href !== '#/treinar/misto') {
+    passos.push({
+      id: 'misto',
+      nome: 'Tática misturada',
+      porque: 'Sem dizer o tema, como na partida.',
+      minutos: 8,
+      href: '#/treinar/misto',
+      feito: treinos.filter((e) => e.modo === 'misto').length >= POR_SESSAO,
+      fen: FEN_INICIAL,
+      cor: 'white',
+    });
+  }
+
+  const estudou =
+    treinos.some((e) => e.modo === 'abertura' || e.modo === 'final') ||
+    hoje.some((e) => e.tipo === 'aula-feita');
+  const aula = trilha.find((p) => !p.feito && p.tipo !== 'treino' && p.tipo !== 'jogo');
   const sabidas = new Set(cartoes.map((c) => c.id));
   const feitos = new Set(
     eventos.flatMap((e) =>
@@ -138,6 +158,8 @@ async function planoDeHoje(): Promise<Passo[]> {
       fen: rever.fen,
       cor: rever.cor,
     });
+  } else if (aula && !estudou) {
+    passos.push({ ...aula, id: 'estudo' });
   } else if (final && (querFinal || !linha)) {
     passos.push({
       id: 'estudo',
@@ -181,11 +203,17 @@ async function planoDeHoje(): Promise<Passo[]> {
 
 export function Hoje() {
   const passos = useLiveQuery(planoDeHoje, []);
-  const dias = useLiveQuery(
-    async () => sequencia(await banco.eventos.toArray(), Date.now()).atual,
-    [],
-  );
-  if (!passos) return <p className="pagina">Abrindo</p>;
+  const extra = useLiveQuery(async () => {
+    const eventos = await banco.eventos.toArray();
+    const agora = Date.now();
+    return {
+      dias: sequencia(eventos, agora).atual,
+      conferir: diasAteConferir(eventos, agora),
+      abertas: respostasEmAberto(eventos).length,
+      tema: temaDaSemana(eventos, agora),
+    };
+  }, []);
+  if (!passos || !extra) return <p className="pagina">Abrindo</p>;
   const proximo = passos.find((p) => !p.feito);
   const falta = passos.filter((p) => !p.feito).reduce((n, p) => n + p.minutos, 0);
   return (
@@ -201,9 +229,26 @@ export function Hoje() {
             {proximo
               ? `${passos.length} passos, cerca de ${falta} minutos.`
               : 'O plano de hoje está completo. O que vier agora é extra.'}
-            {!!dias && dias > 1 && ` Você está há ${dias} dias seguidos no xadrez.`}
+            {extra.dias > 1 && ` Você está há ${extra.dias} dias seguidos no xadrez.`}
           </p>
         </header>
+        {(!extra.conferir || extra.abertas > 0) && (
+          <a className="porta" href="#/descoberta">
+            <span>
+              <b>
+                {extra.conferir === null ? 'Descubra seu ponto de partida' : 'Conferência mensal'}
+              </b>
+              <span>
+                {extra.abertas
+                  ? `Você parou na posição ${extra.abertas + 1}. Continua de onde parou.`
+                  : extra.conferir === null
+                    ? 'Dez minutos de posições para o plano começar no seu nível.'
+                    : 'Posições novas para saber se o avanço é real.'}
+              </span>
+            </span>
+            <span className="b">{extra.abertas ? 'Continuar' : 'Começar'}</span>
+          </a>
+        )}
         <ol className="passos">
           {passos.map((p) => {
             const agora = p === proximo;
@@ -224,6 +269,13 @@ export function Hoje() {
             );
           })}
         </ol>
+        <a className="porta" href="#/tema">
+          <span>
+            <b>Tema da semana: {HABILIDADES[extra.tema.habilidade].nome.toLowerCase()}</b>
+            <span>{extra.tema.escolhido ? 'Você escolheu.' : motivos(extra.tema)}</span>
+          </span>
+          <span className="b">Ver a trilha</span>
+        </a>
         <a className="porta" href="#/treinar/dia">
           <span>
             <b>Exercício do dia</b>

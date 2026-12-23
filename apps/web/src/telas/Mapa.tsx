@@ -14,7 +14,7 @@ import { banco, type Registro } from '../dados/banco.ts';
 import { analisarFila, partidasPorAnalisar } from '../revisao/provar.ts';
 import { contar, dataCurta } from '../textos.ts';
 
-const ESTADOS: Record<Estado, string> = {
+export const ESTADOS: Record<Estado, string> = {
   'nao-sei': 'Ainda não sei',
   treinar: 'Precisa de treino',
   oscila: 'Oscila',
@@ -37,7 +37,10 @@ const ATENCAO: Estado[] = ['treinar', 'revisar', 'oscila', 'indo-bem', 'firme'];
 export function Mapa() {
   const dados = useLiveQuery(async () => {
     const [eventos, ids, porRever] = await Promise.all([
-      banco.eventos.where('tipo').anyOf('partida-analisada', 'momento-revisto').toArray(),
+      banco.eventos
+        .where('tipo')
+        .anyOf('partida-analisada', 'momento-revisto', 'exercicio-feito')
+        .toArray(),
       banco.partidas.toCollection().primaryKeys(),
       partidasPorAnalisar(),
     ]);
@@ -58,7 +61,7 @@ export function Mapa() {
       <h2 id="mapa">O que você sabe</h2>
       <p>
         {conhecidas === 0
-          ? 'O mapa se forma com as partidas analisadas. Uma só não basta para concluir nada.'
+          ? 'O mapa se forma com partidas analisadas e treinos de dias diferentes. Uma vez só não basta para concluir nada.'
           : `${contar(conhecidas, 'habilidade com resposta', 'habilidades com resposta')} de ${mapa.length}.`}
       </p>
       {porRever.length > 0 && <Analisar fila={porRever} />}
@@ -176,7 +179,7 @@ function Linha({ no, existem }: { no: NoMapa; existem: Set<string> }) {
         <p className="suave">
           {ultima
             ? `${contar(certas, 'acerto', 'acertos')} e ${contar(erros, 'erro', 'erros')}, o último em ${dataCurta(ultima.quando)}.`
-            : 'Ainda não apareceu em uma partida analisada.'}
+            : 'Ainda não apareceu em partida analisada nem em treino.'}
           {falta.length > 0 && ` Para firmar: ${falta.join(' e ')}.`}
         </p>
         {paraVer.length > 0 && (

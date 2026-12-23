@@ -71,3 +71,20 @@ Doze personagens contra o bot neutro do mesmo rating, 480 partidas. Com 40 parti
 ## Repetir
 
 `pnpm --filter motores calibrar 24 calibracao/resultado.json escala` leva cerca de 12 minutos. Não rode outra coisa pesada junto. Troque `escala` por `personagens` para o segundo torneio.
+
+## Previsão do mapa de habilidades
+
+Medida em 23/12/2026, com **jogadores simulados, não pessoas**: 150 por linha, cada um com 25 partidas. Antes de cada prova, o mapa e um rating único dizem a chance de acerto. O número é o erro quadrático médio: menor é melhor, e chutar 50% dá 0,250.
+
+| Diferença entre as habilidades da pessoa | Mapa | Rating único |
+|---|---|---|
+| Nenhuma | 0,241 | 0,232 |
+| Pequena | 0,228 | 0,229 |
+| Média | 0,211 | 0,232 |
+| Grande | 0,194 | 0,239 |
+
+O mapa ganha quando a pessoa é boa em umas coisas e ruim em outras, e perde pouco quando ela é igual em tudo.
+
+## Descoberta
+
+Em 400 jogadores simulados, o erro médio do nível caiu de 292 pontos (só o palpite) para 89. A faixa mostrada, que promete 80%, conteve o nível real em 77%. Repetida sem mudança de nível, a conferência disse "mudou" em 19% das vezes, o esperado para essa faixa.

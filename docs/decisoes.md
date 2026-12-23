@@ -77,3 +77,7 @@
 | Peças sorteadas sem roque, no lugar do Chess960 completo | O roque do Chess960 pede outra escrita de lance no app, no Maia e no Stockfish. Sem roque, tudo funciona com o que já existe, e a tela diz isso | Chamar de Chess960 sem ser |
 | Na simultânea, o rival pensa quando você chega à mesa | É como em uma simultânea de verdade, e só um motor trabalha por vez | Todos os motores juntos |
 | "Bispo ruim" exige dois peões centrais próprios, travados e na cor do bispo | Contar só peões da mesma cor chamava de ruim qualquer bispo na abertura | Contar peões |
+| Descoberta e conferência não mudam o mapa | Uma ou duas posições por habilidade são pista. A dificuldade se ajusta até a pessoa errar metade, e isso não é uma nota | Contar como prova |
+| Tema da semana sai do que havia até segunda-feira | Trocar todo dia impede de aprender. A pessoa pode trocar quando quiser | Recalcular a cada visita |
+| Previsão separada dos estados do mapa | Os estados são cautelosos de propósito, e por isso previam pior que um rating único | Uma conta só |
+| "Encontre seu estilo" só depois de medir os mestres | O estilo atual deles é ajuste manual dos bots | Comparar com o ajuste |

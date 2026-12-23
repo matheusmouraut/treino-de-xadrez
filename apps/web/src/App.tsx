@@ -5,6 +5,9 @@ import app from '../../../config/app.json';
 import { banco } from './dados/banco.ts';
 import { type Rota, useRota } from './rotas.ts';
 import { Analise } from './telas/Analise.tsx';
+import { Descoberta } from './telas/Descoberta.tsx';
+import { Relatorio } from './telas/Relatorio.tsx';
+import { Tema } from './telas/Tema.tsx';
 import { Estatisticas } from './telas/Estatisticas.tsx';
 import { Aparencia } from './telas/Aparencia.tsx';
 import { Conquistas } from './telas/Conquistas.tsx';
@@ -58,12 +61,15 @@ const TITULOS: Record<Rota['tela'], string> = {
   estatisticas: 'Estatísticas',
   conquistas: 'Conquistas',
   importar: 'Importar partidas',
+  descoberta: 'Descoberta',
+  tema: 'Tema da semana',
+  relatorio: 'Seus 30 dias',
   perfil: 'Perfil',
   aparencia: 'Aparência',
 };
 
 const DESTINOS = [
-  { rota: 'hoje', nome: 'Hoje', peca: 'pawn', telas: ['hoje'] },
+  { rota: 'hoje', nome: 'Hoje', peca: 'pawn', telas: ['hoje', 'descoberta', 'tema'] },
   {
     rota: 'jogar',
     nome: 'Jogar',
@@ -86,7 +92,7 @@ const DESTINOS = [
     rota: 'perfil',
     nome: 'Perfil',
     peca: 'king',
-    telas: ['perfil', 'aparencia', 'importar', 'estatisticas', 'conquistas'],
+    telas: ['perfil', 'aparencia', 'importar', 'estatisticas', 'conquistas', 'relatorio'],
   },
 ] as const;
 
@@ -158,6 +164,12 @@ export function App() {
           <Aparencia />
         ) : rota.tela === 'analise' ? (
           <Analise key={JSON.stringify(rota.origem)} origem={rota.origem} />
+        ) : rota.tela === 'descoberta' ? (
+          <Descoberta />
+        ) : rota.tela === 'tema' ? (
+          <Tema />
+        ) : rota.tela === 'relatorio' ? (
+          <Relatorio />
         ) : rota.tela === 'estatisticas' ? (
           <Estatisticas />
         ) : rota.tela === 'simultanea' ? (

@@ -59,6 +59,9 @@ export function Perfil() {
         <a className="b" href="#/conquistas">
           Conquistas
         </a>
+        <a className="b" href="#/relatorio">
+          Seus 30 dias
+        </a>
       </header>
 
       <Mapa />

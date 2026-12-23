@@ -8,6 +8,7 @@ import {
   habilidadesDe,
   lancesDaPessoa,
   lerExercicio,
+  type Sondada,
 } from '@xadrez/core';
 import { memoriaNova, rever } from '@xadrez/srs';
 import { banco, type Cartao, forcaEm, gravarEvento } from '../dados/banco.ts';
@@ -90,6 +91,29 @@ export async function escolher(tema: string | null, quantos = POR_SESSAO): Promi
   return embaralhar([...achados.slice(0, taticas), ...semNada]);
 }
 
+/** Uma posição nova da habilidade, a mais perto possível da dificuldade pedida. */
+export async function escolherParaSondagem(
+  habilidade: Sondada,
+  rating: number,
+): Promise<Exercicio | null> {
+  const feitos = await jaFeitos();
+  if (habilidade === 'posicao-calma') {
+    const [calma] = await escolherCalmas(rating, feitos, 1);
+    return calma ? { ...calma, rating: calma.nivel } : null;
+  }
+  const base = Math.min(2700, Math.max(400, Math.floor(rating / 100) * 100));
+  const ordem = Array.from({ length: 24 }, (_, i) => 400 + i * 100).sort(
+    (a, b) => Math.abs(a - base) - Math.abs(b - base),
+  );
+  for (const nota of ordem) {
+    const servem = (await faixa(nota)).filter(
+      (e) => e.temas.includes(habilidade) && !feitos.has(e.id),
+    );
+    if (servem.length) return embaralhar(servem)[0] ?? null;
+  }
+  return null;
+}
+
 /** Conjunto de um ciclo: táticas novas das três faixas até a força da pessoa, em partes iguais. */
 export async function escolherParaCiclo(quantos: number): Promise<Exercicio[]> {
   const { rating } = await forcaTatica();
@@ -155,7 +179,12 @@ export async function guardarCartao(
 const DEZ_MINUTOS = 600_000;
 
 /** Grava o que aconteceu: evento para o mapa, força em tática e agenda da revisão. */
-export async function concluir(exercicio: Exercicio, resultado: Resultado, modo: ModoDeTreino) {
+export async function concluir(
+  exercicio: Exercicio,
+  resultado: Resultado,
+  modo: ModoDeTreino,
+  sondada?: Sondada,
+) {
   const agora = Date.now();
   const { acertou, dicas, ms } = resultado;
   await gravarEvento({
@@ -167,6 +196,7 @@ export async function concluir(exercicio: Exercicio, resultado: Resultado, modo:
     dicas,
     ms,
     rating: exercicio.rating,
+    ...(sondada && { sondada }),
   });
   const cartao = await banco.cartoes.get(exercicio.id);
   if (cartao) {
@@ -184,7 +214,7 @@ export async function concluir(exercicio: Exercicio, resultado: Resultado, modo:
       memoria: rever(memoriaNova(agora), { acertou, dicas, ms, lances: 1 }, agora),
       criado: agora,
     });
-  } else if (!acertou && ['misto', 'tema', 'corrida', 'ciclo', 'dia'].includes(modo)) {
+  } else if (!acertou && ['misto', 'tema', 'corrida', 'ciclo', 'dia', 'sondagem'].includes(modo)) {
     // Errou uma tática: ela volta na revisão.
     await guardarCartao('tatica', exercicio, agora + DEZ_MINUTOS);
   }

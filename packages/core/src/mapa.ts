@@ -216,6 +216,11 @@ export function provasDaPartida(p: PartidaRevista): Prova[] {
   return provas;
 }
 
+/**
+ * Corrida mede pressa junto com o tema, volta de ciclo mede memória, e a sondagem ajusta a
+ * dificuldade até a pessoa errar metade.
+ */
+const FORA_DO_MAPA = new Set<string>(['corrida', 'ciclo', 'sondagem']);
 /** Exercícios de uma habilidade para um dia de treino virar prova. */
 const POR_PROVA = 3;
 
@@ -226,8 +231,7 @@ const POR_PROVA = 3;
 function provasDosTreinos(eventos: readonly EventoGravado[]): Prova[] {
   const grupos = new Map<string, { h: Habilidade; feitos: EventoDeTreino[] }>();
   for (const e of eventos) {
-    // Corrida mede pressa junto com o tema, e volta de ciclo mede memória: ficam fora do mapa.
-    if (e.tipo !== 'exercicio-feito' || e.modo === 'corrida' || e.modo === 'ciclo') continue;
+    if (e.tipo !== 'exercicio-feito' || FORA_DO_MAPA.has(e.modo)) continue;
     for (const h of e.habilidades) {
       const chave = `${new Date(e.quando).toDateString()} ${h}`;
       const grupo = grupos.get(chave) ?? { h, feitos: [] };
@@ -388,6 +392,33 @@ function acompanhar(provas: readonly Prova[], base: number, agora: number) {
     if (!recente) estado = 'revisar';
   }
   return { estado, nivel: conta.nivel, de, ate };
+}
+
+/** Quanto cada habilidade costuma se afastar do nível geral da pessoa. */
+const VARIANCIA_PROPRIA = 0.6;
+/** Para prever, a memória do passado se perde mais devagar que a confiança do estado. */
+const MUDA = 0.005;
+
+/**
+ * Chance de acerto na próxima prova, de 0 a 1. `unico` trata a pessoa como um rating só. `mapa`
+ * parte desse nível e se afasta conforme a habilidade junta provas próprias. Não mexe nos estados,
+ * que pedem mais cuidado que uma previsão.
+ */
+export function prever(provas: readonly Prova[], habilidade: Habilidade, agora: number) {
+  const emOrdem = [...provas].sort((a, b) => a.quando - b.quando);
+  const nivel = (lista: readonly Prova[], base: number, variancia: number) => {
+    let conta: Conta = { nivel: base, variancia };
+    let antes = lista[0]?.quando ?? agora;
+    for (const p of lista) {
+      conta.variancia += MUDA * Math.max(0, dias(antes, p.quando));
+      conta = somar(conta, p.acertou, 1);
+      antes = p.quando;
+    }
+    return conta.nivel;
+  };
+  const geral = nivel(emOrdem, 0, VARIANCIA);
+  const minhas = emOrdem.filter((p) => p.habilidade === habilidade);
+  return { unico: sigma(geral), mapa: sigma(nivel(minhas, geral, VARIANCIA_PROPRIA)) };
 }
 
 /** O mapa inteiro, em uma leitura só. `agora` entra porque a incerteza cresce sem prática. */

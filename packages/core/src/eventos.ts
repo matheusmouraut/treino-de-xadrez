@@ -3,6 +3,7 @@ import type { Habito } from './comentario.ts';
 import type { Habilidade, Prova } from './mapa.ts';
 import type { Fim } from './partida.ts';
 import type { Ritmo } from './relogio.ts';
+import type { Sondada, Sondagem } from './sondagem.ts';
 
 export type Objetivo = 'base' | 'evoluir' | 'competir' | 'diversao';
 export type Experiencia = 'comecando' | 'as-vezes' | 'online' | 'clube';
@@ -55,7 +56,18 @@ export type Evento =
       /** Habilidades que o exercício pede. */
       habilidades: Habilidade[];
       modo:
-        'misto' | 'tema' | 'revisao' | 'abertura' | 'erros' | 'final' | 'corrida' | 'ciclo' | 'dia';
+        | 'misto'
+        | 'tema'
+        | 'revisao'
+        | 'abertura'
+        | 'erros'
+        | 'final'
+        | 'corrida'
+        | 'ciclo'
+        | 'dia'
+        | 'sondagem';
+      /** A habilidade que a posição da sondagem testava. */
+      sondada?: Sondada;
       acertou: boolean;
       dicas: number;
       ms: number;
@@ -75,6 +87,9 @@ export type Evento =
       erros: number;
       certosDoRival: number;
     }
+  | ({ tipo: 'sondagem-terminada'; motivo: 'descoberta' | 'conferencia' } & Sondagem)
+  /** A pessoa trocou o tema da semana. */
+  | { tipo: 'tema-escolhido'; habilidade: Habilidade }
   /** Respondeu à pergunta do fim de uma aula de teoria. Não entra no mapa. */
   | { tipo: 'aula-feita'; aula: string; acertou: boolean }
   /** Gravado uma vez por partida, na primeira revisão. */

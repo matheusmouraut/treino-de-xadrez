@@ -35,6 +35,9 @@ export type Rota =
   | { tela: 'revisao'; id: string; lance?: number }
   | { tela: 'analise'; origem: OrigemDaAnalise }
   | { tela: 'estatisticas' }
+  | { tela: 'descoberta' }
+  | { tela: 'tema' }
+  | { tela: 'relatorio' }
   | { tela: 'conquistas' }
   | { tela: 'importar' }
   | { tela: 'perfil' }
@@ -66,6 +69,7 @@ function lerRota(hash: string): Rota {
     return { tela: id, modo };
   }
   if (tela === 'treinar') return id ? { tela: 'sessao', id } : { tela };
+  if (tela === 'descoberta' || tela === 'tema' || tela === 'relatorio') return { tela };
   if (tela === 'creditos' || tela === 'estatisticas' || tela === 'conquistas') return { tela };
   if (tela === 'analise') {
     if (id === 'partida' && lance) {
