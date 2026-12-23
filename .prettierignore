@@ -4,3 +4,4 @@ docs/
 *.md
 packages/content/src/nomes-de-aberturas.json
 packages/content/src/estilos.json
+packages/content/src/lances-dos-jogadores.json

@@ -31,6 +31,10 @@ export type Stockfish = {
     nos?: number;
     /** Só considera estes lances. */
     soEstes?: readonly string[];
+    /** Interrompe a busca. A resposta vem na hora, com o que já foi achado. */
+    sinal?: AbortSignal;
+    /** Recebe as linhas a cada profundidade completa, sem esperar o fim da busca. */
+    aoAchar?: (linhas: Avaliacao, profundidade: number) => void;
   }) => Promise<Avaliacao>;
 };
 
@@ -48,11 +52,11 @@ export async function conectarStockfish(canal: Canal): Promise<Stockfish> {
   let ouvir: (linha: string) => void = () => {};
   canal.aoReceber((linha) => ouvir(linha));
 
-  const esperar = <T>(ler: (linha: string) => T | undefined): Promise<T> =>
+  const esperar = <T>(ler: (linha: string) => T | undefined, buscaMs = 0): Promise<T> =>
     new Promise((resolver, rejeitar) => {
       const relogio = setTimeout(
         () => rejeitar(new Error('O Stockfish não respondeu a tempo')),
-        LIMITE_MS,
+        LIMITE_MS + buscaMs,
       );
       ouvir = (linha) => {
         const lido = ler(linha);
@@ -62,8 +66,8 @@ export async function conectarStockfish(canal: Canal): Promise<Stockfish> {
       };
     });
 
-  const pedir = <T>(linhas: string[], ler: (linha: string) => T | undefined) => {
-    const resposta = esperar(ler);
+  const pedir = <T>(linhas: string[], ler: (linha: string) => T | undefined, buscaMs = 0) => {
+    const resposta = esperar(ler, buscaMs);
     linhas.forEach(canal.enviar);
     return resposta;
   };
@@ -104,10 +108,17 @@ export async function conectarStockfish(canal: Canal): Promise<Stockfish> {
         );
       return naFila(tarefa);
     },
-    analisar({ fenInicial, lances, linhas, tetoMs, profundidade = 18, nos, soEstes }) {
+    analisar(pedido) {
+      const { fenInicial, lances, linhas, tetoMs, profundidade = 18, nos, soEstes } = pedido;
+      const { sinal, aoAchar } = pedido;
       const achadas: LinhaDoMotor[] = [];
-      return naFila(() =>
-        pedir(
+      let completa = 0;
+      const parar = () => canal.enviar('stop');
+      return naFila(async () => {
+        // Desistiram enquanto o pedido esperava a vez.
+        if (sinal?.aborted) return [];
+        sinal?.addEventListener('abort', parar, { once: true });
+        return pedir(
           [
             'setoption name UCI_LimitStrength value false',
             `setoption name MultiPV value ${linhas}`,
@@ -119,14 +130,25 @@ export async function conectarStockfish(canal: Canal): Promise<Stockfish> {
               linha,
             );
             if (lida) {
+              // O motor manda as linhas de uma profundidade em ordem. A primeira da seguinte
+              // avisa que a anterior está inteira.
+              const funda = Number(/ depth (\d+)/.exec(linha)?.[1]);
+              if (lida[1] === '1' && funda > completa) {
+                if (completa) aoAchar?.(achadas.filter(Boolean), completa);
+                completa = funda;
+              }
               const [, qual, tipo, valor, variante] = lida;
               const nota = tipo === 'mate' ? { mate: Number(valor) } : { cp: Number(valor) };
               achadas[Number(qual) - 1] = { nota, lances: (variante as string).split(' ') };
             }
-            return linha.startsWith('bestmove') ? achadas.filter(Boolean) : undefined;
+            if (!linha.startsWith('bestmove')) return undefined;
+            const finais = achadas.filter(Boolean);
+            if (completa && !sinal?.aborted) aoAchar?.(finais, completa);
+            return finais;
           },
-        ),
-      );
+          tetoMs,
+        ).finally(() => sinal?.removeEventListener('abort', parar));
+      });
     },
   };
 }

@@ -10,7 +10,16 @@ export type Preferencias = Aparencia & {
   vibrar: boolean;
   /** Calado, o professor só responde quando pedem dica ou plano. */
   calado: boolean;
+  /** Quantas linhas o motor mostra no tabuleiro de análise. */
+  linhasDoMotor: number;
+  busca: Busca;
+  setasDoMotor: SetasDoMotor;
+  /** Faixa de rating mostrada no explorador. Nula: todos os jogadores. */
+  faixaDoExplorador: number | null;
 };
+
+export type Busca = 'rapida' | 'normal' | 'funda';
+export type SetasDoMotor = 'nenhuma' | 'melhor' | 'todas';
 
 // O index.html lê a mesma chave antes de a página aparecer, para o tema não piscar.
 const CHAVE = 'xadrez-preferencias';
@@ -23,6 +32,10 @@ const PADRAO: Preferencias = {
   sons: true,
   vibrar: true,
   calado: false,
+  linhasDoMotor: 3,
+  busca: 'normal',
+  setasDoMotor: 'melhor',
+  faixaDoExplorador: null,
 };
 
 function ler(): Preferencias {

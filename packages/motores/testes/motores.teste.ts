@@ -46,3 +46,27 @@ test('posição difícil no nível mais alto não passa do teto de busca', async
   await stockfish.escolher({ fenInicial, lances: [], elo: 2952, profundidade: 40 });
   expect(performance.now() - inicio).toBeLessThan(3000);
 });
+
+test('a análise mostra cada profundidade e para na hora em que desistem dela', async () => {
+  const stockfish = await motor;
+  const parada = new AbortController();
+  const vistas: number[] = [];
+  const pedido = { fenInicial: FEN_INICIAL, lances: ['e2e4'], linhas: 3, profundidade: 60 };
+  const inicio = performance.now();
+  const linhas = await stockfish.analisar({
+    ...pedido,
+    tetoMs: 15_000,
+    sinal: parada.signal,
+    aoAchar: (achadas, profundidade) => {
+      expect(achadas).toHaveLength(3);
+      vistas.push(profundidade);
+      if (profundidade >= 8) parada.abort();
+    },
+  });
+  expect(performance.now() - inicio).toBeLessThan(5000);
+  expect(linhas).toHaveLength(3);
+  expect(vistas).toEqual([...vistas].sort((a, b) => a - b));
+  expect(vistas.at(-1)).toBeGreaterThanOrEqual(8);
+  // Quem já desistiu nem chega ao motor.
+  expect(await stockfish.analisar({ ...pedido, tetoMs: 15_000, sinal: parada.signal })).toEqual([]);
+});

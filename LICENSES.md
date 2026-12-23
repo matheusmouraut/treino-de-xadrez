@@ -21,6 +21,7 @@ O código deste projeto está sob **AGPL-3.0-or-later** (texto em `LICENSE`), co
 | Peças, peão professor, azulejos, ícone e sons | deste projeto | AGPL-3.0-or-later | `packages/ui`, `apps/web` |
 | Nomes de aberturas, lichess-org/chess-openings | commit `48a8c0e` | CC0 | `packages/content`, traduzidos por `data/aberturas.ts` |
 | 50 mil exercícios do Lichess | base de dezembro de 2026 | CC0 | `packages/content/exercicios`, escolhidos por `data/exercicios.ts` |
+| Frequência de lances em aberturas, contada em 180 mil partidas do Lichess | novembro de 2026 | CC0 | `packages/content/src/lances-dos-jogadores.json`, por `data/explorador.ts` |
 | 160 mates e 239 posições calmas do Lichess | base de dezembro de 2026 | CC0 | `packages/content/mates.tsv` e `calmas.tsv`, escolhidos por `data/mates.ts` e `data/calmas.ts` |
 | Médias de partidas do Lichess | novembro de 2026 | CC0 | `packages/content/src/estilos.json`, por `data/mestres.ts` |
 | Médias de partidas de mestres | PGN Mentor, baixado em 23/12/2026 | Sem licença escrita. As partidas não são distribuídas, só contagens. Ver `docs/mestres.md` | `packages/content/src/estilos.json` |

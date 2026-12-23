@@ -858,6 +858,33 @@ p .selo {
   color: var(--ac-t);
 }
 
+.dos-jogadores {
+  display: grid;
+  gap: 3px;
+  font-size: 0.9375rem;
+}
+.dos-jogadores > span:first-child {
+  display: flex;
+  height: 10px;
+  border: 1px solid var(--linha);
+}
+.dos-jogadores i {
+  flex-basis: 0;
+}
+.dos-jogadores i[data-de='brancas'] {
+  background: var(--clara);
+}
+.dos-jogadores i[data-de='empates'] {
+  background: var(--suave);
+}
+.dos-jogadores i[data-de='pretas'] {
+  background: var(--escura);
+}
+.explorador > label {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 8px;
+}
 .placar-em-barra {
   display: grid;
   gap: 3px;
@@ -949,7 +976,18 @@ p .selo {
 }
 .motor {
   /* Três linhas de lances: nada pula enquanto o motor pensa. */
-  min-height: 150px;
+  min-height: 180px;
+}
+.ajustes-do-motor summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+.ajustes-do-motor label {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 10px;
 }
 .balanca {
   height: 12px;

@@ -47,8 +47,8 @@ O projeto `treino-de-xadrez` foi criado em 23/12/2026, em São Paulo, com o sim 
 
 Para abrir a conta:
 
-1. Contratar um serviço de e-mail e pôr os dados dele no painel do Supabase.
-2. Em `supabase/config.jsonc`, na parte `remotes.nuvem`, tirar `email.enabled: false`. Rodar o script.
+1. Criar um Gmail só para o app, porque o endereço aparece para quem recebe o código. Ligar a verificação em duas etapas e criar uma senha de app em https://myaccount.google.com/apppasswords. É grátis e manda cerca de 500 cartas por dia.
+2. Pôr `EMAIL_USUARIO` e `EMAIL_SENHA_DE_APP` no `.env` e rodar `node supabase/nuvem.mjs`. O script liga o cadastro por e-mail sozinho. Falta provar com um Gmail de verdade.
 3. Criar a variável `CONTAS` com o valor `sim` no GitHub e publicar.
 
 ## Fora desta fase

@@ -7,6 +7,10 @@ Scripts de importação. Os arquivos baixados ficam em `data/baixados`, fora do 
 - `notas.txt`: pontos em que a análise moderna discorda do autor.
 - `piora.txt`: lances que o Stockfish reprova, gerado por `packages/motores/calibracao/livro.ts` e `piora.ts`.
 
+## Explorador
+
+`node data/explorador.ts` conta os lances de abertura por faixa de rating e grava `packages/content/src/lances-dos-jogadores.json`. O cabeçalho diz o que baixar antes. Só contagens entram no Git.
+
 ## Mestres
 
 `node data/mestres.ts` mede o estilo e grava `packages/content/src/estilos.json`. O cabeçalho do arquivo diz o que baixar antes. As partidas nunca entram no Git.

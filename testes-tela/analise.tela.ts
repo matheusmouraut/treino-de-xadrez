@@ -33,11 +33,25 @@ for (const [largura, altura] of [
     await expect(explorador.getByRole('button', { name: /^e4/ })).toContainText(
       '1 vitória, 0 empates, 1 derrota',
     );
+    await expect(explorador.getByRole('button').first()).toContainText(/^e4.*% jogam/);
+    await page.getByLabel('Rating dos jogadores').selectOption('1800 ou mais');
+    await expect(explorador.getByRole('button').first()).toContainText(/^e4.*% jogam/);
     await tocar(page, 'e2', 'e4');
     await expect(page.locator('.motor li')).toHaveCount(3, { timeout: 40_000 });
     await page.waitForTimeout(400);
     await page.screenshot({ path: `capturas/analise-${largura}.png`, fullPage: true });
     await auditar(page, `análise em ${largura}`);
+    await expect(page.locator('.motor')).toContainText(/Profundidade \d+/);
+    await page.getByText('Ajustar o motor').click();
+    await page.getByRole('combobox', { name: 'Linhas' }).selectOption('5');
+    await page.getByRole('combobox', { name: 'Setas' }).selectOption('Todas as linhas');
+    await expect(page.locator('.motor li')).toHaveCount(5, { timeout: 40_000 });
+    await expect(page.locator('.cg-shapes line, .cg-shapes g > line')).not.toHaveCount(0);
+    await auditar(page, `ajustes do motor em ${largura}`);
+    // Com a busca funda em curso, o lance seguinte não espera ela terminar.
+    await page.getByRole('combobox', { name: 'Busca' }).selectOption('funda');
+    await page.getByRole('combobox', { name: 'Linhas' }).selectOption('2');
+    await expect(page.locator('.motor li')).toHaveCount(2, { timeout: 40_000 });
     await explorador.getByRole('button', { name: /^c5/ }).click();
     await expect(lances(page)).toHaveCount(2);
     await expect(page.locator('.topo-da-aula .titulo')).toHaveText('Defesa Siciliana');

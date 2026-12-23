@@ -6,12 +6,34 @@ import { cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import ts from 'typescript';
+import app from '../config/app.json' with { type: 'json' };
 
 const { config, error } = ts.readConfigFile('supabase/config.jsonc', (p) => ts.sys.readFile(p));
 if (error) throw new Error('config.jsonc não abriu');
 const projeto = config.remotes.nuvem.project_id;
+const doApp = config.remotes.nuvem.auth.email;
+try {
+  process.loadEnvFile('.env');
+} catch {
+  // Sem .env, valem as variáveis do terminal.
+}
+const { EMAIL_USUARIO: usuario, EMAIL_SENHA_DE_APP: senha } = process.env;
+if (usuario && senha) {
+  // Gmail grátis: até 500 cartas por dia. A senha só passa pela memória, nunca pelo arquivo.
+  doApp.enabled = true;
+  doApp.smtp = {
+    enabled: true,
+    host: 'smtp.gmail.com',
+    port: 587,
+    user: usuario,
+    pass: 'env(EMAIL_SENHA_DE_APP)',
+    admin_email: usuario,
+    sender_name: app.nome,
+  };
+  config.remotes.nuvem.auth.rate_limit.email_sent = 20;
+}
 // O plano grátis recusa texto de e-mail próprio enquanto não houver serviço de e-mail.
-if (config.remotes.nuvem.auth.email.enabled === false) delete config.auth.email.template;
+if (doApp.enabled === false) delete config.auth.email.template;
 
 const pasta = mkdtempSync(join(tmpdir(), 'xadrez-nuvem-'));
 const rodar = (comando) => execSync(`supabase ${comando} --yes`, { stdio: 'inherit' });

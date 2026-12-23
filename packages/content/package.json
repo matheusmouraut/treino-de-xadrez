@@ -6,7 +6,8 @@
   "license": "AGPL-3.0-or-later",
   "exports": {
     ".": "./src/index.ts",
-    "./nomes-de-aberturas.json": "./src/nomes-de-aberturas.json"
+    "./nomes-de-aberturas.json": "./src/nomes-de-aberturas.json",
+    "./lances-dos-jogadores.json": "./src/lances-dos-jogadores.json"
   },
   "dependencies": {
     "@xadrez/core": "workspace:*"

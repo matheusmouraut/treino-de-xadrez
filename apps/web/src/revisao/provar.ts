@@ -1,4 +1,4 @@
-import type { LivroDeNomes } from '@xadrez/content';
+import type { LancesDosJogadores, LivroDeNomes } from '@xadrez/content';
 import { type Avaliacao, linhaEmPortugues, type Partida, provasDaPartida } from '@xadrez/core';
 import { banco, COM_ERROS, guardarProvas, partidaDe, type Registro } from '../dados/banco.ts';
 import { nomeDoRival } from '../dados/exportar.ts';
@@ -8,6 +8,11 @@ import { montarRevisao, type Revisao } from './montar.ts';
 
 export const abrirLivro = () =>
   import('@xadrez/content/nomes-de-aberturas.json').then((m) => m.default as LivroDeNomes);
+
+export const abrirJogadores = () =>
+  import('@xadrez/content/lances-dos-jogadores.json').then(
+    (m) => m.default as unknown as LancesDosJogadores,
+  );
 
 /** Leva para o mapa o que a partida provou. */
 export async function provar(

@@ -1,5 +1,7 @@
 import {
   chaveDaPosicao,
+  type LancesDosJogadores,
+  lancesDosJogadores,
   type LivroDeNomes,
   personagensPara,
   reconhecerAbertura,
@@ -21,11 +23,11 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import { banco, forcaEm, partidaDe, salvarPartida } from '../dados/banco.ts';
 import { lerExplorador } from '../dados/estatisticas.ts';
-import { usePreferencias } from '../dados/preferencias.ts';
+import { type Busca, preferir, type SetasDoMotor, usePreferencias } from '../dados/preferencias.ts';
 import { novoRegistro } from '../jogo/controle.ts';
 import { Lances } from '../jogo/Lances.tsx';
 import { motores } from '../motores/index.ts';
-import { abrirLivro } from '../revisao/provar.ts';
+import { abrirJogadores, abrirLivro } from '../revisao/provar.ts';
 import { irPara } from '../rotas.ts';
 import { tocar } from '../sons.ts';
 import { Mesa } from '../tabuleiro/Mesa.tsx';
@@ -37,8 +39,18 @@ import { BarraDePlacar } from './Estatisticas.tsx';
 export type OrigemDaAnalise =
   { tipo: 'vazia' } | { tipo: 'partida'; id: string; lance: number } | { tipo: 'fen'; fen: string };
 
-/** Primeiro uma resposta rápida, depois duas mais fundas. */
-const PASSADAS = [300, 1500, 5000];
+/** A busca para no que vier primeiro: a profundidade ou o tempo. */
+const BUSCAS: Record<Busca, { nome: string; profundidade: number; tetoMs: number }> = {
+  rapida: { nome: 'Rápida, até 2 segundos', profundidade: 16, tetoMs: 2000 },
+  normal: { nome: 'Normal, até 8 segundos', profundidade: 24, tetoMs: 8000 },
+  funda: { nome: 'Funda, até 30 segundos', profundidade: 32, tetoMs: 30_000 },
+};
+const NOMES_DAS_SETAS: Record<SetasDoMotor, string> = {
+  nenhuma: 'Nenhuma',
+  melhor: 'Melhor lance',
+  todas: 'Todas as linhas',
+};
+const QUANTAS_LINHAS = [1, 2, 3, 4, 5];
 const SEM_SETAS: string[] = [];
 
 export function Analise({ origem }: { origem: OrigemDaAnalise }) {
@@ -68,38 +80,49 @@ export function Analise({ origem }: { origem: OrigemDaAnalise }) {
 }
 
 /** Avalia a posição mostrada, cada vez mais fundo, enquanto ela continuar na tela. */
-function useMotor(partida: Partida, ligado: boolean) {
-  const [achado, setAchado] = useState<{ de: Partida; linhas: Avaliacao; passada: number } | null>(
-    null,
-  );
+function useMotor(partida: Partida, ligado: boolean, quantas: number, busca: Busca) {
+  const [achado, setAchado] = useState<{
+    de: Partida;
+    linhas: Avaliacao;
+    profundidade: number;
+  } | null>(null);
+  const [pensando, setPensando] = useState(false);
   const [falhou, setFalhou] = useState(false);
   useEffect(() => {
     if (!ligado || partida.fim()) return;
-    let vale = true;
+    // Mudar de posição interrompe a busca: a seguinte começa na hora.
+    const parada = new AbortController();
+    const { signal: sinal } = parada;
     const pensar = async () => {
+      setPensando(true);
       const motor = await motores.stockfish();
-      for (const [passada, tetoMs] of PASSADAS.entries()) {
-        if (!vale) return;
-        const linhas = await motor.analisar({
-          fenInicial: partida.fenInicial,
-          lances: partida.ucis,
-          linhas: 3,
-          tetoMs,
-          profundidade: 30,
-        });
-        if (!vale) return;
-        setAchado({ de: partida, linhas, passada });
-        setFalhou(false);
-      }
+      const { profundidade, tetoMs } = BUSCAS[busca];
+      await motor.analisar({
+        fenInicial: partida.fenInicial,
+        lances: partida.ucis,
+        linhas: quantas,
+        tetoMs,
+        profundidade,
+        sinal,
+        aoAchar: (linhas, profundidade) => {
+          if (!sinal.aborted) setAchado({ de: partida, linhas, profundidade });
+        },
+      });
+      if (sinal.aborted) return;
+      setPensando(false);
+      setFalhou(false);
     };
     // Quem passa os lances depressa não enche a fila do motor.
-    const espera = setTimeout(() => void pensar().catch(() => vale && setFalhou(true)), 150);
+    const espera = setTimeout(
+      () => void pensar().catch(() => !sinal.aborted && setFalhou(true)),
+      150,
+    );
     return () => {
-      vale = false;
       clearTimeout(espera);
+      parada.abort();
     };
-  }, [partida, ligado]);
-  return { achado: achado?.de === partida ? achado : null, falhou };
+  }, [partida, ligado, quantas, busca]);
+  return { achado: achado?.de === partida ? achado : null, falhou, pensando };
 }
 
 /** Do lado das brancas, em peões: "+0,8", "−1,2" ou "mate em 3". */
@@ -128,7 +151,13 @@ function numerar(partida: Partida, lances: readonly string[]): string {
 }
 
 function Mexer(props: { partida: Partida; vendo: number; cor: Cor }) {
-  const { coordenadas, destinos: mostrarDestinos } = usePreferencias();
+  const {
+    coordenadas,
+    destinos: mostrarDestinos,
+    linhasDoMotor,
+    busca,
+    setasDoMotor,
+  } = usePreferencias();
   const [partida, setPartida] = useState(props.partida);
   const [vendo, setVendo] = useState(props.vendo);
   const [lado, setLado] = useState<Cor>(props.cor);
@@ -139,10 +168,16 @@ function Mexer(props: { partida: Partida; vendo: number; cor: Cor }) {
   const [recado, setRecado] = useState('');
   const [livro, setLivro] = useState<LivroDeNomes | null>(null);
   const [minhas, setMinhas] = useState<Explorador | null>(null);
+  const [jogadores, setJogadores] = useState<LancesDosJogadores | null>(null);
   useEffect(() => {
     let vale = true;
     void abrirLivro().then((l) => vale && setLivro(l));
     void lerExplorador().then((e) => vale && setMinhas(e));
+    // Sem internet na primeira vez, o explorador segue com os nomes e as partidas da pessoa.
+    void abrirJogadores().then(
+      (j) => vale && setJogadores(j),
+      () => {},
+    );
     return () => {
       vale = false;
     };
@@ -154,12 +189,16 @@ function Mexer(props: { partida: Partida; vendo: number; cor: Cor }) {
     () => (livro ? reconhecerAbertura(mostrada, livro) : null),
     [livro, mostrada],
   );
-  const { achado, falhou } = useMotor(mostrada, ligado);
+  const { achado, falhou, pensando } = useMotor(mostrada, ligado, linhasDoMotor, busca);
   const fim = mostrada.fim();
   const primeira = achado?.linhas[0];
   const daVez = primeira ? chance(primeira.nota) : 50;
   const brancas = mostrada.vez === 'white' ? daVez : 100 - daVez;
-  const setas = ligado && primeira?.lances[0] ? [primeira.lances[0]] : SEM_SETAS;
+  const setas = useMemo(() => {
+    if (!ligado || !achado || setasDoMotor === 'nenhuma') return SEM_SETAS;
+    const quais = achado.linhas.slice(0, setasDoMotor === 'todas' ? linhasDoMotor : 1);
+    return quais.flatMap((l) => l.lances.slice(0, 1));
+  }, [ligado, achado, setasDoMotor, linhasDoMotor]);
 
   const ir = (n: number) => {
     setPromocao(null);
@@ -265,7 +304,7 @@ function Mexer(props: { partida: Partida; vendo: number; cor: Cor }) {
           {ligado ? 'Esconder motor' : 'Mostrar motor'}
         </button>
       </div>
-      <div className="motor" aria-live="polite">
+      <div className="motor" aria-live="polite" aria-busy={pensando}>
         {fim ? (
           <p>
             Fim de jogo: {fim.motivo}, {fim.resultado}.
@@ -280,7 +319,7 @@ function Mexer(props: { partida: Partida; vendo: number; cor: Cor }) {
               <i style={{ width: `${brancas}%` }} />
             </div>
             <ol>
-              {(achado?.linhas ?? []).map((l) => (
+              {(achado?.linhas ?? []).slice(0, linhasDoMotor).map((l) => (
                 <li key={l.lances[0]}>
                   <button type="button" onClick={() => jogar(...l.lances.slice(0, 1))}>
                     <b>{escreverNota(l.nota, mostrada.vez)}</b>
@@ -289,10 +328,11 @@ function Mexer(props: { partida: Partida; vendo: number; cor: Cor }) {
                 </li>
               ))}
             </ol>
-            {!achado && <p className="suave">Calculando</p>}
+            <p className="suave">{achado ? `Profundidade ${achado.profundidade}` : 'Calculando'}</p>
           </>
         )}
       </div>
+      {ligado && <Ajustes />}
       <Lances
         lances={partida.lances}
         primeiro={partida.posicoes[0]?.fullmoves ?? 1}
@@ -329,7 +369,13 @@ function Mexer(props: { partida: Partida; vendo: number; cor: Cor }) {
           Limpar
         </button>
       </div>
-      <TabelaDeLances partida={mostrada} livro={livro} minhas={minhas} aoJogar={jogar} />
+      <TabelaDeLances
+        partida={mostrada}
+        livro={livro}
+        minhas={minhas}
+        jogadores={jogadores}
+        aoJogar={jogar}
+      />
       <section className="bloco">
         <h2>Abrir e levar</h2>
         <form
@@ -396,28 +442,98 @@ function Mexer(props: { partida: Partida; vendo: number; cor: Cor }) {
   );
 }
 
+/** O que o motor mostra. Fica guardado no aparelho. */
+function Ajustes() {
+  const { linhasDoMotor, busca, setasDoMotor } = usePreferencias();
+  return (
+    <details className="ajustes-do-motor">
+      <summary>Ajustar o motor</summary>
+      <label>
+        Linhas
+        <select
+          className="campo"
+          value={linhasDoMotor}
+          onChange={(e) => preferir({ linhasDoMotor: Number(e.target.value) })}
+        >
+          {QUANTAS_LINHAS.map((n) => (
+            <option key={n}>{n}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Busca
+        <select
+          className="campo"
+          value={busca}
+          onChange={(e) => preferir({ busca: e.target.value as Busca })}
+        >
+          {Object.entries(BUSCAS).map(([id, { nome }]) => (
+            <option key={id} value={id}>
+              {nome}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Setas
+        <select
+          className="campo"
+          value={setasDoMotor}
+          onChange={(e) => preferir({ setasDoMotor: e.target.value as SetasDoMotor })}
+        >
+          {Object.entries(NOMES_DAS_SETAS).map(([id, nome]) => (
+            <option key={id} value={id}>
+              {nome}
+            </option>
+          ))}
+        </select>
+      </label>
+    </details>
+  );
+}
+
 const MOSTRAR = 6;
 
-/** Explorador: o que a pessoa já jogou daqui e quais lances levam a aberturas com nome. */
+const porcento = (parte: number) =>
+  parte > 0 && parte < 0.01 ? 'menos de 1%' : `${Math.round(parte * 100)}%`;
+/** "1200 a 1799", pelo começo de cada faixa. */
+const nomeDaFaixa = (faixas: readonly number[], i: number) => {
+  const proxima = faixas[i + 1];
+  if (!i) return `Abaixo de ${proxima}`;
+  return proxima ? `${faixas[i]} a ${proxima - 1}` : `${faixas[i]} ou mais`;
+};
+const nomeDoMes = (mes: string) =>
+  new Date(`${mes}-15T12:00`).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+
+/**
+ * Explorador: o que os outros jogam daqui, o que a pessoa já jogou e quais lances levam a aberturas
+ * com nome.
+ */
 function TabelaDeLances(props: {
   partida: Partida;
   livro: LivroDeNomes | null;
   minhas: Explorador | null;
+  jogadores: LancesDosJogadores | null;
   aoJogar: (uci: string) => void;
 }) {
-  const { partida, livro, minhas, aoJogar } = props;
+  const { partida, livro, minhas, jogadores, aoJogar } = props;
+  const { faixaDoExplorador: faixa } = usePreferencias();
   const [todos, setTodos] = useState(false);
   const linhas = useMemo(() => {
     if (!livro || !minhas) return null;
     const feitos = new Map(
       minhas.get(chaveDoExplorador(partida.fen))?.map((c): [string, Continuacao] => [c.uci, c]),
     );
+    const dosOutros = new Map(
+      (jogadores ? lancesDosJogadores(jogadores, partida.fen, faixa) : []).map((l) => [l.uci, l]),
+    );
     return lancesLegais(partida.posicao)
       .flatMap((uci) => {
         const depois = partida.jogar(uci);
         const indice = livro.posicoes[chaveDaPosicao(depois.fen)];
         const minha = feitos.get(uci);
-        if (indice === undefined && !minha) return [];
+        const outros = dosOutros.get(uci);
+        if (indice === undefined && !minha && !outros) return [];
         const nome = indice === undefined ? null : (livro.nomes[indice]?.slice(4) ?? 'Teoria');
         // Lance com mais respostas conhecidas é o mais estudado: vem antes.
         const ramos =
@@ -427,28 +543,77 @@ function TabelaDeLances(props: {
                 (r) => livro.posicoes[chaveDaPosicao(depois.jogar(r).fen)] !== undefined,
               ).length;
         const san = linhaEmPortugues(partida.posicao, [uci])[0] ?? uci;
-        return [{ uci, nome, minha, san, ramos }];
+        return [{ uci, nome, minha, outros, san, ramos }];
       })
-      .sort((a, b) => (b.minha?.vezes ?? 0) - (a.minha?.vezes ?? 0) || b.ramos - a.ramos);
-  }, [partida, livro, minhas]);
+      .sort(
+        (a, b) =>
+          (b.outros?.vezes ?? 0) - (a.outros?.vezes ?? 0) ||
+          (b.minha?.vezes ?? 0) - (a.minha?.vezes ?? 0) ||
+          b.ramos - a.ramos,
+      );
+  }, [partida, livro, minhas, jogadores, faixa]);
   if (!linhas) return null;
   return (
     <section className="bloco explorador">
       <h2>Explorador</h2>
+      {jogadores && (
+        <label>
+          Rating dos jogadores
+          <select
+            className="campo"
+            value={faixa ?? 'todos'}
+            onChange={(e) =>
+              preferir({
+                faixaDoExplorador: e.target.value === 'todos' ? null : Number(e.target.value),
+              })
+            }
+          >
+            <option value="todos">Todos</option>
+            {jogadores.faixas.map((_, i) => (
+              <option key={i} value={i}>
+                {nomeDaFaixa(jogadores.faixas, i)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       {linhas.length ? (
         <>
           <ul>
-            {linhas.slice(0, todos ? undefined : MOSTRAR).map(({ uci, san, nome, minha }) => (
-              <li key={uci}>
-                <button type="button" onClick={() => aoJogar(uci)}>
-                  <b>{san}</b>
-                  <span>
-                    {nome ?? <span className="suave">Fora da teoria</span>}
-                    {minha && <BarraDePlacar placar={minha} />}
-                  </span>
-                </button>
-              </li>
-            ))}
+            {linhas
+              .slice(0, todos ? undefined : MOSTRAR)
+              .map(({ uci, san, nome, minha, outros }) => (
+                <li key={uci}>
+                  <button type="button" onClick={() => aoJogar(uci)}>
+                    <b>{san}</b>
+                    <span>
+                      {nome ?? <span className="suave">Fora da teoria</span>}
+                      {outros && (
+                        <span className="dos-jogadores">
+                          <span aria-hidden="true">
+                            <i data-de="brancas" style={{ flexGrow: outros.brancas }} />
+                            <i data-de="empates" style={{ flexGrow: outros.empates }} />
+                            <i data-de="pretas" style={{ flexGrow: outros.pretas }} />
+                          </span>
+                          <span className="suave">
+                            {porcento(outros.parte)} jogam. Brancas vencem{' '}
+                            {porcento(outros.brancas / outros.vezes)}, pretas{' '}
+                            {porcento(outros.pretas / outros.vezes)}
+                            {/* Com poucas partidas, a porcentagem engana: diz quantas foram. */}
+                            {outros.vezes < 100 && `, em ${outros.vezes} partidas`}
+                          </span>
+                        </span>
+                      )}
+                      {minha && (
+                        <>
+                          <span className="suave">Você:</span>
+                          <BarraDePlacar placar={minha} />
+                        </>
+                      )}
+                    </span>
+                  </button>
+                </li>
+              ))}
           </ul>
           {!todos && linhas.length > MOSTRAR && (
             <button type="button" className="b" onClick={() => setTodos(true)}>
@@ -457,9 +622,13 @@ function TabelaDeLances(props: {
           )}
         </>
       ) : (
-        <p className="suave">Nenhuma abertura com nome nem partida sua passa por aqui.</p>
+        <p className="suave">Poucas partidas passam por aqui, e nenhuma é sua.</p>
       )}
-      <p className="suave">Os resultados são das suas partidas. Os nomes são da base do Lichess.</p>
+      <p className="suave">
+        {jogadores &&
+          `Frequências de ${jogadores.partidas.reduce((s, n) => s + n, 0).toLocaleString('pt-BR')} partidas do Lichess, de ${nomeDoMes(jogadores.mes)}, sem bala. O rating é o do Lichess. `}
+        Os nomes são da base do Lichess. Lance comum nem sempre é o melhor.
+      </p>
     </section>
   );
 }
