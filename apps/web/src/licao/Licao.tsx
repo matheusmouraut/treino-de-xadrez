@@ -6,8 +6,10 @@ import { Mesa } from '../tabuleiro/Mesa.tsx';
 import { Tabuleiro } from '../tabuleiro/Tabuleiro.tsx';
 import { type Licao as Dados, montarLicao, type TipoDeLicao } from './montar.ts';
 import { Passeio } from './Passeio.tsx';
+import { Pergunta } from './Pergunta.tsx';
 
 const SEM_LANCES = new Map<string, string[]>();
+const SEM_SETAS: string[] = [];
 
 /** Aula com exemplo no tabuleiro. Dentro de um treino, `aoFechar` volta para o exercício. */
 export function Licao(props: { tipo: TipoDeLicao; id: string; aoFechar?: () => void }) {
@@ -34,7 +36,7 @@ export function Licao(props: { tipo: TipoDeLicao; id: string; aoFechar?: () => v
       </div>
     );
   }
-  return <Aula licao={licao} aoFechar={aoFechar} />;
+  return <Aula key={`${tipo}/${id}`} licao={licao} aoFechar={aoFechar} />;
 }
 
 function Aula(props: { licao: Dados; aoFechar: (() => void) | undefined }) {
@@ -43,6 +45,15 @@ function Aula(props: { licao: Dados; aoFechar: (() => void) | undefined }) {
   const [qual, setQual] = useState(0);
   const [onde, setOnde] = useState(0);
   const exemplo = licao.exemplos[qual];
+  if (exemplo?.pergunta && onde === exemplo.quadros.length) {
+    return (
+      <Pergunta
+        pergunta={exemplo.pergunta}
+        licao={licao}
+        aoVoltar={() => setOnde(exemplo.quadros.length - 1)}
+      />
+    );
+  }
   const quadro = exemplo?.quadros[onde];
   if (!exemplo || !quadro) return null;
   const fim = onde === exemplo.quadros.length - 1;
@@ -66,6 +77,7 @@ function Aula(props: { licao: Dados; aoFechar: (() => void) | undefined }) {
           destinos={SEM_LANCES}
           coordenadas={coordenadas}
           marcas={quadro.marcas}
+          setas={quadro.setas ?? SEM_SETAS}
         />
       }
     >
@@ -83,9 +95,11 @@ function Aula(props: { licao: Dados; aoFechar: (() => void) | undefined }) {
         )}
       </div>
       <div className="fala alta" aria-live="polite">
-        <PeaoProfessor humor={fim ? 'contente' : onde ? 'normal' : 'pensando'} />
+        <PeaoProfessor
+          humor={fim && !exemplo.pergunta ? 'contente' : onde ? 'normal' : 'pensando'}
+        />
         <div>
-          <p className="titulo">{quadro.san ?? 'A ideia'}</p>
+          <p className="titulo">{quadro.san ?? (onde ? 'Repare' : 'A ideia')}</p>
           {onde === 0 && licao.resumo !== quadro.texto && <p>{licao.resumo}</p>}
           <p>{quadro.texto}</p>
           {fim && exemplo.depois && (
@@ -120,6 +134,10 @@ function Aula(props: { licao: Dados; aoFechar: (() => void) | undefined }) {
         {!fim ? (
           <button type="button" className="b forte" onClick={() => ir(onde + 1)}>
             Avançar
+          </button>
+        ) : exemplo.pergunta ? (
+          <button type="button" className="b forte" onClick={() => setOnde(onde + 1)}>
+            Agora você
           </button>
         ) : aoFechar ? (
           <button type="button" className="b forte" onClick={aoFechar}>

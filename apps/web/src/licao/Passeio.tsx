@@ -11,6 +11,8 @@ export function Passeio(props: {
 }) {
   const { quadros, onde, setas = false, aoIr } = props;
   const fita = useRef<HTMLOListElement>(null);
+  // Aula com passos sem lance conta desde a primeira parada. Linha de lances começa no lance.
+  const primeiro = quadros.slice(1).some((q) => !q.san) ? 0 : 1;
   useEffect(() => {
     const atual = fita.current?.querySelector<HTMLElement>('[aria-current]');
     if (atual && fita.current) {
@@ -31,14 +33,14 @@ export function Passeio(props: {
         </button>
       )}
       <ol className="sequencia" ref={fita} aria-label="Lances">
-        {quadros.slice(1).map((q, i) => (
+        {quadros.slice(primeiro).map((q, i) => (
           <li key={i}>
             <button
               type="button"
-              aria-current={onde === i + 1 ? 'step' : undefined}
-              onClick={() => aoIr(i + 1)}
+              aria-current={onde === i + primeiro ? 'step' : undefined}
+              onClick={() => aoIr(i + primeiro)}
             >
-              {q.san}
+              {q.san ?? <span aria-label={`Passo ${i + 1}`}>{i + 1}</span>}
             </button>
           </li>
         ))}

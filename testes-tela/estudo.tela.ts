@@ -86,7 +86,7 @@ for (const [largura, altura] of DUAS_LARGURAS) {
         fim: { resultado: '1-0', motivo: 'desistência' },
       });
     }
-    await page.goto('/#/estudar');
+    await page.goto('/#/estudar/aberturas');
     await page.getByRole('link', { name: /Meu repertório/ }).click();
     await expect(page.getByText('Nada escolhido ainda.')).toHaveCount(2);
     await auditar(page, `repertório vazio em ${largura}`);

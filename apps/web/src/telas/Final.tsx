@@ -210,13 +210,13 @@ function Praticar({ final, aoRepetir }: { final: FinalDeEstudo; aoRepetir: () =>
           <button type="button" className="b" onClick={aoRepetir}>
             Repetir
           </button>
-          <button type="button" className="b forte" onClick={() => irPara('estudar')}>
+          <button type="button" className="b forte" onClick={() => irPara('estudar/finais')}>
             Voltar para Estudar
           </button>
         </div>
       ) : (
         <div className="acoes">
-          <button type="button" className="b" onClick={() => irPara('estudar')}>
+          <button type="button" className="b" onClick={() => irPara('estudar/finais')}>
             Sair
           </button>
           {fase === 'escapou' ? (

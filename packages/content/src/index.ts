@@ -8,3 +8,4 @@ export * from './demonstracoes.ts';
 export * from './mestres.ts';
 export { notaDoLance } from './notas.ts';
 export * from './temas.ts';
+export * from './teoria.ts';

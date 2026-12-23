@@ -3,7 +3,7 @@ import type { Aba } from './telas/Estudar.tsx';
 import { useSyncExternalStore } from 'react';
 
 // Rotas no hash: funcionam sem internet e sem regra no servidor.
-const LICOES = new Set(['tema', 'padrao', 'abertura', 'final', 'plano']);
+const LICOES = new Set(['tema', 'padrao', 'abertura', 'final', 'plano', 'teoria']);
 
 export type Rota =
   | { tela: 'hoje' }
@@ -47,7 +47,10 @@ function lerRota(hash: string): Rota {
   if (tela === 'estudar') {
     if (id === 'repertorio') return { tela: id };
     if ((id === 'linha' || id === 'final') && lance) return { tela: id, id: lance };
-    return { tela, aba: id === 'finais' || id === 'meio-jogo' ? id : 'aberturas' };
+    return {
+      tela,
+      aba: id === 'finais' || id === 'meio-jogo' || id === 'aberturas' ? id : 'teoria',
+    };
   }
   if (tela === 'jogar') return { tela };
   if (tela === 'conversa' || tela === 'perfil' || tela === 'aparencia' || tela === 'importar') {

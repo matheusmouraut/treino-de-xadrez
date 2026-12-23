@@ -4,7 +4,9 @@ import {
   EXEMPLOS_DE_PLANO,
   type FinalDeEstudo,
   FINAIS,
+  GRUPOS_DE_TEORIA,
   type LinhaDeEstudo,
+  TEORIA,
 } from '@xadrez/content';
 import { type Cor, type Exercicio, FEN_INICIAL, Partida, PLANOS } from '@xadrez/core';
 import { decorado } from '@xadrez/srs';
@@ -18,8 +20,13 @@ import { Miniatura } from '../tabuleiro/Tabuleiro.tsx';
 import { concluir, guardarCartao, type Resultado } from '../treino/dados.ts';
 import { Resolver } from '../treino/Resolver.tsx';
 
-export type Aba = 'aberturas' | 'meio-jogo' | 'finais';
+export type Aba = 'teoria' | 'aberturas' | 'meio-jogo' | 'finais';
 const ABAS: Record<Aba, { nome: string; azulejo: TipoDeAzulejo; frase: string }> = {
+  teoria: {
+    nome: 'Teoria',
+    azulejo: 'torre',
+    frase: 'O que os lances têm em comum. Cada aula termina com uma pergunta no tabuleiro.',
+  },
   aberturas: {
     nome: 'Aberturas',
     azulejo: 'peao',
@@ -62,7 +69,15 @@ export function Estudar({ aba }: { aba: Aba }) {
             </a>
           ))}
         </nav>
-        {aba === 'aberturas' ? <Aberturas /> : aba === 'finais' ? <Finais /> : <MeioJogo />}
+        {aba === 'teoria' ? (
+          <Teoria />
+        ) : aba === 'aberturas' ? (
+          <Aberturas />
+        ) : aba === 'finais' ? (
+          <Finais />
+        ) : (
+          <MeioJogo />
+        )}
       </div>
     </div>
   );
@@ -89,6 +104,32 @@ function Item(props: {
       </a>
     </li>
   );
+}
+
+function Teoria() {
+  const feitas = useLiveQuery(async () => {
+    const eventos = await banco.eventos.where('tipo').equals('aula-feita').toArray();
+    return new Set(eventos.flatMap((e) => (e.tipo === 'aula-feita' ? [e.aula] : [])));
+  }, []);
+  return GRUPOS_DE_TEORIA.map((grupo, i) => (
+    <section key={grupo} aria-labelledby={`teoria-${i}`}>
+      <h2 id={`teoria-${i}`}>{grupo}</h2>
+      <ul className="lista">
+        {TEORIA.filter((a) => a.grupo === grupo).map((a) => (
+          <Item
+            key={a.id}
+            href={`#/licao/teoria/${a.id}`}
+            fen={a.passos[0]?.fen ?? FEN_INICIAL}
+            cor={a.cor}
+            nome={a.nome}
+            frase={a.resumo}
+          >
+            {feitas?.has(a.id) && <span className="progresso">Aula feita ✓</span>}
+          </Item>
+        ))}
+      </ul>
+    </section>
+  ));
 }
 
 function Aberturas() {
@@ -283,11 +324,11 @@ export function EstudarLinha({ id }: { id: string }) {
       seguir={guiado ? 'Fazer de memória' : 'Voltar para Estudar'}
       aoTerminar={aoTerminar}
       aoSeguir={() => {
-        if (!guiado) return irPara('estudar');
+        if (!guiado) return irPara('estudar/aberturas');
         setGuiado(false);
         setVez(vez + 1);
       }}
-      aoSair={() => irPara('estudar')}
+      aoSair={() => irPara('estudar/aberturas')}
     />
   );
 }
