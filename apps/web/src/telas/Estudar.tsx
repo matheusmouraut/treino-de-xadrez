@@ -5,6 +5,7 @@ import {
   type FinalDeEstudo,
   FINAIS,
   GRUPOS_DE_TEORIA,
+  PARTIDAS,
   type LinhaDeEstudo,
   TEORIA,
 } from '@xadrez/content';
@@ -14,7 +15,7 @@ import { Azulejo, type TipoDeAzulejo } from '@xadrez/ui';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { type ReactNode, useCallback, useMemo, useState } from 'react';
 import { banco } from '../dados/banco.ts';
-import { notasDaLinha } from '../licao/montar.ts';
+import { idDoMomento, notasDaLinha } from '../licao/montar.ts';
 import { irPara } from '../rotas.ts';
 import { Miniatura } from '../tabuleiro/Tabuleiro.tsx';
 import { comoAbertura } from '../treino/repertorio.ts';
@@ -36,7 +37,7 @@ const ABAS: Record<Aba, { nome: string; azulejo: TipoDeAzulejo; frase: string }>
   'meio-jogo': {
     nome: 'Meio-jogo',
     azulejo: 'bispo',
-    frase: 'O que fazer quando a abertura acaba e não há golpe à vista.',
+    frase: 'Partidas de mestres e o que fazer quando não há golpe à vista.',
   },
   finais: {
     nome: 'Finais',
@@ -205,22 +206,64 @@ function MeioJogo() {
       }),
     [],
   );
+  const achados = useLiveQuery(async () => {
+    const eventos = await banco.eventos.where('tipo').equals('aula-feita').toArray();
+    return new Set(eventos.flatMap((e) => (e.tipo === 'aula-feita' ? [e.aula] : [])));
+  }, []);
+  const partidas = useMemo(
+    () =>
+      PARTIDAS.map((p) => ({
+        ...p,
+        fen: p.lances
+          .split(' ')
+          .slice(0, p.momentos[0]?.em)
+          .reduce((q, san) => q.jogarSan(san), Partida.nova()).fen,
+      })),
+    [],
+  );
   return (
-    <section aria-labelledby="planos">
-      <h2 id="planos">Planos</h2>
-      <ul className="lista">
-        {itens.map(({ plano, fen, cor }) => (
-          <Item
-            key={plano.id}
-            href={`#/licao/plano/${plano.id}`}
-            fen={fen}
-            cor={cor}
-            nome={plano.nome}
-            frase={plano.ideia}
-          />
-        ))}
-      </ul>
-    </section>
+    <>
+      <section aria-labelledby="partidas">
+        <h2 id="partidas">Partidas comentadas</h2>
+        <p>Siga cada lance e, nos momentos que decidiram, procure o lance antes de ver.</p>
+        <ul className="lista">
+          {partidas.map((p) => {
+            const vistos = p.momentos.filter((_, n) => achados?.has(idDoMomento(p.id, n))).length;
+            return (
+              <Item
+                key={p.id}
+                href={`#/licao/partida/${p.id}`}
+                fen={p.fen}
+                cor={p.cor}
+                nome={p.nome}
+                frase={`${p.brancas} contra ${p.pretas}, ${p.quando}.`}
+              >
+                <span className="progresso">
+                  {vistos === p.momentos.length
+                    ? 'Vista até o fim ✓'
+                    : `${vistos} de ${p.momentos.length} ${p.momentos.length === 1 ? 'momento' : 'momentos'}`}
+                </span>
+              </Item>
+            );
+          })}
+        </ul>
+      </section>
+      <section aria-labelledby="planos">
+        <h2 id="planos">Planos</h2>
+        <ul className="lista">
+          {itens.map(({ plano, fen, cor }) => (
+            <Item
+              key={plano.id}
+              href={`#/licao/plano/${plano.id}`}
+              fen={fen}
+              cor={cor}
+              nome={plano.nome}
+              frase={plano.ideia}
+            />
+          ))}
+        </ul>
+      </section>
+    </>
   );
 }
 

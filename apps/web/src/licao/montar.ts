@@ -6,6 +6,7 @@ import {
   FINAIS,
   lancesDaDemonstracao,
   PADROES_DE_MATE,
+  PARTIDAS,
   type PassoDeTeoria,
   TEORIA,
 } from '@xadrez/content';
@@ -26,7 +27,7 @@ import { makeSquare, parseSquare } from 'chessops/util';
 import { notaDaAbertura } from '../revisao/notas.ts';
 import { calmas, exemplosDeTema, matesDoPadrao } from '../treino/extras.ts';
 
-export type TipoDeLicao = 'tema' | 'padrao' | 'abertura' | 'final' | 'plano' | 'teoria';
+export type TipoDeLicao = 'tema' | 'padrao' | 'abertura' | 'final' | 'plano' | 'teoria' | 'partida';
 /** Respondida com um lance no tabuleiro. */
 export type PerguntaDaLicao = {
   id: string;
@@ -54,6 +55,8 @@ export type Licao = {
   blocos: { titulo: string; itens: string[] }[];
   praticar: { nome: string; href: string };
   voltar: { nome: string; href: string };
+  /** De onde vieram os dados. */
+  fonte?: string;
 };
 
 const LADO: Record<Cor, string> = { white: 'as brancas', black: 'as pretas' };
@@ -309,10 +312,65 @@ function deTeoria(id: string): Licao | null {
   };
 }
 
+export const idDoMomento = (partida: string, n: number) => `partida-${partida}-${n + 1}`;
+
+/** A partida em partes. Cada parte para no momento em que a pessoa procura o lance. */
+export function dePartida(id: string): Licao | null {
+  const qual = PARTIDAS.findIndex((p) => p.id === id);
+  const jogo = PARTIDAS[qual];
+  if (!jogo) return null;
+  const inteira = jogo.lances.split(' ').reduce((p, san) => p.jogarSan(san), Partida.nova());
+  const { ucis } = inteira;
+  const escritas = notasDaLinha(ucis).map((nota, i) => jogo.notas[i] ?? nota);
+  const partes = [...jogo.momentos, null];
+  const seguinte = PARTIDAS[(qual + 1) % PARTIDAS.length] as (typeof PARTIDAS)[number];
+  return {
+    nome: jogo.nome,
+    resumo: `${jogo.brancas} contra ${jogo.pretas}. ${jogo.quando}.`,
+    exemplos: partes.map((momento, n) => {
+      // A parte seguinte começa com o lance procurado já no tabuleiro.
+      const de = n ? (jogo.momentos[n - 1]?.em ?? 0) + 1 : 0;
+      const ate = momento?.em ?? ucis.length;
+      const antes = inteira.ate(ate);
+      const quadros = narrar({
+        fen: inteira.ate(de).fen,
+        lances: ucis.slice(de, ate),
+        cor: jogo.cor,
+        abertura: n ? 'A partida segue daqui.' : jogo.resumo,
+        notas: escritas.slice(de, ate),
+      });
+      return {
+        id: `${id}-${n}`,
+        nome: `Parte ${n + 1}`,
+        cor: jogo.cor,
+        quadros,
+        ...(momento
+          ? {
+              pergunta: {
+                id: idDoMomento(id, n),
+                fen: antes.fen,
+                vez: antes.vez,
+                texto: momento.texto,
+                aceita: ucis.slice(ate, ate + 1),
+                dica: momento.dica,
+                certo: momento.certo,
+              },
+            }
+          : { depois: jogo.fim }),
+      };
+    }),
+    blocos: [{ titulo: 'O que guardar', itens: jogo.guardar }],
+    praticar: { nome: 'Próxima partida', href: `#/licao/partida/${seguinte.id}` },
+    voltar: { nome: 'Meio-jogo', href: '#/estudar/meio-jogo' },
+    fonte: jogo.fonte,
+  };
+}
+
 export async function montarLicao(tipo: TipoDeLicao, id: string): Promise<Licao | null> {
   if (tipo === 'tema') return deTema(id);
   if (tipo === 'padrao') return dePadrao(id);
   if (tipo === 'abertura') return deAbertura(id);
   if (tipo === 'teoria') return deTeoria(id);
+  if (tipo === 'partida') return dePartida(id);
   return tipo === 'final' ? deFinal(id) : dePlano(id);
 }

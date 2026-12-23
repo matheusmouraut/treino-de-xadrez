@@ -51,6 +51,14 @@ function Aula(props: { licao: Dados; aoFechar: (() => void) | undefined }) {
         pergunta={exemplo.pergunta}
         licao={licao}
         aoVoltar={() => setOnde(exemplo.quadros.length - 1)}
+        aoSeguir={
+          qual < licao.exemplos.length - 1
+            ? () => {
+                setQual(qual + 1);
+                setOnde(0);
+              }
+            : undefined
+        }
       />
     );
   }
@@ -104,7 +112,8 @@ function Aula(props: { licao: Dados; aoFechar: (() => void) | undefined }) {
           <p>{quadro.texto}</p>
           {fim && exemplo.depois && (
             <p className="depois">
-              <b>E agora?</b> {exemplo.depois}
+              {!licao.fonte && <b>E agora? </b>}
+              {exemplo.depois}
             </p>
           )}
         </div>
@@ -159,7 +168,12 @@ function Aula(props: { licao: Dados; aoFechar: (() => void) | undefined }) {
           </ul>
         </section>
       ))}
-      {!aoFechar && !fim && (
+      {licao.fonte && (
+        <a className="ligacao direto" href={licao.fonte} target="_blank" rel="noreferrer">
+          Fonte dos lances: Wikipédia
+        </a>
+      )}
+      {!aoFechar && !fim && !licao.fonte && (
         <a className="ligacao direto" href={praticar}>
           Já entendi: {licao.praticar.nome.toLowerCase().replace('stockfish', 'Stockfish')}
         </a>

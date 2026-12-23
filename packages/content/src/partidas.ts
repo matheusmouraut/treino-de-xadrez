@@ -1,0 +1,436 @@
+import type { Cor } from '@xadrez/core';
+
+/** Momento em que a pessoa procura o lance da partida. `em` é o índice do lance, a partir de zero. */
+export type MomentoDaPartida = { em: number; texto: string; dica: string; certo: string };
+export type PartidaComentada = {
+  id: string;
+  nome: string;
+  brancas: string;
+  pretas: string;
+  /** Onde e quando. */
+  quando: string;
+  /** Lado de quem ganhou: é por ele que se olha a partida. */
+  cor: Cor;
+  resumo: string;
+  /** Em SAN, da posição inicial. */
+  lances: string;
+  /** Comentários próprios, por índice do lance. O que não tem comentário é explicado por fatos. */
+  notas: Record<number, string>;
+  momentos: MomentoDaPartida[];
+  fim: string;
+  guardar: string[];
+  /** Versão fixa da página de onde vieram os lances e os dados. */
+  fonte: string;
+};
+
+const wiki = (revisao: number) => `https://en.wikipedia.org/w/index.php?oldid=${revisao}`;
+
+/** Lances e dados conferidos na fonte em 23/12/2026. Os comentários são nossos. */
+export const PARTIDAS: PartidaComentada[] = [
+  {
+    id: 'opera',
+    nome: 'A partida da Ópera',
+    brancas: 'Paul Morphy',
+    pretas: 'Duque de Brunswick e Conde Isouard',
+    quando: 'Paris, 1858',
+    cor: 'white',
+    resumo: 'Desenvolver rápido e abrir linhas contra um rei parado no centro.',
+    lances:
+      'e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#',
+    notas: {
+      5: 'Crava o cavalo, mas deixa e5 com problemas.',
+      6: 'Aproveita a cravada: se o peão retomar, a troca de damas tira a defesa de e5.',
+      7: 'As pretas trocam o bispo para não perder o peão.',
+      8: 'A dama retoma e já entra no jogo.',
+      10: 'O bispo sai com ameaça: a dama e o bispo miram f7.',
+      11: 'Tapa a coluna f, mas não resolve tudo.',
+      12: 'Ataque duplo: f7 e b7.',
+      13: 'Defende f7. O preço é alto: a dama tapa o bispo de f8, e o rei não consegue rocar.',
+      14: 'Morphy podia ganhar o peão de b7. Preferiu mais uma peça no jogo.',
+      15: 'Defende b7 com a dama. Mais um lance de peão.',
+      16: 'Quarta peça em jogo. O cavalo de f6 está cravado na dama.',
+      17: 'Tenta ganhar tempo atacando o bispo. As pretas ainda têm quase tudo em casa.',
+      19: 'As pretas aceitam a peça.',
+      20: 'O bispo retoma com xeque, e as linhas estão abertas.',
+      21: 'Tapa o xeque. Agora os dois cavalos das pretas estão cravados.',
+      22: 'O roque é também um ataque: a torre cai direto na coluna d.',
+      23: 'Defende d7 mais uma vez.',
+      24: 'Entrega a torre para tirar um defensor. A outra torre ainda vai entrar.',
+      25: 'A torre retoma e fica cravada pelo bispo de b5.',
+      27: 'Oferece a troca de damas e solta o cavalo de f6.',
+      28: 'O bispo toma a torre com xeque.',
+      29: 'O cavalo retoma e deixa a oitava fileira.',
+      31: 'O cavalo é obrigado a tomar e abre a coluna d.',
+      32: 'Mate com torre e bispo, as duas últimas peças em jogo.',
+    },
+    momentos: [
+      {
+        em: 18,
+        texto:
+          'As pretas atacaram o seu bispo com um peão. O rei delas ainda está no centro. E agora?',
+        dica: 'Recuar dá tempo ao adversário. Que peça pode abrir linhas em b5?',
+        certo:
+          'Uma peça por dois peões e pelas linhas até o rei. As pretas não têm como se organizar.',
+      },
+      {
+        em: 26,
+        texto: 'A torre de d7 está cravada. Aumente a pressão.',
+        dica: 'Qual peça sua ainda não joga?',
+        certo: 'A última peça entra, e a peça cravada é atacada outra vez.',
+      },
+      {
+        em: 30,
+        texto: 'Há um mate em dois. Encontre o primeiro lance.',
+        dica: 'O cavalo de d7 fecha a coluna d. Obrigue ele a sair.',
+        certo: 'A dama se entrega para tirar o cavalo da coluna d.',
+      },
+    ],
+    fim: 'Todas as peças brancas jogaram. O bispo de f8 e a torre de h8 das pretas nunca saíram do lugar.',
+    guardar: [
+      'Desenvolvimento vale mais que um peão no começo.',
+      'Rei no centro: abra linhas antes que ele roque.',
+      'Peça cravada se ataca de novo.',
+    ],
+    fonte: wiki(1380604660),
+  },
+  {
+    id: 'peruana',
+    nome: 'A imortal peruana',
+    brancas: 'Esteban Canal',
+    pretas: 'Amador',
+    quando: 'Budapeste, simultânea, 1934',
+    cor: 'white',
+    resumo: 'Duas torres e a dama em troca de um mate com dois bispos.',
+    lances:
+      'e4 d5 exd5 Qxd5 Nc3 Qa5 d4 c6 Nf3 Bg4 Bf4 e6 h3 Bxf3 Qxf3 Bb4 Be2 Nd7 a3 O-O-O axb4 Qxa1+ Kd2 Qxh1 Qxc6+ bxc6 Ba6#',
+    notas: {
+      1: 'A Escandinava: ataca e4 no primeiro lance.',
+      3: 'A dama retoma e sai cedo. O cavalo branco vai atacá-la.',
+      5: 'A dama foge e olha para c3.',
+      9: 'Crava o cavalo na dama.',
+      12: 'Pergunta ao bispo: troca ou recua?',
+      15: 'Crava o cavalo de c3 no rei.',
+      18: 'Ataca o bispo de b4. Se o peão tomar, a coluna a se abre e a torre de a1 fica exposta à dama.',
+      19: 'As pretas rocam, contando com a dama em a1 se o peão tomar o bispo.',
+      20: 'As brancas tomam assim mesmo. Elas viram mais longe.',
+      21: 'A dama toma a torre com xeque.',
+      23: 'A dama toma a segunda torre e fica longe do rei.',
+      25: 'O peão retoma e abre a diagonal de a6.',
+      26: 'Mate. O bispo de f4 fecha as casas escuras, e o de a6 dá o xeque.',
+    },
+    momentos: [
+      {
+        em: 22,
+        texto: 'A dama preta deu xeque e ameaça a outra torre. Onde pôr o rei?',
+        dica: 'Não gaste peça para tapar. Procure uma casa em que o rei solte a torre de h1.',
+        certo:
+          'A segunda torre fica à disposição. A dama preta vai para longe, e o rei de c8 fica sozinho.',
+      },
+      {
+        em: 24,
+        texto: 'O rei de c8 tem poucas casas. Há mate em dois.',
+        dica: 'O bispo de e2 quer a casa a6. Que peão cuida dela?',
+        certo: 'Com o peão de b7 fora do lugar, a casa a6 é do bispo.',
+      },
+    ],
+    fim: 'Esse desenho, com dois bispos cruzados contra o roque grande, se chama mate de Boden.',
+    guardar: [
+      'Dama longe do rei é um defensor a menos.',
+      'Dois bispos em diagonais cruzadas matam o roque grande.',
+      'Conte o que sobra perto do rei, não só o material.',
+    ],
+    fonte: wiki(1365818764),
+  },
+  {
+    id: 'lasker-bauer',
+    nome: 'O sacrifício dos dois bispos',
+    brancas: 'Emanuel Lasker',
+    pretas: 'Johann Bauer',
+    quando: 'Amsterdã, 1889',
+    cor: 'white',
+    resumo: 'Dois bispos entregues para deixar o rei sem peões.',
+    lances:
+      'f4 d5 e3 Nf6 b3 e6 Bb2 Be7 Bd3 b6 Nc3 Bb7 Nf3 Nbd7 O-O O-O Ne2 c5 Ng3 Qc7 Ne5 Nxe5 Bxe5 Qc6 Qe2 a6 Nh5 Nxh5 Bxh7+ Kxh7 Qxh5+ Kg8 Bxg7 Kxg7 Qg4+ Kh7 Rf3 e5 Rh3+ Qh6 Rxh6+ Kxh6 Qd7',
+    notas: {
+      0: 'A Abertura Bird: controla e5 com o peão do lado.',
+      4: 'O bispo vai para b2, na diagonal grande.',
+      8: 'O outro bispo mira h7. Os dois apontam para a ala do rei.',
+      16: 'O cavalo de c3 muda de ala e abre a diagonal do bispo de b2.',
+      18: 'O cavalo chega perto do rei.',
+      20: 'Ocupa o centro e abre caminho para a torre de f1.',
+      22: 'O bispo retoma e olha para g7.',
+      23: 'Dama e bispo miram g2.',
+      24: 'Defende e mira h5.',
+      25: 'As pretas gastam um lance na ala da dama.',
+      26: 'Troca o cavalo de f6, o defensor de h7.',
+      27: 'As pretas tomam o cavalo.',
+      29: 'O rei toma o primeiro bispo.',
+      30: 'A dama entra com xeque.',
+      31: 'O rei volta para g8.',
+      33: 'O rei toma o segundo bispo. Não sobrou peão na frente dele.',
+      34: 'Xeque. No centro, o rei levaria mate da dama.',
+      36: 'A torre sobe para chegar à coluna h.',
+      37: 'Abre a sexta fileira para a dama defender.',
+      38: 'A torre dá xeque, e só a dama pode tapar.',
+      39: 'As pretas entregam a dama para evitar o mate.',
+      41: 'Contas feitas: dama contra torre e dois bispos.',
+      42: 'O lance que justifica tudo: ataque duplo aos bispos de e7 e b7. Um deles cai.',
+    },
+    momentos: [
+      {
+        em: 28,
+        texto: 'As pretas tomaram o cavalo de h5. Você pode retomar, mas existe algo mais forte.',
+        dica: 'O defensor de h7 sumiu. Que bispo olha para lá?',
+        certo: 'O rei precisa sair, e a dama entra com xeque.',
+      },
+      {
+        em: 32,
+        texto: 'Um bispo já foi. O rei de g8 ainda tem o peão de g7. E agora?',
+        dica: 'Tire o último peão da frente do rei.',
+        certo: 'O segundo bispo leva o peão. A dama e a torre vão jogar contra um rei aberto.',
+      },
+    ],
+    fim: 'As brancas tomaram o bispo de b7 e venceram no lance 38. Aqui a partida já estava decidida.',
+    guardar: [
+      'Os dois bispos mirando o roque pedem que você conte sacrifícios.',
+      'Tire o defensor de h7 antes de entrar.',
+      'Sacrifício precisa de reforço: aqui foi a torre pela terceira fileira.',
+    ],
+    fonte: wiki(1356883077),
+  },
+  {
+    id: 'steinitz',
+    nome: 'A torre que ninguém pode tomar',
+    brancas: 'Wilhelm Steinitz',
+    pretas: 'Curt von Bardeleben',
+    quando: 'Hastings, 1895',
+    cor: 'white',
+    resumo: 'Um peão entregue no centro para o rei não ter paz.',
+    lances:
+      'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 d5 exd5 Nxd5 O-O Be6 Bg5 Be7 Bxd5 Bxd5 Nxd5 Qxd5 Bxe7 Nxe7 Re1 f6 Qe2 Qd7 Rac1 c6 d5 cxd5 Nd4 Kf7 Ne6 Rhc8 Qg4 g6 Ng5+ Ke8 Rxe7+ Kf8 Rf7+ Kg8 Rg7+',
+    notas: {
+      12: 'Desenvolve e tapa o xeque, sem pressa de defender e4.',
+      16: 'Rei seguro. O das pretas ainda está no centro.',
+      18: 'Ataca a dama e segura o rei preto mais um pouco.',
+      20: 'Começa a série de trocas que mantém o rei preto em e8.',
+      24: 'Toma o bispo, e o cavalo precisa retomar.',
+      26: 'Crava o cavalo de e7 no rei. O roque não é mais possível.',
+      27: 'Prepara f7 para o rei.',
+      28: 'Aumenta a pressão em e7.',
+      30: 'A última torre entra pela coluna aberta.',
+      31: 'Firma d5, para bloquear o peão das brancas.',
+      33: 'As pretas tomam, e a casa d4 fica livre.',
+      34: 'O cavalo usa a casa que o peão deixou. O destino é e6.',
+      35: 'O rei sai da coluna e.',
+      36: 'Um cavalo plantado em e6, no meio da posição das pretas.',
+      38: 'Ameaça mate em g7.',
+      39: 'Tapa a coluna g.',
+      41: 'O rei volta. Repare na dama de d7: só o rei cuida dela.',
+      43: 'Se a dama tomasse em e7, a torre de c1 tomaria em c8 com xeque.',
+      44: 'A torre continua dando xeque, e ninguém consegue tomá-la.',
+      45: 'Se o rei tomasse em f7, a dama branca tomaria em d7 com xeque.',
+      46: 'Outra vez. Se o rei tomar em g7, a dama preta cai com xeque.',
+    },
+    momentos: [
+      {
+        em: 32,
+        texto: 'O seu peão de d4 ocupa a casa que o cavalo de f3 queria. E agora?',
+        dica: 'Às vezes o peão vale menos que a casa em que ele está.',
+        certo: 'O peão se entrega, e o cavalo ganha a casa d4.',
+      },
+      {
+        em: 40,
+        texto: 'A dama de d7 está apoiada pelo rei. Ataque o rei.',
+        dica: 'O cavalo de e6 pode sair com xeque e abrir a diagonal da sua dama.',
+        certo: 'Xeque, e a dama de g4 passa a olhar para d7.',
+      },
+      {
+        em: 42,
+        texto: 'As duas damas se encaram. Encontre o lance que não dá descanso.',
+        dica: 'O cavalo de e7 é a peça que segura a coluna e.',
+        certo: 'A torre entra com xeque. A dama preta não pode tomar, porque a torre de c1 invade.',
+      },
+    ],
+    fim: 'Bardeleben não abandonou: levantou e saiu da sala do torneio. As brancas venceram.',
+    guardar: [
+      'Rei preso no centro vale um peão, às vezes mais.',
+      'Entregar um peão para ganhar a casa dele é um tema comum.',
+      'Procure o xeque que obriga antes de procurar a captura.',
+    ],
+    fonte: wiki(1363404081),
+  },
+  {
+    id: 'rubinstein',
+    nome: 'A imortal de Rubinstein',
+    brancas: 'Gersz Rotlewi',
+    pretas: 'Akiba Rubinstein',
+    quando: 'Łódź, 1907',
+    cor: 'black',
+    resumo: 'Posição quase igual, uns tempos a mais, e todas as peças contra o rei.',
+    lances:
+      'd4 d5 Nf3 e6 e3 c5 c4 Nc6 Nc3 Nf6 dxc5 Bxc5 a3 a6 b4 Bd6 Bb2 O-O Qd2 Qe7 Bd3 dxc4 Bxc4 b5 Bd3 Rd8 Qe2 Bb7 O-O Ne5 Nxe5 Bxe5 f4 Bc7 e4 Rac8 e5 Bb6+ Kh1 Ng4 Be4 Qh4 g3 Rxc3 gxh4 Rd2 Qxd2 Bxe4+ Qg2 Rh3',
+    notas: {
+      0: 'As brancas começam com o peão da dama.',
+      18: 'A dama fica na coluna d, onde vai incomodar.',
+      19: 'As pretas deixam d5 para trás de propósito: se as brancas ganharem o peão, a torre chega em d8.',
+      21: 'Toma agora, depois que o bispo já se moveu. As brancas gastam mais um lance com ele.',
+      24: 'O bispo se move pela terceira vez.',
+      25: 'A torre fica de frente para a dama.',
+      26: 'A dama também se move pela segunda vez. As pretas ganharam dois tempos.',
+      27: 'O bispo entra na diagonal grande.',
+      29: 'Troca o cavalo que protege a ala do rei.',
+      31: 'O bispo olha para h2.',
+      32: 'Expulsa o bispo, mas abre as linhas do próprio rei.',
+      33: 'Recua e continua útil.',
+      35: 'Todas as peças pretas estão em jogo.',
+      36: 'Ataca o cavalo de f6 e fecha a diagonal até h2.',
+      37: 'Xeque antes de mover o cavalo.',
+      38: 'O rei vai para o canto.',
+      40: 'Tapa a diagonal do bispo de b7.',
+      41: 'A dama ameaça mate em h2.',
+      42: 'Ataca a dama. Parece resolver.',
+      44: 'As brancas tomam a dama. Quase tudo o mais também perde.',
+      46: 'As brancas tomam a torre.',
+      47: 'O bispo toma com xeque.',
+      48: 'A dama tapa, mas fica cravada.',
+      49: 'Torre em h3: a ameaça é mate em h2, e a dama cravada não pode defender.',
+    },
+    momentos: [
+      {
+        em: 39,
+        texto: 'O cavalo de f6 está atacado, e o rei branco foi para o canto. Continue.',
+        dica: 'Em vez de recuar, vá para uma casa perto de h2.',
+        certo: 'O cavalo mira h2 e f2, e a dama já pode chegar por h4.',
+      },
+      {
+        em: 43,
+        texto: 'A sua dama está atacada pelo peão de g3. Procure antes de recuar.',
+        dica: 'O bispo de e4 é quem segura a diagonal grande. Quem defende esse bispo?',
+        certo: 'A dama fica à disposição. Sem o cavalo de c3, o bispo de e4 perde um defensor.',
+      },
+      {
+        em: 45,
+        texto: 'Você entregou a dama. Mais uma peça, para tirar a dama branca do lugar.',
+        dica: 'Ela defende e4 e h2 ao mesmo tempo. Ofereça algo na mesma fileira de h2.',
+        certo: 'A dama não consegue mais cuidar das duas casas.',
+      },
+    ],
+    fim: 'As brancas abandonaram. O mate em h2 não tem defesa.',
+    guardar: [
+      'Tempos ganhos na abertura viram ataque.',
+      'Peça com duas tarefas é alvo.',
+      'Bispo na diagonal grande e torre na coluna aberta miram o mesmo rei.',
+    ],
+    fonte: wiki(1356335921),
+  },
+  {
+    id: 'zugzwang',
+    nome: 'A imortal do zugzwang',
+    brancas: 'Friedrich Sämisch',
+    pretas: 'Aron Nimzowitsch',
+    quando: 'Copenhague, 1923',
+    cor: 'black',
+    resumo: 'Tirar as opções do adversário até qualquer lance piorar.',
+    lances:
+      'd4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 Nc3 O-O O-O d5 Ne5 c6 cxd5 cxd5 Bf4 a6 Rc1 b5 Qb3 Nc6 Nxc6 Bxc6 h3 Qd7 Kh2 Nh5 Bd2 f5 Qd1 b4 Nb1 Bb5 Rg1 Bd6 e4 fxe4 Qxh5 Rxf2 Qg5 Raf8 Kh1 R8f5 Qe3 Bd3 Rce1 h6',
+    notas: {
+      0: 'As brancas começam com o peão da dama.',
+      15: 'Firma d5 antes de pensar em atacar.',
+      19: 'Prepara b5, para ganhar espaço na ala da dama.',
+      21: 'O peão ganha espaço e olha para b4.',
+      23: 'Desafia o cavalo branco de e5.',
+      26: 'Um lance sem ameaça. As pretas usam cada um desses para melhorar.',
+      29: 'Ataca o bispo de f4 e abre caminho para o peão f.',
+      31: 'Ganha espaço também na ala do rei e controla e4.',
+      33: 'Expulsa o cavalo de c3 para a casa inicial.',
+      34: 'O cavalo volta para b1, e vai ficar lá até o fim.',
+      35: 'O bispo entra na diagonal que as brancas não controlam mais.',
+      37: 'O outro bispo também melhora. Repare: as brancas mal conseguem se mexer.',
+      38: 'Tenta abrir o jogo. A dama de d1 passa a atacar o cavalo de h5.',
+      40: 'As brancas ganham o cavalo.',
+      41: 'Em troca, a torre entra na segunda fileira.',
+      43: 'A segunda torre apoia a primeira.',
+      45: 'Ataca a dama, que tem poucas casas.',
+      47: 'O bispo tira mais casas da dama de e3.',
+      49: 'Um lance calmo que encerra tudo. As brancas têm uma peça a mais, e todo lance que não perde na hora está acabando.',
+    },
+    momentos: [
+      {
+        em: 39,
+        texto:
+          'As brancas avançaram para e4, e o seu cavalo de h5 está atacado pela dama. O que fazer?',
+        dica: 'Pense no que você ganha se deixar o cavalo: qual coluna se abre?',
+        certo: 'O cavalo cai, mas a coluna f se abre e as brancas não conseguem sair do lugar.',
+      },
+    ],
+    fim: 'As brancas abandonaram. Zugzwang é isto: ser obrigado a jogar quando nenhum lance ajuda.',
+    guardar: [
+      'Espaço serve para tirar casas das peças adversárias.',
+      'Compare a peça parada com a peça ativa, não só o número delas.',
+      'Sem ameaça do adversário, melhore a sua pior peça.',
+    ],
+    fonte: wiki(1376248560),
+  },
+  {
+    id: 'evergreen',
+    nome: 'A sempre-viva',
+    brancas: 'Adolf Anderssen',
+    pretas: 'Jean Dufresne',
+    quando: '1852',
+    cor: 'white',
+    resumo: 'Um ataque com erros dos dois lados e um final forçado.',
+    lances:
+      'e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O d3 Qb3 Qf6 e5 Qg6 Re1 Nge7 Ba3 b5 Qxb5 Rb8 Qa4 Bb6 Nbd2 Bb7 Ne4 Qf5 Bxd3 Qh5 Nf6+ gxf6 exf6 Rg8 Rad1 Qxf3 Rxe7+ Nxe7 Qxd7+ Kxd7 Bf5+ Ke8 Bd7+ Kf8 Bxe7#',
+    notas: {
+      6: 'O Gambito Evans: um peão para ganhar tempo contra o bispo.',
+      8: 'Ataca o bispo e prepara d4.',
+      12: 'Rei seguro. As brancas têm peões a menos e mais peças prontas.',
+      13: 'Devolve o peão para atrapalhar o desenvolvimento das brancas.',
+      14: 'Ataca f7 com dama e bispo.',
+      16: 'Ganha espaço atacando a dama.',
+      18: 'A torre entra na coluna do rei preto.',
+      20: 'O bispo aponta para e7.',
+      21: 'Devolve um peão para abrir a coluna b à torre.',
+      28: 'O cavalo chega perto do rei.',
+      30: 'O bispo entra e ameaça a dama com uma descoberta.',
+      32: 'Entrega o cavalo para abrir a coluna e. O Stockfish acha que havia caminho melhor.',
+      33: 'As pretas tomam.',
+      35: 'A torre entra na coluna g e mira g2.',
+      36: 'O lance mais discutido da partida: a última torre entra na coluna d. O Stockfish prefere outros, mas a ideia é funda.',
+      37: 'As pretas tomam o cavalo e ameaçam o rei branco.',
+      39: 'O cavalo retoma. Agora tudo é forçado.',
+      41: 'O rei é obrigado a tomar.',
+      43: 'O rei volta para e8. Em c6, o bispo também daria mate.',
+      44: 'Xeque que obriga o rei a ir para f8.',
+      45: 'A única casa.',
+      46: 'Mate. O peão de f6 apoia o bispo e fecha g7.',
+    },
+    momentos: [
+      {
+        em: 38,
+        texto: 'As pretas ameaçam o seu rei. Você precisa agir com xeque.',
+        dica: 'O rei de e8 está na coluna da sua torre.',
+        certo: 'O único lance que mantém a luta. Se o cavalo tomar, há mate forçado.',
+      },
+      {
+        em: 40,
+        texto: 'Mate em quatro. Comece com a peça mais valiosa.',
+        dica: 'Traga o rei para d7, onde o bispo de d3 pode dar xeque em dobro com a torre.',
+        certo: 'A dama se entrega, e o rei cai na coluna da torre de d1.',
+      },
+      {
+        em: 42,
+        texto: 'O rei está em d7. Continue sem dar tempo.',
+        dica: 'Mova o bispo de d3 e abra a coluna da torre: dois xeques de uma vez.',
+        certo: 'Xeque duplo. O rei precisa andar, porque nenhuma peça tapa os dois.',
+      },
+    ],
+    fim: 'As pretas também tinham mate por perto. Ganhou quem jogou com xeque até o fim.',
+    guardar: [
+      'Quando os dois atacam, conte os lances com xeque.',
+      'Xeque duplo só se responde com o rei.',
+      'Um ataque bonito também tem erros: o motor ajuda a ver onde.',
+    ],
+    fonte: wiki(1388436860),
+  },
+];

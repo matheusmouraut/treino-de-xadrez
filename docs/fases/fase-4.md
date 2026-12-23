@@ -20,6 +20,7 @@ Começou em 23/12/2026. A primeira versão de aberturas e finais veio adiantada 
 | Linhas próprias, montadas no tabuleiro e conferidas pelo motor | Pronta |
 | Explorador com nomes e estatísticas | A fazer. Falta escolher a fonte e conferir a licença |
 | Mais linhas nas 10 aberturas: de 27 para 56, com motivo em cada lance e cada lance medido no motor | Pronta |
+| Partidas comentadas: 7 clássicas, com os lances conferidos na fonte e 17 momentos para achar o lance | Pronta |
 | Restante do catálogo de planos | A fazer |
 | Mais finais, de 11 para 19, conferidos na tabela exata, com cartão que traz cada um de volta | Pronta |
 

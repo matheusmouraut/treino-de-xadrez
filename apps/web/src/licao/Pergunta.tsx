@@ -9,8 +9,14 @@ import { Tabuleiro } from '../tabuleiro/Tabuleiro.tsx';
 import type { Licao, PerguntaDaLicao } from './montar.ts';
 
 /** A pergunta do fim da aula. A resposta é um lance no tabuleiro. */
-export function Pergunta(props: { pergunta: PerguntaDaLicao; licao: Licao; aoVoltar: () => void }) {
-  const { pergunta, licao, aoVoltar } = props;
+export function Pergunta(props: {
+  pergunta: PerguntaDaLicao;
+  licao: Licao;
+  aoVoltar: () => void;
+  /** Quando a aula continua depois da resposta. */
+  aoSeguir: (() => void) | undefined;
+}) {
+  const { pergunta, licao, aoVoltar, aoSeguir } = props;
   const { coordenadas, destinos: mostrarDestinos } = usePreferencias();
   const antes = useMemo(() => Partida.nova(pergunta.fen), [pergunta.fen]);
   const destinos = useMemo(() => antes.destinos() as Map<string, string[]>, [antes]);
@@ -73,7 +79,11 @@ export function Pergunta(props: { pergunta: PerguntaDaLicao; licao: Licao; aoVol
         <button type="button" className="b" onClick={aoVoltar}>
           Rever a aula
         </button>
-        {feita ? (
+        {feita && aoSeguir ? (
+          <button type="button" className="b forte" onClick={aoSeguir}>
+            Continuar
+          </button>
+        ) : feita ? (
           <a className="b forte" href={licao.praticar.href}>
             {licao.praticar.nome}
           </a>
@@ -89,6 +99,7 @@ export function Pergunta(props: { pergunta: PerguntaDaLicao; licao: Licao; aoVol
         )}
       </div>
       {feita &&
+        !aoSeguir &&
         licao.blocos.map(({ titulo, itens }) => (
           <section key={titulo} className="bloco">
             <h2>{titulo}</h2>

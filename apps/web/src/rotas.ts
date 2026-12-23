@@ -4,7 +4,7 @@ import type { Aba } from './telas/Estudar.tsx';
 import { useSyncExternalStore } from 'react';
 
 // Rotas no hash: funcionam sem internet e sem regra no servidor.
-const LICOES = new Set(['tema', 'padrao', 'abertura', 'final', 'plano', 'teoria']);
+const LICOES = new Set(['tema', 'padrao', 'abertura', 'final', 'plano', 'teoria', 'partida']);
 
 export type Rota =
   | { tela: 'hoje' }
