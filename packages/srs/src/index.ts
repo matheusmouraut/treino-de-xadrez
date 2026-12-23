@@ -39,3 +39,5 @@ export const rever = (memoria: Memoria, resposta: Resposta, agora: number): Memo
 
 /** Decorado: já resistiu a três semanas sem ver. */
 export const decorado = (memoria: Memoria): boolean => memoria.stability >= 21;
+
+export * from './ciclos.ts';

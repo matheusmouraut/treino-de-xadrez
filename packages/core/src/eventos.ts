@@ -52,7 +52,7 @@ export type Evento =
       exercicio: string;
       /** Habilidades que o exercício pede. */
       habilidades: Habilidade[];
-      modo: 'misto' | 'tema' | 'revisao' | 'abertura' | 'erros' | 'final' | 'corrida';
+      modo: 'misto' | 'tema' | 'revisao' | 'abertura' | 'erros' | 'final' | 'corrida' | 'ciclo';
       acertou: boolean;
       dicas: number;
       ms: number;

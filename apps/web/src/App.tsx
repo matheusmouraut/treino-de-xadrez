@@ -8,6 +8,7 @@ import { Aparencia } from './telas/Aparencia.tsx';
 import { Conversa } from './telas/Conversa.tsx';
 import { Licao } from './licao/Licao.tsx';
 import { Creditos } from './telas/Creditos.tsx';
+import { Ciclos, VoltaDoCiclo } from './telas/Ciclos.tsx';
 import { Corrida } from './telas/Corrida.tsx';
 import { Mates } from './telas/Mates.tsx';
 import { Estudar, EstudarLinha } from './telas/Estudar.tsx';
@@ -28,6 +29,8 @@ const TITULOS: Record<Rota['tela'], string> = {
   sessao: 'Treino',
   mates: 'Padrões de mate',
   corrida: 'Corrida',
+  ciclos: 'Ciclos',
+  volta: 'Volta do ciclo',
   licao: 'Aula',
   creditos: 'Sobre os mestres',
   estudar: 'Estudar',
@@ -53,7 +56,7 @@ const DESTINOS = [
     rota: 'treinar',
     nome: 'Treinar',
     peca: 'rook',
-    telas: ['treinar', 'sessao', 'mates', 'corrida'],
+    telas: ['treinar', 'sessao', 'mates', 'corrida', 'ciclos', 'volta'],
   },
   {
     rota: 'estudar',
@@ -70,6 +73,7 @@ const COM_TABULEIRO = new Set<Rota['tela']>([
   'revisao',
   'sessao',
   'corrida',
+  'volta',
   'licao',
   'linha',
   'final',
@@ -130,6 +134,10 @@ export function App() {
           <Creditos />
         ) : rota.tela === 'mates' ? (
           <Mates />
+        ) : rota.tela === 'ciclos' ? (
+          <Ciclos />
+        ) : rota.tela === 'volta' ? (
+          <VoltaDoCiclo />
         ) : rota.tela === 'corrida' ? (
           <Corrida key={rota.id} modo={rota.id} />
         ) : rota.tela === 'linha' ? (

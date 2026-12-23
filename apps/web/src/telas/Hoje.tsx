@@ -13,6 +13,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { banco, partidaDe } from '../dados/banco.ts';
 import { nomeDoRival } from '../dados/exportar.ts';
 import { Miniatura } from '../tabuleiro/Tabuleiro.tsx';
+import { cicloAtual, estadoDe } from '../treino/ciclos.ts';
 import { exemplosDeTema } from '../treino/extras.ts';
 import { POR_SESSAO, REVISAO_MAXIMA } from '../treino/dados.ts';
 
@@ -32,11 +33,12 @@ type Passo = {
 async function planoDeHoje(): Promise<Passo[]> {
   const agora = Date.now();
   const cedo = new Date(agora).setHours(0, 0, 0, 0);
-  const [cartoes, eventos, perfil, partidas] = await Promise.all([
+  const [cartoes, eventos, perfil, partidas, ciclo] = await Promise.all([
     banco.cartoes.toArray(),
     banco.eventos.toArray(),
     banco.perfil.get('eu'),
     banco.partidas.orderBy('atualizada').reverse().toArray(),
+    cicloAtual(),
   ]);
   const { minutosPorDia = 30, incomodos = [] } = perfil?.respostas ?? {};
   const hoje = eventos.filter((e) => e.quando >= cedo);
@@ -64,21 +66,41 @@ async function planoDeHoje(): Promise<Passo[]> {
     (x) => x.estado === 'treinar' && x.habilidade in TEMAS,
   );
   const [amostra] = await exemplosDeTema(fraca?.habilidade ?? 'garfo');
-  const taticas = treinos.filter((e) => e.modo === 'misto' || e.modo === 'tema').length;
-  passos.push({
-    id: 'tatica',
-    nome: fraca
-      ? `Treinar ${HABILIDADES[fraca.habilidade].nome.toLowerCase()}`
-      : 'Tática misturada',
-    porque: fraca
-      ? 'É o que mais falhou nas suas partidas e treinos.'
-      : 'Dez posições no seu nível, sem dizer o tema.',
-    minutos: 8,
-    href: `#/treinar/${fraca ? fraca.habilidade : 'misto'}`,
-    feito: taticas >= POR_SESSAO,
-    fen: amostra?.fen ?? FEN_INICIAL,
-    cor: amostra?.cor ?? 'white',
-  });
+  const taticas = treinos.filter((e) => ['misto', 'tema', 'ciclo'].includes(e.modo)).length;
+  // Quem começou um ciclo escolheu a própria tática: ele entra no lugar da sugerida.
+  const andamento = ciclo && estadoDe(ciclo);
+  const alvo = andamento?.ativo ? ciclo?.exercicios[andamento.proxima] : undefined;
+  const fechouVolta = !!andamento?.completas.some((v) => v.quando >= cedo);
+  if (andamento && alvo) {
+    passos.push({
+      id: 'tatica',
+      nome: fechouVolta ? 'Volta do ciclo' : `Ciclo, volta ${andamento.numero}`,
+      porque: fechouVolta
+        ? 'A próxima rende mais em outro dia.'
+        : andamento.numero === 1
+          ? 'A primeira volta é sem pressa.'
+          : 'As mesmas posições, mais rápido que da última vez.',
+      minutos: 8,
+      href: '#/treinar/ciclos',
+      feito: fechouVolta || taticas >= POR_SESSAO,
+      fen: alvo.fen,
+      cor: alvo.cor,
+    });
+  } else
+    passos.push({
+      id: 'tatica',
+      nome: fraca
+        ? `Treinar ${HABILIDADES[fraca.habilidade].nome.toLowerCase()}`
+        : 'Tática misturada',
+      porque: fraca
+        ? 'É o que mais falhou nas suas partidas e treinos.'
+        : 'Dez posições no seu nível, sem dizer o tema.',
+      minutos: 8,
+      href: `#/treinar/${fraca ? fraca.habilidade : 'misto'}`,
+      feito: taticas >= POR_SESSAO,
+      fen: amostra?.fen ?? FEN_INICIAL,
+      cor: amostra?.cor ?? 'white',
+    });
 
   const estudou = treinos.some((e) => e.modo === 'abertura' || e.modo === 'final');
   const sabidas = new Set(cartoes.map((c) => c.id));

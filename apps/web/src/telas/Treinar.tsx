@@ -1,6 +1,6 @@
 import { AULAS } from '@xadrez/content';
 import { Partida, TEMAS } from '@xadrez/core';
-import { decorado } from '@xadrez/srs';
+import { decorado, VOLTAS } from '@xadrez/srs';
 import { Azulejo } from '@xadrez/ui';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
@@ -8,6 +8,7 @@ import { banco } from '../dados/banco.ts';
 import { completarErros } from '../revisao/provar.ts';
 import { Miniatura } from '../tabuleiro/Tabuleiro.tsx';
 import { forcaTatica } from '../treino/dados.ts';
+import { cicloAtual, estadoDe } from '../treino/ciclos.ts';
 import { calmas, exemplosDeTema } from '../treino/extras.ts';
 
 /** A posição do primeiro exemplo de cada tema, já na vez de quem resolve. */
@@ -35,17 +36,18 @@ export function Treinar() {
     };
   }, []);
   const dados = useLiveQuery(async () => {
-    const [cartoes, forca, eventos] = await Promise.all([
+    const [cartoes, forca, eventos, ciclo] = await Promise.all([
       banco.cartoes.toArray(),
       forcaTatica(),
       banco.eventos.where('tipo').equals('exercicio-feito').toArray(),
+      cicloAtual(),
     ]);
     const agora = Date.now();
     const vencem = cartoes.filter((c) => c.memoria.vence <= agora);
     const porTema = new Map<string, { feitos: number; certos: number }>();
     for (const e of eventos) {
       if (e.tipo !== 'exercicio-feito') continue;
-      if (e.modo === 'final' || e.modo === 'abertura' || e.modo === 'corrida') continue;
+      if (['final', 'abertura', 'corrida', 'ciclo'].includes(e.modo)) continue;
       for (const h of e.habilidades) {
         const t = porTema.get(h) ?? { feitos: 0, certos: 0 };
         porTema.set(h, { feitos: t.feitos + 1, certos: t.certos + (e.acertou ? 1 : 0) });
@@ -58,10 +60,11 @@ export function Treinar() {
       decorados: cartoes.filter((c) => decorado(c.memoria)).length,
       forca,
       porTema,
+      volta: ciclo && estadoDe(ciclo).ativo ? estadoDe(ciclo).numero : null,
     };
   }, []);
   if (!dados || !fens) return <p className="pagina">Abrindo</p>;
-  const { vencem, erros, total, decorados, forca, porTema } = dados;
+  const { vencem, erros, total, decorados, forca, porTema, volta } = dados;
   return (
     <div className="com-faixa">
       <div className="faixa baixa" aria-hidden="true">
@@ -124,6 +127,18 @@ export function Treinar() {
                 <span>
                   <b>Padrões de mate</b>
                   <span className="suave">16 desenhos para reconhecer na hora, com exemplos.</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#/treinar/ciclos">
+                <span>
+                  <b>Ciclos</b>
+                  <span className="suave">
+                    {volta
+                      ? `Você está na volta ${volta} de ${VOLTAS}.`
+                      : 'O mesmo conjunto, cada vez mais rápido, até reconhecer sem calcular.'}
+                  </span>
                 </span>
               </a>
             </li>

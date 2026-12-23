@@ -35,11 +35,14 @@ export async function exportarPgn() {
 }
 
 export async function exportarTudo() {
-  const [partidas, eventos, forcas, perfil] = await Promise.all([
+  const [partidas, eventos, forcas, perfil, cartoes, tatica, ciclos] = await Promise.all([
     banco.partidas.toArray(),
     banco.eventos.toArray(),
     banco.forcas.toArray(),
     banco.perfil.toArray(),
+    banco.cartoes.toArray(),
+    banco.tatica.toArray(),
+    banco.ciclos.toArray(),
   ]);
   const dados = {
     formato: 1,
@@ -48,6 +51,9 @@ export async function exportarTudo() {
     eventos,
     forcas,
     perfil,
+    cartoes,
+    tatica,
+    ciclos,
   };
   baixar('treino-de-xadrez.json', JSON.stringify(dados, null, 2), 'application/json');
 }

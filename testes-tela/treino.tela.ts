@@ -140,6 +140,58 @@ test('nada para ganhar: lance seguro passa, e o erro da partida não', async ({ 
   await page.screenshot({ path: 'capturas/calma-360.png' });
 });
 
+test('ciclo: monta, guarda no meio, fecha a volta e propõe a meta', async ({ page, context }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await entrar(page);
+  await page.goto('/#/treinar/ciclos');
+  await page.screenshot({ path: 'capturas/ciclos-360.png' });
+  await auditar(page, 'ciclos vazio');
+  await page.getByRole('button', { name: 'Começar a volta 1' }).click();
+  await expect(page.getByText('Volta 1, 1 de 20')).toBeVisible();
+  await (await verResposta(page)).click();
+  await expect(page.getByText('Volta 1, 2 de 20')).toBeVisible();
+  // O conjunto está guardado: segue de onde parou, sem internet.
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByText('Volta 1, 2 de 20')).toBeVisible();
+  await page.screenshot({ path: 'capturas/ciclo-volta-360.png' });
+  await auditar(page, 'volta');
+  await page.getByRole('button', { name: 'Sair' }).click();
+  await expect(page.getByText('Você parou na posição 2 de 20.')).toBeVisible();
+  // Adianta a volta até a última posição.
+  await page.evaluate(
+    () =>
+      new Promise<void>((pronto) => {
+        indexedDB.open('xadrez').onsuccess = (e) => {
+          const banco = (e.target as IDBOpenDBRequest).result;
+          const t = banco.transaction('ciclos', 'readwrite');
+          const loja = t.objectStore('ciclos');
+          loja.getAll().onsuccess = (r) => {
+            const [c] = (r.target as IDBRequest).result;
+            c.voltas[0].feitos = Array.from({ length: 19 }, () => ({ certo: true, ms: 20000 }));
+            loja.put(c);
+          };
+          t.oncomplete = () => {
+            banco.close();
+            pronto();
+          };
+        };
+      }),
+  );
+  await page.reload();
+  await page.getByRole('link', { name: 'Continuar a volta' }).click();
+  await expect(page.getByText('Volta 1, 20 de 20')).toBeVisible();
+  await (await verResposta(page)).click();
+  await expect(page.getByRole('heading', { name: 'Volta 2 de 5' })).toBeVisible();
+  await expect(page.getByText('19 de 20')).toBeVisible();
+  await expect(page.getByText(/Meta da próxima volta: .*com pelo menos 19 certos/)).toBeVisible();
+  await page.screenshot({ path: 'capturas/ciclos-resultado-360.png' });
+  await auditar(page, 'ciclos');
+  await page.goto('/#/hoje');
+  await expect(page.getByText('Volta do ciclo')).toBeVisible();
+});
+
 test.describe('corrida', () => {
   // Sem o service worker, a rota abaixo troca os arquivos de exercícios.
   test.use({ serviceWorkers: 'block' });

@@ -24,7 +24,7 @@ Começou em 22/12/2026. O dono achou o app cru: só havia Jogar e Perfil. Por is
 | Aulas com exemplo lance a lance: 15 temas, 16 mates, aberturas, 11 finais e 12 planos | Pronto |
 | Explicação da solução depois de cada exercício, com as casas do mate marcadas | Pronto |
 | Mestres com foto real como adversários | Pronto |
-| Ciclos: repetir o mesmo conjunto cada vez mais rápido | A fazer |
+| Ciclos: repetir o mesmo conjunto cada vez mais rápido, em 5 voltas | Pronto |
 
 ## Regras que o código garante
 

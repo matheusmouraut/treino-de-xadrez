@@ -58,16 +58,19 @@ const embaralhar = <T>(lista: T[]): T[] => {
   return copia;
 };
 
+const jaFeitos = async () =>
+  new Set(
+    (await banco.eventos.where('tipo').equals('exercicio-feito').toArray()).map((e) =>
+      e.tipo === 'exercicio-feito' ? e.exercicio : '',
+    ),
+  );
+
 /** Exercícios perto da força da pessoa, sem repetir o que ela já fez. */
 export async function escolher(tema: string | null, quantos = POR_SESSAO): Promise<Exercicio[]> {
   const { rating } = await forcaTatica();
   const alvo = rating - (tema ? 0 : 50);
   const base = Math.min(2700, Math.max(400, Math.floor(alvo / 100) * 100));
-  const feitos = new Set(
-    (await banco.eventos.where('tipo').equals('exercicio-feito').toArray()).map((e) =>
-      e.tipo === 'exercicio-feito' ? e.exercicio : '',
-    ),
-  );
+  const feitos = await jaFeitos();
   if (tema === 'posicao-calma') return escolherCalmas(rating, feitos, quantos);
   // Sem saber se há golpe, a pessoa precisa olhar de verdade.
   const semNada = tema ? [] : await escolherCalmas(rating, feitos, CALMAS_NO_MISTO);
@@ -84,6 +87,21 @@ export async function escolher(tema: string | null, quantos = POR_SESSAO): Promi
     if (achados.length >= taticas) break;
   }
   return embaralhar([...achados.slice(0, taticas), ...semNada]);
+}
+
+/** Conjunto de um ciclo: táticas novas das três faixas até a força da pessoa, em partes iguais. */
+export async function escolherParaCiclo(quantos: number): Promise<Exercicio[]> {
+  const { rating } = await forcaTatica();
+  const topo = Math.min(2700, Math.max(600, Math.floor(rating / 100) * 100));
+  const [faixas, feitos] = await Promise.all([
+    Promise.all([-200, -100, 0].map((p) => faixa(topo + p))),
+    jaFeitos(),
+  ]);
+  const porFaixa = Math.ceil(quantos / faixas.length);
+  const achados = faixas.flatMap((f) =>
+    embaralhar(f.filter((e) => !feitos.has(e.id))).slice(0, porFaixa),
+  );
+  return embaralhar(achados).slice(0, quantos);
 }
 
 /** Doze por faixa, do fácil ao difícil, começando abaixo da força da pessoa. */
@@ -143,7 +161,7 @@ export async function concluir(exercicio: Exercicio, resultado: Resultado, modo:
       ...cartao,
       memoria: rever(cartao.memoria, { acertou, dicas, ms, lances }, agora),
     });
-  } else if (!acertou && (modo === 'misto' || modo === 'tema' || modo === 'corrida')) {
+  } else if (!acertou && ['misto', 'tema', 'corrida', 'ciclo'].includes(modo)) {
     // Errou uma tática: ela volta na revisão.
     await guardarCartao('tatica', exercicio, agora + DEZ_MINUTOS);
   }

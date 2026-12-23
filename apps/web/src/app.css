@@ -760,6 +760,27 @@ progress {
   font-variant-numeric: tabular-nums;
 }
 
+/* Voltas de um ciclo */
+.ciclos section {
+  display: grid;
+  gap: 14px;
+}
+.voltas {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.voltas th,
+.voltas td {
+  padding: 10px 8px 10px 0;
+  border-top: 2px solid var(--linha);
+  text-align: left;
+}
+.voltas thead th {
+  border-top: 0;
+  font-size: 0.9375rem;
+}
+
 /* Aula */
 .topo-da-aula {
   display: flex;

@@ -18,7 +18,7 @@ import {
   type Ritmo,
   type Site,
 } from '@xadrez/core';
-import type { Memoria } from '@xadrez/srs';
+import type { Memoria, Volta } from '@xadrez/srs';
 import { Dexie, type EntityTable } from 'dexie';
 
 /** Só a séria conta para a força. Nas outras dá para voltar lances. */
@@ -65,6 +65,16 @@ export type Cartao = {
   criado: number;
 };
 
+/** Conjunto repetido em voltas. Guarda os exercícios inteiros, para seguir sem internet. */
+export type Ciclo = {
+  id: string;
+  criado: number;
+  exercicios: Exercicio[];
+  voltas: Volta[];
+  /** A pessoa parou antes da última volta. */
+  encerrado?: boolean;
+};
+
 export const banco = new Dexie('xadrez') as Dexie & {
   partidas: EntityTable<Registro, 'id'>;
   eventos: EntityTable<EventoGravado, 'id'>;
@@ -72,6 +82,7 @@ export const banco = new Dexie('xadrez') as Dexie & {
   perfil: EntityTable<Perfil, 'chave'>;
   analises: EntityTable<AnaliseGravada, 'partidaId'>;
   cartoes: EntityTable<Cartao, 'id'>;
+  ciclos: EntityTable<Ciclo, 'id'>;
   tatica: EntityTable<Forca & { id: 'eu' }, 'id'>;
 };
 banco.version(1).stores({
@@ -83,6 +94,7 @@ banco.version(1).stores({
 
 banco.version(2).stores({ analises: 'partidaId' });
 banco.version(3).stores({ cartoes: 'id, memoria.vence, tipo', tatica: 'id' });
+banco.version(4).stores({ ciclos: 'id, criado' });
 
 const DESVIO_DO_BOT = 60;
 
