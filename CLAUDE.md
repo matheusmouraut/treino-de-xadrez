@@ -2,7 +2,7 @@
 
 App de xadrez em português para quem quer evoluir, com qualquer nível: jogar, entender cada lance, memorizar e estudar. O centro é o mapa do que cada pessoa sabe, não o rating. O nome é provisório e fica só em `config/app.json`.
 
-**Fase atual:** 4 (aberturas e finais), plano em `docs/fases/fase-4.md`. As Fases 1 e 2 terminaram em 22/12/2026, e a 3 em 23/12/2026. O dono pediu para seguir sem parar entre elas.
+**Fase atual:** a próxima é a 5 (plano e diagnóstico), com plano a escrever em `docs/fases/fase-5.md`. As Fases 1 e 2 terminaram em 22/12/2026, e a 3 e a 4 em 23/12/2026. O dono pediu para seguir sem parar entre elas.
 
 ## Comandos
 

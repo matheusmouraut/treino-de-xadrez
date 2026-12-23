@@ -22,6 +22,21 @@ import { comoAbertura } from '../treino/repertorio.ts';
 import { concluir, guardarCartao, type Resultado } from '../treino/dados.ts';
 import { Resolver } from '../treino/Resolver.tsx';
 
+const GRUPOS_DE_PLANO = [
+  {
+    id: 'planos-gerais',
+    nome: 'Planos para qualquer partida',
+    frase: 'Dependem das peças e do material, não da abertura.',
+    serve: (peso: number) => peso < 3,
+  },
+  {
+    id: 'planos-de-estrutura',
+    nome: 'Planos pela estrutura de peões',
+    frase: 'Os peões mudam pouco. Reconheça o desenho e você já sabe o que procurar.',
+    serve: (peso: number) => peso === 3,
+  },
+];
+
 export type Aba = 'teoria' | 'aberturas' | 'meio-jogo' | 'finais';
 const ABAS: Record<Aba, { nome: string; azulejo: TipoDeAzulejo; frase: string }> = {
   teoria: {
@@ -251,21 +266,26 @@ function MeioJogo() {
           })}
         </ul>
       </section>
-      <section aria-labelledby="planos">
-        <h2 id="planos">Planos</h2>
-        <ul className="lista">
-          {itens.map(({ plano, fen, cor }) => (
-            <Item
-              key={plano.id}
-              href={`#/licao/plano/${plano.id}`}
-              fen={fen}
-              cor={cor}
-              nome={plano.nome}
-              frase={plano.ideia}
-            />
-          ))}
-        </ul>
-      </section>
+      {GRUPOS_DE_PLANO.map(({ id, nome, frase, serve }) => (
+        <section key={id} aria-labelledby={id}>
+          <h2 id={id}>{nome}</h2>
+          <p>{frase}</p>
+          <ul className="lista">
+            {itens
+              .filter(({ plano }) => serve(plano.peso))
+              .map(({ plano, fen, cor }) => (
+                <Item
+                  key={plano.id}
+                  href={`#/licao/plano/${plano.id}`}
+                  fen={fen}
+                  cor={cor}
+                  nome={plano.nome}
+                  frase={plano.ideia}
+                />
+              ))}
+          </ul>
+        </section>
+      ))}
     </>
   );
 }

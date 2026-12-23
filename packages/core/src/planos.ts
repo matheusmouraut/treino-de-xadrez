@@ -119,6 +119,64 @@ const colunaAberta = (posicao: Chess, coluna: number) =>
 const semPeaoB = (posicao: Chess, cor: Color) =>
   peoes(posicao, cor).intersect(SquareSet.fromFile(1)).isEmpty();
 const nuncaFeito = () => false;
+/** Peão do adversário, na casa vista do lado de `cor`. */
+const deleEm = (posicao: Chess, cor: Color, nome: SquareName) =>
+  peoes(posicao, opposite(cor)).has(casa(nome, cor));
+const semPeao = (posicao: Chess, cor: Color, coluna: number) =>
+  peoes(posicao, cor).intersect(SquareSet.fromFile(coluna)).isEmpty();
+/** Peões c4 e d4 lado a lado, sem vizinhos e sem rival nas duas colunas. */
+const pendentes = (p: Chess, cor: Color) =>
+  peaoEm(p, cor, 'c4') &&
+  peaoEm(p, cor, 'd4') &&
+  semPeao(p, cor, 1) &&
+  semPeao(p, cor, 4) &&
+  semPeao(p, opposite(cor), 2) &&
+  semPeao(p, opposite(cor), 3);
+/** Cadeia da Francesa e da Caro-Kann avanço, do lado de quem avançou: d4 e e5 contra d5 e e6. */
+const cadeia = (p: Chess, cor: Color) =>
+  peaoEm(p, cor, 'd4') &&
+  peaoEm(p, cor, 'e5') &&
+  deleEm(p, cor, 'd5') &&
+  (deleEm(p, cor, 'e6') || deleEm(p, cor, 'e7'));
+/** Peões c4 e e4 sem peão d, contra quem trocou o peão c. */
+const maroczy = (p: Chess, cor: Color) =>
+  peaoEm(p, cor, 'c4') &&
+  peaoEm(p, cor, 'e4') &&
+  semPeao(p, cor, 3) &&
+  semPeao(p, opposite(cor), 2) &&
+  !semPeao(p, opposite(cor), 3);
+/** Siciliana aberta do lado das brancas: trocou o peão d pelo peão c. */
+const sicilianaAberta = (p: Chess, cor: Color) =>
+  peaoEm(p, cor, 'e4') &&
+  semPeao(p, cor, 3) &&
+  !semPeao(p, cor, 2) &&
+  semPeao(p, opposite(cor), 2) &&
+  (deleEm(p, cor, 'd6') || deleEm(p, cor, 'd7')) &&
+  !semPeao(p, opposite(cor), 4);
+/** Casas f, g e h do campo adversário. */
+const alaDoRei = (cor: Color) =>
+  [5, 6, 7]
+    .reduce((s, f) => s.union(SquareSet.fromFile(f)), SquareSet.empty())
+    .intersect(
+      [5, 6, 7, 8].reduce(
+        (s, f) => s.union(SquareSet.fromRank(cor === 'white' ? f - 1 : 8 - f)),
+        SquareSet.empty(),
+      ),
+    );
+/** Bispo na cor de dois ou mais peões centrais próprios travados por peões rivais, e com pouco espaço. */
+function bispoRuim(posicao: Chess, cor: Color): number | null {
+  const frente = cor === 'white' ? 8 : -8;
+  const travados = [...peoes(posicao, cor)].filter(
+    (x) =>
+      squareFile(x) >= 2 && squareFile(x) <= 5 && peoes(posicao, opposite(cor)).has(x + frente),
+  );
+  const clara = (x: number) => SquareSet.lightSquares().has(x);
+  for (const b of posicao.board.pieces(cor, 'bishop')) {
+    if (travados.filter((x) => clara(x) === clara(b)).length < 2) continue;
+    if (atividade(posicao, b) <= 5) return b;
+  }
+  return null;
+}
 /** Escreve uma casa do ponto de vista de quem joga. */
 const c = (nome: SquareName, cor: Color) => espelhar(nome, cor);
 
@@ -288,6 +346,316 @@ export const PLANOS: Plano[] = [
     ],
   },
   {
+    id: 'pendentes-meus',
+    nome: 'Jogar com os peões pendentes',
+    ideia:
+      'Seus dois peões centrais lado a lado dão espaço. Apoie com torres e avance na hora certa.',
+    peso: 3,
+    vale: (e, p, cor) => e.fase !== 'final' && pendentes(p, cor),
+    passos: (cor) => [
+      {
+        texto: `Pôr as torres atrás dos peões, em ${c('c1', cor)} e ${c('d1', cor)}`,
+        feito: (p, x) =>
+          (pecaEm(p, x, 'rook', 'c1') && pecaEm(p, x, 'rook', 'd1')) || !pendentes(p, x),
+        lances: juntar(vai('rook', 'c1'), vai('rook', 'd1')),
+      },
+      {
+        texto: `Avançar um deles, de preferência para ${c('d5', cor)}`,
+        feito: (p, x) => !pendentes(p, x),
+        lances: juntar(vai('pawn', 'd5'), vai('pawn', 'c5')),
+      },
+    ],
+  },
+  {
+    id: 'pendentes-dele',
+    nome: 'Pressionar os peões pendentes',
+    ideia:
+      'Dois peões centrais sem vizinhos precisam de defesa. Ataque até um deles ter que avançar.',
+    peso: 3,
+    vale: (_, p, cor) => pendentes(p, opposite(cor)),
+    passos: () => [
+      {
+        texto: 'Pôr uma torre na coluna c ou d, contra os peões',
+        feito: (p, x) =>
+          [...p.board.pieces(x, 'rook')].some((r) => [2, 3].includes(squareFile(r))) ||
+          !pendentes(p, opposite(x)),
+        lances: lances(
+          (m) =>
+            m.peca === 'rook' &&
+            [2, 3].includes(squareFile(m.para)) &&
+            ![2, 3].includes(squareFile(m.de)),
+        ),
+      },
+      {
+        texto: 'Atacar os peões com mais peças ou bater neles com um peão',
+        feito: (p, x) => !pendentes(p, opposite(x)),
+        lances: lances((m, _, x) => {
+          const alvos = SquareSet.fromSquare(casa('c5', x)).with(casa('d5', x));
+          return (
+            m.peca !== 'king' &&
+            (alvos.has(m.para) ||
+              attacks({ role: m.peca, color: x }, m.para, m.depois.board.occupied).intersects(
+                alvos,
+              ))
+          );
+        }),
+      },
+    ],
+  },
+  {
+    id: 'cadeia-base',
+    nome: 'Atacar a base da cadeia',
+    ideia: 'O peão avançado dele se apoia em outro. Bata no de trás, e a frente fica sem apoio.',
+    peso: 3,
+    vale: (e, p, cor) => e.fase !== 'final' && cadeia(p, opposite(cor)),
+    passos: (cor) => [
+      {
+        texto: `Bater na base com o peão em ${c('c4', cor)}`,
+        feito: (p, x) => peaoEm(p, x, 'c4') || semPeao(p, x, 2) || !cadeia(p, opposite(x)),
+        lances: vai('pawn', 'c4'),
+      },
+      {
+        texto: `Juntar peças contra ${c('d5', cor)}`,
+        feito: (p, x) => !cadeia(p, opposite(x)),
+        lances: lances(
+          (m, _, x) =>
+            (['knight', 'queen', 'bishop'].includes(m.peca) &&
+              attacks({ role: m.peca, color: x }, m.para, m.depois.board.occupied).has(
+                casa('d5', x),
+              )) ||
+            m.para === casa('d5', x) ||
+            (m.peca === 'pawn' && m.para === casa('f3', x)),
+        ),
+      },
+    ],
+  },
+  {
+    id: 'cadeia-espaco',
+    nome: 'Usar o espaço da cadeia',
+    ideia:
+      'Seu peão avançado aperta o adversário. Segure a base e leve as peças para a ala do rei.',
+    peso: 3,
+    vale: (e, p, cor) => e.fase !== 'final' && cadeia(p, cor),
+    passos: (cor) => [
+      {
+        texto: `Apoiar ${c('d4', cor)}, a base da cadeia`,
+        feito: (p, x) => peaoEm(p, x, 'c3') || pecaEm(p, x, 'knight', 'f3') || !cadeia(p, x),
+        lances: juntar(vai('pawn', 'c3'), vai('knight', 'f3')),
+      },
+      {
+        texto: 'Levar bispo, cavalo ou dama para a ala do rei',
+        feito: (p, x) => !cadeia(p, x),
+        lances: lances(
+          (m, _, x) =>
+            (['bishop', 'knight', 'queen'].includes(m.peca) &&
+              attacks({ role: m.peca, color: x }, m.para, m.depois.board.occupied).intersects(
+                alaDoRei(x),
+              ) &&
+              fileiraDe(m.para, x) >= 2) ||
+            (m.peca === 'pawn' && [casa('f4', x), casa('h4', x)].includes(m.para)),
+        ),
+      },
+    ],
+  },
+  {
+    id: 'fechado-rei',
+    nome: 'Avançar na ala do rei',
+    ideia: 'Com o centro fechado, avance do lado para onde os seus peões apontam: a ala do rei.',
+    peso: 3,
+    vale: (e, p, cor) =>
+      e.fase !== 'final' &&
+      peaoEm(p, cor, 'd3') &&
+      peaoEm(p, cor, 'e4') &&
+      deleEm(p, cor, 'd4') &&
+      deleEm(p, cor, 'e5') &&
+      !semPeao(p, cor, 5),
+    passos: (cor) => [
+      {
+        texto: `Tirar o cavalo da frente e jogar o peão para ${c('f4', cor)}`,
+        feito: (p, x) => peaoEm(p, x, 'f4') || peaoEm(p, x, 'f5') || !deleEm(p, x, 'd4'),
+        lances: juntar(
+          vai('pawn', 'f4'),
+          lances((m, _, x) => m.peca === 'knight' && m.de === casa('f3', x)),
+        ),
+      },
+      {
+        texto: `Seguir com ${c('f5', cor)} e ganhar espaço contra o rei`,
+        feito: (p, x) => peaoEm(p, x, 'f5') || semPeao(p, x, 5) || !deleEm(p, x, 'd4'),
+        lances: juntar(vai('pawn', 'f5'), vai('knight', 'f3'), vai('pawn', 'g4')),
+      },
+    ],
+  },
+  {
+    id: 'fechado-dama',
+    nome: 'Abrir a ala da dama',
+    ideia: 'Com o centro fechado e espaço na ala da dama, abra linhas por lá antes do ataque dele.',
+    peso: 3,
+    vale: (e, p, cor) =>
+      e.fase !== 'final' &&
+      peaoEm(p, cor, 'e4') &&
+      peaoEm(p, cor, 'd5') &&
+      deleEm(p, cor, 'd6') &&
+      deleEm(p, cor, 'e5') &&
+      !deleEm(p, cor, 'c5') &&
+      !semPeao(p, cor, 2),
+    passos: (cor) => [
+      {
+        texto: `Apoiar o avanço para ${c('c5', cor)} com peão ou cavalo`,
+        feito: (p, x) =>
+          peaoEm(p, x, 'b4') ||
+          pecaEm(p, x, 'knight', 'd3') ||
+          peaoEm(p, x, 'c5') ||
+          semPeao(p, x, 2),
+        lances: juntar(
+          vai('pawn', 'b4'),
+          vai('knight', 'd3'),
+          vai('knight', 'e1'),
+          vai('knight', 'd2'),
+        ),
+      },
+      {
+        texto: `Jogar o peão para ${c('c5', cor)}`,
+        feito: (p, x) => peaoEm(p, x, 'c5') || semPeao(p, x, 2),
+        lances: juntar(vai('pawn', 'c5'), vai('pawn', 'c4'), vai('rook', 'c1')),
+      },
+    ],
+  },
+  {
+    id: 'maroczy',
+    nome: 'Apertar com os peões em c e e',
+    ideia:
+      'Seus peões das colunas c e e tiram do adversário o avanço no centro. Aperte sem pressa.',
+    peso: 3,
+    vale: (e, p, cor) => e.fase !== 'final' && maroczy(p, cor),
+    passos: (cor) => [
+      {
+        texto: `Firmar ${c('e4', cor)} e pôr uma torre no centro`,
+        feito: (p, x) =>
+          peaoEm(p, x, 'f3') ||
+          pecaEm(p, x, 'rook', 'd1') ||
+          pecaEm(p, x, 'rook', 'c1') ||
+          !maroczy(p, x),
+        lances: juntar(vai('pawn', 'f3'), vai('rook', 'd1'), vai('rook', 'c1')),
+      },
+      {
+        texto: `Ocupar ${c('d5', cor)} com um cavalo`,
+        feito: (p, x) => pecaEm(p, x, 'knight', 'd5') || !maroczy(p, x),
+        lances: vai('knight', 'd5'),
+      },
+    ],
+  },
+  {
+    id: 'siciliana-ataque',
+    nome: 'Atacar antes da ala da dama dele',
+    ideia: 'Você tem mais espaço no centro. Ponha uma torre nele e avance na ala do rei.',
+    peso: 3,
+    vale: (e, p, cor) => e.fase !== 'final' && !maroczy(p, cor) && sicilianaAberta(p, cor),
+    passos: (cor) => [
+      {
+        texto: `Pôr uma torre em ${c('d1', cor)} ou ${c('e1', cor)}`,
+        feito: (p, x) =>
+          pecaEm(p, x, 'rook', 'd1') || pecaEm(p, x, 'rook', 'e1') || !sicilianaAberta(p, x),
+        lances: juntar(
+          vai('rook', 'd1'),
+          vai('rook', 'e1'),
+          lances((m, p, x) => ehRoque(m, p) && m.para === casa('a1', x)),
+        ),
+      },
+      {
+        texto: 'Avançar os peões da ala do rei',
+        feito: (p, x) => peaoEm(p, x, 'f5') || peaoEm(p, x, 'g5') || !sicilianaAberta(p, x),
+        lances: lances(
+          (m, _, x) =>
+            m.peca === 'pawn' && !m.captura && squareFile(m.de) >= 5 && fileiraDe(m.para, x) >= 3,
+        ),
+      },
+    ],
+  },
+  {
+    id: 'siciliana-contra',
+    nome: 'Jogar na coluna c e na ala da dama',
+    ideia: 'A coluna c semiaberta é sua. Ponha uma torre nela e avance o peão b.',
+    peso: 3,
+    vale: (e, p, cor) =>
+      e.fase !== 'final' && !maroczy(p, opposite(cor)) && sicilianaAberta(p, opposite(cor)),
+    passos: (cor) => [
+      {
+        texto: 'Desenvolver o bispo da coluna c e pôr uma torre no lugar dele',
+        feito: (p, x) =>
+          [...p.board.pieces(x, 'rook')].some((r) => squareFile(r) === 2) ||
+          !sicilianaAberta(p, opposite(x)),
+        lances: lances(
+          (m, _, x) =>
+            (m.peca === 'rook' && squareFile(m.para) === 2) ||
+            (m.peca === 'bishop' && m.de === casa('c1', x)),
+        ),
+      },
+      {
+        texto: `Avançar o peão para ${c('b4', cor)}`,
+        feito: (p, x) =>
+          peaoEm(p, x, 'b4') ||
+          peaoEm(p, x, 'b5') ||
+          semPeaoB(p, x) ||
+          !sicilianaAberta(p, opposite(x)),
+        lances: juntar(vai('pawn', 'b4'), vai('pawn', 'a3')),
+      },
+    ],
+  },
+  {
+    id: 'preparar-centro',
+    nome: 'Preparar o avanço no centro',
+    ideia:
+      'O peão c apoia o avanço do peão da dama. Ponha a torre e as peças no lugar e só então jogue.',
+    peso: 3,
+    vale: (e, p, cor) =>
+      e.fase !== 'final' &&
+      !e.reiNoCentro &&
+      peaoEm(p, cor, 'c3') &&
+      peaoEm(p, cor, 'e4') &&
+      deleEm(p, cor, 'e5') &&
+      !deleEm(p, cor, 'd4') &&
+      (peaoEm(p, cor, 'd2') || peaoEm(p, cor, 'd3')),
+    passos: (cor) => [
+      {
+        texto: `Apoiar ${c('e4', cor)} com a torre em ${c('e1', cor)}`,
+        feito: (p, x) => pecaEm(p, x, 'rook', 'e1') || peaoEm(p, x, 'd4') || semPeao(p, x, 3),
+        lances: vai('rook', 'e1'),
+      },
+      {
+        texto: `Avançar o peão para ${c('d4', cor)}`,
+        feito: (p, x) => peaoEm(p, x, 'd4') || semPeao(p, x, 3),
+        lances: juntar(
+          vai('pawn', 'd4'),
+          vai('knight', 'd2'),
+          vai('knight', 'f1'),
+          vai('pawn', 'h3'),
+        ),
+      },
+    ],
+  },
+  {
+    id: 'eslava-ruptura',
+    nome: 'Romper para soltar as peças',
+    ideia:
+      'Seus peões são firmes, mas prendem o bispo. Prepare um avanço central para abrir espaço.',
+    peso: 3,
+    vale: (e, p, cor) =>
+      e.fase !== 'final' &&
+      !e.reiNoCentro &&
+      peaoEm(p, cor, 'c3') &&
+      peaoEm(p, cor, 'e3') &&
+      (peaoEm(p, cor, 'd4') || semPeao(p, cor, 3)) &&
+      deleEm(p, cor, 'd5'),
+    passos: (cor) => [
+      {
+        texto: `Avançar o peão para ${c('e4', cor)} ou ${c('c4', cor)}`,
+        feito: (p, x) =>
+          peaoEm(p, x, 'e4') || peaoEm(p, x, 'c4') || semPeao(p, x, 2) || semPeao(p, x, 4),
+        lances: juntar(vai('pawn', 'e4'), vai('pawn', 'c4')),
+      },
+    ],
+  },
+  {
     id: 'simplificar',
     nome: 'Trocar peças com vantagem',
     ideia: 'Você tem material a mais. Cada troca igual deixa a vantagem mais fácil de usar.',
@@ -410,6 +778,54 @@ export const PLANOS: Plano[] = [
           return (
             (m.peca === 'pawn' && central && (!!m.captura || fileiraDe(m.para, cor) >= 4)) ||
             (m.peca === 'rook' && squareFile(m.para) === squareFile(rei))
+          );
+        }),
+      },
+    ],
+  },
+  {
+    id: 'bispo-ruim',
+    nome: 'Trocar o bispo ruim',
+    ideia: 'Seus peões estão nas casas do seu bispo e o prendem. Troque-o por uma peça ativa dele.',
+    peso: 2,
+    vale: (e, p, cor) => e.porDesenvolver.length <= 2 && bispoRuim(p, cor) !== null,
+    passos: () => [
+      {
+        texto: 'Oferecer ou fazer a troca do bispo preso',
+        feito: (p, x) => bispoRuim(p, x) === null,
+        lances: lances((m, p, x) => {
+          if (m.de !== bispoRuim(p, x)) return false;
+          if (m.captura) return m.captura === 'bishop' || m.captura === 'knight';
+          const ataca = attacks({ role: 'bishop', color: x }, m.para, m.depois.board.occupied);
+          return (
+            ataca.intersects(p.board.pieces(opposite(x), 'bishop')) &&
+            ganhoEm(m.depois, m.para) <= VALOR_DA_PECA.bishop
+          );
+        }),
+      },
+    ],
+  },
+  {
+    id: 'complicar',
+    nome: 'Complicar o jogo',
+    ideia: 'Você está atrás no material. Guarde a dama e crie problemas perto do rei adversário.',
+    peso: 2,
+    vale: (e, p, cor) =>
+      e.saldo <= -3 &&
+      p.board.pieces(cor, 'queen').nonEmpty() &&
+      // No meio de uma troca o material parece perdido até a retomada.
+      (p.turn !== cor || ![...p.board[opposite(cor)]].some((x) => ganhoEm(p, x) >= 2)),
+    passos: () => [
+      {
+        texto: 'Levar uma peça para perto do rei adversário, sem entregá-la',
+        feito: nuncaFeito,
+        lances: lances((m, p, x) => {
+          if (m.captura || m.peca === 'pawn' || m.peca === 'king') return false;
+          const rei = p.board.kingOf(opposite(x)) as number;
+          const zona = attacks({ role: 'king', color: x }, rei, SquareSet.empty()).with(rei);
+          return (
+            attacks({ role: m.peca, color: x }, m.para, m.depois.board.occupied).intersects(zona) &&
+            ganhoEm(m.depois, m.para) === 0
           );
         }),
       },

@@ -14,10 +14,10 @@ import referencia from './planos-referencia.json' with { type: 'json' };
 const jogar = (partida: Partida, sans: string) =>
   sans.split(' ').reduce((p, san) => p.jogarSan(san), partida);
 
-describe('60 posições de plano: ideia esperada e condição de parada', () => {
+describe('125 posições de plano: ideia esperada e condição de parada', () => {
   test('cinco por plano, sem repetir posição', () => {
-    expect(referencia).toHaveLength(60);
-    expect(new Set(referencia.map((r) => r.fen ?? r.lances)).size).toBe(60);
+    expect(referencia).toHaveLength(125);
+    expect(new Set(referencia.map((r) => r.fen ?? r.lances)).size).toBe(125);
     for (const { id } of PLANOS) {
       expect(referencia.filter((r) => r.plano === id)).toHaveLength(5);
     }

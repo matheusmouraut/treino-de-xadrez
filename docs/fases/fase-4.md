@@ -1,6 +1,6 @@
 # Fase 4: aberturas e finais
 
-Começou em 23/12/2026. A primeira versão de aberturas e finais veio adiantada na Fase 3.
+Começou e terminou em 23/12/2026. A primeira versão de aberturas e finais veio adiantada na Fase 3.
 
 ## Pronto quando
 
@@ -29,11 +29,12 @@ Começou em 23/12/2026. A primeira versão de aberturas e finais veio adiantada 
 | Peças sorteadas e partida a partir de qualquer posição | Pronta. Chess960 com roque fica para depois |
 | Mais linhas nas 10 aberturas: de 27 para 56, com motivo em cada lance e cada lance medido no motor | Pronta |
 | Partidas comentadas: 7 clássicas, com os lances conferidos na fonte e 17 momentos para achar o lance | Pronta |
-| Restante do catálogo de planos | A fazer |
+| Catálogo de planos completo: de 12 para 25, com aula e cinco posições de referência cada | Pronta |
 | Mais finais, de 11 para 19, conferidos na tabela exata, com cartão que traz cada um de volta | Pronta |
 
 ## Regras que o código garante
 
+- Nenhum dos planos oferecidos nas 125 posições de referência perde mais de 5 pontos, conferido com mais cálculo.
 - Colocar uma abertura tira só as que pedem outro lance na mesma posição.
 - A mesma posição por outra ordem de lances conta como repertório.
 - Um lance do rival só vira buraco das suas partidas a partir da segunda vez.
@@ -45,3 +46,14 @@ Começou em 23/12/2026. A primeira versão de aberturas e finais veio adiantada 
 - Partida de posição montada ou sorteada é sempre livre: não muda força, mapa nem estatísticas.
 - Visão, corrida e duelo não entram no mapa. Do exercício do dia, só a primeira resposta conta.
 - Final jogado até o fim vira cartão e volta em Hoje e em Finais, contra o Stockfish. Fica fora da revisão de tática, que é por lance certo.
+
+## Resumo
+
+Os dois critérios foram cumpridos: todas as linhas passam pelo código e pelo motor, e os 19 finais foram conferidos na tabela exata. Além do plano da fase, entraram os recursos do plano pago do Chess.com que não pedem servidor.
+
+**Fica para depois:**
+
+- Frequência de lances de outros jogadores no explorador, que pede fonte com licença.
+- Chess960 com roque.
+- Partidas entre pessoas, clubes, torneios e turmas, que pedem contas e servidor.
+- Teste em um celular de verdade.

@@ -76,3 +76,4 @@
 | Explorador mostra resultados só das partidas da pessoa | São conferíveis e já estão no aparelho | Estatística de fora sem licença conferida |
 | Peças sorteadas sem roque, no lugar do Chess960 completo | O roque do Chess960 pede outra escrita de lance no app, no Maia e no Stockfish. Sem roque, tudo funciona com o que já existe, e a tela diz isso | Chamar de Chess960 sem ser |
 | Na simultânea, o rival pensa quando você chega à mesa | É como em uma simultânea de verdade, e só um motor trabalha por vez | Todos os motores juntos |
+| "Bispo ruim" exige dois peões centrais próprios, travados e na cor do bispo | Contar só peões da mesma cor chamava de ruim qualquer bispo na abertura | Contar peões |
