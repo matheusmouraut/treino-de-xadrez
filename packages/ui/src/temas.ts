@@ -16,6 +16,7 @@ export type Modo = keyof typeof MODOS;
 
 export const TABULEIROS = {
   tema: 'Do tema',
+  verde: 'Verde',
   pedra: 'Pedra',
   madeira: 'Madeira',
   mar: 'Mar',

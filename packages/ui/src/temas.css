@@ -106,6 +106,102 @@
   --linha: #8a8a8a;
   --barra: #000;
 }
+/* Classes de lance. A convenção de cores é a que todo site de xadrez usa. Os tons são daqui.
+   Forte vai em selo e casa, igual em todo tema. A outra vai em texto e segue claro ou escuro. */
+[data-classe='genial'] {
+  --classe-forte: #1fc7b4;
+}
+[data-tema='escuro'] [data-classe='genial'] {
+  --classe: #3fd6c4;
+}
+[data-tema='claro'] [data-classe='genial'] {
+  --classe: #0a665d;
+}
+[data-classe='unico'] {
+  --classe-forte: #4f94f0;
+}
+[data-tema='escuro'] [data-classe='unico'] {
+  --classe: #7fb4ff;
+}
+[data-tema='claro'] [data-classe='unico'] {
+  --classe: #1f55a8;
+}
+[data-classe='melhor'] {
+  --classe-forte: #7cbf3c;
+}
+[data-tema='escuro'] [data-classe='melhor'] {
+  --classe: #9bd65c;
+}
+[data-tema='claro'] [data-classe='melhor'] {
+  --classe: #35600f;
+}
+[data-classe='excelente'] {
+  --classe-forte: #8fc46a;
+}
+[data-tema='escuro'] [data-classe='excelente'] {
+  --classe: #a9d987;
+}
+[data-tema='claro'] [data-classe='excelente'] {
+  --classe: #3c6428;
+}
+[data-classe='bom'] {
+  --classe-forte: #a3bf8c;
+}
+[data-tema='escuro'] [data-classe='bom'] {
+  --classe: #b9cfa6;
+}
+[data-tema='claro'] [data-classe='bom'] {
+  --classe: #4c5c40;
+}
+[data-classe='teoria'] {
+  --classe-forte: #c0905c;
+}
+[data-tema='escuro'] [data-classe='teoria'] {
+  --classe: #dbb182;
+}
+[data-tema='claro'] [data-classe='teoria'] {
+  --classe: #74492a;
+}
+[data-classe='impreciso'] {
+  --classe-forte: #f2c230;
+}
+[data-tema='escuro'] [data-classe='impreciso'] {
+  --classe: #f7cf46;
+}
+[data-tema='claro'] [data-classe='impreciso'] {
+  --classe: #6d5200;
+}
+[data-classe='chance-perdida'] {
+  --classe-forte: #f0709f;
+}
+[data-tema='escuro'] [data-classe='chance-perdida'] {
+  --classe: #ff9ec0;
+}
+[data-tema='claro'] [data-classe='chance-perdida'] {
+  --classe: #97245a;
+}
+[data-classe='erro'] {
+  --classe-forte: #f58a2e;
+}
+[data-tema='escuro'] [data-classe='erro'] {
+  --classe: #ffa04d;
+}
+[data-tema='claro'] [data-classe='erro'] {
+  --classe: #8f4000;
+}
+[data-classe='grave'] {
+  --classe-forte: #f25555;
+}
+[data-tema='escuro'] [data-classe='grave'] {
+  --classe: #ff8b8b;
+}
+[data-tema='claro'] [data-classe='grave'] {
+  --classe: #a81c2b;
+}
+[data-tab-cor='verde'] {
+  --clara: #f0efdd;
+  --escura: #6f9160;
+}
 [data-tab-cor='pedra'] {
   --clara: #e2e1dc;
   --escura: #86888a;

@@ -1,6 +1,7 @@
-import { type LanceFeito, paraPortugues } from '@xadrez/core';
+import { type Classe, type LanceFeito, paraPortugues } from '@xadrez/core';
 import { useEffect, useRef } from 'react';
 import { usePreferencias } from '../dados/preferencias.ts';
+import { Selo } from '../revisao/Selo.tsx';
 
 const FIGURAS: Record<string, string> = { K: '♚', Q: '♛', R: '♜', B: '♝', N: '♞' };
 export const escreverLance = (san: string, figuras: boolean) =>
@@ -11,8 +12,8 @@ export function Lances(props: {
   lances: readonly LanceFeito[];
   vendo: number;
   aoVer: (posicao: number) => void;
-  /** Sinal curto depois do lance, com o nome para leitor de tela. */
-  sinais?: readonly ({ sinal: string; nome: string; tom: string } | null)[];
+  /** Selo depois do lance, com o nome para leitor de tela. */
+  sinais?: readonly (Classe | null | undefined)[];
 }) {
   const { lances, vendo, aoVer } = props;
   const { figuras } = usePreferencias();
@@ -44,12 +45,7 @@ export function Lances(props: {
         onClick={() => aoVer(i + 1)}
       >
         {escreverLance(lance.san, figuras)}
-        {props.sinais?.[i] && (
-          <span className="sinal" data-tom={props.sinais[i].tom}>
-            <span aria-hidden="true">{props.sinais[i].sinal}</span>
-            <span className="oculto">{props.sinais[i].nome}</span>
-          </span>
-        )}
+        {props.sinais?.[i] && <Selo classe={props.sinais[i]} comNome />}
       </button>
     );
   };

@@ -1,4 +1,4 @@
-import type { LivroDeNomes } from '@xadrez/content';
+import { aulaDoAssunto, type LivroDeNomes } from '@xadrez/content';
 import {
   type Avaliacao,
   chance,
@@ -19,7 +19,9 @@ import { usePreferencias } from '../dados/preferencias.ts';
 import { Lances } from '../jogo/Lances.tsx';
 import { avaliar, avaliarPartida } from '../revisao/avaliar.ts';
 import { Grafico } from '../revisao/Grafico.tsx';
-import { CLASSES, EM_DESTAQUE, montarRevisao, type Revisao } from '../revisao/montar.ts';
+import { CLASSES, emDestaque, ORDEM } from '../revisao/classes.ts';
+import { montarRevisao, type Revisao } from '../revisao/montar.ts';
+import { NomeDaClasse, Selo } from '../revisao/Selo.tsx';
 import { abrirLivro, provar } from '../revisao/provar.ts';
 import { Mesa } from '../tabuleiro/Mesa.tsx';
 import { Promocao } from '../tabuleiro/Promocao.tsx';
@@ -124,6 +126,7 @@ function Rever(props: {
     void provar(registro, partida, avaliacoes, revisao);
   }, [registro, partida, avaliacoes, revisao]);
   const [modo, setModo] = useState<Modo>({ tela: props.lance ? 'lances' : 'resumo' });
+  const [aberto, setAberto] = useState(false);
   const [vendo, setVendo] = useState(Math.min(partida.lances.length, props.lance ?? Infinity));
 
   if (modo.tela === 'momento') {
@@ -151,12 +154,14 @@ function Rever(props: {
   }
 
   const ver = (n: number) => {
+    setAberto(false);
     setVendo(Math.min(partida.lances.length, Math.max(0, n)));
     setModo({ tela: 'lances' });
   };
   const atual = revisao.lances[vendo - 1];
-  const melhor = vendo > 0 ? avaliacoes[vendo - 1]?.[0]?.lances : undefined;
-  const mostraMelhor = !!atual && atual.lance.perda > 5 && !!melhor?.length;
+  const instrucao = atual?.instrucao;
+  const melhor = instrucao?.melhor;
+  const aula = aulaDoAssunto(instrucao?.assunto ?? null);
 
   return (
     <Mesa
@@ -168,32 +173,41 @@ function Rever(props: {
           vez={partida.posicoes[vendo]?.turn ?? 'white'}
           xeque={partida.posicoes[vendo]?.isCheck() ?? false}
           ultimo={partida.lances[vendo - 1]?.uci}
-          marcas={modo.tela === 'lances' ? (atual?.comentario?.casas ?? SEM_CASAS) : SEM_CASAS}
+          marcas={modo.tela === 'lances' ? (instrucao?.casas ?? SEM_CASAS) : SEM_CASAS}
+          setas={aberto && melhor ? [melhor.uci] : SEM_CASAS}
+          selos={
+            atual && modo.tela === 'lances'
+              ? [{ casa: atual.lance.uci.slice(2, 4), classe: atual.lance.classe }]
+              : undefined
+          }
         />
       }
     >
       {modo.tela === 'resumo' ? (
         <Resumo registro={registro} revisao={revisao} />
       ) : (
-        <div className="fala" aria-live="polite">
+        <div className="fala alta" aria-live="polite">
           <PeaoProfessor humor={atual && atual.lance.perda > 10 ? 'alerta' : 'normal'} />
           <div>
-            {atual ? (
+            {atual && instrucao ? (
               <>
-                <p className="classe" data-tom={CLASSES[atual.lance.classe].tom}>
-                  <span aria-hidden="true">{CLASSES[atual.lance.classe].sinal}</span>{' '}
-                  {CLASSES[atual.lance.classe].nome}
+                <p>
+                  <Selo classe={atual.lance.classe} />
+                  <NomeDaClasse classe={atual.lance.classe} san={instrucao.san} />
                 </p>
-                <p>{atual.comentario?.texto}</p>
-                {mostraMelhor && (
-                  <details key={vendo}>
+                <p>{instrucao.porque}</p>
+                {instrucao.regra && atual.lance.cor === cor && (
+                  <p className="suave">
+                    {instrucao.regra} {aula && <a href={`#/licao/teoria/${aula.id}`}>Ver a aula</a>}
+                  </p>
+                )}
+                {melhor && (
+                  <details key={vendo} onToggle={(e) => setAberto(e.currentTarget.open)}>
                     <summary>Ver o melhor lance</summary>
                     <p>
-                      {linhaEmPortugues(
-                        partida.posicoes[vendo - 1] as never,
-                        melhor.slice(0, 5),
-                      ).join(' ')}
+                      <b>{melhor.san}</b>. {melhor.porque}
                     </p>
+                    <p className="suave">Linha do motor: {melhor.linha.join(' ')}</p>
                   </details>
                 )}
               </>
@@ -203,19 +217,12 @@ function Rever(props: {
           </div>
         </div>
       )}
-      <Grafico
-        lances={revisao.lances.map((l) => l.lance)}
-        vendo={vendo}
-        momentos={revisao.momentos}
-        aoVer={ver}
-      />
+      <Grafico lances={revisao.lances.map((l) => l.lance)} vendo={vendo} aoVer={ver} />
       <Lances
         lances={partida.lances}
         vendo={vendo}
         aoVer={ver}
-        sinais={revisao.lances.map(({ lance }) =>
-          EM_DESTAQUE.has(lance.classe) ? CLASSES[lance.classe] : null,
-        )}
+        sinais={revisao.lances.map(({ lance }) => emDestaque(lance.classe))}
       />
       <div className="acoes">
         <button
@@ -236,11 +243,17 @@ function Rever(props: {
         >
           ▶
         </button>
-        <a className="b" href={`#/partida/${registro.id}`}>
-          Sair
-        </a>
+        {modo.tela === 'lances' ? (
+          <button type="button" className="b" onClick={() => setModo({ tela: 'resumo' })}>
+            Resumo
+          </button>
+        ) : (
+          <a className="b" href={`#/partida/${registro.id}`}>
+            Sair
+          </a>
+        )}
       </div>
-      {revisao.momentos.length > 0 ? (
+      {modo.tela === 'lances' ? null : revisao.momentos.length > 0 ? (
         <button
           type="button"
           className="b forte"
@@ -282,6 +295,7 @@ function Resumo({ registro, revisao }: { registro: Registro; revisao: Revisao })
           </p>
         </div>
       )}
+      <Contagem registro={registro} revisao={revisao} />
       <dl>
         <div>
           <dt>Sua precisão</dt>
@@ -308,6 +322,43 @@ function Resumo({ registro, revisao }: { registro: Registro; revisao: Revisao })
   );
 }
 
+/** Quantos lances de cada classe cada lado fez. */
+function Contagem({ registro, revisao }: { registro: Registro; revisao: Revisao }) {
+  const de = (cor: Cor, classe: string) =>
+    revisao.lances.filter(({ lance }) => lance.cor === cor && lance.classe === classe).length;
+  const rival: Cor = registro.cor === 'white' ? 'black' : 'white';
+  const presentes = ORDEM.filter((c) => de('white', c) + de('black', c) > 0);
+  const linhas: [string, Cor][] = [
+    ['Você', registro.cor],
+    ['Rival', rival],
+  ];
+  return (
+    <table className="contagem">
+      <caption className="oculto">Lances de cada classe</caption>
+      <thead>
+        <tr>
+          <td />
+          {presentes.map((classe) => (
+            <th key={classe} scope="col" title={CLASSES[classe].nome}>
+              <Selo classe={classe} comNome />
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {linhas.map(([nome, cor]) => (
+          <tr key={cor}>
+            <th scope="row">{nome}</th>
+            {presentes.map((classe) => (
+              <td key={classe}>{de(cor, classe)}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 /** Até quanto uma alternativa pode perder e ainda valer como resposta. */
 const TOLERANCIA = 5;
 
@@ -325,7 +376,7 @@ function Momento(props: {
   const { registro, indice, avaliacoes, revisao } = props;
   const { cor } = registro;
   const antes = useMemo(() => props.partida.ate(indice), [props.partida, indice]);
-  const { lance, comentario } = revisao.lances[indice] as Revisao['lances'][number];
+  const { lance, comentario, instrucao } = revisao.lances[indice] as Revisao['lances'][number];
   const linhas = avaliacoes[indice] ?? SEM_LINHAS;
   const melhor = linhas[0]?.lances ?? SEM_CASAS;
   const passos = useMemo(() => dicas(antes.posicao, melhor), [antes, melhor]);
@@ -398,11 +449,13 @@ function Momento(props: {
             ? 'É o melhor lance'
             : 'Esse também resolve'}
       </p>
+      {instrucao.melhor?.porque && (
+        <p>
+          {instrucao.melhor.san}: {minuscula(instrucao.melhor.porque)}
+        </p>
+      )}
       <p>
-        Na partida, {jogado}:{' '}
-        {comentario
-          ? minuscula(comentario.texto)
-          : `perdeu ${Math.round(lance.perda)} pontos de chance.`}
+        Na partida, {jogado}: {minuscula(instrucao.porque)}
       </p>
       <p className="suave">
         Linha do motor: {linhaEmPortugues(antes.posicao, melhor.slice(0, 5)).join(' ')}
@@ -430,7 +483,7 @@ function Momento(props: {
             coordenadas={coordenadas}
             mostrarDestinos={mostrarDestinos}
             versao={versao}
-            marcas={resolvido ? (comentario?.casas ?? SEM_CASAS) : SEM_CASAS}
+            marcas={resolvido ? instrucao.casas : SEM_CASAS}
           />
           {promocao && (
             <Promocao

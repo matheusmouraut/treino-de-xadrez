@@ -24,13 +24,14 @@ import { ControleDaPartida, novoRegistro, outraCor } from '../jogo/controle.ts';
 import { escreverLance, Lances } from '../jogo/Lances.tsx';
 import { Lado } from '../jogo/Lado.tsx';
 import { motores } from '../motores/index.ts';
-import { CartaoDoPlano, EscolhaDoPlano, Fala } from '../professor/Professor.tsx';
+import { CartaoDoPlano, EscolhaDoPlano, Explicacao, Fala } from '../professor/Professor.tsx';
 import { useProfessor } from '../professor/useProfessor.ts';
+import { emDestaque } from '../revisao/classes.ts';
 import { irPara } from '../rotas.ts';
 import { tocar } from '../sons.ts';
 import { Promocao } from '../tabuleiro/Promocao.tsx';
 import { Retrato } from '../tabuleiro/Retrato.tsx';
-import { Tabuleiro } from '../tabuleiro/Tabuleiro.tsx';
+import { type SeloNaCasa, Tabuleiro } from '../tabuleiro/Tabuleiro.tsx';
 import { textoDoFim } from '../textos.ts';
 
 export function TelaDaPartida({ id }: { id: string }) {
@@ -99,7 +100,7 @@ function Mesa({ registro }: { registro: Registro }) {
 
   const comProfessor = registro.modo === 'professor' && !fim;
   const [planoId, setPlanoId] = useState(() => registro.planos?.at(-1)?.plano ?? 'desenvolver');
-  const { conselho, falhou } = useProfessor({
+  const { conselho, falas, classes, falhou } = useProfessor({
     ativo: comProfessor && situacao === 'sua-vez',
     partida,
     cor,
@@ -108,6 +109,7 @@ function Mesa({ registro }: { registro: Registro }) {
   const [dadas, setDadas] = useState({ em: -1, quantas: 0 });
   const quantasDicas = dadas.em === total ? dadas.quantas : 0;
   const planos = useRef<HTMLDialogElement>(null);
+  const explicacao = useRef<HTMLDialogElement>(null);
   const pedirDica = () => {
     setDadas({ em: total, quantas: quantasDicas + 1 });
     controle.anotar({ dicas: (controle.registro.dicas ?? 0) + 1 });
@@ -119,9 +121,16 @@ function Mesa({ registro }: { registro: Registro }) {
     });
   };
   const marcas =
-    conselho?.aviso?.tipo === 'ameaca' && !preferencias.calado && !quantasDicas && noFim
-      ? conselho.aviso.casas
+    falas?.aviso?.tipo === 'ameaca' && !preferencias.calado && !quantasDicas && noFim
+      ? falas.aviso.casas
       : undefined;
+  const falaDoProfessor = comProfessor && !preferencias.calado;
+  // O último lance visto e, no fim, também o seu, se a peça ainda está lá.
+  const selos = [vendo, noFim ? vendo - 1 : 0].flatMap((n): SeloNaCasa[] => {
+    const [classe, uci] = [classes[n - 1], partida.lances[n - 1]?.uci];
+    return classe && uci ? [{ casa: uci.slice(2, 4), classe }] : [];
+  });
+  if (selos[0]?.casa === selos[1]?.casa) selos.pop();
 
   const ultimoLance = partida.lances.at(-1);
   const tocados = useRef(total);
@@ -266,6 +275,7 @@ function Mesa({ registro }: { registro: Registro }) {
             mostrarDestinos={preferencias.destinos}
             versao={versao}
             {...(marcas && { marcas })}
+            selos={falaDoProfessor && !pendente ? selos : undefined}
           />
           {promocao && (
             <Promocao
@@ -291,10 +301,10 @@ function Mesa({ registro }: { registro: Registro }) {
         {comProfessor && (
           <>
             <Fala
-              conselho={conselho}
+              falas={falas}
+              dica={conselho?.dicas?.[quantasDicas - 1] ?? null}
               pensando={situacao === 'sua-vez'}
               falhou={falhou}
-              dadas={quantasDicas}
               calado={preferencias.calado}
             >
               {situacaoNaTela}
@@ -303,7 +313,12 @@ function Mesa({ registro }: { registro: Registro }) {
           </>
         )}
 
-        <Lances lances={partida.lances} vendo={vendo} aoVer={ver} />
+        <Lances
+          lances={partida.lances}
+          vendo={vendo}
+          aoVer={ver}
+          sinais={falaDoProfessor ? classes.map(emDestaque) : []}
+        />
 
         {pendente ? (
           <div className="acoes">
@@ -397,14 +412,25 @@ function Mesa({ registro }: { registro: Registro }) {
                 Dica
               </button>
             )}
-            <button
-              type="button"
-              className="b"
-              aria-pressed={anotando}
-              onClick={() => setAnotando(!anotando)}
-            >
-              Marcar
-            </button>
+            {comProfessor ? (
+              <button
+                type="button"
+                className="b"
+                disabled={!falas}
+                onClick={() => explicacao.current?.showModal()}
+              >
+                Explicar
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="b"
+                aria-pressed={anotando}
+                onClick={() => setAnotando(!anotando)}
+              >
+                Marcar
+              </button>
+            )}
             <button type="button" className="b" onClick={() => menu.current?.showModal()}>
               Mais
             </button>
@@ -440,6 +466,9 @@ function Mesa({ registro }: { registro: Registro }) {
       </div>
 
       {comProfessor && (
+        <Explicacao caixa={explicacao} falas={falas} situacao={conselho?.situacao} />
+      )}
+      {comProfessor && (
         <EscolhaDoPlano
           caixa={planos}
           conselho={conselho}
@@ -459,6 +488,11 @@ function Mesa({ registro }: { registro: Registro }) {
           <button className="b" onClick={() => setGirado(!girado)}>
             Girar tabuleiro
           </button>
+          {comProfessor && (
+            <button className="b" aria-pressed={anotando} onClick={() => setAnotando(!anotando)}>
+              {anotando ? 'Parar de marcar' : 'Marcar no tabuleiro'}
+            </button>
+          )}
           {comProfessor && (
             <button className="b" onClick={() => preferir({ calado: !preferencias.calado })}>
               {preferencias.calado ? 'Ouvir o professor' : 'Calar o professor'}

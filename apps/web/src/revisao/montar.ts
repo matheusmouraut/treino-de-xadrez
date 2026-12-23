@@ -2,11 +2,12 @@ import { type AberturaDaPartida, type LivroDeNomes, reconhecerAbertura } from '@
 import {
   analisarPartida,
   type Avaliacao,
-  type Classe,
   comentarLance,
   type Comentario,
   type Cor,
   ehRetomada,
+  instruir,
+  type Instrucao,
   type LanceAnalisado,
   type Licao,
   licaoPrincipal,
@@ -14,9 +15,10 @@ import {
   type Partida,
   precisao,
 } from '@xadrez/core';
+import { notaDaAbertura } from './notas.ts';
 
 export type Revisao = {
-  lances: { lance: LanceAnalisado; comentario: Comentario | null }[];
+  lances: { lance: LanceAnalisado; comentario: Comentario | null; instrucao: Instrucao }[];
   abertura: AberturaDaPartida;
   precisoes: Record<Cor, number | null>;
   momentos: number[];
@@ -31,16 +33,27 @@ export function montarRevisao(
 ): Revisao {
   const abertura = reconhecerAbertura(partida, livro);
   const analisados = analisarPartida(partida, avaliacoes, abertura.naTeoria);
-  const lances = analisados.map((lance, i) => ({
-    lance,
-    comentario: comentarLance({
-      antes: partida.posicoes[i] as Partida['posicao'],
+  const lances = analisados.map((lance, i) => {
+    const melhor = avaliacoes[i]?.[0]?.lances ?? [];
+    const resposta = avaliacoes[i + 1]?.[0]?.lances ?? [];
+    return {
       lance,
-      melhor: avaliacoes[i]?.[0]?.lances ?? [],
-      resposta: avaliacoes[i + 1]?.[0]?.lances ?? [],
-      retoma: ehRetomada(partida, i),
-    }),
-  }));
+      comentario: comentarLance({
+        antes: partida.posicoes[i] as Partida['posicao'],
+        lance,
+        melhor,
+        resposta,
+        retoma: ehRetomada(partida, i),
+      }),
+      instrucao: instruir({
+        antes: partida.ate(i),
+        lance,
+        melhor,
+        resposta,
+        nota: notaDaAbertura(partida, i),
+      }),
+    };
+  });
   return {
     lances,
     abertura,
@@ -49,29 +62,3 @@ export function montarRevisao(
     licao: licaoPrincipal(lances.filter((l) => l.lance.cor === cor)),
   };
 }
-
-/** Símbolo e palavra: a classe nunca aparece só por cor. */
-export const CLASSES: Record<
-  Classe,
-  { sinal: string; nome: string; tom: 'bom' | 'neutro' | 'ruim' }
-> = {
-  genial: { sinal: '!!', nome: 'Genial', tom: 'bom' },
-  unico: { sinal: '!', nome: 'Único que resolve', tom: 'bom' },
-  melhor: { sinal: '★', nome: 'Melhor lance', tom: 'bom' },
-  excelente: { sinal: '✓', nome: 'Excelente', tom: 'bom' },
-  bom: { sinal: '·', nome: 'Bom', tom: 'neutro' },
-  teoria: { sinal: '≡', nome: 'Teoria', tom: 'neutro' },
-  impreciso: { sinal: '?!', nome: 'Impreciso', tom: 'neutro' },
-  'chance-perdida': { sinal: '×', nome: 'Chance perdida', tom: 'ruim' },
-  erro: { sinal: '?', nome: 'Erro', tom: 'ruim' },
-  grave: { sinal: '??', nome: 'Erro grave', tom: 'ruim' },
-};
-/** Na faixa de lances só entra o que pede atenção. */
-export const EM_DESTAQUE = new Set<Classe>([
-  'genial',
-  'unico',
-  'impreciso',
-  'chance-perdida',
-  'erro',
-  'grave',
-]);

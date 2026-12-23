@@ -3,8 +3,9 @@ import type { Api } from '@lichess-org/chessground/api';
 import { Chessground } from '@lichess-org/chessground/chessground';
 import type { DrawShape } from '@lichess-org/chessground/draw';
 import type { Key } from '@lichess-org/chessground/types';
-import type { Cor, Marca, Peca } from '@xadrez/core';
+import type { Classe, Cor, Marca, Peca } from '@xadrez/core';
 import { type KeyboardEvent, useEffect, useEffectEvent, useRef, useState } from 'react';
+import { Selo } from '../revisao/Selo.tsx';
 
 const NOMES: Record<Peca, [nome: string, feminino: boolean]> = {
   pawn: ['peão', false],
@@ -43,7 +44,20 @@ export type PropsDoTabuleiro = {
   marcas?: readonly (string | Marca)[];
   /** Setas de origem e destino, em UCI. */
   setas?: readonly string[];
+  /** Classe de um lance, sobre a casa onde a peça parou. O primeiro também tinge o último lance. */
+  selos?: readonly SeloNaCasa[] | undefined;
 };
+export type SeloNaCasa = { casa: string; classe: Classe };
+
+/** Canto de cima e da direita da casa, sem sair do tabuleiro. */
+function cantoDaCasa(casa: string, orientacao: Cor) {
+  const [c, f] = ['abcdefgh'.indexOf(casa.charAt(0)), Number(casa.charAt(1)) - 1];
+  const [x, y] = orientacao === 'white' ? [c, 7 - f] : [7 - c, f];
+  return {
+    left: `${Math.min(95.2, (x + 1) * 12.5 - 2.4)}%`,
+    top: `${Math.max(4.8, y * 12.5 + 2.4)}%`,
+  };
+}
 
 export function Tabuleiro(props: PropsDoTabuleiro) {
   const { fen, orientacao = 'white', ultimo, xeque = false, minhaCor, vez, destinos } = props;
@@ -197,6 +211,7 @@ export function Tabuleiro(props: PropsDoTabuleiro) {
     <div
       className="tabuleiro"
       data-coordenadas={coordenadas}
+      data-classe={props.selos?.[0]?.classe}
       role="application"
       aria-label={`${props.nome ?? 'Tabuleiro'}. Setas movem o cursor, Enter escolhe a casa`}
       tabIndex={0}
@@ -204,6 +219,16 @@ export function Tabuleiro(props: PropsDoTabuleiro) {
       onBlur={() => setCursor(null)}
     >
       <div ref={caixa} />
+      {props.selos?.map(({ casa, classe }) => (
+        <span
+          key={`${casa}${classe}${fen}`}
+          className="selo-na-casa"
+          aria-hidden="true"
+          style={cantoDaCasa(casa, orientacao)}
+        >
+          <Selo classe={classe} />
+        </span>
+      ))}
       <p className="oculto" aria-live="assertive">
         {falado}
       </p>

@@ -387,20 +387,38 @@ progress {
 .classe {
   font-weight: 700;
 }
-.classe[data-tom='ruim'],
-.sinal[data-tom='ruim'] {
-  color: var(--ruim);
+.classe[data-classe] {
+  color: var(--classe);
 }
-.classe[data-tom='bom'],
-.sinal[data-tom='bom'] {
-  color: var(--bom);
+.selo {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: 0.35em;
+  border-radius: 50%;
+  background: var(--classe-forte);
+  color: var(--tn);
+  font:
+    800 0.8125em/1 Figtree,
+    sans-serif;
+  letter-spacing: -0.05em;
+  vertical-align: 0.1em;
 }
-.sinal {
-  margin-left: 2px;
-  font-weight: 700;
+/* O selo não estica a linha de texto. */
+p .selo {
+  margin-block: -0.4em;
+  vertical-align: middle;
 }
-.lances button[aria-current] .sinal {
-  color: inherit;
+.selo svg {
+  width: 72%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.lances .selo {
+  margin: 0 0 0 5px;
 }
 .revisao .painel > .b.forte {
   position: sticky;
@@ -446,15 +464,17 @@ progress {
   fill: #e9ecf1;
 }
 .grafico .meio,
-.grafico .agora,
-.grafico .momento {
+.grafico .agora {
   fill: none;
   stroke: #7d8796;
   vector-effect: non-scaling-stroke;
 }
-.grafico .momento {
-  stroke: #d1394a;
-  stroke-width: 2;
+.grafico .ponto {
+  fill: none;
+  stroke: var(--classe-forte);
+  stroke-width: 10;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
 }
 .grafico .agora {
   stroke: var(--ac);
@@ -476,8 +496,62 @@ progress {
 
 /* Professor na partida */
 .fala.professor {
-  /* Situação em uma linha e a fala em duas. */
-  min-height: 66px;
+  /* Situação em uma linha e a fala em quatro. A altura não muda, e o jogo não pula. */
+  height: 104px;
+  min-height: 0;
+  overflow: hidden;
+}
+.fala.professor > div > p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.fala.professor > div > p:only-of-type {
+  -webkit-line-clamp: 4;
+}
+.explicar section {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--linha);
+}
+.explicar section:last-of-type {
+  border: 0;
+  padding: 0;
+}
+.explicar h3 {
+  color: var(--suave);
+  font-size: 0.9375rem;
+}
+.explicar summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.regra {
+  padding-left: 10px;
+  border-left: 4px solid var(--ac);
+}
+.contagem {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.contagem th[scope='row'] {
+  text-align: left;
+  font-weight: 700;
+}
+.contagem .selo {
+  margin: 0;
+}
+.contagem td,
+.contagem th {
+  padding: 3px 2px;
 }
 .fala.professor .situacao {
   min-height: 0;
@@ -490,7 +564,7 @@ progress {
   display: none;
 }
 .fala.professor p {
-  line-height: 1.3;
+  line-height: 1.26;
 }
 .plano {
   display: flex;
@@ -498,8 +572,7 @@ progress {
   justify-content: space-between;
   gap: 12px;
   width: 100%;
-  /* Nome em uma linha e passo em até duas. */
-  min-height: 74px;
+  min-height: 53px;
   padding: 2px 12px 4px;
   border: 2px solid var(--linha);
   border-radius: var(--raio);
@@ -509,6 +582,12 @@ progress {
 .plano > span:first-child {
   display: grid;
   line-height: 1.25;
+}
+.plano .suave {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
 }
 .plano b,
 .ideia b {
@@ -748,12 +827,13 @@ progress {
   border-bottom: 4px solid var(--ac);
 }
 .abas a {
-  flex: 1;
+  flex: 1 1 auto;
+  white-space: nowrap;
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  padding: 4px 6px;
+  padding: 4px 5px;
   font-weight: 700;
   text-decoration: none;
 }

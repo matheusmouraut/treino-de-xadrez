@@ -46,7 +46,7 @@ export async function provar(
         temas: [],
         rating: null,
         titulo: `Na partida contra ${nomeDoRival(registro)}, você jogou ${jogado}`,
-        ...(visto.comentario && { explicacao: visto.comentario.texto }),
+        explicacao: visto.instrucao.porque,
         origem: { partidaId: registro.id, lance: i },
         aceitaOutro: true,
       });

@@ -35,6 +35,15 @@ for (const [largura, altura] of [
     await page.screenshot({ path: `capturas/revisao-lance-${largura}.png` });
     await auditar(page, `lance em ${largura}`);
 
+    // Avançar cabe na tela sem rolar.
+    const avancar = await page.getByRole('button', { name: 'Próximo lance' }).boundingBox();
+    expect((avancar?.y ?? 0) + (avancar?.height ?? 0)).toBeLessThanOrEqual(altura);
+    await page.locator('.fala summary').click();
+    await expect(page.locator('.cg-shapes line')).toHaveCount(1);
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: `capturas/revisao-melhor-${largura}.png` });
+
+    await page.getByRole('button', { name: 'Resumo' }).click();
     await comecar.click();
     await expect(page.getByText('O que você jogaria aqui?')).toBeVisible();
     const tabuleiro = page.locator('.area-do-tabuleiro');

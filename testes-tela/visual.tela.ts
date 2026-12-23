@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 import { abrirPartida, auditar, entrar, gravar, minhaVez } from './apoio.ts';
 
@@ -148,4 +149,45 @@ test('no celular, jogar está a um toque e o menu sobe do rodapé', async ({ pag
     expect((caixa?.y ?? 0) + (caixa?.height ?? 0)).toBe(640);
   }).toPass();
   await page.screenshot({ path: 'capturas/celular-menu.png' });
+});
+
+test('cores das classes têm contraste em todos os temas, claros e escuros', async ({ page }) => {
+  await entrar(page);
+  await page.evaluate(() => {
+    const classes = [
+      'genial unico melhor excelente bom teoria impreciso chance-perdida erro grave',
+    ].flatMap((c) => c.split(' '));
+    const caixa = document.createElement('div');
+    caixa.id = 'amostra';
+    for (const fundo of ['fundo', 'papel']) {
+      const p = document.createElement('p');
+      p.style.background = `var(--${fundo})`;
+      for (const c of classes) {
+        p.insertAdjacentHTML(
+          'beforeend',
+          `<span class="classe" data-classe="${c}">${c}</span> <span class="selo" data-classe="${c}"><span>??</span></span> `,
+        );
+      }
+      caixa.append(p);
+    }
+    document.querySelector('main')?.prepend(caixa);
+  });
+  for (const cor of ['noite', 'azulejo', 'barro', 'ipe', 'jabuticaba', 'contraste']) {
+    for (const tema of ['claro', 'escuro']) {
+      await page.evaluate(
+        ([c, t]) => Object.assign(document.documentElement.dataset, { cor: c, tema: t }),
+        [cor, tema],
+      );
+      const { violations } = await new AxeBuilder({ page })
+        .include('#amostra')
+        .withRules(['color-contrast'])
+        .analyze();
+      expect
+        .soft(
+          violations.flatMap((v) => v.nodes.map((n) => n.html)),
+          `${cor} ${tema}`,
+        )
+        .toEqual([]);
+    }
+  }
 });

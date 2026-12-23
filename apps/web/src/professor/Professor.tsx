@@ -1,60 +1,145 @@
 import { type Cor, type Partida, paraPortugues, type Plano, piorPeca } from '@xadrez/core';
 import { type Humor, PeaoProfessor } from '@xadrez/ui';
 import { type ReactNode, type RefObject, useState } from 'react';
-import type { Conselho } from './pensar.ts';
+import { NomeDaClasse, Selo } from '../revisao/Selo.tsx';
+import type { Conselho, Falas, Parecer, SituacaoDoPlano } from './pensar.ts';
 
-/** A fala do professor. Uma coisa por vez, a mais urgente. */
+const NENHUMA_AMEACA = 'Nenhuma ameaça imediata.';
+
+/** O que dizer de um lance do adversário que abriu chance: a resposta fica com a pessoa. */
+const motivoDele = (dele: Parecer) =>
+  ['erro', 'grave', 'chance-perdida'].includes(dele.classe)
+    ? 'Esse lance abriu uma chance para você. Procure.'
+    : dele.porque;
+
+function Lance({ parecer, porque }: { parecer: Parecer; porque: string }) {
+  return (
+    <>
+      <Selo classe={parecer.classe} />
+      <NomeDaClasse classe={parecer.classe} san={parecer.san} />. {porque}
+    </>
+  );
+}
+
+/** A fala do professor: o urgente primeiro. Sem urgência, o que cada um dos dois lances fez. */
 export function Fala(props: {
-  conselho: Conselho | null;
+  falas: Falas | null;
+  dica: string | null;
   pensando: boolean;
   falhou: boolean;
-  dadas: number;
   calado: boolean;
   children?: ReactNode;
 }) {
-  const { conselho, pensando, falhou, dadas, calado } = props;
-  const { humor, texto } =
-    calado && !dadas
-      ? ({ humor: 'quieto', texto: '' } as const)
-      : oQueDizer(conselho, pensando, falhou, dadas);
+  const { humor, textos } = oQueDizer(props);
   return (
     <div className="fala professor" aria-live="polite">
       <PeaoProfessor humor={humor} />
       <div>
         {props.children}
-        <p>{texto}</p>
+        {textos.map((texto, i) => (
+          <p key={i}>{texto}</p>
+        ))}
       </div>
     </div>
   );
 }
 
-function oQueDizer(
-  conselho: Conselho | null,
-  pensando: boolean,
-  falhou: boolean,
-  dadas: number,
-): { humor: Humor; texto: string } {
-  if (falhou) return { humor: 'quieto', texto: 'Não consegui analisar esta posição.' };
-  if (!conselho) return { humor: pensando ? 'pensando' : 'normal', texto: '' };
-  if (dadas > 0 && conselho.dicas) {
-    return { humor: 'pensando', texto: conselho.dicas[dadas - 1] as string };
-  }
-  const { aviso } = conselho;
+function oQueDizer(props: {
+  falas: Falas | null;
+  dica: string | null;
+  pensando: boolean;
+  falhou: boolean;
+  calado: boolean;
+}): { humor: Humor; textos: ReactNode[] } {
+  const { falas, dica, pensando, falhou, calado } = props;
+  if (dica) return { humor: 'pensando', textos: [dica] };
+  if (calado) return { humor: 'quieto', textos: [''] };
+  if (falhou) return { humor: 'quieto', textos: ['Não consegui analisar esta posição.'] };
+  if (!falas) return { humor: pensando ? 'pensando' : 'normal', textos: [''] };
+  const { aviso, meu, dele } = falas;
+  const meuLance = meu && <Lance parecer={meu} porque={meu.porque} />;
+  const deleLance = dele && <Lance parecer={dele} porque={motivoDele(dele)} />;
   if (aviso?.tipo === 'meu-erro') {
-    const lance = paraPortugues(aviso.lance);
-    const motivo = aviso.comentario?.texto;
     return {
       humor: 'alerta',
-      texto: motivo
-        ? `Seu ${lance}: ${motivo.charAt(0).toLowerCase()}${motivo.slice(1)} Dá para voltar.`
-        : `Seu ${lance} custou ${Math.round(aviso.perda)} pontos de chance. Dá para voltar.`,
+      textos: [
+        meuLance ?? `Seu ${paraPortugues(aviso.lance)} custou caro.`,
+        'Dá para voltar e tentar outro.',
+      ],
     };
   }
   if (aviso?.tipo === 'chance') {
-    return { humor: 'pensando', texto: 'O último lance do adversário abriu uma chance. Procure.' };
+    return {
+      humor: 'pensando',
+      textos: [deleLance ?? 'O último lance do adversário abriu uma chance. Procure.'],
+    };
   }
-  if (aviso?.tipo === 'ameaca') return { humor: 'alerta', texto: aviso.texto };
-  return { humor: 'normal', texto: 'Nenhuma ameaça imediata.' };
+  if (aviso?.tipo === 'ameaca') {
+    return { humor: 'alerta', textos: meuLance ? [aviso.texto, meuLance] : [aviso.texto] };
+  }
+  const textos = [meuLance, deleLance].filter((t) => !!t);
+  return { humor: 'normal', textos: textos.length ? textos : [NENHUMA_AMEACA] };
+}
+
+/** A conversa inteira sobre os dois últimos lances: motivo, princípio, alternativa e o que olhar. */
+export function Explicacao(props: {
+  caixa: RefObject<HTMLDialogElement | null>;
+  falas: Falas | null;
+  situacao: SituacaoDoPlano | undefined;
+}) {
+  const { caixa, falas, situacao } = props;
+  const { meu = null, dele = null, aviso = null } = falas ?? {};
+  return (
+    <dialog
+      ref={caixa}
+      className="menu explicar"
+      aria-labelledby="titulo-da-explicacao"
+      onClick={(e) => e.target === e.currentTarget && caixa.current?.close()}
+    >
+      <form method="dialog">
+        <h2 id="titulo-da-explicacao">O que está acontecendo</h2>
+        {meu && (
+          <section>
+            <h3>Seu lance</h3>
+            <p>
+              <Lance parecer={meu} porque={meu.porque} />
+            </p>
+            {meu.regra && <p className="regra">{meu.regra}</p>}
+            {meu.melhor && (
+              <details key={meu.indice}>
+                <summary>Ver o que era melhor</summary>
+                <p>
+                  <b>{meu.melhor.san}</b>. {meu.melhor.porque}
+                </p>
+                <p className="suave">Linha do motor: {meu.melhor.linha.join(' ')}</p>
+              </details>
+            )}
+          </section>
+        )}
+        {dele && (
+          <section>
+            <h3>O lance do adversário</h3>
+            <p>
+              <Lance parecer={dele} porque={motivoDele(dele)} />
+            </p>
+          </section>
+        )}
+        <section>
+          <h3>Agora</h3>
+          <p>{aviso?.tipo === 'ameaca' ? aviso.texto : NENHUMA_AMEACA}</p>
+          {situacao?.tipo === 'seguindo' && (
+            <p>
+              Seu plano: {situacao.plano.nome.toLowerCase()}. {situacao.passo}.
+            </p>
+          )}
+          <p className="regra">
+            Antes de jogar, olhe os xeques, as capturas e as ameaças, suas e do adversário.
+          </p>
+        </section>
+        <button className="b forte">Voltar ao jogo</button>
+      </form>
+    </dialog>
+  );
 }
 
 /** O objetivo atual, em uma linha, com a marcha do peão até o fim do plano. */

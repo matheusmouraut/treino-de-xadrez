@@ -1,12 +1,15 @@
+import { type LivroDeNomes, reconhecerAbertura } from '@xadrez/content';
 import {
+  analisarPartida,
   type Avaliacao,
   chance,
-  comentarLance,
-  type Comentario,
   comVezDe,
   type Cor,
   dicas,
+  ehRetomada,
   houveVirada,
+  instruir,
+  type Instrucao,
   lerAmeaca,
   paradaDoPlano,
   Partida,
@@ -16,6 +19,7 @@ import {
   proximoPasso,
 } from '@xadrez/core';
 import type { Stockfish } from '@xadrez/motores';
+import { notaDaAbertura } from '../revisao/notas.ts';
 
 /** Plano que perde mais que isto não é oferecido, e plano em curso espera. */
 export const PERDA_MAXIMA = 5;
@@ -23,7 +27,7 @@ export const PERDA_MAXIMA = 5;
 const FOLGA = 2;
 
 export type Aviso =
-  | { tipo: 'meu-erro'; comentario: Comentario | null; lance: string; perda: number }
+  | { tipo: 'meu-erro'; lance: string; perda: number }
   | { tipo: 'chance' }
   | { tipo: 'ameaca'; texto: string; casas: string[] };
 
@@ -34,10 +38,19 @@ export type SituacaoDoPlano =
   | { tipo: 'espera'; plano: Plano; ameaca: boolean }
   | { tipo: 'acabou'; plano: Plano; motivo: 'concluido' | 'mudou' };
 
-export type Conselho = {
+/** O que um lance fez, com a casa de chegada para o selo no tabuleiro. */
+export type Parecer = Instrucao & { indice: number; casa: string };
+
+export type Falas = {
   /** Posição a que se refere: o número de meios-lances da partida. */
   em: number;
   aviso: Aviso | null;
+  /** O último lance da pessoa e o do adversário. */
+  meu: Parecer | null;
+  dele: Parecer | null;
+};
+
+export type Conselho = Falas & {
   dicas: [string, string, string, string] | null;
   situacao: SituacaoDoPlano;
   /** Até três ideias, todas conferidas pelo motor. */
@@ -48,7 +61,7 @@ export type Conselho = {
 
 export type Analista = Pick<Stockfish, 'analisar'>;
 
-const TETO = { posicao: 1500, ameaca: 200, lance: 250, plano: 3000 };
+const TETO = { posicao: 1500, ameaca: 200, lance: 500, plano: 3000 };
 /** Planos são conferidos por quantidade de cálculo. O teto de tempo só segura aparelho muito lento. */
 export const NOS = { posicao: 300_000, plano: 200_000 };
 
@@ -87,9 +100,19 @@ export async function conferirPlanos(
 /** Tudo o que o professor tem a dizer quando chega a vez da pessoa. */
 export async function pensar(
   motor: Analista,
-  pedido: { partida: Partida; cor: Cor; planoId: string | null; sinal?: AbortSignal },
+  pedido: {
+    partida: Partida;
+    cor: Cor;
+    planoId: string | null;
+    sinal?: AbortSignal;
+    livro?: LivroDeNomes | null;
+    /** O que já foi calculado nesta partida, por posição. A vez seguinte aproveita. */
+    memoria?: Map<string, Avaliacao>;
+    /** As falas ficam prontas antes de os planos serem conferidos. */
+    aoFalar?: (falas: Falas) => void;
+  },
 ): Promise<Conselho> {
-  const { partida, cor, planoId, sinal } = pedido;
+  const { partida, cor, planoId, sinal, memoria = new Map<string, Avaliacao>() } = pedido;
   const { posicao, fenInicial, ucis } = partida;
   // Quem jogou não espera: o que falta da análise é largado e o adversário usa o motor.
   const livre: Analista = {
@@ -101,14 +124,22 @@ export async function pensar(
   const ver = (lances: string[], linhas: number, tetoMs: number, fen = fenInicial) =>
     livre.analisar({ fenInicial: fen, lances, linhas, tetoMs });
 
-  const avaliacao = await livre.analisar({
-    fenInicial,
-    lances: ucis,
-    linhas: 2,
-    tetoMs: TETO.posicao,
-    nos: NOS.posicao,
-    profundidade: 24,
-  });
+  const lembrar = async (lances: string[], tetoMs: number) => {
+    const chave = lances.join(' ');
+    const guardada = memoria.get(chave);
+    if (guardada) return guardada;
+    const nova = await livre.analisar({
+      fenInicial,
+      lances,
+      linhas: 2,
+      tetoMs,
+      nos: NOS.posicao,
+      profundidade: 24,
+    });
+    memoria.set(chave, nova);
+    return nova;
+  };
+  const avaliacao = await lembrar(ucis, TETO.posicao);
   const melhor = avaliacao[0];
   const topo = melhor ? chance(melhor.nota) : 50;
 
@@ -120,16 +151,20 @@ export async function pensar(
       : [];
   const ameaca = posicaoDele && linhaDele.length ? lerAmeaca(posicaoDele, linhaDele) : null;
 
-  const aviso =
-    (await avisoDosUltimosLances(partida, topo, ver)) ??
-    (ameaca && { tipo: 'ameaca' as const, texto: ameaca.texto, casas: ameaca.casas });
-
   const n = partida.lances.length;
+  const depoisDoMeu = n >= 1 ? await lembrar(ucis.slice(0, n - 1), TETO.lance) : [];
+  const antesDoMeu = n >= 2 ? await lembrar(ucis.slice(0, n - 2), TETO.lance) : [];
+  const { meu, dele } = pareceres(partida, [antesDoMeu, depoisDoMeu, avaliacao], pedido.livro);
+  const aviso =
+    avisoDosUltimosLances(partida, topo, antesDoMeu, depoisDoMeu) ??
+    (ameaca && { tipo: 'ameaca' as const, texto: ameaca.texto, casas: ameaca.casas });
+  const falas: Falas = { em: n, aviso, meu, dele };
+  pedido.aoFalar?.(falas);
+
   const anterior = partida.posicoes[n - 2];
   const ofertas = await conferirPlanos(livre, partida, cor, topo);
   return {
-    em: n,
-    aviso,
+    ...falas,
     dicas: melhor?.lances.length ? dicas(posicao, melhor.lances) : null,
     situacao: situacaoDoPlano(partida, cor, planoId, ofertas, !!ameaca),
     ofertas,
@@ -154,44 +189,62 @@ function situacaoDoPlano(
   return { tipo: 'seguindo', plano, passo: passo.texto, indice, total };
 }
 
+/** Classe e motivo dos dois últimos lances. */
+function pareceres(
+  partida: Partida,
+  [antesDoMeu, depoisDoMeu, agora]: [Avaliacao, Avaliacao, Avaliacao],
+  livro: LivroDeNomes | null | undefined,
+): { meu: Parecer | null; dele: Parecer | null } {
+  const n = partida.lances.length;
+  if (n < 1 || !depoisDoMeu.length) return { meu: null, dele: null };
+  const naTeoria = livro ? reconhecerAbertura(partida, livro).naTeoria : 0;
+  // Só o trecho dos dois lances: o resto da partida não foi avaliado aqui.
+  const comeco = Math.max(0, n - 2);
+  const avaliacoes = n >= 2 ? [antesDoMeu, depoisDoMeu, agora] : [depoisDoMeu, agora];
+  if (!avaliacoes[0]?.length) return { meu: null, dele: null };
+  const trecho = partida.ucis
+    .slice(comeco)
+    .reduce((p, uci) => p.jogar(uci), Partida.nova(partida.fenEm(comeco)));
+  const analisados = analisarPartida(trecho, avaliacoes, Math.max(0, naTeoria - comeco));
+  const parecer = (k: number): Parecer | null => {
+    const lance = analisados[k];
+    if (!lance) return null;
+    const indice = comeco + k;
+    const classe =
+      lance.classe === 'unico' && ehRetomada(partida, indice) ? 'melhor' : lance.classe;
+    return {
+      ...instruir({
+        antes: partida.ate(indice),
+        lance: { ...lance, classe },
+        melhor: avaliacoes[k]?.[0]?.lances ?? [],
+        // Em lance bom, a continuação do motor mostraria o que jogar agora.
+        resposta: lance.perda > 5 ? (avaliacoes[k + 1]?.[0]?.lances ?? []) : [],
+        nota: notaDaAbertura(partida, indice),
+      }),
+      indice,
+      casa: lance.uci.slice(2, 4),
+    };
+  };
+  return n >= 2 ? { meu: parecer(0), dele: parecer(1) } : { meu: null, dele: parecer(0) };
+}
+
 /** Compara o último lance da pessoa e o do adversário com o que o motor faria. */
-async function avisoDosUltimosLances(
+function avisoDosUltimosLances(
   partida: Partida,
   topo: number,
-  ver: (lances: string[], linhas: number, tetoMs: number) => Promise<Avaliacao>,
-): Promise<Aviso | null> {
-  const { ucis } = partida;
-  const n = ucis.length;
-  if (n < 1) return null;
-  const depoisDoMeu = await ver(ucis.slice(0, n - 1), 1, TETO.lance);
+  antesDoMeu: Avaliacao,
+  depoisDoMeu: Avaliacao,
+): Aviso | null {
+  const n = partida.lances.length;
   if (!depoisDoMeu[0]) return null;
   const minhaChance = 100 - chance(depoisDoMeu[0].nota);
-  if (n >= 2) {
-    const antes = await ver(ucis.slice(0, n - 2), 1, TETO.lance);
-    const uci = ucis[n - 2] as string;
-    const linha = antes[0];
-    const perda = linha && linha.lances[0] !== uci ? chance(linha.nota) - minhaChance : 0;
+  const uci = partida.ucis[n - 2];
+  const linha = antesDoMeu[0];
+  if (uci && linha && linha.lances[0] !== uci) {
+    const perda = chance(linha.nota) - minhaChance;
     // Se o adversário não aproveitou, a chance dele já passou.
-    if (linha && perda > 10 && topo - minhaChance < 10) {
-      const anterior = partida.ate(n - 2);
-      return {
-        tipo: 'meu-erro',
-        lance: partida.lances[n - 2]?.san ?? uci,
-        perda,
-        comentario: comentarLance({
-          antes: anterior.posicao,
-          lance: {
-            uci,
-            cor: anterior.vez,
-            classe: 'erro',
-            perda,
-            antes: chance(linha.nota),
-            depois: minhaChance,
-          },
-          melhor: linha.lances,
-          resposta: depoisDoMeu[0].lances,
-        }),
-      };
+    if (perda > 10 && topo - minhaChance < 10) {
+      return { tipo: 'meu-erro', lance: partida.lances[n - 2]?.san ?? uci, perda };
     }
   }
   return topo - minhaChance > 10 && topo >= 45 ? { tipo: 'chance' } : null;
