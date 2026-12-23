@@ -217,10 +217,7 @@ test('abre PGN, EPUB e PDF da pessoa e recusa o resto', async ({ page }) => {
   await page.goto('/#/biblioteca/busca/jabuti');
   await expect(page.locator('.trechos li')).toContainText('Caderno de finais');
   await page.goto('/#/biblioteca');
-  await page
-    .getByRole('link', { name: /Caderno de finais/ })
-    .first()
-    .click();
+  await page.locator('.lista a', { hasText: 'Caderno de finais' }).click();
   await page.getByRole('button', { name: 'Apagar da biblioteca' }).click();
   await expect(page.getByRole('heading', { name: 'Biblioteca' })).toBeVisible();
   await expect(page.getByText('Caderno de finais')).toHaveCount(0);

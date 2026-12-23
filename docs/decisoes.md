@@ -81,3 +81,8 @@
 | Tema da semana sai do que havia até segunda-feira | Trocar todo dia impede de aprender. A pessoa pode trocar quando quiser | Recalcular a cada visita |
 | Previsão separada dos estados do mapa | Os estados são cautelosos de propósito, e por isso previam pior que um rating único | Uma conta só |
 | "Encontre seu estilo" só depois de medir os mestres | O estilo atual deles é ajuste manual dos bots | Comparar com o ajuste |
+| A busca da biblioteca roda no aparelho, sem resposta escrita por IA | O site não tem servidor. Devolve o trecho com obra, seção e página, ou diz que não achou | `pgvector` e resumo gerado |
+| Um livro completo antes de vários incompletos | Cada lance do texto precisa ser ligado e conferido | Vários livros só em texto |
+| "A análise moderna discorda" só com cálculo longo e folga | Só dois pontos do livro resistiram à conferência com 3 milhões de nós | Avisar a cada diferença do motor |
+| Do EPUB e do PDF da pessoa entra só o texto | Script, imagem e estilo de arquivo alheio não rodam no app. O arquivo não sai do aparelho | Mostrar a página original |
+| A biblioteca carrega só quando é aberta | Quem só joga não paga pelo tamanho dela | Tudo no pacote inicial |

@@ -2,7 +2,7 @@
 
 App de xadrez em português para quem quer evoluir, com qualquer nível: jogar, entender cada lance, memorizar e estudar. O centro é o mapa do que cada pessoa sabe, não o rating. O nome é provisório e fica só em `config/app.json`.
 
-**Fase atual:** a próxima é a 6 (biblioteca), com plano a escrever em `docs/fases/fase-6.md`. As Fases 1 e 2 terminaram em 22/12/2026, e a 3, a 4 e a 5 em 23/12/2026. O dono pediu para seguir sem parar entre elas.
+**Fase atual:** a próxima é a 7 (grandes mestres), com plano a escrever em `docs/fases/fase-7.md`. As Fases 1 e 2 terminaram em 22/12/2026, e da 3 à 6 em 23/12/2026. O dono pediu para seguir sem parar entre elas.
 
 ## Comandos
 
@@ -30,9 +30,9 @@ services/maia       FastAPI, previsão de lances humanos
 packages/core       regras, rating, classificação, detectores. Sem React, rede ou navegador
 packages/motores    Maia e Stockfish no navegador, modelo convertido e calibração
 packages/srs        cartões e agendamento com FSRS
-packages/content    personagens e aberturas. Finais, táticas e currículo depois
+packages/content    personagens, aberturas, exercícios, aulas e livros
 packages/ui         temas, peças, peão professor, azulejos, fontes
-data/               scripts de importação, nunca os arquivos baixados
+data/               scripts de importação e tradução dos livros, nunca os arquivos baixados
 docs/direcoes       amostras das direções visuais, sem relação com o código do app
 prototipo/          versão antiga, só para consulta e fora do git
 ```
@@ -66,5 +66,6 @@ prototipo/          versão antiga, só para consulta e fora do git
 - [Fase 3](docs/fases/fase-3.md)
 - [Fase 4](docs/fases/fase-4.md)
 - [Fase 5](docs/fases/fase-5.md)
+- [Fase 6](docs/fases/fase-6.md)
 - [Boas práticas](BOAS-PRATICAS.md)
 - [Licenças](LICENSES.md)

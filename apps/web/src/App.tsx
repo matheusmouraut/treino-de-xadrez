@@ -1,13 +1,9 @@
 import { DesenhoDePeca } from '@xadrez/ui';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import app from '../../../config/app.json';
 import { banco } from './dados/banco.ts';
 import { type Rota, useRota } from './rotas.ts';
-import { Biblioteca, BuscaPorPosicao } from './biblioteca/Biblioteca.tsx';
-import { Conceito, Conceitos } from './biblioteca/Conceitos.tsx';
-import { TelaDoLeitor } from './biblioteca/Leitor.tsx';
-import { Sumario } from './biblioteca/Sumario.tsx';
 import { Analise } from './telas/Analise.tsx';
 import { Descoberta } from './telas/Descoberta.tsx';
 import { Relatorio } from './telas/Relatorio.tsx';
@@ -37,6 +33,8 @@ import { Treinar } from './telas/Treinar.tsx';
 import { Repertorio } from './telas/Repertorio.tsx';
 import { MontarLinha } from './telas/MontarLinha.tsx';
 import { Perfil } from './telas/Perfil.tsx';
+
+const TelasDaBiblioteca = lazy(() => import('./biblioteca/index.tsx'));
 
 const TITULOS: Record<Rota['tela'], string> = {
   hoje: 'Hoje',
@@ -189,23 +187,15 @@ export function App() {
           <Aparencia />
         ) : rota.tela === 'analise' ? (
           <Analise key={JSON.stringify(rota.origem)} origem={rota.origem} />
-        ) : rota.tela === 'biblioteca' ? (
-          <Biblioteca busca={rota.busca} />
-        ) : rota.tela === 'posicao' ? (
-          <BuscaPorPosicao key={rota.fen} fen={rota.fen} />
-        ) : rota.tela === 'livro' ? (
-          <Sumario key={rota.id} id={rota.id} />
-        ) : rota.tela === 'leitor' ? (
-          <TelaDoLeitor
-            key={`${rota.id}/${rota.secao}/${rota.bloco}`}
-            id={rota.id}
-            secao={rota.secao}
-            bloco={rota.bloco}
-          />
-        ) : rota.tela === 'conceitos' ? (
-          <Conceitos />
-        ) : rota.tela === 'conceito' ? (
-          <Conceito key={rota.id} id={rota.id} />
+        ) : rota.tela === 'biblioteca' ||
+          rota.tela === 'posicao' ||
+          rota.tela === 'livro' ||
+          rota.tela === 'leitor' ||
+          rota.tela === 'conceitos' ||
+          rota.tela === 'conceito' ? (
+          <Suspense fallback={<p className="pagina">Abrindo</p>}>
+            <TelasDaBiblioteca rota={rota} />
+          </Suspense>
         ) : rota.tela === 'descoberta' ? (
           <Descoberta />
         ) : rota.tela === 'tema' ? (

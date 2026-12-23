@@ -22,6 +22,8 @@ O código deste projeto está sob **AGPL-3.0-or-later** (texto em `LICENSE`), co
 | 50 mil exercícios do Lichess | base de dezembro de 2026 | CC0 | `packages/content/exercicios`, escolhidos por `data/exercicios.ts` |
 | 160 mates e 239 posições calmas do Lichess | base de dezembro de 2026 | CC0 | `packages/content/mates.tsv` e `calmas.tsv`, escolhidos por `data/mates.ts` e `data/calmas.ts` |
 | ts-fsrs | 6.0.1 | MIT | `packages/srs`, agenda da revisão |
+| pdfjs-dist | 6.5.438 | Apache-2.0 | `apps/web`, lê o PDF que a pessoa abre |
+| *Chess Fundamentals*, J. R. Capablanca, 1921 | Project Gutenberg 33870 | Domínio público no Brasil e nos EUA. Tradução deste projeto, AGPL-3.0-or-later | `packages/content/src/livros`, importado por `data/livros/importar.ts` |
 | 447 exercícios do Lichess com temas | cópia do protótipo | CC0 | Só nos testes de `packages/core` |
 | fastify | 5.12.10 | MIT | `apps/api` |
 | pg | 8.23.1 | MIT | `apps/api` |

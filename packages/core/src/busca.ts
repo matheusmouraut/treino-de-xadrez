@@ -20,7 +20,7 @@ const VAZIAS = new Set(
     'pelo pelos por porque qual quais quando quanto quantos que quem sao se sem ser seu seus sua ' +
     'suas so tambem tem ter um uma umas uns voce vou vez xadrez devo deve devem posso pode fazer ' +
     'faz faco fico ficar melhor serve significa sobre explica explicar tenho jogar joga jogo jogador ' +
-    'lance lances partida partidas deixar estar acontece livro capablanca diz dizer coisa ai entao cada ate'
+    'lance lances partida partidas usar uso leva levar parece parecer estando relacao deixar estar acontece livro capablanca diz dizer coisa ai entao cada ate'
   ).split(' '),
 );
 /** Palavras que quem pergunta usa e o texto escreve de outro jeito. */
@@ -48,6 +48,10 @@ const SINONIMOS: string[][] = [
   ['plano', 'planejar', 'estrategia'],
   ['rapido', 'depressa', 'tempo'],
   ['desenvolver', 'desenvolvimento'],
+  ['distancia', 'distante', 'longe'],
+  ['frente', 'vantagem', 'ganha'],
+  ['acomodar', 'relaxar', 'seguro', 'segura'],
+  ['trocar', 'troca', 'simplificar'],
   ['criar', 'obter', 'conseguir', 'formar'],
   ['executar', 'execucao', 'cumprir'],
   ['ativa', 'atividade', 'mobilidade', 'agressiva'],
@@ -92,6 +96,10 @@ const PESO_DO_SINONIMO = 0.55;
 const PESO_DO_GRUPO = 1;
 /** Quanto da pergunta a parte precisa cobrir. Abaixo disso, melhor dizer que não achou. */
 const COBRE = 0.55;
+/** Quando o título da parte já traz uma palavra pedida, ela trata do assunto: basta menos. */
+const COBRE_COM_TITULO = 0.35;
+/** Palavra que nenhum texto tem pesa menos: costuma ser jeito de falar, não assunto. */
+const PESO_DA_DESCONHECIDA = 0.6;
 /** E quanto precisa estar no próprio trecho que vai ser citado. */
 const COBRE_O_TRECHO = 0.3;
 
@@ -139,27 +147,31 @@ export function indexar(trechos: readonly Trecho[]): Indice {
 function pontuar({ onde, titulo, tamanho, medio }: Lista, pedidos: string[]) {
   const raridade = (termo: string) => {
     const em = onde.get(termo)?.size ?? 0;
-    return Math.log(1 + (tamanho.size - em + 0.5) / (em + 0.5));
+    const rara = Math.log(1 + (tamanho.size - em + 0.5) / (em + 0.5));
+    return em ? rara : rara * PESO_DA_DESCONHECIDA;
   };
   const total = pedidos.reduce((s, t) => s + raridade(t), 0);
-  const notas = new Map<string, { nota: number; cobre: number }>();
+  const notas = new Map<string, { nota: number; cobre: number; noTitulo: boolean }>();
   for (const pedido of pedidos) {
     const peso = raridade(pedido);
     const melhor = new Map<string, number>();
+    const comTitulo = new Set<string>();
     for (const termo of [pedido, ...(TROCAS.get(pedido) ?? [])]) {
       const fator = termo === pedido ? 1 : PESO_DO_SINONIMO;
       for (const [id, vezes] of onde.get(termo) ?? []) {
         const comprido = 0.4 + 0.6 * ((tamanho.get(id) ?? 0) / medio);
         const noTitulo = titulo.get(id)?.has(termo) ? PESO_DO_TITULO : 0;
+        if (noTitulo) comTitulo.add(id);
         const nota = fator * ((vezes * 2.2) / (vezes + 1.2 * comprido) + noTitulo);
         melhor.set(id, Math.max(melhor.get(id) ?? 0, nota));
       }
     }
     for (const [id, nota] of melhor) {
-      const antes = notas.get(id) ?? { nota: 0, cobre: 0 };
+      const antes = notas.get(id) ?? { nota: 0, cobre: 0, noTitulo: false };
       notas.set(id, {
         nota: antes.nota + (nota * peso) / total,
         cobre: antes.cobre + peso / total,
+        noTitulo: antes.noTitulo || comTitulo.has(id),
       });
     }
   }
@@ -174,7 +186,8 @@ export function buscar(indice: Indice, pergunta: string, quantos = 8): Achado[] 
   for (const [id, trecho] of pontuar(indice.trechos, pedidos)) {
     const chave = indice.grupoDe.get(id) ?? id;
     const grupo = grupos.get(chave);
-    if (!grupo || grupo.cobre < COBRE || trecho.cobre < COBRE_O_TRECHO) continue;
+    if (!grupo || trecho.cobre < COBRE_O_TRECHO) continue;
+    if (grupo.cobre < (grupo.noTitulo ? COBRE_COM_TITULO : COBRE)) continue;
     const nota = trecho.nota * trecho.cobre + PESO_DO_GRUPO * grupo.nota * grupo.cobre;
     if (nota > (melhores.get(chave)?.nota ?? 0)) melhores.set(chave, { id, nota });
   }

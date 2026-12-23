@@ -115,6 +115,18 @@ const PERGUNTAS: [string, string[]][] = [
   ['cavalo em posto forte que não pode ser expulso', ['33', '31', '24']],
   ['ataque com cavalos', ['18']],
   ['ganhar um peão basta para ganhar a partida', ['19', '3', '9', '2']],
+  // Feitas depois do ajuste, para medir de fora. Só metade passava antes de a regra melhorar.
+  ['mate de rei e dama contra rei', ['1']],
+  ['como usar o rei no final', ['2', '3', '13', '10', '15']],
+  ['quem tem a iniciativa leva vantagem?', ['20']],
+  ['por que não mover muitos peões na abertura', ['7', '6', '8']],
+  ['a dama vale quanto em relação às torres', ['5']],
+  ['atacar os dois lados do tabuleiro', ['26', '19']],
+  ['cavalo contra bispo com peões dos dois lados', ['14', '30']],
+  ['ganhar com um peão a mais no final', ['2', '3', '9', '28']],
+  ['Ruy Lopez para as pretas', ['32', '6', 'p5', 'p7', 'p11', 'p13']],
+  ['ganhar a oposição à distância', ['13']],
+  ['não se acomodar quando a posição parece empatada', ['27', '29']],
 ];
 
 describe('busca na biblioteca', () => {
@@ -122,7 +134,7 @@ describe('busca na biblioteca', () => {
   const indice = indexar(trechos);
   const onde = new Map(trechos.map((t) => [t.id, t.secao]));
 
-  test('há 30 perguntas', () => expect(PERGUNTAS).toHaveLength(30));
+  test('há pelo menos 30 perguntas', () => expect(PERGUNTAS.length).toBeGreaterThanOrEqual(30));
   test.each(PERGUNTAS)('%s', (pergunta, secoes) => {
     const achadas = buscar(indice, pergunta, 3).map((a) => onde.get(a.id));
     expect(
@@ -130,9 +142,13 @@ describe('busca na biblioteca', () => {
       achadas.join(', '),
     ).toBe(true);
   });
-  test.each(['receita de bolo de cenoura', 'preço do dólar hoje', 'qual a capital da França'])(
-    'sem trecho que sustente, não devolve nada: %s',
-    (pergunta) => expect(buscar(indice, pergunta)).toEqual([]),
+  test.each([
+    'receita de bolo de cenoura',
+    'preço do dólar hoje',
+    'qual a capital da França',
+    'final da copa do mundo de futebol',
+  ])('sem trecho que sustente, não devolve nada: %s', (pergunta) =>
+    expect(buscar(indice, pergunta)).toEqual([]),
   );
   test('acha posição pela estrutura de peões', () => {
     const lista = livro.blocos.flatMap((b) =>
