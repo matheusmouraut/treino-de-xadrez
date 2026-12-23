@@ -3,9 +3,9 @@ import type { Pedido, Sala } from '../../packages/core/src/index.ts';
 import { beforeAll, describe, expect, test } from 'vitest';
 
 // Chaves de fábrica do Supabase local, iguais em toda máquina. Não abrem nada na internet.
-const URL_LOCAL = process.env.SUPABASE_URL ?? 'http://127.0.0.1:56321';
+const URL_LOCAL = process.env.SUPABASE_URL ?? 'http://127.0.0.1:26321';
 const PUBLICA = process.env.SUPABASE_ANON_KEY ?? '';
-const CORREIO = process.env.MAILPIT_URL ?? 'http://127.0.0.1:56324';
+const CORREIO = process.env.MAILPIT_URL ?? 'http://127.0.0.1:26324';
 
 type Pessoa = { banco: SupabaseClient; id: string };
 type Resposta = {
