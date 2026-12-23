@@ -25,6 +25,7 @@ export type Estrutura = {
   saldo: number;
 };
 
+export const casasIniciais = (cor: Color) => INICIAIS[cor];
 const INICIAIS: Record<Color, [SquareName, Role][]> = {
   white: [
     ['b1', 'knight'],

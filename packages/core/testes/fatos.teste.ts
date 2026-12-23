@@ -84,6 +84,8 @@ function inventados(texto: string, passos: Partida[]): string[] {
       ),
     ),
   );
+  // A ameaça cita o lance sem o sinal de xeque.
+  for (const san of [...legais]) legais.add(san.replace(/[+#]$/, ''));
   const erros: string[] = [];
   const resto = texto.replace(
     /(peão|cavalo|bispo|torre|dama|rei) (?:de|em) ([a-h][1-8])/g,

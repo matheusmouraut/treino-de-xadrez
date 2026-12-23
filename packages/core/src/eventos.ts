@@ -64,6 +64,8 @@ export type Evento =
       certos: number;
       erros: number;
     }
+  /** Respondeu à pergunta do fim de uma aula de teoria. Não entra no mapa. */
+  | { tipo: 'aula-feita'; aula: string; acertou: boolean }
   /** Gravado uma vez por partida, na primeira revisão. */
   | { tipo: 'partida-analisada'; partidaId: string; provas: Prova[] };
 

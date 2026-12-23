@@ -10,8 +10,8 @@ import {
   linhaEmPortugues,
   lista,
 } from './comentario.ts';
-import { ehPassado } from './estrutura.ts';
 import { type Fato, fatosDaLinha, type PecaEm } from './fatos.ts';
+import { motivoDoLance } from './ideias.ts';
 import { lancesLegais, Partida } from './partida.ts';
 
 export type Marca = { casa: string; tom: 'foco' | 'bloqueada' | 'coberta' };
@@ -24,6 +24,8 @@ export type Quadro = {
   san?: string;
   texto: string;
   marcas: Marca[];
+  /** Setas em UCI. */
+  setas?: string[];
 };
 
 const pecaEm = (p: Chess, casa: number): PecaEm => {
@@ -144,16 +146,17 @@ function explicarLance(
     );
   }
   if (!frases.length) {
-    if (peca === 'pawn' && origem !== undefined && ehPassado(antes.posicao, origem, antes.vez)) {
-      frases.push('O peão passado avança.');
-    } else if (!meu) frases.push('O adversário tenta se defender.');
-    else {
-      frases.push(
-        linha.length > 1
-          ? 'Sem xeque e sem captura. A ideia aparece nos próximos lances.'
-          : 'A sequência termina aqui.',
-      );
-    }
+    // Sem golpe, o motivo é o que o lance faz na posição.
+    const { texto, casas } = motivoDoLance(antes, [uci], meu ? 2 : 1);
+    frases.push(
+      texto ||
+        (!meu
+          ? 'O adversário espera.'
+          : linha.length > 1
+            ? 'Lance de preparação: a ideia aparece a seguir.'
+            : 'A sequência termina aqui.'),
+    );
+    marcas.push(...casas.map((casa) => ({ casa, tom: 'foco' as const })));
   }
   return { texto: frases.join(' '), marcas };
 }

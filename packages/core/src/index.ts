@@ -7,6 +7,7 @@ export * from './exercicio.ts';
 export * from './fatos.ts';
 export * from './forca.ts';
 export * from './maia.ts';
+export * from './ideias.ts';
 export * from './importar.ts';
 export * from './mapa.ts';
 export * from './notacao.ts';

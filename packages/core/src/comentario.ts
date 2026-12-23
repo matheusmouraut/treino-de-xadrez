@@ -34,6 +34,8 @@ const NOME: Record<Role, [string, 'o' | 'a']> = {
 };
 
 const artigo = (p: PecaEm) => NOME[p.peca][1];
+/** "o cavalo". */
+export const comArtigo = (peca: Role) => `${NOME[peca][1]} ${NOME[peca][0]}`;
 export const nomeDaPeca = (peca: Role) => NOME[peca][0];
 /** "o cavalo de e5". */
 export const chamar = (p: PecaEm) => `${artigo(p)} ${NOME[p.peca][0]} de ${p.casa}`;
@@ -333,16 +335,18 @@ export function lerAmeaca(
   const achado = fatoPrincipal(posicaoDele, linhaDele);
   if (!achado) return null;
   const { fato } = achado;
+  // Dizer com qual lance é o que ensina a ver a ameaça. A resposta continua com a pessoa.
+  const san = (linhaEmPortugues(posicaoDele, linhaDele.slice(0, 1))[0] ?? '').replace(/[+#]$/, '');
   const texto =
     fato.tipo === 'peca-solta'
       ? `${inicial(chamar(fato.alvo))} está em perigo.`
       : fato.tipo === 'mate'
-        ? `O adversário ameaça ${descrever(fato)}.`
+        ? `O adversário ameaça ${descrever(fato)} com ${san}.`
         : fato.tipo === 'material'
-          ? 'O adversário ameaça ganhar material.'
-          : `O adversário ameaça ${descrever(fato)}.`;
+          ? `O adversário ameaça ganhar material com ${san}.`
+          : `O adversário ameaça ${san}: ${descrever(fato)}.`;
   const validas = [posicaoDele, ...posicoesDaLinha(posicaoDele, linhaDele)];
-  return comentarioValido(texto, validas, []) ? { texto, fato, casas: casasDoFato(fato) } : null;
+  return comentarioValido(texto, validas, [san]) ? { texto, fato, casas: casasDoFato(fato) } : null;
 }
 
 const TEMA: Record<Fato['tipo'], string> = {

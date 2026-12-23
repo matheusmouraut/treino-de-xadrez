@@ -39,13 +39,14 @@ export const VALOR_DA_PECA: Record<Role, number> = {
 const valor = (peca: Role) => VALOR_DA_PECA[peca];
 const DE_LINHA = new Set<Role>(['bishop', 'rook', 'queen']);
 
-function pecaEm(posicao: Chess, casa: number): PecaEm {
+export function pecaEm(posicao: Chess, casa: number): PecaEm {
   const p = posicao.board.get(casa);
   if (!p) throw new Error(`Casa vazia: ${makeSquare(casa)}`);
   return { casa: makeSquare(casa), peca: p.role, cor: p.color };
 }
 
-const alcance = (posicao: Chess, casa: number): SquareSet => {
+/** Casas que a peça de `casa` ataca ou defende. */
+export const alcance = (posicao: Chess, casa: number): SquareSet => {
   const peca = posicao.board.get(casa);
   if (!peca) throw new Error(`Casa vazia: ${makeSquare(casa)}`);
   return attacks(peca, casa, posicao.board.occupied);
