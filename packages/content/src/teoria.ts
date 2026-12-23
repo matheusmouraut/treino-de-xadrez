@@ -175,6 +175,48 @@ export const TEORIA: AulaDeTeoria[] = [
     ],
   },
   {
+    id: 'empates',
+    grupo: 'Base',
+    nome: 'Os cinco jeitos de empatar',
+    resumo: 'Saber quando a partida empata salva pontos, dos dois lados.',
+    cor: 'white',
+    passos: [
+      {
+        fen: '7k/5Q2/6K1/8/8/8/8/8 b - - 0 1',
+        marcas: 'g8 g7 h7',
+        texto:
+          'O rei de h8 não está em xeque, mas não tem casa para ir. Sem lance possível, é empate por afogamento.',
+      },
+      {
+        fen: '7k/6Q1/6K1/8/8/8/8/8 b - - 0 1',
+        texto:
+          'A dama de g7 dá xeque, e o rei também não tem casa. Isso é mate. A diferença é o xeque.',
+      },
+      {
+        fen: '4k3/8/8/8/8/8/8/2B1K3 w - - 0 1',
+        texto:
+          'Rei e bispo contra rei: ninguém consegue dar mate, e a partida empata na hora. Com um cavalo só é igual.',
+      },
+      {
+        texto:
+          'A mesma posição três vezes também empata. E 50 lances de cada lado sem mover peão nem capturar.',
+      },
+      { texto: 'O quinto jeito é o acordo entre os dois jogadores.' },
+    ],
+    pergunta: {
+      texto: 'Dê mate em um lance, sem afogar.',
+      fen: '7k/8/5K2/8/8/8/8/6Q1 w - - 0 1',
+      aceita: ['Qg7#'],
+      dica: 'Com o rei preso, o lance precisa ser xeque. O seu rei protege a dama.',
+      certo: 'Uma casa antes, em g6, a dama afogaria o rei e a vitória viraria empate.',
+    },
+    guardar: [
+      'Ganhando muito, confira se o rei adversário ainda tem lance.',
+      'Perdendo muito, procure afogamento ou xeques sem fim.',
+      'Sem peões, uma peça leve não ganha sozinha.',
+    ],
+  },
+  {
     id: 'centro',
     grupo: 'Começo da partida',
     nome: 'O centro',
@@ -293,6 +335,46 @@ export const TEORIA: AulaDeTeoria[] = [
     ],
   },
   {
+    id: 'gambito',
+    grupo: 'Começo da partida',
+    nome: 'O que é um gambito',
+    resumo: 'Dar um peão no começo em troca de tempo ou de centro.',
+    cor: 'white',
+    passos: [
+      {
+        fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+        lance: 'd4',
+        texto: 'Um gambito oferece um peão na abertura. Veja o mais conhecido.',
+      },
+      { lance: 'd5', texto: 'As pretas também ocupam o centro.' },
+      {
+        lance: 'c4',
+        setas: 'c4d5',
+        texto: 'O peão de c4 está sem defesa. Em troca, ele ataca d5, um peão central.',
+      },
+      {
+        lance: 'dxc4',
+        marcas: 'd4 d5 e4 e5',
+        texto: 'Se as pretas tomam, o peão delas sai do centro. O caminho para e4 fica livre.',
+      },
+      {
+        texto:
+          'Antes de aceitar um gambito, pergunte o que o adversário ganha: lances de desenvolvimento, centro ou linhas contra o rei. Para se defender, desenvolva e devolva o peão se for preciso.',
+      },
+    ],
+    pergunta: {
+      texto: 'Continue como quem quer o peão de volta e o centro.',
+      aceita: ['e3', 'e4', 'Nf3'],
+      dica: 'Abra a diagonal do bispo de f1 ou desenvolva olhando para o centro.',
+      certo: 'O peão de c4 é difícil de segurar. Você recupera e fica bem no centro.',
+    },
+    guardar: [
+      'Gambito troca um peão por tempo, centro ou linhas abertas.',
+      'Quem oferece precisa jogar rápido: a vantagem some com o tempo.',
+      'Quem aceita não deve gastar lances só para guardar o peão.',
+    ],
+  },
+  {
     id: 'colunas-abertas',
     grupo: 'Peças',
     nome: 'Torres e colunas abertas',
@@ -394,6 +476,88 @@ export const TEORIA: AulaDeTeoria[] = [
       'Ponha seus peões na cor contrária à do seu bispo.',
       'Bispo ruim: troque ou tire para fora da cadeia de peões.',
       'Com os dois bispos, abra o jogo.',
+    ],
+  },
+  {
+    id: 'bispo-ou-cavalo',
+    grupo: 'Peças',
+    nome: 'Bispo ou cavalo',
+    resumo: 'Os dois valem 3. Quem é melhor depende dos peões.',
+    cor: 'white',
+    passos: [
+      {
+        fen: '6k1/pp3ppp/2n5/8/8/3B4/PP3PPP/6K1 w - - 0 1',
+        alcance: 'd3',
+        texto:
+          'Posição aberta, com peões dos dois lados. O bispo de d3 olha para as duas alas ao mesmo tempo.',
+      },
+      {
+        alcance: 'c6',
+        texto: 'O cavalo de c6 anda pouco por vez. Para trocar de ala, precisa de vários lances.',
+      },
+      {
+        fen: '6k1/8/1p1p1p1p/pPpPpPpP/P1P1P1P1/3N4/3b4/6K1 w - - 0 1',
+        alcance: 'd2',
+        texto:
+          'Aqui tudo está travado. O bispo de d2 esbarra nos peões, e o cavalo de d3 pula por cima deles.',
+      },
+      {
+        fen: '6k1/pp3ppp/8/8/8/3BB3/PP3PPP/6K1 w - - 0 1',
+        setas: 'd3h7 e3a7',
+        texto:
+          'Dois bispos juntos cobrem as duas cores. Em posição aberta, esse par vale um pouco mais que 6.',
+      },
+    ],
+    pergunta: {
+      texto: 'O cavalo de a5 está na borda. Tire todas as casas dele.',
+      fen: '6k1/5ppp/p7/n7/8/1P3B2/5PPP/6K1 w - - 0 1',
+      aceita: ['Bd5'],
+      dica: 'O cavalo de a5 pode ir a b7, c6, c4 e b3. De onde um bispo vê as quatro?',
+      certo: 'O cavalo ficou sem saída, e o seu peão de b3 ameaça avançar para atacá-lo.',
+    },
+    guardar: [
+      'Posição aberta e peões nas duas alas: bispo.',
+      'Posição travada: cavalo.',
+      'Cavalo na borda fica fácil de prender.',
+      'Não entregue o par de bispos sem ganhar algo em troca.',
+    ],
+  },
+  {
+    id: 'torre-na-setima',
+    grupo: 'Peças',
+    nome: 'Torre na sétima fileira',
+    resumo: 'Lá ela ataca peões e prende o rei.',
+    cor: 'white',
+    passos: [
+      {
+        fen: '6k1/pp3ppp/8/8/8/8/PP3PPP/3R2K1 w - - 0 1',
+        lance: 'Rd7',
+        setas: 'd7b7 d7f7',
+        texto: 'A torre entra em d7. Todos os peões das pretas ainda estão nessa fileira.',
+      },
+      {
+        marcas: 'f8 g8 h8',
+        texto:
+          'O rei de g8 também sofre: enquanto a torre estiver ali, ele não passa da última fileira pelo centro.',
+      },
+      {
+        fen: '5rk1/1R1R2pp/8/8/8/8/5PPP/6K1 w - - 0 1',
+        setas: 'd7g7 b7g7',
+        texto:
+          'Com duas torres na sétima, a ameaça é tomar em g7 com xeque, depois em h7, e dar mate.',
+      },
+    ],
+    pergunta: {
+      texto: 'Ponha a sua torre na melhor fileira.',
+      fen: '1r4k1/pp3ppp/8/8/8/7P/PP3PP1/2R3K1 w - - 0 1',
+      aceita: ['Rc7'],
+      dica: 'A torre de c1 já tem uma coluna aberta. Siga até onde estão os peões.',
+      certo: 'A torre ataca b7, e a torre de b8 fica presa na defesa.',
+    },
+    guardar: [
+      'Coluna aberta é o caminho. A sétima é o destino.',
+      'A torre ativa vale mais que um peão parado.',
+      'Antes de entrar, confira se a sua última fileira está segura.',
     ],
   },
   {
@@ -541,6 +705,83 @@ export const TEORIA: AulaDeTeoria[] = [
     ],
   },
   {
+    id: 'corrente-de-peoes',
+    grupo: 'Peões',
+    nome: 'Corrente de peões',
+    resumo: 'Um peão segura o outro. O ponto fraco é a base.',
+    cor: 'white',
+    passos: [
+      {
+        fen: 'rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3',
+        marcas: 'd4 e5',
+        texto:
+          'O peão de d4 segura o peão de e5. É uma corrente. A base é d4, porque nenhum peão a defende agora.',
+      },
+      { marcas: 'e6 d5', texto: 'As pretas também têm a sua: o peão de e6 segura o peão de d5.' },
+      {
+        lance: 'c5',
+        setas: 'c5d4',
+        texto:
+          'Corrente se ataca pela base. O peão de c5 bate em d4. Se a base cai, a ponta fica solta.',
+      },
+      {
+        marcas: 'f6 g5 h5',
+        texto:
+          'O peão de e5 tira a casa f6 do cavalo preto. Por isso as brancas costumam jogar na ala do rei, e as pretas na ala da dama.',
+      },
+    ],
+    pergunta: {
+      texto: 'Segure a base da corrente com outro peão.',
+      aceita: ['c3'],
+      dica: 'Peão defende na diagonal. Qual deles pode ficar uma fileira atrás de d4, na coluna ao lado?',
+      certo: 'Se as pretas tomarem em d4, o peão de c3 retoma e a corrente continua.',
+    },
+    guardar: [
+      'Defenda a sua base com peão.',
+      'Ataque a corrente adversária pela base.',
+      'A ponta da corrente mostra o lado em que você tem mais espaço.',
+    ],
+  },
+  {
+    id: 'maioria-e-ruptura',
+    grupo: 'Peões',
+    nome: 'Maioria e ruptura',
+    resumo: 'Com mais peões de um lado, dá para criar um passado.',
+    cor: 'white',
+    passos: [
+      {
+        fen: '6k1/p4ppp/8/8/8/8/PP3PPP/6K1 w - - 0 1',
+        marcas: 'a2 b2 a7',
+        texto:
+          'Na ala da dama são dois peões brancos contra um. Isso é uma maioria. Bem conduzida, ela vira um peão passado.',
+      },
+      {
+        lance: 'b4',
+        setas: 'b4b5',
+        texto: 'Avança primeiro o peão que não tem rival na frente. Aqui é o da coluna b.',
+      },
+      { texto: 'Se o peão de a2 fosse na frente, o peão de a7 poderia travar os dois.' },
+      {
+        fen: '6k1/pp4pp/8/8/8/8/PPP3PP/6K1 w - - 0 1',
+        texto:
+          'Quanto mais longe do rei adversário estiver a maioria, melhor. Ele precisa correr até lá.',
+      },
+    ],
+    pergunta: {
+      texto: 'Três contra três, mas os seus peões estão muito mais perto. Force um peão passado.',
+      fen: '8/ppp5/8/PPP5/8/6k1/8/6K1 w - - 0 1',
+      aceita: ['b6'],
+      dica: 'Entregue um peão para desviar os outros. Comece pelo do meio.',
+      certo:
+        'Seja qual for a captura, um peão vizinho avança e abre caminho. Um deles chega à oitava.',
+    },
+    guardar: [
+      'Maioria serve para criar peão passado.',
+      'Comece pelo peão sem rival na frente.',
+      'Peões avançados podem romper mesmo contra o mesmo número.',
+    ],
+  },
+  {
     id: 'quando-trocar',
     grupo: 'Decisões',
     nome: 'Quando trocar peças',
@@ -574,6 +815,83 @@ export const TEORIA: AulaDeTeoria[] = [
       'Atrás: evite trocar peças e troque peões.',
       'Troque a sua peça ruim pela peça boa do adversário.',
       'Com pouco espaço, cada troca alivia.',
+    ],
+  },
+  {
+    id: 'ataque-ao-rei',
+    grupo: 'Decisões',
+    nome: 'Quando atacar o rei',
+    resumo: 'Ataque é conta: quantas peças suas contra quantas defesas.',
+    cor: 'white',
+    passos: [
+      {
+        fen: '5rk1/pp3ppp/4pn2/8/8/3B3Q/PP3PPP/6K1 w - - 0 1',
+        setas: 'h3h7 d3h7',
+        texto: 'A dama e o bispo de d3 miram h7. São dois atacantes.',
+      },
+      {
+        setas: 'f6h7 g8h7',
+        texto: 'O cavalo de f6 e o rei defendem. Dois contra dois: tomar em h7 agora não funciona.',
+      },
+      {
+        fen: '5rk1/pp3ppp/4p3/8/8/3B3Q/PP3PPP/6K1 w - - 0 1',
+        lance: 'Qxh7#',
+        texto:
+          'Sem o cavalo, o rei defende sozinho, e a dama dá mate. Tirar um defensor vale tanto quanto trazer mais um atacante.',
+      },
+      {
+        texto:
+          'Antes de atacar, confira também o seu rei e o centro. Se o adversário puder abrir o centro, o ataque pela ala costuma chegar tarde.',
+      },
+    ],
+    pergunta: {
+      texto: 'Agora há mais um bispo no jogo. Tire o defensor.',
+      fen: '5rk1/pp3ppp/4pn2/6B1/8/3B3Q/PP3PPP/6K1 w - - 0 1',
+      aceita: ['Bxf6'],
+      dica: 'Quem defende h7 além do rei?',
+      certo: 'Se o peão retomar, há mate em h7. Se não, você ficou com uma peça a mais.',
+    },
+    guardar: [
+      'Conte atacantes e defensores na casa certa.',
+      'Traga mais uma peça antes de sacrificar.',
+      'Trocar o defensor é atacar.',
+      'Centro firme primeiro, ataque depois.',
+    ],
+  },
+  {
+    id: 'posicao-pior',
+    grupo: 'Decisões',
+    nome: 'Como jogar pior',
+    resumo: 'Posição ruim não é partida perdida. Crie problemas.',
+    cor: 'white',
+    passos: [
+      {
+        fen: '6k1/6p1/8/7Q/8/8/qr6/6K1 w - - 0 1',
+        texto:
+          'As pretas têm uma torre a mais. Lance normal aqui perde. Pare e procure recursos, em ordem.',
+      },
+      { texto: 'Primeiro: dá para trocar as peças que atacam? Aqui não dá.' },
+      {
+        marcas: 'f7 h7',
+        texto:
+          'Segundo: o rei adversário também está exposto? O rei de g8 perdeu os peões de f7 e h7. Aí está a chance.',
+      },
+      {
+        texto:
+          'Terceiro: existe empate? Xeques sem fim, afogamento ou um final que se segura valem meio ponto.',
+      },
+    ],
+    pergunta: {
+      texto: 'Salve a partida.',
+      aceita: ['Qe8+'],
+      dica: 'Procure um xeque que se repita. O rei só pode ir e voltar.',
+      certo: 'O rei vai a h7, a dama volta a h5 com xeque, e tudo se repete. Empate.',
+    },
+    guardar: [
+      'Atrás, evite trocar peças, menos as que atacam o seu rei.',
+      'Procure o rei adversário antes de aceitar a derrota.',
+      'Escolha o lance que dá mais trabalho ao adversário.',
+      'Lembre os empates: xeque perpétuo e afogamento.',
     ],
   },
 ];
