@@ -195,6 +195,7 @@ function Mexer(props: { partida: Partida; vendo: number; cor: Cor }) {
       setRecado('Não consegui copiar. O texto está no campo.');
     }
   };
+  const daInicial = partida.fenInicial === Partida.nova().fenInicial;
   const jogarDaqui = async () => {
     const forca = await forcaEm(categoria(null));
     const rating = Math.min(2800, Math.max(400, Math.round(forca.rating / 100) * 100));
@@ -207,6 +208,7 @@ function Mexer(props: { partida: Partida; vendo: number; cor: Cor }) {
         cor: mostrada.vez,
         ritmo: null,
         modo: 'livre',
+        ...(!daInicial && { inicial: partida.fenInicial }),
       }),
       lances: mostrada.ucis,
       gastos: mostrada.ucis.map(() => 0),
@@ -214,7 +216,6 @@ function Mexer(props: { partida: Partida; vendo: number; cor: Cor }) {
     await salvarPartida(registro);
     irPara(`partida/${registro.id}`);
   };
-  const daInicial = partida.fenInicial === Partida.nova().fenInicial;
 
   return (
     <Mesa
@@ -292,7 +293,12 @@ function Mexer(props: { partida: Partida; vendo: number; cor: Cor }) {
           </>
         )}
       </div>
-      <Lances lances={partida.lances} vendo={vendo} aoVer={ir} />
+      <Lances
+        lances={partida.lances}
+        primeiro={partida.posicoes[0]?.fullmoves ?? 1}
+        vendo={vendo}
+        aoVer={ir}
+      />
       <div className="acoes">
         <button
           type="button"
@@ -378,7 +384,7 @@ function Mexer(props: { partida: Partida; vendo: number; cor: Cor }) {
           </div>
         </form>
       </section>
-      {daInicial && !fim && (
+      {!fim && (
         <button type="button" className="b" onClick={() => void jogarDaqui()}>
           Jogar daqui contra um bot
         </button>

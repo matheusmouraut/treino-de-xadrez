@@ -14,7 +14,8 @@ export const RECENTES = 500;
 
 const terminadas = async (): Promise<Registro[]> =>
   (await banco.partidas.orderBy('atualizada').reverse().limit(RECENTES).toArray()).filter(
-    (r) => r.fim,
+    // Partida de posição montada distorce a conta e não tem abertura.
+    (r) => r.fim && !r.inicial,
   );
 
 export type Filtro = 'todas' | 'bots' | 'fora';

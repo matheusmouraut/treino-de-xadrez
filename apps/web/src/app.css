@@ -705,7 +705,7 @@ p .selo {
 .lista li {
   border-top: 2px solid var(--linha);
 }
-.lista :is(a, button) {
+.lista :is(a, .escolher) {
   display: flex;
   align-items: flex-start;
   gap: 14px;
@@ -718,7 +718,7 @@ p .selo {
   width: 104px;
   border: 2px solid var(--tn);
 }
-.lista button {
+.lista .escolher {
   width: 100%;
   border: 0;
   background: none;
@@ -728,7 +728,7 @@ p .selo {
   flex: none;
   width: 64px;
 }
-.lista :is(a, button) > span:not(.retrato, .conta) {
+.lista :is(a, .escolher) > span:not(.retrato, .conta) {
   display: grid;
   gap: 3px;
   flex: 1;
@@ -739,7 +739,7 @@ p .selo {
 .passos b {
   font: 900 1.4375rem/1.02 var(--titulo);
 }
-.lista.curta :is(a, button) {
+.lista.curta :is(a, .escolher) {
   align-items: center;
   min-height: 64px;
 }
@@ -760,14 +760,14 @@ p .selo {
   width: 16px;
   height: 16px;
 }
-.lista :is(a, button):focus-visible,
+.lista :is(a, .escolher):focus-visible,
 .porta:focus-visible,
 .passos a:focus-visible {
   outline: 3px solid var(--foco);
   outline-offset: 2px;
 }
 @media (hover: hover) {
-  .lista :is(a, button):hover b,
+  .lista :is(a, .escolher):hover b,
   .passos a:hover b {
     text-decoration: underline;
     text-decoration-thickness: 3px;

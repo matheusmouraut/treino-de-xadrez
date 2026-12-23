@@ -12,10 +12,14 @@ export function Lances(props: {
   lances: readonly LanceFeito[];
   vendo: number;
   aoVer: (posicao: number) => void;
+  /** Número do primeiro lance, quando a posição inicial não é a normal. */
+  primeiro?: number;
   /** Selo depois do lance, com o nome para leitor de tela. */
   sinais?: readonly (Classe | null | undefined)[];
 }) {
-  const { lances, vendo, aoVer } = props;
+  const { lances, vendo, aoVer, primeiro = 1 } = props;
+  // Quando as pretas começam, a primeira linha fica só com o lance delas.
+  const pulo = lances[0]?.cor === 'black' ? 1 : 0;
   const { figuras } = usePreferencias();
   const lista = useRef<HTMLOListElement>(null);
 
@@ -51,11 +55,11 @@ export function Lances(props: {
   };
   return (
     <ol className="lances" ref={lista} aria-label="Lances" tabIndex={0}>
-      {Array.from({ length: Math.ceil(lances.length / 2) }, (_, n) => (
+      {Array.from({ length: Math.ceil((lances.length + pulo) / 2) }, (_, n) => (
         <li key={n}>
-          <span className="num">{n + 1}</span>
-          {botao(n * 2)}
-          {botao(n * 2 + 1)}
+          <span className="num">{n + primeiro}</span>
+          {n * 2 < pulo ? <span className="num">…</span> : botao(n * 2 - pulo)}
+          {botao(n * 2 + 1 - pulo)}
         </li>
       ))}
     </ol>

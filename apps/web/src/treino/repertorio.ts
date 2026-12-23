@@ -72,7 +72,7 @@ export async function lerRepertorio(): Promise<LadoDoRepertorio[]> {
   const estudadas = new Set(cartoes);
   const todas = aberturasDeEstudo();
   const partidas = registros
-    .filter((r) => r.fim)
+    .filter((r) => r.fim && !r.inicial)
     .map((r) => ({ id: r.id, cor: r.cor, lances: r.lances, quando: r.atualizada }));
   return (['white', 'black'] as const).map((cor) => {
     const escolhidas = todas.filter((a) => a.cor === cor && ids.has(a.id));

@@ -51,7 +51,8 @@ export async function provar(
         aceitaOutro: true,
       });
     }
-    await guardarProvas(registro.id, provas);
+    // De uma posição montada, os erros viram treino, mas nada vai para o mapa.
+    await guardarProvas(registro.id, registro.inicial ? [] : provas);
   });
 }
 

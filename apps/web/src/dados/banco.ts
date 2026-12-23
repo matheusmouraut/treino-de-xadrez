@@ -48,6 +48,9 @@ export type Registro = {
   fim: Fim | null;
   /** Jogada em outro site. `personagem` fica vazio e `rating` é o do rival, ou zero. */
   fora?: { site: Site; rival: string };
+  /** FEN de onde a partida começou, quando não é a posição normal. */
+  inicial?: string;
+  simultanea?: { grupo: string; mesa: number };
 };
 
 type Perfil = { chave: 'eu'; respostas: Respostas; respondido: number };
@@ -182,6 +185,7 @@ export const terminarPartida = (registro: Registro, fim: Fim) =>
       lances: registro.lances.length,
       lancesVoltados: registro.voltados,
       dicas: registro.dicas ?? 0,
+      ...(registro.inicial && { outraPosicao: true }),
     });
     if (registro.modo !== 'seria') return;
     const tipo = categoria(registro.ritmo);
@@ -195,7 +199,8 @@ export const terminarPartida = (registro: Registro, fim: Fim) =>
     await banco.forcas.put({ ...nova, categoria: tipo });
   });
 
-export const partidaDe = (registro: Registro): Partida => Partida.deLances(registro.lances);
+export const partidaDe = (registro: Registro): Partida =>
+  Partida.deLances(registro.lances, registro.inicial);
 
 export async function apagarTudo() {
   await banco.delete();

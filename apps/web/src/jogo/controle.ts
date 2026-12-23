@@ -18,7 +18,7 @@ import {
   tempoDeResposta,
 } from '@xadrez/core';
 import { decidirLance, type Motores } from '@xadrez/motores';
-import type { Modo, Registro } from '../dados/banco.ts';
+import { type Modo, partidaDe, type Registro } from '../dados/banco.ts';
 
 export type Situacao = 'preparando' | 'sua-vez' | 'pensando' | 'falha' | 'fim';
 export type Recado = 'empate-recusado' | null;
@@ -38,6 +38,8 @@ export type Apoio = {
   terminar: (registro: Registro, fim: Fim) => Promise<unknown>;
   apagar: (id: string) => Promise<unknown>;
   acaso?: () => number;
+  /** O bot responde logo: na simultânea, quem espera é ele. */
+  semEspera?: boolean;
 };
 
 export function novoRegistro(escolha: {
@@ -46,6 +48,7 @@ export function novoRegistro(escolha: {
   cor: Cor;
   ritmo: Ritmo | null;
   modo: Modo;
+  inicial?: string;
 }): Registro {
   const agora = Date.now();
   return {
@@ -85,7 +88,7 @@ export class ControleDaPartida {
     if (relogio && registro.restante) relogio.restante = { ...registro.restante };
     this.#estado = {
       situacao: registro.fim ? 'fim' : 'preparando',
-      partida: Partida.deLances(registro.lances),
+      partida: partidaDe(registro),
       relogio,
       fim: registro.fim,
       recado: null,
@@ -249,7 +252,9 @@ export class ControleDaPartida {
         },
         acaso: this.#acaso,
       });
-      await new Promise((r) => setTimeout(r, Math.max(0, espera - (Date.now() - comeco))));
+      await new Promise((r) =>
+        setTimeout(r, Math.max(0, (this.#apoio.semEspera ? 400 : espera) - (Date.now() - comeco))),
+      );
       if (rodada !== this.#rodada) return;
       this.#esperadoDoBot = decisao.esperado;
       this.#registrarLance(decisao.uci);

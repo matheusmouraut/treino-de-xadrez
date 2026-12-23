@@ -1,5 +1,5 @@
 import { personagensPara } from '@xadrez/content';
-import { categoria, type Cor, RATING_MAX, RATING_MIN } from '@xadrez/core';
+import { categoria, type Cor, fileiraSorteada, RATING_MAX, RATING_MIN } from '@xadrez/core';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useRef, useState } from 'react';
 import { banco, forcaEm, type Modo, partidaDe, salvarPartida } from '../dados/banco.ts';
@@ -17,6 +17,7 @@ type Escolha = {
   ritmo: string;
   lado: Lado;
   modo: Modo;
+  pecas: 'normal' | 'sorteadas';
 };
 
 const MODOS: Record<Modo, string> = {
@@ -32,6 +33,7 @@ const PADRAO: Escolha = {
   ritmo: '10+0',
   lado: 'sorteio',
   modo: 'professor',
+  pecas: 'normal',
 };
 
 function lembrada(): Escolha {
@@ -54,7 +56,16 @@ function corPara(lado: Lado): Cor {
 function EmAberto() {
   const abertas = useLiveQuery(async () => {
     const todas = await banco.partidas.orderBy('atualizada').reverse().toArray();
-    return todas.filter((p) => !p.fim).slice(0, 3);
+    // De cada simultânea aparece só a primeira mesa aberta.
+    const vistos = new Set<string>();
+    return todas
+      .filter((p) => {
+        const grupo = p.simultanea?.grupo;
+        if (p.fim || (grupo && vistos.has(grupo))) return false;
+        if (grupo) vistos.add(grupo);
+        return true;
+      })
+      .slice(0, 3);
   }, []);
   if (!abertas?.length) return null;
   return (
@@ -63,10 +74,16 @@ function EmAberto() {
       <ul className="partidas">
         {abertas.map((registro) => (
           <li key={registro.id}>
-            <a href={`#/partida/${registro.id}`}>
+            <a
+              href={
+                registro.simultanea
+                  ? `#/jogar/simultanea/${registro.simultanea.grupo}`
+                  : `#/partida/${registro.id}`
+              }
+            >
               <Miniatura fen={partidaDe(registro).fen} orientacao={registro.cor} />
               <span>
-                <b>{nomeDoRival(registro)}</b>
+                <b>{registro.simultanea ? 'Simultânea' : nomeDoRival(registro)}</b>
                 <span className="suave">
                   {lancesCheios(registro.lances.length)}, {categoria(registro.ritmo)}
                 </span>
@@ -98,6 +115,7 @@ export function Jogar() {
     if (cartao) rivais.current?.scrollTo({ left: cartao.offsetLeft - 16 });
   }, [rating]);
 
+  const sorteadas = escolha.pecas === 'sorteadas';
   const mover = (passo: number) => rating && mudar({ nivel: centena(rating + passo) });
 
   const jogar = async () => {
@@ -108,7 +126,8 @@ export function Jogar() {
       rating,
       cor,
       ritmo: ritmo.ritmo,
-      modo: escolha.modo,
+      modo: sorteadas ? 'livre' : escolha.modo,
+      ...(sorteadas && { inicial: fileiraSorteada() }),
     });
     try {
       localStorage.setItem(CHAVE, JSON.stringify({ ...escolha, personagem: personagem.id }));
@@ -123,6 +142,13 @@ export function Jogar() {
     <div className="pagina jogar">
       <h1>Jogar</h1>
       <EmAberto />
+      <a className="porta" href="#/jogar/simultanea">
+        <span>
+          <b>Simultânea</b>
+          <span>Você contra 3, 5 ou 8 ao mesmo tempo.</span>
+        </span>
+        <span className="b">Montar</span>
+      </a>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -232,6 +258,33 @@ export function Jogar() {
             </div>
           </fieldset>
           <fieldset>
+            <legend className="titulo">Posição inicial</legend>
+            <div className="opcoes">
+              {(
+                [
+                  ['normal', 'Normal'],
+                  ['sorteadas', 'Peças sorteadas'],
+                ] as const
+              ).map(([valor, nome]) => (
+                <label key={valor} className="opcao">
+                  <input
+                    type="radio"
+                    name="pecas"
+                    checked={escolha.pecas === valor}
+                    onChange={() => mudar({ pecas: valor })}
+                  />
+                  {nome}
+                </label>
+              ))}
+            </div>
+            {sorteadas && (
+              <p className="suave apoio">
+                A fileira de trás muda a cada partida, igual para os dois. Não há roque, e a partida
+                é sempre livre, sem mudar a sua força.
+              </p>
+            )}
+          </fieldset>
+          <fieldset hidden={sorteadas}>
             <legend className="titulo">Modo</legend>
             <div className="opcoes">
               {(

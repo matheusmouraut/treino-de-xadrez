@@ -11,6 +11,7 @@ const LICOES = new Set(['tema', 'padrao', 'abertura', 'final', 'plano', 'teoria'
 export type Rota =
   | { tela: 'hoje' }
   | { tela: 'jogar' }
+  | { tela: 'simultanea'; grupo: string | null }
   | { tela: 'treinar' }
   | { tela: 'sessao'; id: string }
   | { tela: 'mates' }
@@ -92,6 +93,7 @@ function lerRota(hash: string): Rota {
       aba: id === 'finais' || id === 'meio-jogo' || id === 'aberturas' ? id : 'teoria',
     };
   }
+  if (tela === 'jogar' && id === 'simultanea') return { tela: id, grupo: lance ?? null };
   if (tela === 'jogar') return { tela };
   if (tela === 'conversa' || tela === 'perfil' || tela === 'aparencia' || tela === 'importar') {
     return { tela };

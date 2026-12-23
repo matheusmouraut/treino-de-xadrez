@@ -506,7 +506,7 @@ function Momento(props: {
       }
     >
       <p className="suave">
-        Momento {props.numero} de {props.total}, lance {Math.floor(indice / 2) + 1}
+        Momento {props.numero} de {props.total}, lance {props.partida.posicoes[indice]?.fullmoves}
       </p>
       <div className="fala alta" aria-live="polite">
         <PeaoProfessor

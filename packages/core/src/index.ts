@@ -24,3 +24,4 @@ export * from './visao.ts';
 export * from './duelo.ts';
 export * from './conquistas.ts';
 export * from './dia.ts';
+export * from './embaralhada.ts';

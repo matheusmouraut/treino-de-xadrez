@@ -51,7 +51,8 @@ export function lerConquistas(contagens: Contagens, agora: number): Conquista[] 
   const { eventos, decorados, linhasEstudadas, geniais } = contagens;
   const { melhor } = sequencia(eventos, agora);
   const partidas = eventos.filter((e) => e.tipo === 'partida-terminada');
-  const vitorias = partidas.filter((e) => pontos(e.fim.resultado, e.cor) === 1);
+  // Vencer de uma posição montada já ganha não vale.
+  const vitorias = partidas.filter((e) => !e.outraPosicao && pontos(e.fim.resultado, e.cor) === 1);
   const mates = vitorias.filter((e) => e.fim.motivo === 'mate').length;
   const forte = Math.max(
     0,

@@ -35,6 +35,8 @@ export type Evento =
       lances: number;
       lancesVoltados: number;
       dicas?: number;
+      /** Começou de uma posição montada ou sorteada. */
+      outraPosicao?: boolean;
     }
   | {
       tipo: 'momento-revisto';

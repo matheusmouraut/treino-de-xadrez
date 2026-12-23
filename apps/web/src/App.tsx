@@ -24,6 +24,7 @@ import { Importar } from './telas/Importar.tsx';
 import { Jogar } from './telas/Jogar.tsx';
 import { TelaDaPartida } from './telas/Partida.tsx';
 import { TelaDaRevisao } from './telas/Revisao.tsx';
+import { MesasDaSimultanea, NovaSimultanea } from './telas/Simultanea.tsx';
 import { Sessao } from './telas/Sessao.tsx';
 import { Treinar } from './telas/Treinar.tsx';
 import { Repertorio } from './telas/Repertorio.tsx';
@@ -33,6 +34,7 @@ import { Perfil } from './telas/Perfil.tsx';
 const TITULOS: Record<Rota['tela'], string> = {
   hoje: 'Hoje',
   jogar: 'Jogar',
+  simultanea: 'Simultânea',
   treinar: 'Treinar',
   sessao: 'Treino',
   mates: 'Padrões de mate',
@@ -66,7 +68,7 @@ const DESTINOS = [
     rota: 'jogar',
     nome: 'Jogar',
     peca: 'knight',
-    telas: ['creditos', 'jogar', 'partida', 'revisao'],
+    telas: ['creditos', 'jogar', 'simultanea', 'partida', 'revisao'],
   },
   {
     rota: 'treinar',
@@ -158,6 +160,12 @@ export function App() {
           <Analise key={JSON.stringify(rota.origem)} origem={rota.origem} />
         ) : rota.tela === 'estatisticas' ? (
           <Estatisticas />
+        ) : rota.tela === 'simultanea' ? (
+          rota.grupo ? (
+            <MesasDaSimultanea grupo={rota.grupo} />
+          ) : (
+            <NovaSimultanea />
+          )
         ) : rota.tela === 'conquistas' ? (
           <Conquistas />
         ) : rota.tela === 'duelo' ? (

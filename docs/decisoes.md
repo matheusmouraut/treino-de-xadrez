@@ -74,3 +74,5 @@
 | Exercício do dia sai do calendário, sem servidor | Todo aparelho chega à mesma posição e funciona sem internet depois do primeiro uso | Sortear em cada aparelho |
 | Rival do duelo é personagem inventado, com a tela dizendo que é simulado | A chance de acerto segue a curva do Elo. Simular tática de mestre real seria inventar dado | Mestres como rivais |
 | Explorador mostra resultados só das partidas da pessoa | São conferíveis e já estão no aparelho | Estatística de fora sem licença conferida |
+| Peças sorteadas sem roque, no lugar do Chess960 completo | O roque do Chess960 pede outra escrita de lance no app, no Maia e no Stockfish. Sem roque, tudo funciona com o que já existe, e a tela diz isso | Chamar de Chess960 sem ser |
+| Na simultânea, o rival pensa quando você chega à mesa | É como em uma simultânea de verdade, e só um motor trabalha por vez | Todos os motores juntos |

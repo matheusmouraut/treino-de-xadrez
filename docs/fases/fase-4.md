@@ -25,6 +25,8 @@ Começou em 23/12/2026. A primeira versão de aberturas e finais veio adiantada 
 | Duelo de táticas contra rival simulado | Pronta |
 | Visão do tabuleiro: achar a casa, cor da casa, caminho do cavalo | Pronta |
 | 27 conquistas e sequência de dias | Pronta |
+| Simultânea contra 3, 5 ou 8 rivais | Pronta |
+| Peças sorteadas e partida a partir de qualquer posição | Pronta. Chess960 com roque fica para depois |
 | Mais linhas nas 10 aberturas: de 27 para 56, com motivo em cada lance e cada lance medido no motor | Pronta |
 | Partidas comentadas: 7 clássicas, com os lances conferidos na fonte e 17 momentos para achar o lance | Pronta |
 | Restante do catálogo de planos | A fazer |
@@ -40,5 +42,6 @@ Começou em 23/12/2026. A primeira versão de aberturas e finais veio adiantada 
 - Linha própria convive com as do app, mesmo com outro lance na mesma posição.
 - Partida em andamento não abre no tabuleiro de análise.
 - Porcentagem de pontos só aparece com cinco partidas ou mais.
+- Partida de posição montada ou sorteada é sempre livre: não muda força, mapa nem estatísticas.
 - Visão, corrida e duelo não entram no mapa. Do exercício do dia, só a primeira resposta conta.
 - Final jogado até o fim vira cartão e volta em Hoje e em Finais, contra o Stockfish. Fica fora da revisão de tática, que é por lance certo.

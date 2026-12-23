@@ -48,7 +48,7 @@ export function Duelo() {
       <ul className="lista curta">
         {rivais.map((r) => (
           <li key={r.nivel}>
-            <button type="button" onClick={() => setRival(r)}>
+            <button type="button" className="escolher" onClick={() => setRival(r)}>
               <Retrato de={r.personagem} />
               <span>
                 <b>{r.personagem.nome}</b>

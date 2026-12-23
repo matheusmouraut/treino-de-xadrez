@@ -22,6 +22,7 @@ import { baixar, nomeDoRival, pgnDe } from '../dados/exportar.ts';
 import { preferir, usePreferencias } from '../dados/preferencias.ts';
 import { ControleDaPartida, novoRegistro, outraCor } from '../jogo/controle.ts';
 import { escreverLance, Lances } from '../jogo/Lances.tsx';
+import { grupoDe, proximaMesa } from '../jogo/simultanea.ts';
 import { Lado } from '../jogo/Lado.tsx';
 import { motores } from '../motores/index.ts';
 import { CartaoDoPlano, EscolhaDoPlano, Explicacao, Fala } from '../professor/Professor.tsx';
@@ -60,6 +61,7 @@ function Mesa({ registro }: { registro: Registro }) {
         salvar: salvarPartida,
         terminar: terminarPartida,
         apagar: apagarPartida,
+        semEspera: !!registro.simultanea,
       }),
   );
   const { situacao, partida, relogio, fim, recado } = useSyncExternalStore(
@@ -149,6 +151,21 @@ function Mesa({ registro }: { registro: Registro }) {
     if (terminou && !jaEstavaNoFim.current) tocar('fim');
   }, [terminou]);
 
+  // Simultânea: feito o lance, segue para a próxima mesa aberta.
+  const grupo = registro.simultanea?.grupo;
+  const mesas = useLiveQuery(() => (grupo ? grupoDe(grupo) : []), [grupo]);
+  const seguinte = grupo && mesas ? proximaMesa(mesas, registro.id) : null;
+  // Conta só os seus lances: a resposta do rival não cancela a passagem.
+  const meus = partida.lances.filter((l) => l.cor === cor).length;
+  const aoAbrir = useRef(meus);
+  useEffect(() => {
+    // Voltar um lance e jogar outro também passa a mesa.
+    aoAbrir.current = Math.min(aoAbrir.current, meus);
+    if (!seguinte || terminou || meus === aoAbrir.current) return;
+    const passar = setTimeout(() => irPara(`partida/${seguinte}`, { trocar: true }), 700);
+    return () => clearTimeout(passar);
+  }, [seguinte, terminou, meus]);
+
   const desfazer = () => {
     setPromocao(null);
     setPendente(null);
@@ -194,11 +211,13 @@ function Mesa({ registro }: { registro: Registro }) {
       cor: outraCor(cor),
       ritmo: registro.ritmo,
       modo: registro.modo,
+      ...(registro.inicial && { inicial: registro.inicial }),
     });
     await salvarPartida(nova);
     irPara(`partida/${nova.id}`);
   };
   const sair = async () => {
+    if (grupo) return irPara(`jogar/simultanea/${grupo}`);
     if (controle.podeCancelar) await controle.cancelar();
     irPara('jogar');
   };
@@ -240,8 +259,11 @@ function Mesa({ registro }: { registro: Registro }) {
         {recado === 'empate-recusado'
           ? `${nome} recusou o empate.`
           : !noFim
-            ? `Vendo o lance ${Math.ceil(vendo / 2)}. O jogo está adiante.`
-            : (aviso ?? '')}
+            ? `Vendo o lance ${partida.posicoes[Math.max(0, vendo - 1)]?.fullmoves}. O jogo está adiante.`
+            : aviso ||
+              (registro.simultanea
+                ? `Mesa ${registro.simultanea.mesa} de ${mesas?.length ?? ''}`
+                : '')}
       </p>
       <p className="oculto" aria-live="assertive">
         {doRival && `${nome}: ${lancePorExtenso(doRival.san)}`}
@@ -315,6 +337,7 @@ function Mesa({ registro }: { registro: Registro }) {
 
         <Lances
           lances={partida.lances}
+          primeiro={partida.posicoes[0]?.fullmoves ?? 1}
           vendo={vendo}
           aoVer={ver}
           sinais={falaDoProfessor ? classes.map(emDestaque) : []}
@@ -371,10 +394,21 @@ function Mesa({ registro }: { registro: Registro }) {
               </button>
             </div>
             <div className="acoes">
-              <button type="button" className="b" onClick={() => irPara('jogar')}>
-                Outro adversário
-              </button>
-              {!registro.fora && (
+              {seguinte ? (
+                <a className="b" href={`#/partida/${seguinte}`}>
+                  Próxima mesa
+                </a>
+              ) : (
+                <button type="button" className="b" onClick={() => irPara('jogar')}>
+                  Outro adversário
+                </button>
+              )}
+              {grupo && (
+                <a className="b" href={`#/jogar/simultanea/${grupo}`}>
+                  Ver as mesas
+                </a>
+              )}
+              {!registro.fora && !grupo && (
                 <button type="button" className="b" onClick={() => void novaContraOMesmo()}>
                   Revanche
                 </button>
@@ -506,7 +540,11 @@ function Mesa({ registro }: { registro: Registro }) {
             Oferecer empate
           </button>
           <button className="b" onClick={() => void sair()}>
-            {controle.podeCancelar ? 'Cancelar partida' : 'Sair e continuar depois'}
+            {grupo
+              ? 'Ver todas as mesas'
+              : controle.podeCancelar
+                ? 'Cancelar partida'
+                : 'Sair e continuar depois'}
           </button>
           {!controle.podeCancelar && <Desistir aoDesistir={() => controle.desistir()} />}
           <button className="ligacao">Fechar</button>
