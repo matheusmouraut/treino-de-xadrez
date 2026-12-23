@@ -1,11 +1,16 @@
 # Fase 3: treino e memória
 
-Começou em 22/12/2026. O dono achou o app cru: só havia Jogar e Perfil. Por isso esta fase adianta a primeira versão de aberturas, finais (Fase 4) e da tela Hoje (Fase 5).
+Começou em 22/12/2026 e terminou em 23/12/2026. O dono achou o app cru: só havia Jogar e Perfil. Por isso esta fase adianta a primeira versão de aberturas, finais (Fase 4) e da tela Hoje (Fase 5).
 
 ## Pronto quando
 
 1. 50 mil exercícios importados.
 2. A revisão funciona sem internet.
+
+| Critério | Resultado |
+|---|---|
+| 1 | Cumprido: 50 mil, em 24 faixas de rating |
+| 2 | Cumprido: teste de tela com a internet desligada |
 
 ## Entregas
 

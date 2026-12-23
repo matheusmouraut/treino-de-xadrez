@@ -1,0 +1,28 @@
+# Fase 4: aberturas e finais
+
+Começou em 23/12/2026. A primeira versão de aberturas e finais veio adiantada na Fase 3.
+
+## Pronto quando
+
+1. Todas as linhas são validadas por código.
+2. Os finais são julgados pela tabela.
+
+## Entregas
+
+| Entrega | Situação |
+|---|---|
+| Meu repertório: escolher aberturas, trocar as que conflitam, ver o que falta responder | Pronta |
+| Repertório comparado com as partidas: lance do rival sem resposta e lance seu fora do plano | Pronta |
+| Próxima linha a estudar pela frequência nas suas partidas, também na tela Hoje | Pronta |
+| Linhas próprias, montadas no tabuleiro e conferidas pelo motor | A fazer |
+| Explorador com nomes e estatísticas | A fazer. Falta escolher a fonte e conferir a licença |
+| Mais linhas nas 10 aberturas, começando pelos buracos mais comuns | A fazer |
+| Restante do catálogo de planos | A fazer |
+| Currículo de finais completo, com cartões de revisão | A fazer |
+
+## Regras que o código garante
+
+- Colocar uma abertura tira só as que pedem outro lance na mesma posição.
+- A mesma posição por outra ordem de lances conta como repertório.
+- Um lance do rival só vira buraco das suas partidas a partir da segunda vez.
+- Nenhuma frequência de fora: os números são das últimas 200 partidas da pessoa.

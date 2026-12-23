@@ -96,7 +96,7 @@ function Aberturas() {
     const cartoes = await banco.cartoes.where('tipo').equals('abertura').toArray();
     return new Map(cartoes.map((c) => [c.id, decorado(c.memoria) ? 'firme' : 'indo-bem']));
   }, []);
-  return (['white', 'black'] as const).map((cor) => (
+  const lados = (['white', 'black'] as const).map((cor) => (
     <section key={cor} aria-labelledby={`ab-${cor}`}>
       <h2 id={`ab-${cor}`}>{cor === 'white' ? 'Com as brancas' : 'Com as pretas'}</h2>
       <ul className="lista">
@@ -117,9 +117,21 @@ function Aberturas() {
       </ul>
     </section>
   ));
+  return (
+    <>
+      <a className="porta" href="#/estudar/repertorio">
+        <span>
+          <b>Meu repertório</b>
+          <span>Escolha o que você joga e veja onde falta resposta.</span>
+        </span>
+        <span className="b forte">Abrir</span>
+      </a>
+      {lados}
+    </>
+  );
 }
 
-function Progresso(props: {
+export function Progresso(props: {
   abertura: AberturaDeEstudo;
   estados: Map<string, string> | undefined;
 }) {
@@ -206,7 +218,7 @@ function Finais() {
   ));
 }
 
-const idDaLinha = (l: LinhaDeEstudo) => `abertura-${l.id}`;
+export const idDaLinha = (l: LinhaDeEstudo) => `abertura-${l.id}`;
 const comoExercicio = (a: AberturaDeEstudo, l: LinhaDeEstudo): Exercicio => ({
   id: idDaLinha(l),
   fen: FEN_INICIAL,

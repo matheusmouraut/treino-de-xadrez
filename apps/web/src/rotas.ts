@@ -17,6 +17,7 @@ export type Rota =
   | { tela: 'estudar'; aba: Aba }
   | { tela: 'licao'; tipo: TipoDeLicao; id: string }
   | { tela: 'creditos' }
+  | { tela: 'repertorio' }
   | { tela: 'linha'; id: string }
   | { tela: 'final'; id: string }
   | { tela: 'conversa' }
@@ -44,6 +45,7 @@ function lerRota(hash: string): Rota {
     return { tela, tipo: id as TipoDeLicao, id: lance };
   }
   if (tela === 'estudar') {
+    if (id === 'repertorio') return { tela: id };
     if ((id === 'linha' || id === 'final') && lance) return { tela: id, id: lance };
     return { tela, aba: id === 'finais' || id === 'meio-jogo' ? id : 'aberturas' };
   }

@@ -35,15 +35,17 @@ export async function exportarPgn() {
 }
 
 export async function exportarTudo() {
-  const [partidas, eventos, forcas, perfil, cartoes, tatica, ciclos] = await Promise.all([
-    banco.partidas.toArray(),
-    banco.eventos.toArray(),
-    banco.forcas.toArray(),
-    banco.perfil.toArray(),
-    banco.cartoes.toArray(),
-    banco.tatica.toArray(),
-    banco.ciclos.toArray(),
-  ]);
+  const [partidas, eventos, forcas, perfil, cartoes, tatica, ciclos, repertorio] =
+    await Promise.all([
+      banco.partidas.toArray(),
+      banco.eventos.toArray(),
+      banco.forcas.toArray(),
+      banco.perfil.toArray(),
+      banco.cartoes.toArray(),
+      banco.tatica.toArray(),
+      banco.ciclos.toArray(),
+      banco.repertorio.toArray(),
+    ]);
   const dados = {
     formato: 1,
     exportado: new Date().toISOString(),
@@ -54,6 +56,7 @@ export async function exportarTudo() {
     cartoes,
     tatica,
     ciclos,
+    repertorio,
   };
   baixar('treino-de-xadrez.json', JSON.stringify(dados, null, 2), 'application/json');
 }

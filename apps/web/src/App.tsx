@@ -20,6 +20,7 @@ import { TelaDaPartida } from './telas/Partida.tsx';
 import { TelaDaRevisao } from './telas/Revisao.tsx';
 import { Sessao } from './telas/Sessao.tsx';
 import { Treinar } from './telas/Treinar.tsx';
+import { Repertorio } from './telas/Repertorio.tsx';
 import { Perfil } from './telas/Perfil.tsx';
 
 const TITULOS: Record<Rota['tela'], string> = {
@@ -35,6 +36,7 @@ const TITULOS: Record<Rota['tela'], string> = {
   creditos: 'Sobre os mestres',
   estudar: 'Estudar',
   linha: 'Abertura',
+  repertorio: 'Meu repertório',
   final: 'Final',
   conversa: 'Sobre você',
   partida: 'Partida',
@@ -62,7 +64,7 @@ const DESTINOS = [
     rota: 'estudar',
     nome: 'Estudar',
     peca: 'bishop',
-    telas: ['estudar', 'licao', 'linha', 'final'],
+    telas: ['estudar', 'repertorio', 'licao', 'linha', 'final'],
   },
   { rota: 'perfil', nome: 'Perfil', peca: 'king', telas: ['perfil', 'aparencia', 'importar'] },
 ] as const;
@@ -140,6 +142,8 @@ export function App() {
           <VoltaDoCiclo />
         ) : rota.tela === 'corrida' ? (
           <Corrida key={rota.id} modo={rota.id} />
+        ) : rota.tela === 'repertorio' ? (
+          <Repertorio />
         ) : rota.tela === 'linha' ? (
           <EstudarLinha key={rota.id} id={rota.id} />
         ) : rota.tela === 'final' ? (

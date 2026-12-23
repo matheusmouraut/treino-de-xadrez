@@ -59,4 +59,6 @@
 | Mestres com foto real, crédito e aviso | Pedido do dono, sem imagem gerada. O bot imita aberturas e estilo e não fala pela pessoa: nenhuma frase é atribuída a ela | Retrato desenhado ou gerado |
 | Ciclo com 5 voltas e meta de 70% do tempo da volta anterior | A meta sai da própria pessoa. São pontos de partida nossos, a ajustar com uso real | Meta fixa igual para todos |
 | Meta do ciclo pede tempo e pelo menos os mesmos acertos | Correr e errar mais não é aprender | Só o tempo |
+| Buracos do repertório saem das linhas do app e das partidas da pessoa | São fatos conferíveis. Frequência de fora exige uma fonte com licença, ainda não escolhida | Estatística geral sem fonte |
+| Um repertório tem uma resposta por posição: abertura que conflita troca de lugar com a antiga | Decorar duas respostas para a mesma posição atrapalha a memória | Aceitar todas |
 | Só a primeira volta do ciclo conta no mapa e na força em tática | Depois dela a pessoa já viu a resposta: mede memória, não a habilidade | Contar todas |

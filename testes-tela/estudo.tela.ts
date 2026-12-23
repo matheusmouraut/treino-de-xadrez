@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
-import { auditar, entrar, tocar } from './apoio.ts';
+import { auditar, entrar, gravar, tocar } from './apoio.ts';
 
 const DUAS_LARGURAS = [
   [360, 740],
@@ -60,6 +60,55 @@ test('aprende uma linha com a seta, repete de memória e ela entra na revisão',
   await expect(page.locator('.passos li[data-estado="feito"]')).toHaveCount(1);
 });
 
+for (const [largura, altura] of DUAS_LARGURAS) {
+  test(`repertório: escolhe, troca e mostra os buracos em ${largura}`, async ({ page }) => {
+    await page.setViewportSize({ width: largura, height: altura });
+    await entrar(page);
+    for (const [id, lances] of [
+      ['um', 'e2e4 c7c5 g1f3'],
+      ['dois', 'e2e4 c7c5 f1c4'],
+      ['tres', 'e2e4 e7e5 g1f3 b8c6 f1b5'],
+    ] as const) {
+      await gravar(page, 'partidas', {
+        id,
+        personagem: 'nair',
+        rating: 800,
+        cor: 'white',
+        ritmo: null,
+        modo: 'livre',
+        lances: lances.split(' '),
+        relogios: [],
+        gastos: [],
+        restante: null,
+        voltados: 0,
+        inicio: 1,
+        atualizada: 1,
+        fim: { resultado: '1-0', motivo: 'desistência' },
+      });
+    }
+    await page.goto('/#/estudar');
+    await page.getByRole('link', { name: /Meu repertório/ }).click();
+    await expect(page.getByText('Nada escolhido ainda.')).toHaveCount(2);
+    await auditar(page, `repertório vazio em ${largura}`);
+    await page.getByRole('button', { name: 'Colocar Italiana' }).click();
+    await expect(
+      page.getByText('Em 2 partidas suas. Quem responde: Siciliana Aberta.'),
+    ).toBeVisible();
+    await expect(page.getByText('O repertório pede Bc4')).toBeVisible();
+    await expect(page.getByText('Em 1 partida sua, e ainda sem estudo.')).toBeVisible();
+    await expect(page.getByText('Em 1 partida você jogou Bb5.')).toBeVisible();
+    await page.screenshot({ path: `capturas/repertorio-${largura}.png`, fullPage: true });
+    await auditar(page, `repertório em ${largura}`);
+    await page.getByRole('button', { name: 'Colocar Siciliana Aberta' }).click();
+    await expect(page.getByRole('button', { name: 'Tirar Siciliana Aberta' })).toBeVisible();
+    await expect(page.getByText('1.e4 c5', { exact: true })).toHaveCount(0);
+    await page.locator('summary').first().click();
+    await page.getByRole('button', { name: 'Trocar Londres' }).click();
+    await expect(page.getByRole('button', { name: 'Tirar Londres' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Tirar Italiana' })).toHaveCount(0);
+  });
+}
+
 test('final: a tabela exata vale mais que o motor', async ({ page }) => {
   await page.route('https://tablebase.lichess.ovh/**', (rota) =>
     rota.fulfill({ json: { category: 'draw' }, headers: { 'access-control-allow-origin': '*' } }),
@@ -83,23 +132,17 @@ test('final: escorregar volta o lance, e ganhar marca como feito', async ({ page
   await tocar(page, 'h1', 'g1');
   await expect(page.getByText('deixou a vitória escapar')).toBeVisible({ timeout: 40_000 });
   await page.getByRole('button', { name: 'Voltar o lance' }).click();
-  for (const [de, para] of [
-    ['a4', 'a5'],
-    ['a5', 'a6'],
-    ['a6', 'a7'],
-    ['a7', 'a8'],
+  await expect(page.getByText('Ganhe esta posição contra o Stockfish.')).toBeVisible();
+  for (const [de, para, seguinte] of [
+    ['a4', 'a5', 2],
+    ['a5', 'a6', 3],
+    ['a6', 'a7', 4],
   ] as const) {
-    // Os destinos só aparecem quando o motor já respondeu. Antes disso, o toque se perde.
-    await expect(async () => {
-      await tocar(page, de);
-      await expect(page.locator('.area-do-tabuleiro square.move-dest:visible').first()).toBeVisible(
-        {
-          timeout: 300,
-        },
-      );
-    }).toPass({ timeout: 20_000 });
-    await tocar(page, para);
+    await tocar(page, de, para);
+    // Só aparece quando o motor respondeu. Tocar antes disso marcaria e desmarcaria a peça.
+    await expect(page.getByText(`Seu lance ${seguinte}.`)).toBeVisible({ timeout: 20_000 });
   }
+  await tocar(page, 'a7', 'a8');
   await page.getByRole('button', { name: /dama/i }).click();
   await expect(page.getByText('O final está ganho')).toBeVisible({ timeout: 20_000 });
 });

@@ -75,6 +75,9 @@ export type Ciclo = {
   encerrado?: boolean;
 };
 
+/** Uma abertura que a pessoa escolheu jogar. O lado vem da própria abertura. */
+export type Escolhida = { abertura: string; quando: number };
+
 export const banco = new Dexie('xadrez') as Dexie & {
   partidas: EntityTable<Registro, 'id'>;
   eventos: EntityTable<EventoGravado, 'id'>;
@@ -83,6 +86,7 @@ export const banco = new Dexie('xadrez') as Dexie & {
   analises: EntityTable<AnaliseGravada, 'partidaId'>;
   cartoes: EntityTable<Cartao, 'id'>;
   ciclos: EntityTable<Ciclo, 'id'>;
+  repertorio: EntityTable<Escolhida, 'abertura'>;
   tatica: EntityTable<Forca & { id: 'eu' }, 'id'>;
 };
 banco.version(1).stores({
@@ -95,6 +99,7 @@ banco.version(1).stores({
 banco.version(2).stores({ analises: 'partidaId' });
 banco.version(3).stores({ cartoes: 'id, memoria.vence, tipo', tatica: 'id' });
 banco.version(4).stores({ ciclos: 'id, criado' });
+banco.version(5).stores({ repertorio: 'abertura' });
 
 const DESVIO_DO_BOT = 60;
 

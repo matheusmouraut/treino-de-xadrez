@@ -14,6 +14,7 @@ import { banco, partidaDe } from '../dados/banco.ts';
 import { nomeDoRival } from '../dados/exportar.ts';
 import { Miniatura } from '../tabuleiro/Tabuleiro.tsx';
 import { cicloAtual, estadoDe } from '../treino/ciclos.ts';
+import { proximaDoRepertorio } from '../treino/repertorio.ts';
 import { exemplosDeTema } from '../treino/extras.ts';
 import { POR_SESSAO, REVISAO_MAXIMA } from '../treino/dados.ts';
 
@@ -33,12 +34,13 @@ type Passo = {
 async function planoDeHoje(): Promise<Passo[]> {
   const agora = Date.now();
   const cedo = new Date(agora).setHours(0, 0, 0, 0);
-  const [cartoes, eventos, perfil, partidas, ciclo] = await Promise.all([
+  const [cartoes, eventos, perfil, partidas, ciclo, daPessoa] = await Promise.all([
     banco.cartoes.toArray(),
     banco.eventos.toArray(),
     banco.perfil.get('eu'),
     banco.partidas.orderBy('atualizada').reverse().toArray(),
     cicloAtual(),
+    proximaDoRepertorio(),
   ]);
   const { minutosPorDia = 30, incomodos = [] } = perfil?.respostas ?? {};
   const hoje = eventos.filter((e) => e.quando >= cedo);
@@ -110,9 +112,12 @@ async function planoDeHoje(): Promise<Passo[]> {
     ),
   );
   const final = FINAIS.find((f) => !feitos.has(`final-${f.id}`));
-  const linha = aberturasDeEstudo()
-    .flatMap((a) => a.linhas.map((l) => ({ a, l })))
-    .find(({ l }) => !sabidas.has(`abertura-${l.id}`));
+  // O repertório escolhido vem antes da ordem do app.
+  const linha =
+    daPessoa ??
+    aberturasDeEstudo()
+      .flatMap((a) => a.linhas.map((l) => ({ a, l })))
+      .find(({ l }) => !sabidas.has(`abertura-${l.id}`));
   // Quem reclamou de uma das duas começa por ela. Senão, um dia de cada.
   const querFinal = incomodos.includes('finais')
     ? !incomodos.includes('aberturas') || new Date(agora).getDate() % 2 === 0
