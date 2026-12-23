@@ -172,6 +172,17 @@ describe('sala no servidor', () => {
   });
 });
 
+test('senha posta no e-mail de outra pessoa não entra na conta dela', async () => {
+  const email = `t${crypto.randomUUID()}@exemplo.test`;
+  const password = 'senha-de-quem-se-adiantou';
+  const { data } = await abrir().auth.signUp({ email, password });
+  expect(data.session).toBeNull();
+  await new Promise((r) => setTimeout(r, 1100));
+  await comConta(email);
+  const tentativa = await abrir().auth.signInWithPassword({ email, password });
+  expect(tentativa.data.session).toBeNull();
+});
+
 describe('sincronização', () => {
   type Linha = { tabela: string; chave: string; ordem: number; conflito: boolean; dados: unknown };
   const enviar = ({ banco }: Pessoa, novos: object[]) =>

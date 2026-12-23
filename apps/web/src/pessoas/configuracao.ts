@@ -6,6 +6,9 @@ const [url, chave] = [ambiente.VITE_SUPABASE_URL, ambiente.VITE_SUPABASE_CHAVE];
 /** Nulo quando o app foi montado sem servidor: conta e partida por link não aparecem. */
 export const SERVIDOR = url && chave ? { url, chave } : null;
 
+/** Conta pede um serviço de e-mail que entregue o código. Sem ele, só há partida por link. */
+export const COM_CONTAS = !!SERVIDOR && ambiente.VITE_CONTAS === 'sim';
+
 /** Onde a biblioteca de contas guarda a sessão. */
 export const CHAVE_DA_SESSAO = 'xadrez-conta';
 export const temSessao = () => !!SERVIDOR && !!localStorage.getItem(CHAVE_DA_SESSAO);

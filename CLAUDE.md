@@ -2,7 +2,7 @@
 
 App de xadrez em português para quem quer evoluir, com qualquer nível: jogar, entender cada lance, memorizar e estudar. O centro é o mapa do que cada pessoa sabe, não o rating. O nome é provisório e fica só em `config/app.json`.
 
-**Fase atual:** 8, em `docs/fases/fase-8.md`. O código está pronto e falta criar o servidor na nuvem, com a confirmação do dono. As Fases 1 e 2 terminaram em 22/12/2026, e da 3 à 7 em 23/12/2026. O dono pediu para seguir sem parar entre elas.
+**Fase atual:** 8, em `docs/fases/fase-8.md`. A partida por link está no ar. A conta espera um serviço de e-mail. As Fases 1 e 2 terminaram em 22/12/2026, e da 3 à 7 em 23/12/2026. O dono pediu para seguir sem parar entre elas.
 
 ## Comandos
 
@@ -15,6 +15,7 @@ App de xadrez em português para quem quer evoluir, com qualquer nível: jogar, 
 | `pnpm verificar` | Lint, tipos e testes em paralelo |
 | `pnpm test:tela` | Playwright contra a versão final, com os motores de verdade. As capturas vão para `capturas/` |
 | `pnpm test:servidor` | Partidas por link e contas contra o Supabase local. Antes, `supabase start`. Aceita `servidor` ou `telas` para rodar só uma parte |
+| `node supabase/nuvem.mjs` | Aplica banco, configuração e função no Supabase da nuvem. Só com o pedido do dono |
 | `pnpm --filter motores calibrar` | Torneio entre os bots. Leva cerca de 20 minutos |
 
 `pnpm subir` e `pnpm dev` usam a mesma porta. Para rodar os dois, defina `PORTA_WEB` no `.env`.

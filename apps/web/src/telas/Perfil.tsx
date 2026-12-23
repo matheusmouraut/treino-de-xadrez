@@ -5,7 +5,7 @@ import app from '../../../../config/app.json';
 import { apagarTudo, banco, partidaDe } from '../dados/banco.ts';
 import { exportarPgn, exportarTudo, nomeDoRival } from '../dados/exportar.ts';
 import { instalarPeloMenu, useInstalar } from '../instalar.ts';
-import { SERVIDOR, useEmJogo } from '../pessoas/configuracao.ts';
+import { COM_CONTAS, useEmJogo } from '../pessoas/configuracao.ts';
 import { irPara } from '../rotas.ts';
 import { Mapa } from './Mapa.tsx';
 import { Miniatura } from '../tabuleiro/Tabuleiro.tsx';
@@ -165,7 +165,7 @@ export function Perfil() {
 
         <section aria-labelledby="seus-dados">
           <h2 id="seus-dados">Seus dados</h2>
-          {SERVIDOR ? (
+          {COM_CONTAS ? (
             <p>
               Ficam neste aparelho e, se você criar uma conta, também no servidor.{' '}
               <a href="#/conta">Conta</a>

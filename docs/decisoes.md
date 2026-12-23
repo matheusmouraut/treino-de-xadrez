@@ -94,3 +94,4 @@
 | Durante a partida com pessoa, toda tela que ajuda fica fechada, não só a análise | Livro e explorador de aberturas também são ajuda de fora | Fechar só o motor |
 | Entre duas versões do mesmo registro, fica a que andou mais | Partida terminada não reabre, e revisão feita não se perde. A regra é igual em todo aparelho | A última que chegar |
 | Jogar contra desconhecidos é pelo Lichess | Tem gente a qualquer hora e deixa outros apps jogarem, de graça. A API pública do Chess.com é só de leitura | Fila própria |
+| Conta escondida até haver serviço de e-mail | O e-mail embutido do Supabase só chega a quem é da equipe do projeto | Mostrar e falhar |

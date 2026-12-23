@@ -2,7 +2,7 @@ import type { Cor } from '@xadrez/core';
 import type { TipoDeLicao } from './licao/montar.ts';
 import type { OrigemDaAnalise } from './telas/Analise.tsx';
 import type { Aba } from './telas/Estudar.tsx';
-import { SERVIDOR } from './pessoas/configuracao.ts';
+import { COM_CONTAS, SERVIDOR } from './pessoas/configuracao.ts';
 import type { ModoDeVisao } from './telas/Visao.tsx';
 import { useMemo, useSyncExternalStore } from 'react';
 
@@ -134,7 +134,7 @@ function lerRota(hash: string): Rota {
   // Montado sem servidor, o app não tem estas telas.
   if (SERVIDOR && tela === 'jogar' && id === 'amigo') return { tela: id };
   if (SERVIDOR && tela === 'sala' && id) return { tela, id };
-  if (SERVIDOR && tela === 'conta') return { tela };
+  if (COM_CONTAS && tela === 'conta') return { tela };
   if (tela === 'jogar' && id === 'lichess') return { tela: id, id: null };
   if (tela === 'lichess' && id) return { tela, id };
   if (tela === 'jogar') return { tela, rival: id || null };

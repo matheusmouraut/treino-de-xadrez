@@ -13,6 +13,7 @@ const env = {
   MAILPIT_URL,
   VITE_SUPABASE_URL: API_URL,
   VITE_SUPABASE_CHAVE: ANON_KEY,
+  VITE_CONTAS: 'sim',
 };
 const PARTES = {
   servidor: 'pnpm exec vitest run --config vitest.servidor.config.ts',

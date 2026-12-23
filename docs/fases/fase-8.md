@@ -1,6 +1,6 @@
 # Fase 8: pessoas
 
-Começou em 23/12/2026. O código terminou no mesmo dia. Falta ligar o servidor na nuvem. O dono escolheu o Supabase.
+Começou em 23/12/2026. A partida por link está no ar desde o mesmo dia. A conta está pronta e escondida, à espera de um serviço de e-mail. O dono escolheu o Supabase.
 
 ## Pronto quando
 
@@ -21,7 +21,7 @@ Começou em 23/12/2026. O código terminou no mesmo dia. Falta ligar o servidor 
 
 ## Custo e limites
 
-Conferido no site do Supabase em 23/12/2026. O plano grátis custa US$ 0 e dá 500 MB de banco, 50 mil usuários por mês, 200 conexões ao vivo e 2 projetos ativos. Ele para depois de uma semana sem uso e não faz cópia de segurança. O pago começa em US$ 25 por mês. O e-mail embutido manda 2 mensagens por hora em qualquer plano: para abrir ao público é preciso um serviço de e-mail próprio.
+Conferido no site do Supabase em 23/12/2026. O plano grátis custa US$ 0 e dá 500 MB de banco, 50 mil usuários por mês, 200 conexões ao vivo e 2 projetos ativos. Ele para depois de uma semana sem uso e não faz cópia de segurança. O pago começa em US$ 25 por mês. O e-mail embutido manda 2 mensagens por hora, só para quem é da equipe do projeto, e no plano grátis não aceita texto próprio. Por isso a conta só abre com um serviço de e-mail à parte.
 
 ## Decisões
 
@@ -35,18 +35,21 @@ Conferido no site do Supabase em 23/12/2026. O plano grátis custa US$ 0 e dá 5
 
 ## Resumo
 
-1. **Partida por link: cumprido no servidor local.** Dois navegadores jogam até o mate, um deles cai e volta, os lados trocam na revanche.
+1. **Partida por link: cumprido, também contra a nuvem.** Dois navegadores jogam até o mate, um deles cai e volta, os lados trocam na revanche.
 2. **Ajuda bloqueada: cumprido.** Só continuam abertas as telas de jogar, perfil, aparência e conta, também depois de recarregar.
 3. **Conta: cumprido no servidor local.** O que estava em um aparelho apareceu no outro, e apagar a conta apagou.
 
 `pnpm test:servidor` repete tudo isso, aqui e no GitHub, contra um Supabase local.
 
-## Para ligar na nuvem
+## Na nuvem
 
-1. Criar o projeto no Supabase, em São Paulo. A região não muda depois.
-2. Aplicar a configuração, a migração e a função que estão em `supabase/`.
-3. Pôr `SUPABASE_URL` e `SUPABASE_CHAVE`, a chave pública, nas variáveis do repositório no GitHub. A publicação seguinte mostra as telas.
-4. Antes de divulgar as contas, contratar um serviço de e-mail. A partida por link não depende dele.
+O projeto `treino-de-xadrez` foi criado em 23/12/2026, em São Paulo, com o sim do dono. `node supabase/nuvem.mjs` aplica nele o que está em `supabase/`. A publicação lê `SUPABASE_URL` e `SUPABASE_CHAVE`, a chave pública, das variáveis do repositório no GitHub.
+
+Para abrir a conta:
+
+1. Contratar um serviço de e-mail e pôr os dados dele no painel do Supabase.
+2. Em `supabase/config.jsonc`, na parte `remotes.nuvem`, tirar `email.enabled: false`. Rodar o script.
+3. Criar a variável `CONTAS` com o valor `sim` no GitHub e publicar.
 
 ## Fora desta fase
 
