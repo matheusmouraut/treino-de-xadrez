@@ -1,3 +1,4 @@
+import { pedeChess960 } from './embaralhada.ts';
 import { FEN_INICIAL } from './regras.ts';
 import type { Fim, Partida } from './partida.ts';
 
@@ -36,6 +37,7 @@ export function paraPgn(
   ];
   if (partida.fenInicial !== FEN_INICIAL)
     cabecalhos.push(['SetUp', '1'], ['FEN', partida.fenInicial]);
+  if (pedeChess960(partida.fenInicial)) cabecalhos.push(['Variant', 'Chess960']);
   if (fim?.motivo === 'tempo') cabecalhos.push(['Termination', 'time forfeit']);
   const texto: string[] = [];
   partida.lances.forEach((lance, i) => {

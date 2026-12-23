@@ -10,7 +10,7 @@ import {
   type RoleChar,
   type SquareName,
 } from 'chessops/types';
-import { kingCastlesTo, makeSquare, makeUci, opposite, parseUci } from 'chessops/util';
+import { kingCastlesTo, makeSquare, makeUci, opposite, parseUci, squareFile } from 'chessops/util';
 import { FEN_INICIAL, posicaoDeFen } from './regras.ts';
 
 export type { Color as Cor, Role as Peca, SquareName as Casa };
@@ -29,7 +29,7 @@ export type Motivo =
 export type Fim = { resultado: Resultado; motivo: Motivo };
 
 export type LanceFeito = {
-  /** Origem e destino, com o roque como o rei anda: e1g1. */
+  /** Origem e destino, com o roque como o rei anda: e1g1. No Chess960, rei toma torre: f1h1. */
   uci: string;
   san: string;
   cor: Color;
@@ -42,10 +42,17 @@ export class LanceIlegal extends Error {
 
 const vitoriaDe = (cor: Color): Resultado => (cor === 'white' ? '1-0' : '0-1');
 
-/** UCI com o roque escrito como o rei anda. O chessops representa como rei toma torre. */
+/** Rei na coluna "e" e torre no canto. Fora disso, só o Chess960 tem roque. */
+export const roqueComum = (rei: number, torre: number) =>
+  squareFile(rei) === 4 && [0, 7].includes(squareFile(torre));
+
+/**
+ * UCI com o roque escrito como o rei anda. O chessops representa como rei toma torre, e assim fica
+ * no Chess960: lá o rei pode andar uma casa ou nenhuma, e o lance se confundiria com outro.
+ */
 export function uciPadrao(posicao: Chess, lance: NormalMove): string {
   const lado = castlingSide(posicao, lance);
-  if (!lado) return makeUci(lance);
+  if (!lado || !roqueComum(lance.from, lance.to)) return makeUci(lance);
   return makeSquare(lance.from) + makeSquare(kingCastlesTo(posicao.turn, lado));
 }
 

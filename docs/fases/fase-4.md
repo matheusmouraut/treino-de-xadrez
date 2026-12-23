@@ -26,7 +26,7 @@ Começou e terminou em 23/12/2026. A primeira versão de aberturas e finais veio
 | Visão do tabuleiro: achar a casa, cor da casa, caminho do cavalo | Pronta |
 | 27 conquistas e sequência de dias | Pronta |
 | Simultânea contra 3, 5 ou 8 rivais | Pronta |
-| Peças sorteadas e partida a partir de qualquer posição | Pronta. Chess960 com roque fica para depois |
+| Peças sorteadas e partida a partir de qualquer posição | Pronta. O roque do Chess960 entrou em 23/12/2026 |
 | Mais linhas nas 10 aberturas: de 27 para 56, com motivo em cada lance e cada lance medido no motor | Pronta |
 | Partidas comentadas: 7 clássicas, com os lances conferidos na fonte e 17 momentos para achar o lance | Pronta |
 | Catálogo de planos completo: de 12 para 25, com aula e cinco posições de referência cada | Pronta |
@@ -53,6 +53,5 @@ Os dois critérios foram cumpridos: todas as linhas passam pelo código e pelo m
 
 **Fica para depois:**
 
-- Chess960 com roque.
 - Partidas entre pessoas, clubes, torneios e turmas, que pedem contas e servidor.
 - Teste em um celular de verdade.

@@ -1,4 +1,11 @@
-import type { Avaliacao, LinhaDoMotor } from '@xadrez/core';
+import {
+  type Avaliacao,
+  lancesDe960,
+  lancesEm960,
+  type LinhaDoMotor,
+  Partida,
+  pedeChess960,
+} from '@xadrez/core';
 
 /** Conversa com o Stockfish pelo protocolo UCI. Não depende de como o motor é executado. */
 export type Canal = {
@@ -82,18 +89,32 @@ export async function conectarStockfish(canal: Canal): Promise<Stockfish> {
     fila = resposta.catch(() => {});
     return resposta;
   };
-  const posicao = (fen: string, lances: readonly string[]) =>
-    `position fen ${fen}${lances.length ? ` moves ${lances.join(' ')}` : ''}`;
+  /** Monta a posição. No Chess960 o motor escreve o roque de outro jeito: traduz ida e volta. */
+  const abrir = (fen: string, lances: readonly string[]) => {
+    const e960 = pedeChess960(fen);
+    const ate = e960 ? Partida.deLances(lances, fen) : null;
+    const meus = e960 ? lancesEm960(Partida.nova(fen), lances) : lances;
+    return {
+      linhas: [
+        `setoption name UCI_Chess960 value ${e960}`,
+        `position fen ${fen}${meus.length ? ` moves ${meus.join(' ')}` : ''}`,
+      ],
+      ida: (ucis: readonly string[]) =>
+        ate ? ucis.flatMap((uci) => lancesEm960(ate, [uci])) : ucis,
+      volta: (ucis: string[]) => (ate ? lancesDe960(ate, ucis) : ucis),
+    };
+  };
   return {
     escolher({ fenInicial, lances, elo, profundidade }) {
       let esperado = 0.5;
+      const { linhas, volta } = abrir(fenInicial, lances);
       const tarefa = () =>
         pedir(
           [
             'setoption name MultiPV value 1',
             'setoption name UCI_LimitStrength value true',
             `setoption name UCI_Elo value ${elo}`,
-            posicao(fenInicial, lances),
+            ...linhas,
             `go depth ${profundidade} movetime ${TETO_DE_BUSCA_MS}`,
           ],
           (linha): Resposta | undefined => {
@@ -103,7 +124,7 @@ export async function conectarStockfish(canal: Canal): Promise<Stockfish> {
               esperado = nota[1] === 'mate' ? (valor > 0 ? 1 : 0) : chance(valor);
             }
             const lance = /^bestmove (\S+)/.exec(linha)?.[1];
-            return lance ? { lance, esperado } : undefined;
+            return lance ? { lance: volta([lance])[0] ?? lance, esperado } : undefined;
           },
         );
       return naFila(tarefa);
@@ -111,6 +132,7 @@ export async function conectarStockfish(canal: Canal): Promise<Stockfish> {
     analisar(pedido) {
       const { fenInicial, lances, linhas, tetoMs, profundidade = 18, nos, soEstes } = pedido;
       const { sinal, aoAchar } = pedido;
+      const { linhas: montar, ida, volta } = abrir(fenInicial, lances);
       const achadas: LinhaDoMotor[] = [];
       let completa = 0;
       const parar = () => canal.enviar('stop');
@@ -122,8 +144,8 @@ export async function conectarStockfish(canal: Canal): Promise<Stockfish> {
           [
             'setoption name UCI_LimitStrength value false',
             `setoption name MultiPV value ${linhas}`,
-            posicao(fenInicial, lances),
-            `go depth ${profundidade} movetime ${tetoMs}${nos ? ` nodes ${nos}` : ''}${soEstes ? ` searchmoves ${soEstes.join(' ')}` : ''}`,
+            ...montar,
+            `go depth ${profundidade} movetime ${tetoMs}${nos ? ` nodes ${nos}` : ''}${soEstes ? ` searchmoves ${ida(soEstes).join(' ')}` : ''}`,
           ],
           (linha): Avaliacao | undefined => {
             const lida = / multipv (\d+) score (cp|mate) (-?\d+)(?! \w+bound) .* pv (.+)$/.exec(
@@ -139,7 +161,7 @@ export async function conectarStockfish(canal: Canal): Promise<Stockfish> {
               }
               const [, qual, tipo, valor, variante] = lida;
               const nota = tipo === 'mate' ? { mate: Number(valor) } : { cp: Number(valor) };
-              achadas[Number(qual) - 1] = { nota, lances: (variante as string).split(' ') };
+              achadas[Number(qual) - 1] = { nota, lances: volta((variante as string).split(' ')) };
             }
             if (!linha.startsWith('bestmove')) return undefined;
             const finais = achadas.filter(Boolean);

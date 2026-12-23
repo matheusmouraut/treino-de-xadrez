@@ -50,6 +50,28 @@ test('peças sorteadas: começa de outra fileira, joga e guarda a posição', as
   await expect(lances(page)).toHaveCount(2);
 });
 
+for (const [nome, largura] of [
+  ['celular', 360],
+  ['computador', 1280],
+] as const) {
+  test(`Chess960: roca levando o rei à torre no ${nome}, e o bot responde`, async ({ page }) => {
+    await page.setViewportSize({ width: largura, height: 800 });
+    await entrar(page);
+    // Rei em f1 e torre em g1: no roque, os dois trocam de casa.
+    const fen = 'nr1b1krb/pppppppp/8/8/8/8/PPPPPPPP/NR1B1KRB w KQkq - 0 1';
+    await page.goto(`/#/analise/fen/${encodeURIComponent(fen)}`);
+    await expect(page.locator('.motor li')).toHaveCount(3, { timeout: 40_000 });
+    await page.getByRole('button', { name: 'Jogar daqui contra um bot' }).click();
+    await minhaVez(page);
+    await tocar(page, 'f1', 'g1');
+    await expect(lances(page)).toHaveCount(2, { timeout: 40_000 });
+    await expect(page.getByRole('list', { name: 'Lances' })).toContainText('O-O');
+    await page.screenshot({ path: `capturas/chess960-${largura}.png` });
+    await page.reload();
+    await expect(lances(page)).toHaveCount(2);
+  });
+}
+
 test('análise: joga contra o bot a partir de posição com as pretas na vez', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await entrar(page);

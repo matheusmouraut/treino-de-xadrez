@@ -283,7 +283,7 @@ export function Jogar({ rival }: { rival: string | null }) {
               {(
                 [
                   ['normal', 'Normal'],
-                  ['sorteadas', 'Peças sorteadas'],
+                  ['sorteadas', 'Peças sorteadas (Chess960)'],
                 ] as const
               ).map(([valor, nome]) => (
                 <label key={valor} className="opcao">
@@ -299,8 +299,9 @@ export function Jogar({ rival }: { rival: string | null }) {
             </div>
             {sorteadas && (
               <p className="suave apoio">
-                A fileira de trás muda a cada partida, igual para os dois. Não há roque, e a partida
-                é sempre livre, sem mudar a sua força.
+                É o Chess960: a fileira de trás muda a cada partida, igual para os dois. Para rocar,
+                leve o rei até a sua torre: os dois terminam nas casas do roque comum. A partida é
+                sempre livre, sem mudar a sua força.
               </p>
             )}
           </fieldset>

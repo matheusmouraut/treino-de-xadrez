@@ -2,7 +2,8 @@ import type { Chess } from 'chessops/chess';
 import type { Role } from 'chessops/types';
 import { parseUci } from 'chessops/util';
 import { isNormal } from 'chessops/types';
-import { lancesLegais } from './partida.ts';
+import { lancesLegais, Partida } from './partida.ts';
+import { roquesDe960 } from './embaralhada.ts';
 
 const HISTORICO = 8;
 const CANAIS = 12;
@@ -45,12 +46,16 @@ function indiceDoLance(uci: string, virar: number): number {
   return 4096 + ((de & 7) * 8 + (para & 7)) * 4 + (PROMOCAO[lance.promotion] ?? 0);
 }
 
-/** Probabilidade de cada lance legal, do mais ao menos provável. */
+/**
+ * Probabilidade de cada lance legal, do mais ao menos provável. O modelo só conhece o roque comum:
+ * o do Chess960 sai com chance zero, e quem chama decide sobre ele.
+ */
 export function decodificar(posicao: Chess, saida: ArrayLike<number>): LanceProvavel[] {
   const virar = posicao.turn === 'black' ? 56 : 0;
+  const semNota = roquesDe960(Partida.daPosicao(posicao));
   const notas = lancesLegais(posicao).map((uci) => ({
     uci,
-    nota: saida[indiceDoLance(uci, virar)] ?? -Infinity,
+    nota: semNota.includes(uci) ? -1e6 : (saida[indiceDoLance(uci, virar)] ?? -Infinity),
   }));
   const maior = Math.max(...notas.map((l) => l.nota));
   const pesos = notas.map((l) => ({ uci: l.uci, p: Math.exp(l.nota - maior) }));

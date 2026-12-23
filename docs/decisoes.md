@@ -74,9 +74,10 @@
 | Exercício do dia sai do calendário, sem servidor | Todo aparelho chega à mesma posição e funciona sem internet depois do primeiro uso | Sortear em cada aparelho |
 | Rival do duelo é personagem inventado, com a tela dizendo que é simulado | A chance de acerto segue a curva do Elo. Simular tática de mestre real seria inventar dado | Mestres como rivais |
 | Explorador mostra a frequência de 180 mil partidas do Lichess, em três faixas de rating, ao lado das partidas da pessoa | A base é CC0 e a conta se repete com `data/explorador.ts`. Vai pronta no app e funciona sem internet | API do explorador, que exige login; estatística sem licença |
+| No Chess960, bots do Maia rocam com chance fixa de 25% por lance, se o modelo achar que a posição não piora | O Maia não conhece esse roque e nunca rocaria | Usar só o Stockfish, que perde o jeito humano |
 | Só serviços com plano grátis | Pedido do dono em 23/12/2026 | Serviço pago de e-mail |
 | Código da conta sai de um Gmail criado para o app | Grátis e sem domínio próprio | Resend e parecidos, que pedem domínio |
-| Peças sorteadas sem roque, no lugar do Chess960 completo | O roque do Chess960 pede outra escrita de lance no app, no Maia e no Stockfish. Sem roque, tudo funciona com o que já existe, e a tela diz isso | Chamar de Chess960 sem ser |
+| Peças sorteadas são o Chess960 completo desde 23/12/2026 | O roque se escreve como rei toma torre só quando o rei ou a torre fogem do lugar comum. Partidas antigas, sem roque, continuam abrindo | Sorteio sem roque, usado antes |
 | Na simultânea, o rival pensa quando você chega à mesa | É como em uma simultânea de verdade, e só um motor trabalha por vez | Todos os motores juntos |
 | "Bispo ruim" exige dois peões centrais próprios, travados e na cor do bispo | Contar só peões da mesma cor chamava de ruim qualquer bispo na abertura | Contar peões |
 | Descoberta e conferência não mudam o mapa | Uma ou duas posições por habilidade são pista. A dificuldade se ajusta até a pessoa errar metade, e isso não é uma nota | Contar como prova |

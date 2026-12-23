@@ -238,7 +238,9 @@ function Mexer(props: { partida: Partida; vendo: number; cor: Cor }) {
   const jogarDaqui = async () => {
     const forca = await forcaEm(categoria(null));
     const rating = Math.min(2800, Math.max(400, Math.round(forca.rating / 100) * 100));
-    const personagem = personagensPara(rating)[0];
+    // Mestre com força de iniciante estranha aqui: o convite é para um rival do nível.
+    const daForca = personagensPara(rating);
+    const personagem = daForca.find((p) => !p.quem) ?? daForca[0];
     if (!personagem) return;
     const registro = {
       ...novoRegistro({
