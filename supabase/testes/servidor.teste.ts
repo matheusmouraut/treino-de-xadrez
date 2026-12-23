@@ -30,6 +30,7 @@ async function comConta(email = `t${crypto.randomUUID()}@exemplo.test`): Promise
   const pedido = await banco.auth.signInWithOtp({ email });
   if (pedido.error) throw pedido.error;
   let codigo: string | undefined;
+  let texto = 'nenhuma carta';
   for (let i = 0; i < 40 && !codigo; i++) {
     const busca = await fetch(
       `${CORREIO}/api/v1/search?query=${encodeURIComponent(`to:${email}`)}`,
@@ -37,10 +38,11 @@ async function comConta(email = `t${crypto.randomUUID()}@exemplo.test`): Promise
     const { messages } = (await busca.json()) as { messages: { ID: string }[] };
     if (messages[0]) {
       const carta = await fetch(`${CORREIO}/api/v1/message/${messages[0].ID}`);
-      codigo = /\b\d{6}\b/.exec(((await carta.json()) as { Text: string }).Text)?.[0];
+      texto = ((await carta.json()) as { Text: string }).Text;
+      codigo = /\b\d{6}\b/.exec(texto)?.[0];
     } else await new Promise((r) => setTimeout(r, 100));
   }
-  if (!codigo) throw new Error('o código não chegou');
+  if (!codigo) throw new Error(`o código não chegou: ${texto}`);
   const { data, error } = await banco.auth.verifyOtp({ email, token: codigo, type: 'email' });
   if (error || !data.user) throw error ?? new Error('sem pessoa');
   return { banco, id: data.user.id };
