@@ -194,7 +194,9 @@ function Praticar({ final, aoRepetir }: { final: FinalDeEstudo; aoRepetir: () =>
                 ? meta === 'vencer'
                   ? 'Ganhe esta posição contra o Stockfish.'
                   : 'Você está pior. Segure o empate contra o Stockfish.'
-                : `Seu lance ${meus + 1}.`)}
+                : fase === 'pensando'
+                  ? 'Vez do Stockfish.'
+                  : `Seu lance ${meus + 1}.`)}
           </p>
           <ol className="dicas">
             {final.ideia.slice(0, meus === 0 ? final.ideia.length : dicas).map((d) => (
