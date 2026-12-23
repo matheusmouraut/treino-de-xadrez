@@ -31,3 +31,4 @@ export * from './relatorio.ts';
 export * from './descritiva.ts';
 export * from './busca.ts';
 export * from './pgn-comentado.ts';
+export * from './estilo.ts';

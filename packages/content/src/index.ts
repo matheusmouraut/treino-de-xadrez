@@ -13,3 +13,4 @@ export { notaDoLance } from './notas.ts';
 export * from './temas.ts';
 export * from './teoria.ts';
 export * from './trilhas.ts';
+export * from './estilos.ts';

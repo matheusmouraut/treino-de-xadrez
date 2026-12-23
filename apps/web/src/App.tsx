@@ -36,6 +36,8 @@ import { Perfil } from './telas/Perfil.tsx';
 
 const TelasDaBiblioteca = lazy(() => import('./biblioteca/index.tsx'));
 
+const TelasDosMestres = lazy(() => import('./mestres/index.tsx'));
+
 const TITULOS: Record<Rota['tela'], string> = {
   hoje: 'Hoje',
   jogar: 'Jogar',
@@ -62,6 +64,10 @@ const TITULOS: Record<Rota['tela'], string> = {
   leitor: 'Leitura',
   conceitos: 'Enciclopédia',
   conceito: 'Enciclopédia',
+  mestres: 'Mestres',
+  mestre: 'Mestre',
+  'meu-estilo': 'Encontre seu estilo',
+  adivinhe: 'Adivinhe o lance',
   conversa: 'Sobre você',
   partida: 'Partida',
   revisao: 'Revisão',
@@ -108,6 +114,10 @@ const DESTINOS = [
       'leitor',
       'conceitos',
       'conceito',
+      'mestres',
+      'mestre',
+      'meu-estilo',
+      'adivinhe',
     ],
   },
   {
@@ -143,7 +153,8 @@ export function App() {
   const foco =
     COM_TABULEIRO.has(tela) ||
     (rota.tela === 'visao' && !!rota.modo) ||
-    (rota.tela === 'dia' && !!rota.data);
+    (rota.tela === 'dia' && !!rota.data) ||
+    (rota.tela === 'adivinhe' && !!rota.id);
   // Aula de tema ou de mate pertence a Treinar. As outras, a Estudar.
   const area =
     rota.tela === 'licao' && (rota.tipo === 'tema' || rota.tipo === 'padrao') ? 'treinar' : tela;
@@ -195,6 +206,13 @@ export function App() {
           rota.tela === 'conceito' ? (
           <Suspense fallback={<p className="pagina">Abrindo</p>}>
             <TelasDaBiblioteca rota={rota} />
+          </Suspense>
+        ) : rota.tela === 'mestres' ||
+          rota.tela === 'mestre' ||
+          rota.tela === 'meu-estilo' ||
+          rota.tela === 'adivinhe' ? (
+          <Suspense fallback={<p className="pagina">Abrindo</p>}>
+            <TelasDosMestres rota={rota} />
           </Suspense>
         ) : rota.tela === 'descoberta' ? (
           <Descoberta />
@@ -259,7 +277,12 @@ export function App() {
         ) : tela === 'hoje' ? (
           perfil && <Hoje />
         ) : (
-          perfil && <Jogar />
+          perfil && (
+            <Jogar
+              key={rota.tela === 'jogar' ? rota.rival : null}
+              rival={rota.tela === 'jogar' ? rota.rival : null}
+            />
+          )
         )}
       </main>
     </div>

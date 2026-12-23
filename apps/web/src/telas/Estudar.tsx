@@ -82,6 +82,9 @@ export function Estudar({ aba }: { aba: Aba }) {
             <a className="b" href="#/biblioteca">
               Biblioteca
             </a>
+            <a className="b" href="#/mestres">
+              Mestres
+            </a>
             <a className="b" href="#/analise">
               Tabuleiro de análise e explorador
             </a>

@@ -92,6 +92,15 @@ export type Evento =
   | { tipo: 'tema-escolhido'; habilidade: Habilidade }
   /** Respondeu à pergunta do fim de uma aula de teoria. Não entra no mapa. */
   | { tipo: 'aula-feita'; aula: string; acertou: boolean }
+  /** Jogou uma partida pelo lado do mestre. Não entra no mapa: o lance dele não é o único bom. */
+  | {
+      tipo: 'adivinhe-terminado';
+      partida: string;
+      pontos: number;
+      de: number;
+      iguais: number;
+      lances: number;
+    }
   /** Gravado uma vez por partida, na primeira revisão. */
   | { tipo: 'partida-analisada'; partidaId: string; provas: Prova[] };
 

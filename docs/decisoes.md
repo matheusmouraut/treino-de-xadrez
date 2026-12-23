@@ -86,3 +86,6 @@
 | "A análise moderna discorda" só com cálculo longo e folga | Só dois pontos do livro resistiram à conferência com 3 milhões de nós | Avisar a cada diferença do motor |
 | Do EPUB e do PDF da pessoa entra só o texto | Script, imagem e estilo de arquivo alheio não rodam no app. O arquivo não sai do aparelho | Mostrar a página original |
 | A biblioteca carrega só quando é aberta | Quem só joga não paga pelo tamanho dela | Tudo no pacote inicial |
+| Partidas do PGN Mentor só para medir, fora do Git | A fonte não diz que se pode redistribuir. Médias e contagens são fatos | Publicar os arquivos |
+| Bots dos mestres sem ajuste de estilo | Nas partidas separadas, o ajuste não aproximou o bot do mestre. Ver `docs/mestres.md` | Manter números postos à mão |
+| Repetir o lance do mestre vale os 3 pontos, a não ser que o motor o reprove | O jogo é entender o mestre, e o motor às vezes prefere outro por pouco | Nota só pelo motor |

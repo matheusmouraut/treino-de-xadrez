@@ -1,4 +1,4 @@
-import { linhasDe, type Personagem } from '@xadrez/content';
+import { abrirEstilos, lanceDoMestre, linhasDe, type Personagem } from '@xadrez/content';
 import {
   type Acaso,
   FEN_INICIAL,
@@ -37,8 +37,18 @@ export async function decidirLance(pedido: {
 }): Promise<Decisao> {
   const { partida, rating, personagem, motores, acaso } = pedido;
   if (personagem && partida.fenInicial === FEN_INICIAL) {
-    const linhas = linhasDe(partida.vez === 'white' ? personagem.brancas : personagem.pretas);
+    const lado = partida.vez === 'white' ? 'brancas' : 'pretas';
     const feitos = partida.lances.map((l) => l.uci);
+    // Mestre medido joga pela frequência das partidas dele. Sem os dados, usa o repertório comum.
+    const medido = personagem.retrato
+      ? await abrirEstilos().then(
+          (e) => e.mestres[personagem.id],
+          () => undefined,
+        )
+      : undefined;
+    const real = medido && lanceDoMestre(medido.aberturas[lado], feitos, acaso);
+    if (real) return { uci: real, esperado: 0.5, doRepertorio: true, provaveis: [] };
+    const linhas = linhasDe(personagem[lado]);
     const uci = lanceDoRepertorio(feitos, linhas, acaso);
     if (uci) return { uci, esperado: 0.5, doRepertorio: true, provaveis: [] };
   }

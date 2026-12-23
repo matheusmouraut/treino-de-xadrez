@@ -28,6 +28,7 @@ const DE_ESTUDO = new Set<EventoGravado['tipo']>([
   'corrida-terminada',
   'duelo-terminado',
   'aula-feita',
+  'adivinhe-terminado',
   'momento-revisto',
 ]);
 

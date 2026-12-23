@@ -96,8 +96,11 @@ function EmAberto() {
   );
 }
 
-export function Jogar() {
-  const [escolha, setEscolha] = useState(lembrada);
+export function Jogar({ rival }: { rival: string | null }) {
+  const [escolha, setEscolha] = useState(() => ({
+    ...lembrada(),
+    ...(rival && { personagem: rival }),
+  }));
   const [erro, setErro] = useState('');
   const mudar = (parte: Partial<Escolha>) => setEscolha((e) => ({ ...e, ...parte }));
 
@@ -212,7 +215,7 @@ export function Jogar() {
           </div>
           {personagem?.retrato && (
             <p className="suave apoio">
-              Imita as aberturas e o estilo, na força escolhida. Não é a pessoa da foto.{' '}
+              Joga as aberturas deste mestre, na força escolhida. Não é a pessoa da foto.{' '}
               <a href="#/creditos">Saiba mais e veja os créditos</a>
             </p>
           )}

@@ -83,17 +83,18 @@ export function faseDe(posicao: Chess): Fase {
 
 const VALOR = { pawn: 1, knight: 3, bishop: 3, rook: 5, queen: 9, king: 0 };
 
-function gosto(posicao: Chess, uci: string, estilo: Estilo): number {
+/** O que o lance tem de cada traço. O estilo é o peso dado a cada um. */
+export function tracosDoLance(posicao: Chess, uci: string): Estilo {
+  const tem = { ataque: 0, trocas: 0, peoes: 0 };
   const lido = parseUci(uci);
-  if (!lido || !isNormal(lido)) return 0;
+  if (!lido || !isNormal(lido)) return tem;
   const lance = normalizeMove(posicao, lido);
-  if (!isNormal(lance)) return 0;
+  if (!isNormal(lance)) return tem;
   const peca = posicao.board.getRole(lance.from) ?? 'pawn';
   const alvo = lance.to === lido.to ? posicao.board.getRole(lance.to) : undefined;
-  let total = 0;
-  if (alvo && Math.abs(VALOR[alvo] - VALOR[peca]) <= 1) total += estilo.trocas;
-  if (peca === 'pawn' && !alvo) total += estilo.peoes;
-  if (estilo.ataque && peca !== 'king') {
+  if (alvo && Math.abs(VALOR[alvo] - VALOR[peca]) <= 1) tem.trocas = 1;
+  if (peca === 'pawn' && !alvo) tem.peoes = 1;
+  if (peca !== 'king') {
     const rei = posicao.board.kingOf(opposite(posicao.turn));
     if (rei !== undefined) {
       const longe = (casa: number) =>
@@ -101,14 +102,18 @@ function gosto(posicao: Chess, uci: string, estilo: Estilo): number {
           Math.abs(squareFile(casa) - squareFile(rei)),
           Math.abs(squareRank(casa) - squareRank(rei)),
         );
-      const chega = longe(lance.from) - longe(lance.to);
-      if (chega > 0 && longe(lance.to) <= 4) total += estilo.ataque;
+      if (longe(lance.to) < longe(lance.from) && longe(lance.to) <= 4) tem.ataque++;
     }
     const depois = posicao.clone();
     depois.play(lance);
-    if (depois.isCheck()) total += estilo.ataque;
+    if (depois.isCheck()) tem.ataque++;
   }
-  return total;
+  return tem;
+}
+
+function gosto(posicao: Chess, uci: string, estilo: Estilo): number {
+  const tem = tracosDoLance(posicao, uci);
+  return tem.ataque * estilo.ataque + tem.trocas * estilo.trocas + tem.peoes * estilo.peoes;
 }
 
 /**

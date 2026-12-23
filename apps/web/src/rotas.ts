@@ -10,7 +10,8 @@ const LICOES = new Set(['tema', 'padrao', 'abertura', 'final', 'plano', 'teoria'
 
 export type Rota =
   | { tela: 'hoje' }
-  | { tela: 'jogar' }
+  /** `rival` já vem escolhido. */
+  | { tela: 'jogar'; rival: string | null }
   | { tela: 'simultanea'; grupo: string | null }
   | { tela: 'treinar' }
   | { tela: 'sessao'; id: string }
@@ -36,6 +37,10 @@ export type Rota =
   | { tela: 'leitor'; id: string; secao: string; bloco: number | null }
   | { tela: 'conceitos' }
   | { tela: 'conceito'; id: string }
+  | { tela: 'mestres' }
+  | { tela: 'mestre'; id: string }
+  | { tela: 'meu-estilo' }
+  | { tela: 'adivinhe'; id: string | null }
   | { tela: 'conversa' }
   | { tela: 'partida'; id: string }
   /** `lance` abre a revisão já naquela posição. */
@@ -120,7 +125,12 @@ function lerRota(hash: string): Rota {
     return { tela, busca: id === 'busca' ? decodificar(lance ?? '') : '' };
   }
   if (tela === 'jogar' && id === 'simultanea') return { tela: id, grupo: lance ?? null };
-  if (tela === 'jogar') return { tela };
+  if (tela === 'jogar') return { tela, rival: id || null };
+  if (tela === 'mestres') {
+    if (id === 'estilo') return { tela: 'meu-estilo' };
+    if (id === 'adivinhe') return { tela: id, id: lance ?? null };
+    return id ? { tela: 'mestre', id } : { tela };
+  }
   if (tela === 'conversa' || tela === 'perfil' || tela === 'aparencia' || tela === 'importar') {
     return { tela };
   }

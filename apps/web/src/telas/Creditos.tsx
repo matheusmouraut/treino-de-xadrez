@@ -6,9 +6,10 @@ export function Creditos() {
     <div className="pagina">
       <h1>Sobre os mestres</h1>
       <p className="texto">
-        Os adversários com foto jogam as aberturas que cada mestre jogou muito, com um ajuste de
-        estilo na escolha dos lances, na força que você escolher. Acima de 2200, só as aberturas
-        mudam. Eles não são as pessoas das fotos, e elas não têm ligação com este app nem o apoiam.
+        Os adversários com foto jogam as aberturas com a frequência das partidas de cada mestre.
+        Depois da abertura, jogam como alguém da força que você escolher. Testamos imitar também a
+        escolha dos lances, e a medida mostrou que não ficava mais parecido. Eles não são as pessoas
+        das fotos, e elas não têm ligação com este app nem o apoiam.
       </p>
       <p className="texto">
         As fotos são reais e vêm do Wikimedia Commons. Foram cortadas em quadrado, sem outra

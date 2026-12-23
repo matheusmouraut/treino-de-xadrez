@@ -21,6 +21,8 @@ O código deste projeto está sob **AGPL-3.0-or-later** (texto em `LICENSE`), co
 | Nomes de aberturas, lichess-org/chess-openings | commit `48a8c0e` | CC0 | `packages/content`, traduzidos por `data/aberturas.ts` |
 | 50 mil exercícios do Lichess | base de dezembro de 2026 | CC0 | `packages/content/exercicios`, escolhidos por `data/exercicios.ts` |
 | 160 mates e 239 posições calmas do Lichess | base de dezembro de 2026 | CC0 | `packages/content/mates.tsv` e `calmas.tsv`, escolhidos por `data/mates.ts` e `data/calmas.ts` |
+| Médias de partidas do Lichess | novembro de 2026 | CC0 | `packages/content/src/estilos.json`, por `data/mestres.ts` |
+| Médias de partidas de mestres | PGN Mentor, baixado em 23/12/2026 | Sem licença escrita. As partidas não são distribuídas, só contagens. Ver `docs/mestres.md` | `packages/content/src/estilos.json` |
 | ts-fsrs | 6.0.1 | MIT | `packages/srs`, agenda da revisão |
 | pdfjs-dist | 6.5.438 | Apache-2.0 | `apps/web`, lê o PDF que a pessoa abre |
 | *Chess Fundamentals*, J. R. Capablanca, 1921 | Project Gutenberg 33870 | Domínio público no Brasil e nos EUA. Tradução deste projeto, AGPL-3.0-or-later | `packages/content/src/livros`, importado por `data/livros/importar.ts` |
