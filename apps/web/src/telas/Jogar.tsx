@@ -155,6 +155,13 @@ export function Jogar({ rival }: { rival: string | null }) {
           <span className="b">Convidar</span>
         </a>
       )}
+      <a className="porta" href="#/jogar/lichess">
+        <span>
+          <b>Contra pessoas, no Lichess</b>
+          <span>Partidas de 10 minutos ou mais, com a sua conta de lá.</span>
+        </span>
+        <span className="b">Abrir</span>
+      </a>
       <a className="porta" href="#/jogar/simultanea">
         <span>
           <b>Simultânea</b>

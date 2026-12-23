@@ -12,11 +12,11 @@ export const temSessao = () => !!SERVIDOR && !!localStorage.getItem(CHAVE_DA_SES
 
 const CHAVE = 'xadrez-em-jogo';
 const ouvintes = new Set<() => void>();
-/** Partida contra pessoa que está correndo agora. Enquanto existir, a ajuda do app fica fechada. */
-export const emJogo = () => (SERVIDOR ? localStorage.getItem(CHAVE) : null);
-export function marcarEmJogo(sala: string | null) {
-  if (emJogo() === sala) return;
-  if (sala) localStorage.setItem(CHAVE, sala);
+/** Endereço da partida contra pessoa que está correndo agora, aqui ou no Lichess. Enquanto existir, a ajuda do app fica fechada. */
+export const emJogo = () => localStorage.getItem(CHAVE);
+export function marcarEmJogo(rota: string | null) {
+  if (emJogo() === rota) return;
+  if (rota) localStorage.setItem(CHAVE, rota);
   else localStorage.removeItem(CHAVE);
   ouvintes.forEach((avisar) => avisar());
 }

@@ -41,6 +41,8 @@ export type Rota =
   | { tela: 'amigo' }
   | { tela: 'sala'; id: string }
   | { tela: 'conta' }
+  /** Com `id`, a partida. Sem ele, conectar e procurar. */
+  | { tela: 'lichess'; id: string | null }
   | { tela: 'mestres' }
   | { tela: 'mestre'; id: string }
   | { tela: 'meu-estilo' }
@@ -133,6 +135,8 @@ function lerRota(hash: string): Rota {
   if (SERVIDOR && tela === 'jogar' && id === 'amigo') return { tela: id };
   if (SERVIDOR && tela === 'sala' && id) return { tela, id };
   if (SERVIDOR && tela === 'conta') return { tela };
+  if (tela === 'jogar' && id === 'lichess') return { tela: id, id: null };
+  if (tela === 'lichess' && id) return { tela, id };
   if (tela === 'jogar') return { tela, rival: id || null };
   if (tela === 'mestres') {
     if (id === 'estilo') return { tela: 'meu-estilo' };

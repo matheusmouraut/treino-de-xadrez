@@ -38,6 +38,7 @@ import { Perfil } from './telas/Perfil.tsx';
 
 const TelasDaBiblioteca = lazy(() => import('./biblioteca/index.tsx'));
 
+const TelaDoLichess = lazy(() => import('./lichess/index.tsx'));
 const TelasDasPessoas = lazy(() => import('./pessoas/index.tsx'));
 const TelasDosMestres = lazy(() => import('./mestres/index.tsx'));
 
@@ -69,6 +70,7 @@ const TITULOS: Record<Rota['tela'], string> = {
   conceito: 'Enciclopédia',
   amigo: 'Jogar com alguém',
   sala: 'Partida por link',
+  lichess: 'Jogar no Lichess',
   conta: 'Conta',
   mestres: 'Mestres',
   mestre: 'Mestre',
@@ -94,7 +96,7 @@ const DESTINOS = [
     rota: 'jogar',
     nome: 'Jogar',
     peca: 'knight',
-    telas: ['creditos', 'jogar', 'simultanea', 'partida', 'revisao', 'amigo', 'sala'],
+    telas: ['creditos', 'jogar', 'simultanea', 'partida', 'revisao', 'amigo', 'sala', 'lichess'],
   },
   {
     rota: 'treinar',
@@ -148,11 +150,18 @@ const COM_TABULEIRO = new Set<Rota['tela']>([
   'final',
   'analise',
   'leitor',
-  'sala',
 ]);
 
 /** O que continua aberto enquanto se joga com uma pessoa. Nada daqui ajuda a achar lance. */
-const SEM_AJUDA = new Set<Rota['tela']>(['jogar', 'amigo', 'sala', 'perfil', 'aparencia', 'conta']);
+const SEM_AJUDA = new Set<Rota['tela']>([
+  'jogar',
+  'amigo',
+  'sala',
+  'lichess',
+  'perfil',
+  'aparencia',
+  'conta',
+]);
 
 export function App() {
   const rota = useRota();
@@ -167,7 +176,9 @@ export function App() {
   const primeiraVez = perfil === null && (rota.tela === 'hoje' || rota.tela === 'jogar');
   const tela = primeiraVez ? 'conversa' : rota.tela;
   const foco =
-    (COM_TABULEIRO.has(tela) && !(emJogo && tela !== 'sala')) ||
+    (COM_TABULEIRO.has(tela) && !emJogo) ||
+    tela === 'sala' ||
+    (rota.tela === 'lichess' && !!rota.id) ||
     (rota.tela === 'visao' && !!rota.modo) ||
     (rota.tela === 'dia' && !!rota.data) ||
     (rota.tela === 'adivinhe' && !!rota.id);
@@ -203,7 +214,11 @@ export function App() {
       </nav>
       <main>
         {emJogo && !SEM_AJUDA.has(tela) ? (
-          <Fechado sala={emJogo} />
+          <Fechado rota={emJogo} />
+        ) : rota.tela === 'lichess' ? (
+          <Suspense fallback={<p className="pagina">Abrindo</p>}>
+            <TelaDoLichess id={rota.id} />
+          </Suspense>
         ) : rota.tela === 'amigo' || rota.tela === 'sala' || rota.tela === 'conta' ? (
           <Suspense fallback={<p className="pagina">Abrindo</p>}>
             <TelasDasPessoas rota={rota} />

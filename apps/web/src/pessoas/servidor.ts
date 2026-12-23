@@ -1,6 +1,6 @@
 import type { Cor, Pedido, Ritmo, Sala } from '@xadrez/core';
 import { createClient, type User } from '@supabase/supabase-js';
-import { CHAVE_DA_SESSAO, marcarEmJogo, SERVIDOR } from './configuracao.ts';
+import { CHAVE_DA_SESSAO, emJogo, marcarEmJogo, SERVIDOR } from './configuracao.ts';
 
 if (!SERVIDOR) throw new Error('App montado sem servidor');
 const { url, chave } = SERVIDOR;
@@ -82,8 +82,9 @@ export async function verSala(sala: string): Promise<Vista | { convite: Convite 
 
 /** Partida correndo em outro aparelho da mesma conta também fecha a ajuda aqui. */
 export async function conferirEmJogo() {
-  const eu = await quemSou();
-  if (!eu) return marcarEmJogo(null);
+  // A do Lichess não é deste servidor.
+  if (emJogo()?.startsWith('lichess/')) return;
+  if (!(await quemSou())) return marcarEmJogo(null);
   const { data, error } = await servidor
     .from('salas')
     .select('id, brancas, pretas')
@@ -93,7 +94,7 @@ export async function conferirEmJogo() {
     .order('mudou', { ascending: false })
     .limit(1);
   // Sem resposta, fica como estava.
-  if (!error) marcarEmJogo(data[0]?.id ?? null);
+  if (!error) marcarEmJogo(data[0] ? `sala/${data[0].id}` : null);
 }
 
 export async function pedirCodigo(email: string) {

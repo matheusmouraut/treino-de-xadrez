@@ -22,6 +22,7 @@ import {
 } from '@xadrez/core';
 import type { Memoria, Volta } from '@xadrez/srs';
 import { Dexie, type EntityTable, type Table } from 'dexie';
+import { CHAVE_DO_LICHESS } from '../lichess/acesso.ts';
 import { CHAVE_DA_SESSAO, SERVIDOR } from '../pessoas/configuracao.ts';
 
 /** Só a séria conta para a força. Nas outras dá para voltar lances. */
@@ -261,7 +262,10 @@ export const partidaDe = (registro: Registro): Partida =>
 
 export async function apagarTudo() {
   // Sai da conta junto: senão a próxima conversa com o servidor traria tudo de volta.
-  if (SERVIDOR) localStorage.removeItem(CHAVE_DA_SESSAO);
+  if (typeof localStorage !== 'undefined') {
+    if (SERVIDOR) localStorage.removeItem(CHAVE_DA_SESSAO);
+    localStorage.removeItem(CHAVE_DO_LICHESS);
+  }
   await banco.delete();
   await banco.open();
 }

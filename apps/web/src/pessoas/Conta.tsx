@@ -41,7 +41,7 @@ export function Conta() {
         <p>Abrindo</p>
       ) : emJogo ? (
         <p>
-          Termine a partida antes de mexer na conta. <a href={`#/sala/${emJogo}`}>Voltar ao jogo</a>
+          Termine a partida antes de mexer na conta. <a href={`#/${emJogo}`}>Voltar ao jogo</a>
         </p>
       ) : eu && !eu.is_anonymous ? (
         <Minha eu={eu} />

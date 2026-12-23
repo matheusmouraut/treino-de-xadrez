@@ -2,7 +2,7 @@
 
 App de xadrez em português para quem quer evoluir, com qualquer nível: jogar, entender cada lance, memorizar e estudar. O centro é o mapa do que cada pessoa sabe, não o rating. O nome é provisório e fica só em `config/app.json`.
 
-**Fase atual:** a próxima é a 8, com plano a escrever em `docs/fases/fase-8.md`. As Fases 1 e 2 terminaram em 22/12/2026, e da 3 à 7 em 23/12/2026. O dono pediu para seguir sem parar entre elas.
+**Fase atual:** 8, em `docs/fases/fase-8.md`. O código está pronto e falta criar o servidor na nuvem, com a confirmação do dono. As Fases 1 e 2 terminaram em 22/12/2026, e da 3 à 7 em 23/12/2026. O dono pediu para seguir sem parar entre elas.
 
 ## Comandos
 
@@ -14,6 +14,7 @@ App de xadrez em português para quem quer evoluir, com qualquer nível: jogar, 
 | `pnpm dev` | Web e API com recarga automática, sem Docker |
 | `pnpm verificar` | Lint, tipos e testes em paralelo |
 | `pnpm test:tela` | Playwright contra a versão final, com os motores de verdade. As capturas vão para `capturas/` |
+| `pnpm test:servidor` | Partidas por link e contas contra o Supabase local. Antes, `supabase start`. Aceita `servidor` ou `telas` para rodar só uma parte |
 | `pnpm --filter motores calibrar` | Torneio entre os bots. Leva cerca de 20 minutos |
 
 `pnpm subir` e `pnpm dev` usam a mesma porta. Para rodar os dois, defina `PORTA_WEB` no `.env`.
@@ -32,6 +33,7 @@ packages/motores    Maia e Stockfish no navegador, modelo convertido e calibraç
 packages/srs        cartões e agendamento com FSRS
 packages/content    personagens, aberturas, exercícios, aulas e livros
 packages/ui         temas, peças, peão professor, azulejos, fontes
+supabase/           banco, regras de acesso e função das partidas entre pessoas
 data/               scripts de importação e tradução dos livros, nunca os arquivos baixados
 docs/direcoes       amostras das direções visuais, sem relação com o código do app
 prototipo/          versão antiga, só para consulta e fora do git
@@ -69,5 +71,6 @@ prototipo/          versão antiga, só para consulta e fora do git
 - [Fase 5](docs/fases/fase-5.md)
 - [Fase 6](docs/fases/fase-6.md)
 - [Fase 7](docs/fases/fase-7.md)
+- [Fase 8](docs/fases/fase-8.md)
 - [Boas práticas](BOAS-PRATICAS.md)
 - [Licenças](LICENSES.md)
